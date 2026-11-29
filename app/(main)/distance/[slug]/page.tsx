@@ -12,6 +12,9 @@ import { journeyGuideV2Pages, getJourneyGuideV2Page } from "@/data/journey-guide
 import { JourneyPageView } from "@/components/journey/JourneyPageView";
 import { DistanceGuideV2View } from "@/components/distance-v2/DistanceGuideV2View";
 import { JourneyGuideV2View } from "@/components/journey-v2/JourneyGuideV2View";
+import { MakkahDistanceView } from "@/components/makkah/MakkahDistanceViews";
+import { MAKKAH_DIST_PAGES, MAKKAH_DIST_IMAGES, MAKKAH_DIST_MENTIONS, DIST_REVIEWED, type DistKey } from "@/data/makkah-pages/makkah-distances";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 import { routeHero } from "@/lib/hero";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
@@ -134,6 +137,44 @@ export default async function DistancePage({
       { name: "Home", path: "/" },
       { name: `${v2Page.from} to ${v2Page.to} Distance`, path: v2Path },
     ];
+    // Makkah distance pages have their own layouts (report 82).
+    const mkd = slug in MAKKAH_DIST_PAGES ? MAKKAH_DIST_PAGES[slug as DistKey] : undefined;
+    if (mkd) {
+      const pageUrl = absoluteUrl(v2Path);
+      const img = MAKKAH_DIST_IMAGES[mkd.slug];
+      const credit = img.credit as { author: string; licenceUrl?: string; source: string };
+      return (
+        <>
+          <SchemaScript
+            schema={[
+              breadcrumbSchema(v2Crumbs),
+              {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "@id": `${pageUrl}#webpage`,
+                url: pageUrl,
+                name: v2Page.metaTitle,
+                description: mkd.answer,
+                inLanguage: "en",
+                isPartOf: { "@id": `${siteConfig.url}/#website` },
+                mentions: MAKKAH_DIST_MENTIONS[mkd.slug],
+                dateModified: DIST_REVIEWED,
+                primaryImageOfPage: {
+                  "@type": "ImageObject",
+                  url: absoluteUrl(img.src),
+                  caption: img.alt,
+                  creditText: credit.author,
+                  ...(credit.licenceUrl ? { license: credit.licenceUrl } : {}),
+                  acquireLicensePage: credit.source,
+                },
+              },
+              faqSchema(mkd.faqs),
+            ]}
+          />
+          <MakkahDistanceView slug={mkd.slug} crumbs={v2Crumbs} />
+        </>
+      );
+    }
     return (
       <>
         <SchemaScript schema={[breadcrumbSchema(v2Crumbs), faqSchema(v2Page.faqs)]} />

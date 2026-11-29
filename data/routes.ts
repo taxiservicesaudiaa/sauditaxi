@@ -155,282 +155,84 @@ export interface RouteRichLayout {
 const baseRoutes: Route[] = [
   {
     slug: "jeddah-to-makkah",
-    metaTitle: "Jeddah to Makkah Taxi – Private Umrah Airport Transfer",
-    metaDescription: "Private taxi from Jeddah or Jeddah Airport (JED) to your Makkah hotel — about 85 km, roughly 1h 15m. Fixed price agreed before you travel, sedans to family vans.",
     from: "Jeddah",
     to: "Makkah",
     category: "religious",
-    distance: "85 km",
-    duration: "1 hour 15 min",
+    // Rendered by components/makkah/JeddahMakkahRouteViews.tsx (data/makkah-pages/jeddah-makkah-routes.ts).
+    distance: "80–90 km",
+    duration: "1–1¼ hours",
     intro:
-      "Nearly every pilgrim who flies into the Kingdom for Umrah starts their journey on this exact road — from the arrivals hall at Jeddah's King Abdulaziz International Airport straight to a hotel near the Haram. It's also the route business travellers use when they extend a Jeddah trip with a same-day Umrah visit, and the one families rely on when they need a single vehicle for the whole group instead of splitting across shared vans.",
+      "A private transfer from your address in Jeddah to your hotel in Makkah or the Haram area, arranged by quotation.",
     about:
-      "Most pilgrims land at Jeddah's King Abdulaziz International Airport and travel straight to Makkah to begin Umrah. Your driver waits at the terminal your flight actually uses — Terminal 1, the North Terminal, or the Hajj Terminal, depending on the airline and season — follows your landing time in case of delay, helps with luggage, and drives you directly to your hotel near the Haram, without the transfers or waiting rooms of a shared shuttle.",
+      "A private transfer from your address in Jeddah to your hotel in Makkah or the Haram area, arranged by quotation.",
     notes: [
-      "Pickup from any JED terminal (Terminal 1, North Terminal or Hajj Terminal) or any Jeddah hotel or address",
-      "Drop-off at your hotel or the nearest point vehicles are allowed to reach, confirmed with you in advance",
-      "Family vans available for pilgrims with luggage",
-      "Pickup time follows your actual landing — share your flight number when you book",
+      "Pickup from your Jeddah home, hotel or office",
+      "Drop-off at your Makkah hotel or the nearest point to the Haram",
+      "Same-day return can be quoted",
+      "Vehicle agreed for your group and luggage",
     ],
-    whoSuits: [
-      { title: "Umrah pilgrims landing at JED", description: "Straight from the arrivals hall to a Makkah hotel, with no shuttle connection or luggage hand-off on the way." },
-      { title: "Families and groups with luggage", description: "One van for the whole party instead of splitting across taxis — typical for an Umrah trip with suitcases and Zamzam allowance on the way home." },
-      { title: "Jeddah residents and visitors", description: "A same-day trip from a Jeddah hotel or home address for Umrah or a visit to the Haram, without driving and parking in central Makkah yourself." },
-    ],
-    richLayout: {
-      journeyFlow: [
-        { label: "Arrival at JED or Jeddah pickup", detail: "Driver waits at your terminal (T1, North or Hajj) or collects you from your Jeddah address." },
-        { label: "Jeddah–Makkah expressway", detail: "About 85 km east on a direct highway with no tolls." },
-        { label: "Makkah approach", detail: "Traffic builds near the central area, especially in Ramadan and Hajj season." },
-        { label: "Hotel drop-off", detail: "At your hotel or the closest point vehicles may reach, agreed before you travel." },
-      ],
-      journeyFacts: [
-        { label: "Airport", value: "King Abdulaziz International (JED)", emphasis: true },
-        { label: "JED terminals", value: "Terminal 1, North Terminal, Hajj Terminal" },
-        { label: "Miqat on this road", value: "None — Jeddah is inside the miqat boundary" },
-        { label: "Rail alternative", value: "Haramain train to Makkah station (taxi still needed to the Haram)" },
-      ],
-      mapOrigin: "King Abdulaziz International Airport, Jeddah",
-      mapDestination: "Masjid al-Haram, Makkah",
-      mapNote: "Shown from the airport. Starting from central Jeddah shortens the drive slightly; your exact hotel and the access arrangements on the day determine the final drop-off point.",
-      pickupPoints: [
-        "JED Terminal 1 arrivals",
-        "JED North Terminal arrivals",
-        "JED Hajj Terminal (seasonal pilgrim flights)",
-        "Jeddah hotels — Corniche, Al Balad, Tahlia and the city's other districts",
-        "Haramain station, Jeddah (Al Sulaymaniyah)",
-        "Residential addresses anywhere in Jeddah",
-      ],
-      dropoffPoints: [
-        "Hotels around the Haram — Ajyad, Ibrahim Al Khalil Road and the Clock Tower area",
-        "Hotels and apartments in Al Aziziyah and other districts outside the central area",
-        "Private addresses anywhere in Makkah",
-      ],
-    },
     relatedCitySlugs: ["jeddah", "makkah"],
-    lastUpdated: "2026-08-05",
-    sections: [
-      {
-        heading: "Jeddah to Makkah: route overview and distance",
-        paragraphs: [
-          "The drive from Jeddah to Makkah covers about 85 kilometres along a modern, well-signed highway, and takes roughly an hour and fifteen minutes outside peak periods. This is the single busiest route in our network, since the vast majority of pilgrims and visitors arriving by air land at Jeddah's King Abdulaziz International Airport before continuing straight on to the Holy City.",
-          "Travel time on this route is mostly a function of the calendar rather than the clock: during Ramadan and the weeks around Hajj, traffic converging on Makkah from every direction can push the drive well past ninety minutes, and drop-off points near the Haram get busier as pilgrim volume rises. There are no tolls on this or any Saudi highway, so the fixed price you agree covers the complete journey with nothing added at the roadside regardless of how long it takes.",
-        ],
-      },
-      {
-        heading: "Arriving at Jeddah Airport and reaching your Makkah hotel",
-        paragraphs: [
-          "Your driver checks your flight number before you land and waits at the correct terminal. JED runs three: Terminal 1, which handles most scheduled international and Saudia flights; the older North Terminal, used by a number of foreign airlines; and the Hajj Terminal, which takes pilgrim charters and some Umrah flights in season. Your ticket or airline confirms which one applies — give us the flight number and we match it. Note that there is no miqat on the road from Jeddah to Makkah: Jeddah lies inside the miqat boundary, which is why pilgrims flying in normally enter ihram on the plane before landing. If you need to travel out to a miqat first, tell us when booking — that is a longer, separately quoted journey.",
-          "Private vehicles can't drive into the pedestrian zone that surrounds the Masjid al-Haram, so the last stretch of every Makkah drop-off is on foot from a fixed point your driver will confirm with you — usually a short, well-marked walk from your hotel entrance. Travellers planning to book a full <a href='/umrah-taxi-service'>Umrah taxi service</a> for the rest of their stay, or who'll need local transport once they're settled in Makkah, can arrange that alongside this transfer so pickup and city travel are handled by the same team.",
-        ],
-      },
-      {
-        heading: "Vehicle options and pilgrim travel advice",
-        paragraphs: [
-          "Solo travellers and couples are comfortably served by a standard sedan, while families and small groups travelling with the extra luggage typical of an Umrah trip usually prefer a larger SUV or van — let us know your group size and luggage volume so we assign the right vehicle from the start. Vehicles serving Makkah are driven by chauffeurs familiar with the hotel districts around the Clock Tower and the designated pickup points near the Haram.",
-          "Because flight arrival times vary and immigration queues at Jeddah airport can run long, we track your flight and adjust pickup timing automatically rather than working from a fixed clock time. During Ramadan and peak Umrah season, booking a day ahead — rather than on arrival — gives you a wider choice of vehicle size. For more on the airport itself, see our <a href='/airport-transfer/jeddah-airport'>Jeddah Airport transfer guide</a>; for the trip home, the <a href='/routes/makkah-to-jeddah-airport'>Makkah to Jeddah Airport</a> transfer is planned around your flight time.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How far is Jeddah Airport from Makkah?", answer: "About 85 kilometres, which typically takes around an hour and fifteen minutes, though this can extend during Umrah season or Hajj when traffic near Makkah is heavier." },
-      { question: "Which terminal should I select for pickup?", answer: "The one printed on your ticket or airline booking: Terminal 1, the North Terminal, or the Hajj Terminal for seasonal pilgrim flights. If you're unsure, just send us your flight number and we confirm the terminal for you." },
-      { question: "Is there a miqat on the way from Jeddah to Makkah?", answer: "No. Jeddah is inside the miqat boundary, so pilgrims arriving by air normally enter ihram on the plane before landing. If you need to go out to a miqat before Makkah, mention it when booking — that is a longer journey and is quoted separately." },
-      { question: "How long does the journey take during Ramadan?", answer: "Traffic converging on Makkah is noticeably heavier during Ramadan and the weeks around Hajj, so allow extra time beyond the usual hour and fifteen minutes — your fare stays fixed regardless." },
-      { question: "Do you offer family vans for pilgrims with extra luggage?", answer: "Yes, family and group vans are available for pilgrims travelling with more luggage than a standard sedan comfortably fits — mention your group size when requesting a quote." },
-      { question: "Where does my driver drop me off near the Haram?", answer: "Since vehicles can't enter the pedestrian zone directly around the Haram, your driver will confirm a nearby designated drop-off point with you in advance, usually a short walk from your hotel." },
-      { question: "Can I book a pickup for a late-night or early-morning flight?", answer: "Yes — give your flight number and arrival time when you request a quote. The pickup follows your actual landing, so a delayed flight doesn't leave you without a driver." },
-      { question: "Do I need Saudi riyals to pay the driver when I land?", answer: "Not necessarily. No payment is needed to get a quote, and the payment method — cash, card or another option — plus any deposit is confirmed with you when you book, so you know before you fly whether you need cash on arrival." },
-      { question: "Can I book a return Makkah to Jeddah transfer at the same time?", answer: "Yes, you can book both legs together, or arrange the return separately once your Makkah stay is confirmed. If your return is to catch a flight, the dedicated Makkah to Jeddah Airport transfer is timed around your departure." },
-    ],
-    keywords: ["jeddah to makkah taxi", "jeddah airport to makkah transfer", "jeddah makkah private car", "hajj terminal to makkah taxi", "umrah transfer jeddah makkah"],
+    lastUpdated: "2026-11-29",
+    metaTitle: "Jeddah to Makkah Private Transfer | From Your Jeddah Address",
+    metaDescription:
+      "Private car from your home or hotel in Jeddah to Makkah: about 80–90 km, usually 1–1¼ hours. Same-day return trips for Umrah can be quoted together.",
+    sections: [],
+    faqs: [],
+    keywords: [],
   },
   {
     slug: "makkah-to-madinah",
-    metaTitle: "Makkah to Madinah Private Transfer – Book Your Taxi",
-    metaDescription: "Travel from Makkah to Madinah (450 km, about 4.5 hours) in a private car with rest stops for elderly or tired pilgrims. Door-to-door, fixed price.",
     from: "Makkah",
     to: "Madinah",
     category: "religious",
-    distance: "450 km",
-    duration: "4 hours 30 min",
+    // Rendered by components/makkah/MakkahMadinahRouteViews.tsx (data/makkah-pages/makkah-madinah-routes.ts).
+    distance: "440 km",
+    duration: "4½–5 hours",
     intro:
-      "Most travellers on this route have just finished Umrah — the long highway ride to Madinah is the second half of a pilgrimage, not the start of one. Their priority is comfort after several tiring days in Makkah: fewer stops to negotiate, a driver who understands an elderly parent's pace, and a straight run to a hotel bed near the Prophet's Mosque rather than another queue.",
+      "A private transfer from your Makkah hotel to your hotel in Madinah, arranged by quotation.",
     about:
-      "After completing Umrah in Makkah, many pilgrims travel to Madinah to visit the Prophet's Mosque and, for many, to close out their trip before flying home from Madinah's Prince Mohammad bin Abdulaziz Airport. Our private Makkah to Madinah transfer uses comfortable vehicles with rest-stop flexibility, ideal for families and elders making the 450 km journey after an already-long stay in Makkah.",
+      "A private transfer from your Makkah hotel to your hotel in Madinah, arranged by quotation.",
     notes: [
-      "Timed to leave once your Umrah rites and Makkah stay are complete",
-      "Rest-stop flexibility for elderly or tired travellers",
-      "Hotel-to-hotel private service, door to door",
-      "Onward connection to Madinah's airport available if you're flying home from there",
+      "Pickup from your Makkah hotel",
+      "Drop-off at your Madinah hotel or Madinah Airport",
+      "Rest stops when you want them",
+      "Room for luggage and Zamzam",
     ],
-    whoSuits: [
-      { title: "Pilgrims moving on after Umrah", description: "Collected at your Makkah hotel on checkout day and taken straight to your Madinah hotel, without carrying luggage through two train stations." },
-      { title: "Elderly or less mobile travellers", description: "A paced drive with stops when the group needs them, rather than a fixed train or coach timetable." },
-      { title: "Families with heavy luggage", description: "One van for everyone and everything, which matters more on this leg than on the way in — bags tend to be fuller after a long stay." },
-    ],
-    richLayout: {
-      journeyFlow: [
-        { label: "Makkah hotel pickup", detail: "Timed to your checkout, from your hotel or the nearest point vehicles can reach." },
-        { label: "Al-Hijrah road north", detail: "About 450 km on the main Makkah–Madinah expressway, no tolls." },
-        { label: "Rest stop on request", detail: "Usually around halfway — agreed with you, not fixed in advance." },
-        { label: "Madinah hotel drop-off", detail: "Direct to your hotel, including the central area around the Prophet's Mosque." },
-      ],
-      journeyFacts: [
-        { label: "Ihram on this leg", value: "Not required — no miqat stop travelling north" },
-        { label: "Rail alternative", value: "Haramain high-speed train (Makkah station to Madinah station)" },
-        { label: "Why go by car instead", value: "Hotel to hotel, no station transfers with luggage at either end" },
-        { label: "Onward from Madinah", value: "Madinah airport (MED) flights home" },
-      ],
-      mapOrigin: "Masjid al-Haram, Makkah",
-      mapDestination: "Al-Masjid an-Nabawi, Madinah",
-      mapNote: "A typical route along the Makkah–Madinah expressway. Your actual pickup and drop-off are your two hotels, which shifts the total slightly either way.",
-      pickupPoints: [
-        "Hotels around the Haram — Ajyad, Ibrahim Al Khalil Road and the Clock Tower area",
-        "Hotels and apartments in Al Aziziyah, Al Awali and other Makkah districts",
-        "Private addresses anywhere in Makkah",
-      ],
-      dropoffPoints: [
-        "Hotels in Madinah's central area around the Prophet's Mosque",
-        "Hotels and apartments elsewhere in Madinah",
-        "Prince Mohammad bin Abdulaziz Airport (MED), if you're flying home",
-      ],
-    },
     relatedCitySlugs: ["makkah", "madinah"],
-    lastUpdated: "2026-08-05",
-    sections: [
-      {
-        heading: "Makkah to Madinah: route overview and distance",
-        paragraphs: [
-          "The Hijra highway connecting Makkah and Madinah runs about 450 kilometres and takes roughly four and a half hours in free-flowing traffic. It's one of the busiest pilgrim corridors in the Kingdom, since most visitors combine Umrah in Makkah with a visit to the Prophet's Mosque in Madinah on the same trip, usually departing once their Makkah rites and hotel checkout are done rather than at a fixed time of day.",
-          "There are no tolls anywhere on this route, so the fixed price agreed before you travel covers the entire journey regardless of how long it actually takes. Traffic near Makkah at prayer times, and heavier corridor-wide volume during Ramadan and the weeks after Hajj, are the two biggest variables — we build rest-stop flexibility into every booking rather than a rigid schedule.",
-        ],
-      },
-      {
-        heading: "Continuing your pilgrimage: what this leg of the journey looks like",
-        paragraphs: [
-          "Your driver collects you directly from your Makkah hotel once you're checked out and ready — there's no need to arrange separate transport to a bus station or meeting point first. Many pilgrims making this journey have spent several days on their feet around the Haram, so the emphasis on this leg is genuine rest: a comfortable seat, air conditioning, and a driver who paces the stops around how the group is actually feeling rather than a fixed itinerary.",
-          "On arrival, you're dropped directly at your Madinah hotel, within walking distance of the Prophet's Mosque depending on where you're staying. If your trip continues with sightseeing around Madinah, our <a href='/taxi-service/madinah'>Madinah taxi service</a> and <a href='/ziyarat-taxi-service'>Ziyarat taxi service</a> cover local visits to historic and religious sites once you've settled in.",
-        ],
-      },
-      {
-        heading: "Vehicle options and pilgrim travel advice",
-        paragraphs: [
-          "A comfortable sedan suits solo travellers and couples, while families and small groups usually prefer a larger SUV or van for the four-and-a-half-hour drive, especially with the extra luggage many pilgrims carry after an extended Umrah stay. Elderly or less mobile travellers are well served by our more spacious vehicles — mention any mobility needs when requesting your quote.",
-          "If you're planning to fly home from Madinah rather than Jeddah, let us know your departure time when booking; we can time the Makkah pickup to leave a comfortable buffer before your flight rather than cutting it close. In that case the drop-off can be <a href='/airport-transfer/madinah-airport'>Madinah airport</a> directly instead of a hotel.",
-        ],
-      },
-      {
-        heading: "Private car or the Haramain train?",
-        paragraphs: [
-          "The Haramain high-speed railway links Makkah and Madinah and is quicker on the track itself. What it doesn't do is go hotel to hotel: Makkah's station is in Al Rusaifah, some distance from the Haram, and Madinah's station is outside the central area too, so you still need a taxi at each end and have to manage luggage through both stations and onto the train. Trains also run to a timetable and popular departures can sell out in Ramadan and peak Umrah season.",
-          "For a couple travelling light who are comfortable with stations, the train is a good option. For families, elderly pilgrims, or anyone with several large suitcases, a single private vehicle from one hotel door to the other is usually the simpler day, even though the drive itself is longer.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How long is the drive from Makkah to Madinah?", answer: "The Hijra highway covers about 450 kilometres and takes roughly four and a half hours under normal traffic conditions, longer during Ramadan or the weeks after Hajj." },
-      { question: "Can the driver wait until my Umrah rites are finished before we leave?", answer: "Yes, pickup is scheduled around when you're actually ready to leave your Makkah hotel, not a fixed departure time." },
-      { question: "Is this a hotel-to-hotel transfer?", answer: "Yes, your driver collects you directly from your Makkah hotel and drops you at your Madinah hotel, door to door." },
-      { question: "Do you provide comfortable vehicles for elderly pilgrims?", answer: "Yes, we offer more spacious, comfortable vehicles suited to elderly or less mobile travellers — mention any needs when booking." },
-      { question: "Can this transfer be timed for a flight home from Madinah?", answer: "Yes, tell us your departure time from Madinah's airport when booking and we'll plan the Makkah pickup to leave a comfortable buffer." },
-      { question: "Can I book this transfer for a family with a lot of luggage?", answer: "Yes, larger SUVs and vans are available for families and groups carrying extra luggage after an extended Umrah stay." },
-      { question: "Is same-day booking possible for this route?", answer: "Same-day booking is often possible, though booking a day ahead gives more vehicle choice, especially during Ramadan or peak Umrah season." },
-      { question: "Do I need to stop at a miqat going from Makkah to Madinah?", answer: "No. A miqat stop applies when travelling towards Makkah to begin Umrah or Hajj — this direction needs no ihram stop. If you're returning to Makkah later, the Madinah to Makkah transfer includes the Dhul Hulaifah stop." },
-      { question: "Is the Haramain train faster than a taxi?", answer: "On the track, yes. But the stations sit outside both central areas, so you'll still need a taxi at each end and must handle luggage through the stations. A private car takes longer on the road but goes directly from hotel to hotel." },
-      { question: "Can I book a return Madinah to Makkah transfer?", answer: "Yes, see our Madinah to Makkah route page for the reverse leg, or ask us to arrange both directions in one booking." },
-    ],
-    keywords: ["makkah to madinah taxi", "makkah madinah private transfer", "hijra highway taxi", "umrah makkah madinah transfer", "makkah to madinah private car"],
+    lastUpdated: "2026-11-29",
+    metaTitle: "Makkah to Madinah Private Transfer | Hotel to Hotel, About 440 km",
+    metaDescription:
+      "After Umrah, a private car from your Makkah hotel to your hotel near the Prophet's Mosque: about 440 km, 4½–5 hours with a rest stop. Send your hotels and date for a quotation.",
+    sections: [],
+    faqs: [],
+    keywords: [],
   },
   {
     slug: "madinah-to-makkah",
-    metaTitle: "Madinah to Makkah Taxi – Private Transfer for Umrah",
-    metaDescription: "Private taxi from Madinah to Makkah (450 km, about 4.5 hours) for pilgrims beginning Umrah. Comfortable vehicles, professional drivers, fixed fare.",
     from: "Madinah",
     to: "Makkah",
     category: "religious",
-    distance: "450 km",
-    duration: "4 hours 30 min",
+    // Rendered by components/makkah/MakkahMadinahRouteViews.tsx (data/makkah-pages/makkah-madinah-routes.ts).
+    distance: "440 km",
+    duration: "4½–5 hours",
     intro:
-      "This leg starts with a decision most travellers on the Makkah-to-Madinah direction don't have to make: whether you're entering ihram before you leave Madinah. Many pilgrims visit the Prophet's Mosque first, then set out for Makkah to begin Umrah — which means this journey is as much about preparation at Dhul Hulaifah as it is about the drive itself, and the planning starts at your Madinah hotel, not at the miqat.",
+      "A private transfer from your Madinah hotel to your hotel in Makkah, with a stop at Dhul Hulaifah for ihram, arranged by quotation.",
     about:
-      "Pilgrims who arrive at Madinah airport often visit the Prophet's Mosque first, then travel to Makkah to begin Umrah. Our private Madinah to Makkah transfer is built around that sequence: your driver confirms before departure whether you'll be entering ihram at Dhul Hulaifah (Abyar Ali), plans the stop into the route from the start, and only then continues south — rather than treating it as an afterthought partway through the drive.",
+      "A private transfer from your Madinah hotel to your hotel in Makkah, with a stop at Dhul Hulaifah for ihram, arranged by quotation.",
     notes: [
-      "Miqat stop at Dhul Hulaifah (Abyar Ali) confirmed and planned before departure",
-      "Pickup from your Madinah hotel once you're ready to begin ihram",
-      "Comfortable vehicles for the 450 km journey south",
-      "Pickup time set by you — tell us when you plan to leave your Madinah hotel",
+      "Pickup from your Madinah hotel or Madinah Airport",
+      "Stop at the Dhul Hulaifah (Abyar Ali) miqat on request",
+      "Drop-off at your Makkah hotel",
+      "Room for luggage",
     ],
-    whoSuits: [
-      { title: "Pilgrims starting Umrah after Madinah", description: "The miqat stop at Dhul Hulaifah is part of the booking, so you arrive in Makkah in ihram and ready to begin." },
-      { title: "Groups entering ihram together", description: "Everyone is collected from one Madinah hotel and changes at the same miqat, so nobody waits alone at the roadside." },
-      { title: "Travellers arriving at Madinah airport", description: "A pickup from MED can go straight to Makkah — with the miqat stop — if your plan is to begin Umrah without staying in Madinah first." },
-    ],
-    richLayout: {
-      journeyFlow: [
-        { label: "Madinah hotel pickup", detail: "From your hotel or address, at the time you choose." },
-        { label: "Dhul Hulaifah (Abyar Ali)", detail: "Miqat stop on Madinah's southern edge to change, pray and make intention." },
-        { label: "Al-Hijrah road south", detail: "About 450 km on the Makkah–Madinah expressway, no tolls." },
-        { label: "Makkah hotel drop-off", detail: "At your hotel or the closest point vehicles can reach, agreed in advance." },
-      ],
-      journeyFacts: [
-        { label: "Miqat", value: "Dhul Hulaifah — Masjid Al-Shajarah, Abyar Ali", emphasis: true },
-        { label: "Time at the miqat", value: "Typically 20–40 minutes, depending on group size" },
-        { label: "Rail alternative", value: "Haramain train — but ihram must be entered before boarding" },
-        { label: "Arrival", value: "Makkah hotel, ready to begin Umrah" },
-      ],
-      mapOrigin: "Al-Masjid an-Nabawi, Madinah",
-      mapDestination: "Masjid al-Haram, Makkah",
-      mapNote: "A typical route via the Makkah–Madinah expressway. The miqat at Abyar Ali sits just south of Madinah, close to the start of the drive.",
-      pickupPoints: [
-        "Hotels in Madinah's central area around the Prophet's Mosque",
-        "Hotels and apartments elsewhere in Madinah",
-        "Prince Mohammad bin Abdulaziz Airport (MED) arrivals",
-      ],
-      dropoffPoints: [
-        "Hotels around the Haram — Ajyad, Ibrahim Al Khalil Road and the Clock Tower area",
-        "Hotels and apartments in Al Aziziyah and other Makkah districts",
-        "Private addresses anywhere in Makkah",
-      ],
-    },
     relatedCitySlugs: ["madinah", "makkah"],
-    lastUpdated: "2026-08-05",
-    sections: [
-      {
-        heading: "Madinah to Makkah: route overview and distance",
-        paragraphs: [
-          "The drive south from Madinah to Makkah covers about 450 kilometres along the Hijra highway and takes roughly four and a half hours in normal traffic, plus whatever time you need at the miqat if you're beginning ihram there. Many pilgrims visit the Prophet's Mosque first before continuing to Makkah to perform Umrah, making this one of the most requested long-distance routes in the Kingdom.",
-          "There are no tolls on this route, and the fixed price agreed before you travel covers the full journey including the miqat stop. Traffic building near Makkah itself, particularly around prayer times and during Ramadan or peak Umrah season, is the main factor that can extend the drive beyond the usual four and a half hours.",
-        ],
-      },
-      {
-        heading: "Preparing to leave Madinah: ihram and the Dhul Hulaifah stop",
-        paragraphs: [
-          "If you haven't yet entered ihram, tell your driver when booking, not on the day — this lets us plan enough time at Dhul Hulaifah (Abyar Ali), just outside Madinah, for you to change, perform the required prayer, and set your intention before continuing. Groups travelling together are collected as one from their Madinah hotel so nobody is left waiting at the miqat while others finish preparing.",
-          "Once ihram is confirmed, the remainder of the drive continues south along the Hijra highway to Makkah. Your driver delivers you directly to your Makkah hotel near the Haram district, with luggage assistance throughout — travellers wanting a fuller pilgrimage support package can also arrange our <a href='/umrah-taxi-service'>Umrah taxi service</a> for the Makkah leg of the trip.",
-        ],
-      },
-      {
-        heading: "Vehicle options and pilgrim travel advice",
-        paragraphs: [
-          "A standard sedan comfortably suits solo travellers and couples, while families and small groups usually prefer a larger SUV or van for the four-and-a-half-hour drive plus the miqat stop. Elderly or less mobile pilgrims are well served by our more spacious vehicles — mention any specific needs, including help at Dhul Hulaifah, when requesting your quote.",
-          "Because entering ihram adds a variable stop to an otherwise predictable drive, we'd rather confirm your plans up front than adjust on the road — a quick note when booking about whether you're beginning ihram, and where, is all it takes.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "Can the driver stop at Abyar Ali?", answer: "Yes — Dhul Hulaifah (Abyar Ali) is the standard miqat for pilgrims leaving Madinah, and your driver will plan the stop into the route when you confirm you're entering ihram there." },
-      { question: "How much extra time should I allow for miqat?", answer: "It varies by group size, but most travellers need 20 to 40 minutes at Dhul Hulaifah to change, pray, and set intention — mention your group size when booking so we allow enough time." },
-      { question: "Should I prepare for ihram before leaving my hotel, or at the miqat?", answer: "Most pilgrims change into ihram at Dhul Hulaifah itself; if you'd prefer to be ready before leaving your Madinah hotel, that works too — just let your driver know your preference." },
-      { question: "How long does the Madinah to Makkah drive take?", answer: "The Hijra highway covers about 450 kilometres and takes roughly four and a half hours under normal traffic conditions, before adding time for the miqat stop if needed." },
-      { question: "Is this a direct hotel-to-hotel service?", answer: "Yes, your driver collects you from your Madinah hotel and drops you directly at your Makkah hotel, with the miqat stop built into the same journey." },
-      { question: "Do you offer vehicles suited to elderly pilgrims?", answer: "Yes, more spacious, comfortable vehicles are available for elderly or less mobile travellers, including assistance at the miqat stop — mention any needs when booking." },
-      { question: "Is the price fixed even with the miqat stop?", answer: "Yes, we agree a fixed price before you travel covering the complete 450 km journey and the Dhul Hulaifah stop, with no toll charges or extra fees." },
-      { question: "Can you pick me up at Madinah airport and go straight to Makkah?", answer: "Yes. Tell us your flight number and that you'll be entering ihram, and the driver plans the Dhul Hulaifah stop on the way south before continuing to your Makkah hotel." },
-      { question: "If I take the Haramain train instead, where do I enter ihram?", answer: "The train doesn't stop at a miqat, so pilgrims going by rail normally enter ihram before boarding — many do so at Dhul Hulaifah or their hotel. By car, the stop at Dhul Hulaifah is simply part of the journey." },
-      { question: "Can I book a return Makkah to Madinah transfer as well?", answer: "Yes, see our Makkah to Madinah route page for the reverse leg, or ask us to arrange both directions together." },
-    ],
-    keywords: ["madinah to makkah taxi", "madinah makkah private transfer", "miqat taxi madinah", "abyar ali to makkah taxi", "madinah to makkah private car"],
+    lastUpdated: "2026-11-29",
+    metaTitle: "Madinah to Makkah Private Transfer | With the Dhul Hulaifah Miqat Stop",
+    metaDescription:
+      "A private car from your Madinah hotel to Makkah for Umrah, stopping at Dhul Hulaifah (Abyar Ali) to enter ihram: about 440 km, 4½–5 hours plus the miqat. Request a quotation.",
+    sections: [],
+    faqs: [],
+    keywords: [],
   },
   {
     slug: "jeddah-to-madinah",
@@ -1139,83 +941,27 @@ const baseRoutes: Route[] = [
     from: "Makkah",
     to: "Jeddah",
     category: "religious",
-    distance: "85 km",
-    duration: "1 hour 15 min",
+    // Rendered by components/makkah/JeddahMakkahRouteViews.tsx (data/makkah-pages/jeddah-makkah-routes.ts).
+    distance: "80–90 km",
+    duration: "1–1¼ hours",
     intro:
-      "Almost everyone booking this specific leg is leaving, not arriving — a pilgrim who has finished Umrah and is heading to Jeddah for a flight home, or continuing their trip elsewhere. That changes what matters most compared to the inbound Jeddah-to-Makkah journey: getting the flight-timing right and finding your driver near the Haram matter more here than the drive itself.",
+      "A private transfer from your Makkah hotel to your hotel, home or chosen place in Jeddah, arranged by quotation.",
     about:
-      "After completing Umrah, many pilgrims travel back to Jeddah to catch a flight home or continue their journey. Our private Makkah to Jeddah transfer collects you from your hotel near the Haram and drives you door-to-door to the airport or anywhere in Jeddah, timed to your flight with no shared waiting and no surge pricing — built around a departure, not an arrival.",
+      "A private transfer from your Makkah hotel to your hotel, home or chosen place in Jeddah, arranged by quotation.",
     notes: [
-      "Hotel pickup near the Haram, timed to your outbound flight",
-      "Direct drop-off at Jeddah airport, hotels, or the Corniche",
-      "Flight-timed departures with luggage assistance after an extended Umrah stay",
-      "Reverse Jeddah to Makkah transfers also available",
+      "Pickup from your Makkah hotel",
+      "Drop-off anywhere in Jeddah",
+      "Room for luggage and Zamzam",
+      "Flying out? See Makkah to Jeddah Airport",
     ],
-    whoSuits: [
-      { title: "Pilgrims flying home after Umrah", description: "Pickup from your Makkah hotel timed back from your departure, so check-in and security aren't squeezed by Haram-area traffic." },
-      { title: "Families carrying Zamzam and extra luggage", description: "A van sized for suitcases plus Zamzam containers, without splitting the group across taxis." },
-      { title: "Pilgrims spending a few days in Jeddah", description: "A drop-off at a Jeddah hotel or the Corniche instead of the airport, if the trip continues before you fly." },
-    ],
-    richLayout: {
-      journeyFlow: [
-        { label: "Makkah hotel pickup", detail: "From your hotel or a pickup point agreed in advance, timed from your flight." },
-        { label: "Out of central Makkah", detail: "The slowest part at peak times, especially around prayers and in Ramadan." },
-        { label: "Makkah–Jeddah expressway", detail: "About 85 km west, no tolls." },
-        { label: "JED terminal or Jeddah address", detail: "Dropped at the terminal your airline uses, or your Jeddah hotel." },
-      ],
-      journeyFacts: [
-        { label: "Main destination", value: "King Abdulaziz International Airport (JED)", emphasis: true },
-        { label: "Pickup timing", value: "Worked back from your departure time" },
-        { label: "Peak-time factor", value: "Leaving central Makkah after prayers and in Ramadan" },
-        { label: "Rail alternative", value: "Haramain train, Makkah station to JED's airport station" },
-      ],
-      mapOrigin: "Masjid al-Haram, Makkah",
-      mapDestination: "King Abdulaziz International Airport, Jeddah",
-      mapNote: "Shown to the airport. Dropping at a Jeddah hotel or the Corniche ends the route further south, in the city itself.",
-      pickupPoints: [
-        "Hotels around the Haram — Ajyad, Ibrahim Al Khalil Road and the Clock Tower area",
-        "Hotels and apartments in Al Aziziyah and other Makkah districts",
-        "Private addresses anywhere in Makkah",
-      ],
-      dropoffPoints: [
-        "JED Terminal 1, North Terminal or Hajj Terminal — whichever your airline uses",
-        "Jeddah hotels and the Corniche",
-        "Residential addresses anywhere in Jeddah",
-      ],
-    },
     relatedCitySlugs: ["makkah", "jeddah"],
-    metaTitle: "Makkah to Jeddah Airport Taxi – Private Departure Transfer",
+    lastUpdated: "2026-11-29",
+    metaTitle: "Makkah to Jeddah Private Transfer | Hotels, Al-Balad & Corniche",
     metaDescription:
-      "Private taxi from your Makkah hotel to Jeddah Airport (85 km, about 1h 15m), with pickup timed back from your flight. Fixed price, sedans to family vans for Zamzam and luggage.",
-    lastUpdated: "2026-08-05",
-    sections: [
-      {
-        heading: "Leaving Makkah after Umrah: flight planning",
-        paragraphs: [
-          "The drive from Makkah to Jeddah covers about 85 kilometres and takes roughly an hour fifteen minutes outside peak periods. It's the natural return leg for pilgrims flying home after Umrah, and one of the busiest routes in our network in both directions — but unlike the inbound trip, the departure end of this journey is built around your flight, not the reverse.",
-          "There are no tolls on this route, so the fixed price you agree before travelling covers the full journey. We track your outbound flight and time the pickup from your Makkah hotel to get you to the airport comfortably ahead of departure, with buffer for check-in and security rather than cutting it close.",
-        ],
-      },
-      {
-        heading: "Pickup logistics near the Haram, and airport vs. city drop-off",
-        paragraphs: [
-          "Your driver collects you from a confirmed pickup point near your Haram-area hotel — since vehicles can't drive into the pedestrian zone directly around the mosque, this is arranged in advance rather than left to figure out on the day, which matters more when you're timing a departure than when you're arriving with no schedule pressure.",
-          "Not every traveller on this route is going straight to the airport: some are dropped at a Jeddah hotel to continue their trip, or at the Corniche for a day or two before flying home. Confirm your exact destination when booking so your driver routes to the right one rather than defaulting to the airport. If you're booking specifically for a flight, our <a href='/routes/makkah-to-jeddah-airport'>Makkah to Jeddah Airport</a> page goes into departure timing in more detail.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How early should I leave Makkah for my flight?", answer: "We time your hotel pickup to get you to Jeddah airport comfortably ahead of departure, factoring in check-in and security — tell us your exact flight time when booking and we'll plan the buffer accordingly." },
-      { question: "Where can the driver collect me near the Haram?", answer: "Since vehicles can't enter the pedestrian zone directly around the Haram, your driver will confirm a nearby designated pickup point with you in advance." },
-      { question: "Can I travel directly to Jeddah Airport?", answer: "Yes, airport drop-off is the most common destination on this route, but we also cover Jeddah hotels and the Corniche if your trip continues beyond the airport." },
-      { question: "How long does the Makkah to Jeddah taxi take?", answer: "The drive covers about 85 kilometres and typically takes around an hour and fifteen minutes, though this can extend during Umrah season or Hajj." },
-      { question: "Is the price fixed regardless of Umrah season traffic?", answer: "Yes, we agree a fixed price before you travel, so heavier seasonal traffic doesn't change your fare." },
-      { question: "Do you offer family vans for pilgrims with extra luggage?", answer: "Yes, family and group vans are available for pilgrims travelling with more luggage than a standard sedan comfortably fits after an extended Umrah stay." },
-      { question: "Can I book a pickup for a late-night or early-morning flight?", answer: "Yes — tell us your flight time when you request a quote and we confirm a pickup time that suits it." },
-      { question: "Which JED terminal will I be dropped at?", answer: "The one your airline departs from — Terminal 1, the North Terminal, or the Hajj Terminal for seasonal pilgrim flights. Send us your flight number and we confirm it before the day." },
-      { question: "Can I bring Zamzam water in the car?", answer: "Yes. Just include it in your luggage count when booking so we send a vehicle with enough space. Airlines set their own rules for carrying Zamzam on the flight, so check yours before you pack." },
-      { question: "Can I book a return Jeddah to Makkah transfer at the same time?", answer: "Yes, see our Jeddah to Makkah route page for the inbound leg, or ask us to arrange both directions together." },
-    ],
+      "Private car from your Makkah hotel to Jeddah: Al-Balad, the Corniche, hotels or a relative's home, about 80–90 km. Send your Jeddah address for a quotation.",
+    sections: [],
+    faqs: [],
+    keywords: [],
   },
   {
     slug: "madinah-to-jeddah",
@@ -3745,106 +3491,47 @@ const baseRoutes: Route[] = [
     from: "Dammam",
     to: "Al Batha Border",
     category: "border",
-    distance: "~400 km",
-    duration: "~4-4.5 hours driving",
+    // Rendered by components/routes/DammamBathaRouteView.tsx (data/dammam-to-al-batha-route.ts).
+    // OSRM / Valhalla, 26 Nov 2026: central Dammam to the Saudi-side Al Batha facility 350–353 km, 241–244 min.
+    distance: "350–355 km",
+    duration: "About 4 hours driving",
     intro:
-      "A long-distance drive from the Eastern Province to the Al Batha crossing — shorter than from Riyadh, on a different highway, with its own planning considerations.",
+      "A private road transfer from Dammam to the Saudi-side Al Batha border facility, arranged by quotation. The transfer ends at the Saudi side of the border.",
     about:
-      "The Eastern Province sits meaningfully closer to Al Batha than Riyadh does. This transfer takes you from Dammam down the Highway 95 corridor to the crossing, handled as its own route rather than a shorter version of the Riyadh journey.",
+      "Request one private vehicle from your Dammam pickup to the Saudi-side Al Batha border facility on Route 95: about 350–355 km, roughly 4 hours of driving. UAE entry and onward travel are arranged separately.",
     notes: [
-      "Door-to-door pickup anywhere in Dammam or the wider Eastern Province",
-      "Route runs via the Highway 95 corridor",
-      "Drop-off at the Saudi-side Al Batha border point only",
-      "Fixed price, comfortable vehicles, 24/7",
+      "Pickup from your address in Dammam or nearby",
+      "Route 95 south through the Eastern Province",
+      "Drop-off at the Saudi-side Al Batha border facility only",
+      "Vehicle and any stops agreed in your quotation",
     ],
     relatedCitySlugs: ["dammam", "khobar"],
-    heroImage: "/images/heroes/eastern.webp",
-    heroAlt: "Eastern Province highway route from Dammam toward the Al Batha border crossing",
-    metaTitle: "Dammam to Al Batha Border – Eastern Province Transfer",
+    heroImage: "/images/dammam/central-dammam-street.webp",
+    heroAlt: "A street in central Dammam, where the journey to the Al Batha border begins",
+    metaTitle: "Dammam to Al Batha Border Private Transfer | Saudi-Side UAE Crossing",
     metaDescription:
-      "Private transfer from Dammam to the Al Batha border (~400 km, ~4-4.5 hrs). The Eastern Province route to the Saudi-UAE crossing, fixed price.",
-    h1: "Dammam to Al Batha Border: Eastern Province to the UAE Frontier",
-    lastUpdated: "2026-09-02",
-    customLayout: [
+      "Private transfer from Dammam to the Saudi-side Al Batha border (Al Ghuwaifat): about 350–355 km, roughly 4 hours of driving. Where the service ends and what to prepare. Get a quotation.",
+    h1: "Dammam to Al Batha Border Private Transfer",
+    lastUpdated: "2026-11-26",
+    sections: [
       {
-        type: "map",
-        heading: "The Road From Dammam to the Border",
-        note: "Route shown is indicative. Distance estimates for this leg vary by source — see the Route Snapshot below.",
-        origin: "Dammam, Saudi Arabia",
-        destination: "Al Batha Border Crossing, Saudi Arabia",
-        size: "large",
-      },
-      {
-        type: "facts",
-        heading: "Route Snapshot",
-        layout: "grid",
-        items: [
-          { label: "Road distance", value: "~400 km (sources range ~345-430 km)", emphasis: true },
-          { label: "Pure driving time", value: "~4-4.5 hours" },
-          { label: "Main highway", value: "Highway 95 corridor, Eastern Province" },
-          { label: "Border crossing", value: "Al Batha (Saudi) / Al Ghuwaifat (UAE)" },
-        ],
-      },
-      {
-        type: "timeline",
-        heading: "How the Drive Unfolds",
-        orientation: "vertical",
-        steps: [
-          { label: "Dammam", detail: "Pickup from your Dammam or wider Eastern Province address." },
-          { label: "Eastern Province", detail: "South through the region's interior towns toward the connecting highway." },
-          { label: "Saudi interior", detail: "Joining the corridor used further south by the Riyadh-originating route." },
-          { label: "Al Batha border", detail: "Drop-off at the Saudi-side crossing point." },
-        ],
-      },
-      {
-        type: "prose",
-        heading: "Why This Route Is Different",
+        heading: "Dammam to Al Batha: distance and route",
         paragraphs: [
-          "This isn't a shorter version of the Riyadh journey — it starts on a different highway corridor and runs through different terrain before the two routes effectively converge near the border. The practical upshot for you is a meaningfully shorter drive: roughly ninety minutes to two hours less than from Riyadh.",
+          "From central Dammam to the Saudi-side Al Batha border facility is about 350–355 km, roughly 4 hours of driving, mostly on Route 95.",
         ],
       },
       {
-        type: "checklist",
-        heading: "Planning a Long Road Transfer",
-        intro: "Even at four-plus hours, a little planning makes the drive easier.",
-        items: [
-          "Set a departure time that gets you to the crossing before the busier mid-morning period",
-          "Pack for a single planned rest stop rather than several short ones",
-          "Tell us your luggage volume so the right vehicle is booked",
-          "Choose a sedan for one or two people, an SUV or van for a group with bags",
-          "Share any onward UAE connection timing so we can flag a sensible buffer",
-        ],
-      },
-      {
-        type: "prose",
-        heading: "At the Border",
+        heading: "Where the transfer ends",
         paragraphs: [
-          "This transfer ends at the Saudi-side facility at Al Batha, before Emirati passport control. From there you proceed through Al Ghuwaifat entry procedures and onward UAE transport, which we don't control and don't guarantee a timing for — reports on the crossing itself range from well under an hour to a few hours at busy periods. For the full journey into the UAE, our <a href='/routes/dammam-to-dubai'>Dammam to Dubai</a> transfer covers the complete route instead.",
+          "The transfer ends at the Saudi-side Al Batha border facility. Saudi exit, UAE entry at Al Ghuwaifat and onward UAE transport are arranged separately.",
         ],
-      },
-      {
-        type: "prose",
-        heading: "Choosing the Right Vehicle for This Route",
-        paragraphs: [
-          "A sedan suits a solo traveller or couple with normal luggage; for a family or group with bags, an SUV or van keeps everyone together in more comfort over the four-plus hours. Our <a href='/taxi-service/dammam'>Dammam taxi service</a> can also handle any local pickup legs beforehand.",
-        ],
-      },
-      {
-        type: "ctaBanner",
-        heading: "Book Your Eastern Province Transfer",
-        body: "Share your Dammam pickup point, any onward connection timing, and your group size — we'll confirm the vehicle and a fixed price.",
-        whatsappMessage: "Hello! I'd like a quote for a Dammam to Al Batha border transfer.",
       },
     ],
     faqs: [
-      { question: "Is this really shorter than driving from Riyadh?", answer: "Yes, meaningfully — the Eastern Province sits closer to Al Batha than Riyadh does, so the pure driving time is roughly ninety minutes to two hours less." },
-      { question: "Which highway do you take from Dammam?", answer: "The route runs via the Highway 95 corridor through the Eastern Province before joining the interior road network that continues toward the border." },
-      { question: "Do you cross into the UAE, or stop at the border?", answer: "This service drops you at the Saudi-side Al Batha point only. For the complete journey into the UAE, our Dammam to Dubai transfer crosses the border and continues on." },
-      { question: "Can I connect this with a flight from King Fahd Airport beforehand?", answer: "Yes. Our Dammam airport transfer can bring you from King Fahd International Airport to your pickup point before this leg begins — just let us know when booking." },
-      { question: "Is the price fixed for the whole drive?", answer: "Yes. The fare is agreed before you travel and covers the full drive from Dammam to the border, regardless of traffic on the day." },
-      { question: "Do you operate at night for early border crossings?", answer: "Yes, we run 24/7. Tell us your target crossing time and we'll set the Dammam pickup accordingly." },
+      { question: "How far is Dammam from Al Batha Border?", answer: "About 350–355 km by road from central Dammam to the Saudi-side border facility." },
+      { question: "Does the transfer continue into the UAE?", answer: "No. It ends at the Saudi-side Al Batha border facility." },
     ],
-    keywords: ["dammam to al batha border taxi", "dammam to al batha crossing transfer", "eastern province to uae border", "al batha border transfer from dammam", "dammam highway 95 border drive"],
+    keywords: ["dammam to al batha border taxi", "dammam to al batha crossing transfer", "dammam to uae border taxi", "dammam to al ghuwaifat", "dammam to al batha distance"],
   },
   {
     slug: "al-batha-border-to-dammam",
@@ -4153,61 +3840,27 @@ const baseRoutes: Route[] = [
     from: "Taif Airport",
     to: "Makkah",
     category: "airport",
-    distance: "~100 km",
-    duration: "1 hr 30 min",
+    // Rendered by components/makkah/TaifRiyadhRouteViews.tsx (data/makkah-pages/taif-riyadh-routes.ts).
+    distance: "111 km",
+    duration: "About 1½ hours",
     intro:
-      "Fly into Taif and reach Makkah in comfort. Our private Taif Airport to Makkah transfer meets you at arrivals and drives you down the Al Hada mountain road to your Makkah hotel.",
+      "A private transfer from Taif International Airport to your Makkah hotel, with the Qarn al-Manazil miqat on the way, arranged by quotation.",
     about:
-      "Taif Regional Airport is a convenient gateway for pilgrims and visitors heading to Makkah, and a private car is the smoothest way down the mountain. We meet you at arrivals, help with luggage, and drive you directly to your Makkah hotel near the Haram at a fixed price agreed before you travel.",
+      "A private transfer from Taif International Airport to your Makkah hotel, with the Qarn al-Manazil miqat on the way, arranged by quotation.",
     notes: [
-      "Meet-and-greet pickup at Taif Regional Airport (TIF)",
-      "Scenic descent via the Al Hada mountain road",
-      "Direct drop-off at Makkah hotels near the Haram",
-      "Flight tracking, fixed price, family vehicles, 24/7",
+      "Pickup at Taif International Airport",
+      "Qarn al-Manazil miqat on the road",
+      "Drop-off at your Makkah hotel",
+      "Send your flight number when you book",
     ],
     relatedCitySlugs: ["makkah", "taif"],
-    metaTitle: "Book Taif Airport to Makkah – Private Transfer",
+    lastUpdated: "2026-11-29",
+    metaTitle: "Taif Airport to Makkah Transfer | Via Qarn al-Manazil, About 111 km",
     metaDescription:
-      "Reserve a private Taif Airport to Makkah transfer (~100 km, about 1 hr 30 min) with door-to-door service and 24/7 WhatsApp booking. Reliable and on time.",
-    sections: [
-      {
-        heading: "Taif Airport to Makkah: route overview",
-        paragraphs: [
-          "Taif Regional Airport sits high in the cool mountains above Makkah, and for pilgrims and visitors arriving here, a private transfer is the most comfortable way to complete the journey to the holy city. The drive covers around 100 kilometres and, depending on traffic, takes about an hour and a half, descending the scenic Al Hada mountain road toward Makkah. We meet you at arrivals and drive you straight to your hotel near the Haram.",
-          "Many travellers choose Taif as an arrival point during busy seasons, or combine a stay in the cool highlands with their pilgrimage. Our drivers know the mountain descent well and keep the journey smooth and safe. For pilgrims, our dedicated <a href='/umrah-taxi-service'>Umrah taxi service</a> covers the wider journey between the holy cities, and our <a href='/airport-transfer/taif-airport'>Taif airport transfers</a> page has more on arrivals at TIF.",
-        ],
-      },
-      {
-        heading: "The scenic Al Hada mountain descent",
-        paragraphs: [
-          "The route from Taif to Makkah is one of the most scenic in the region, winding down the Al Hada escarpment with sweeping views before reaching the plain toward Makkah. It is a beautiful drive, but the mountain road demands an experienced driver, which is exactly what a private transfer provides. Our drivers navigate the descent calmly and comfortably, so you can simply enjoy the views.",
-          "Because the fare is fixed, traffic on the mountain road or around the Haram at prayer times never changes what you pay. If you are travelling in the cooler months, Taif and its surroundings are worth exploring too, and our <a href='/taxi-service/taif'>Taif taxi service</a> covers local sightseeing before you head down to Makkah.",
-        ],
-      },
-      {
-        heading: "Meet and greet, comfort and who it suits",
-        paragraphs: [
-          "We track your flight, so your driver is in position whenever you land, and free waiting time is included after arrival. You are met at the terminal with a name board and helped with your luggage. Vehicles are clean and air-conditioned, sized to your group, with room for luggage and Zamzam water on the way back, and child seats available on request.",
-          "The route suits pilgrims arriving for Umrah, families travelling together, and visitors combining Taif with Makkah. For onward travel between the holy cities, our <a href='/routes/makkah-to-madinah'>Makkah to Madinah</a> transfer connects seamlessly, and our <a href='/taxi-service/makkah'>Makkah taxi service</a> covers local trips around the Haram.",
-        ],
-      },
-      {
-        heading: "Booking your Taif Airport to Makkah transfer",
-        paragraphs: [
-          "Booking takes only a few minutes. Share your flight number, arrival date and your Makkah hotel, and we confirm the vehicle and a fixed, all-in price before you travel. We operate 24/7, which suits flights arriving at any hour, and no deposit is needed simply to see a fare.",
-          "Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form and we will reply with a clear confirmation. Whether you are arriving for Umrah or a highland-and-holy-city trip, we make the journey from Taif Airport to Makkah calm and comfortable.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How long is the Taif Airport to Makkah transfer?", answer: "The drive is around 100 kilometres and usually takes about an hour and a half, descending the Al Hada mountain road. Traffic near the Haram at prayer times can add a little, but the fixed price does not change." },
-      { question: "Is the mountain road safe?", answer: "Yes. The Al Hada road is a scenic mountain descent that is well travelled, and our experienced drivers navigate it calmly and comfortably in air-conditioned vehicles, so you can simply enjoy the views." },
-      { question: "Will the driver meet me at Taif airport?", answer: "Yes. Your driver waits at arrivals at Taif Regional Airport with a name board, tracks your flight so timing adjusts to your landing, and helps with your luggage. Free waiting time after arrival is included." },
-      { question: "Can you drop me at my hotel near the Haram?", answer: "Yes. We drive you door to door to your Makkah hotel, including addresses near the Haram, with room for luggage. Just share your hotel name when booking and the fixed price covers the drop-off." },
-      { question: "Do you provide family vehicles and child seats?", answer: "Yes. We match the vehicle to your group, with space for families and luggage, and child seats can be arranged in advance. Larger vehicles are available for groups travelling together." },
-      { question: "Is the price fixed?", answer: "Yes. The fare is agreed before you travel with no meter and no surge, so traffic on the mountain road or around the Haram never changes what you pay." },
-    ],
-    keywords: ["taif airport to makkah taxi", "taif airport to makkah transfer", "tif to makkah private car", "taif airport makkah umrah taxi", "taif to makkah al hada road"],
+      "From Taif International Airport to your Makkah hotel: about 111 km, around 1½ hours, with a stop at the Qarn al-Manazil miqat. Send your flight for a quotation.",
+    sections: [],
+    faqs: [],
+    keywords: [],
   },
   {
     slug: "taif-airport-to-madinah",
@@ -4458,108 +4111,54 @@ const baseRoutes: Route[] = [
     from: "Makkah",
     to: "Taif",
     category: "intercity",
-    distance: "~90 km",
-    duration: "1 hr 30 min",
+    // Rendered by components/makkah/TaifRiyadhRouteViews.tsx (data/makkah-pages/taif-riyadh-routes.ts).
+    distance: "88 km",
+    duration: "1¼–1½ hours",
     intro:
-      "A scenic private transfer from Makkah up to the cool mountain city of Taif. We collect you from your Makkah hotel and drive the Al Hada mountain road, door to door.",
+      "A private transfer from your Makkah hotel up the Al-Hada road to Taif, arranged by quotation.",
     about:
-      "Makkah to Taif is a favourite escape to the cool highlands above the holy city, and a private car makes the scenic ascent easy. We collect you from your Makkah hotel and drive up the Al Hada mountain road to Taif, with a fixed price agreed before you travel.",
+      "A private transfer from your Makkah hotel up the Al-Hada road to Taif, arranged by quotation.",
     notes: [
-      "Door-to-door pickup from your Makkah hotel",
-      "Scenic ascent via the Al Hada mountain road",
-      "Drop-off at Taif hotels, resorts, or the cable car",
-      "Fixed price, comfortable vehicles, 24/7",
+      "Pickup from your Makkah hotel",
+      "Via the Al-Hada mountain road",
+      "Day trips and returns quoted together",
+      "Drop-off anywhere in Taif",
     ],
     relatedCitySlugs: ["makkah", "taif"],
-    metaTitle: "Book a Makkah to Taif Transfer – Private Car Service",
+    lastUpdated: "2026-11-29",
+    metaTitle: "Makkah to Taif Private Transfer | Up the Al-Hada Road, About 88 km",
     metaDescription:
-      "Book a private taxi from Makkah to Taif (~90 km, about 1 hr 30 min). Professional driver, comfortable vehicle, fixed price agreed before you travel.",
-    sections: [
-      {
-        heading: "Makkah to Taif: route overview",
-        paragraphs: [
-          "Taif, the cool mountain city above Makkah, is a favourite retreat for pilgrims and residents seeking respite from the heat, and the drive up is a scenic one. From Makkah to Taif is around 90 kilometres and takes roughly an hour and a half, climbing the dramatic Al Hada mountain road. We collect you from your Makkah hotel and drive you door to door to Taif.",
-          "A private car is the most comfortable way to make the ascent, with an experienced driver handling the mountain bends. Popular in the cooler months and during summer escapes, the route is used by families, pilgrims and visitors. For the reverse direction, our <a href='/routes/taif-to-makkah'>Taif to Makkah</a> transfer covers the descent, and our <a href='/routes/jeddah-to-taif'>Jeddah to Taif</a> transfer serves arrivals from the coast.",
-        ],
-      },
-      {
-        heading: "The scenic Al Hada mountain road",
-        paragraphs: [
-          "The climb from Makkah to Taif via the Al Hada road is one of the region's most memorable drives, winding up the escarpment with sweeping views over the plains below. The mountain road rewards an experienced driver, which is exactly what a private transfer provides, so you can relax and enjoy the scenery and the cooling air as you climb.",
-          "At the top, Taif offers rose farms, fruit orchards, the cable car and the cooler highland climate. Because the fare is fixed, traffic on the ascent never changes what you pay. Our <a href='/taxi-service/taif'>Taif taxi service</a> covers local sightseeing once you arrive, from Al Shafa to the cable car.",
-        ],
-      },
-      {
-        heading: "Who it suits, comfort and booking",
-        paragraphs: [
-          "The route suits pilgrims taking a break in the cooler highlands, families on a summer escape, and visitors combining Makkah with Taif's attractions. We match the vehicle to your group, with air-conditioned comfort, room for luggage, and child seats on request. Larger vehicles are available for families and groups travelling together.",
-          "Booking is quick. Share your Makkah pickup point, your Taif destination and your preferred time, and we confirm the vehicle and a fixed, all-in price before you travel. We operate 24/7. Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form and we will reply with a clear confirmation.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How long is the Makkah to Taif drive?", answer: "The drive is around 90 kilometres and takes roughly an hour and a half, climbing the Al Hada mountain road. Traffic on the ascent can add a little, but the fixed price does not change." },
-      { question: "Is the Al Hada mountain road safe?", answer: "Yes. The Al Hada road is a scenic, well-travelled mountain ascent, and our experienced drivers handle the bends calmly in air-conditioned vehicles, so you can simply enjoy the views and the cooler air." },
-      { question: "Will you collect me from my Makkah hotel?", answer: "Yes. This is a door-to-door service. Your driver meets you at your Makkah hotel at the agreed time and drives you up to your Taif destination, whether a hotel, resort or the cable car." },
-      { question: "Is Taif cooler than Makkah?", answer: "Yes. Taif sits high in the mountains and is noticeably cooler than Makkah, which is why it is such a popular escape, especially in the warmer months." },
-      { question: "Do you provide family vehicles and child seats?", answer: "Yes. We match the vehicle to your group, with space for families and luggage, and child seats can be arranged in advance. Larger vehicles are available for groups." },
-      { question: "Is the price fixed?", answer: "Yes. The fare is agreed before you travel with no meter and no surge, so traffic on the mountain road never changes what you pay." },
-    ],
-    keywords: ["makkah to taif taxi", "makkah to taif transfer", "makkah to taif al hada road", "makkah to taif private car", "makkah to taif mountain drive"],
+      "From your Makkah hotel to the cool Taif plateau: about 88 km via the Al-Hada mountain road, 1¼–1½ hours. Day trips and returns quoted together. Request a quotation.",
+    sections: [],
+    faqs: [],
+    keywords: [],
   },
   {
     slug: "taif-to-makkah",
     from: "Taif",
     to: "Makkah",
     category: "intercity",
-    distance: "~90 km",
-    duration: "1 hr 30 min",
+    // Rendered by components/makkah/TaifRiyadhRouteViews.tsx (data/makkah-pages/taif-riyadh-routes.ts).
+    distance: "88 km",
+    duration: "1¼–1½ hours",
     intro:
-      "A scenic private transfer from the mountain city of Taif down to Makkah. We collect you from your Taif hotel and drive the Al Hada road to your Makkah hotel, door to door.",
+      "A private transfer from Taif to your Makkah hotel, with a stop at the miqat on the road you choose, arranged by quotation.",
     about:
-      "Taif to Makkah is the return from the cool highlands to the holy city, and a private car makes the mountain descent smooth and comfortable. We collect you from your Taif hotel or resort and drive you down the Al Hada road to your Makkah hotel near the Haram, with a fixed price agreed in advance.",
+      "A private transfer from Taif to your Makkah hotel, with a stop at the miqat on the road you choose, arranged by quotation.",
     notes: [
-      "Door-to-door pickup from Taif hotels and resorts",
-      "Scenic descent via the Al Hada mountain road",
-      "Drop-off at Makkah hotels near the Haram",
-      "Fixed price, comfortable vehicles, 24/7",
+      "Pickup from your Taif address",
+      "Stop at Wadi Muharram or Qarn al-Manazil",
+      "Drop-off at your Makkah hotel",
+      "Returns quoted together",
     ],
     relatedCitySlugs: ["makkah", "taif"],
-    metaTitle: "Taif to Makkah Taxi – Private Transfer & Chauffeur",
+    lastUpdated: "2026-11-29",
+    metaTitle: "Taif to Makkah Private Transfer | With the Miqat Stop",
     metaDescription:
-      "Book a private taxi from Taif to Makkah (~90 km, about 1 hr 30 min). Professional driver, comfortable vehicle, fixed price agreed before you travel.",
-    sections: [
-      {
-        heading: "Taif to Makkah: route overview",
-        paragraphs: [
-          "After a stay in the cool mountain city of Taif, the return to Makkah is a scenic descent down the Al Hada road. From Taif to Makkah is around 90 kilometres and takes roughly an hour and a half. We collect you from your Taif hotel or resort and drive you door to door to your Makkah hotel near the Haram.",
-          "A private car makes the descent comfortable and safe, with an experienced driver handling the mountain bends. The route is popular with pilgrims returning to continue Umrah and with families heading back to the holy city. For the reverse ascent, our <a href='/routes/makkah-to-taif'>Makkah to Taif</a> transfer covers the climb, and our <a href='/umrah-taxi-service'>Umrah taxi service</a> handles the wider pilgrim journey.",
-        ],
-      },
-      {
-        heading: "The Al Hada descent and comfort",
-        paragraphs: [
-          "The drive down from Taif via the Al Hada road offers sweeping views over the plains toward Makkah, a memorable descent that rewards an experienced driver. Our drivers navigate the bends calmly in a clean, air-conditioned vehicle, so you can relax and enjoy the scenery as you descend into the warmer lowlands.",
-          "Because the fare is fixed, traffic on the descent or around the Haram at prayer times never changes what you pay. We match the vehicle to your group, with room for luggage, and child seats on request. Once in Makkah, our <a href='/taxi-service/makkah'>Makkah taxi service</a> covers local trips around the Haram.",
-        ],
-      },
-      {
-        heading: "Who it suits and booking",
-        paragraphs: [
-          "The route suits pilgrims returning to continue Umrah, families heading back to the holy city after a highland break, and visitors combining Taif with Makkah. Larger vehicles are available for families and groups travelling together with luggage.",
-          "Booking is quick. Share your Taif pickup point, your Makkah hotel and your preferred time, and we confirm the vehicle and a fixed, all-in price before you travel. We operate 24/7. Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form and we will reply with a clear confirmation.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How long is the Taif to Makkah drive?", answer: "The drive is around 90 kilometres and takes roughly an hour and a half, descending the Al Hada mountain road. Traffic near the Haram at prayer times can add a little, but the fixed price does not change." },
-      { question: "Is the mountain descent safe?", answer: "Yes. The Al Hada road is a scenic, well-travelled descent, and our experienced drivers navigate the bends calmly in air-conditioned vehicles, so you can relax and enjoy the views." },
-      { question: "Will you collect me from my Taif hotel?", answer: "Yes. This is a door-to-door service. Your driver meets you at your Taif hotel or resort at the agreed time and drives you down to your Makkah hotel near the Haram." },
-      { question: "Can you drop me near the Haram?", answer: "Yes. We drive you door to door to your Makkah hotel, including addresses near the Haram, with room for luggage. Just share your hotel name when booking." },
-      { question: "Do you provide family vehicles and child seats?", answer: "Yes. We match the vehicle to your group, with space for families and luggage, and child seats can be arranged in advance. Larger vehicles are available for groups." },
-      { question: "Is the price fixed?", answer: "Yes. The fare is agreed before you travel with no meter and no surge, so traffic on the mountain road or around the Haram never changes what you pay." },
-    ],
-    keywords: ["taif to makkah taxi", "taif to makkah transfer", "taif to makkah al hada road", "taif to makkah private car", "taif to makkah mountain drive"],
+      "Taif to Makkah for Umrah: about 88 km via Al-Hada with the Wadi Muharram miqat, or 130 km via Qarn al-Manazil. A private car to your hotel. Request a quotation.",
+    sections: [],
+    faqs: [],
+    keywords: [],
   },
   {
     slug: "alula-to-tabuk",
@@ -4620,54 +4219,44 @@ const baseRoutes: Route[] = [
     from: "Tabuk",
     to: "AlUla",
     category: "intercity",
-    distance: "~330 km",
-    duration: "3 hr 30 min",
+    // Rendered by components/routes/TabukAlulaRouteView.tsx (data/tabuk-to-alula-route.ts).
+    // OSRM / Valhalla, 26 Nov 2026: 303–498 km depending on the road, 342–371 min of driving.
+    distance: "300–460 km",
+    duration: "5.5–6 hours",
     intro:
-      "A scenic private transfer from Tabuk to AlUla. We collect you from your Tabuk hotel and drive south to the heritage valley, door to door.",
+      "A private road transfer from Tabuk to AlUla, from your Tabuk address to your hotel or destination in AlUla, arranged by quotation.",
     about:
-      "Tabuk to AlUla links the northwestern regional hub with Saudi Arabia's flagship heritage destination. A private car makes the scenic drive comfortable. We collect you from your Tabuk address and drive you to your AlUla hotel, with a fixed price agreed before you travel.",
+      "Request one private vehicle from your hotel, home or office in Tabuk to your AlUla hotel, resort or address. The journey is about 300–460 km depending on the road taken, usually about 5.5–6 hours of driving before any stops.",
     notes: [
-      "Door-to-door pickup anywhere in Tabuk",
-      "Scenic desert and mountain drive south to AlUla",
-      "Drop-off at AlUla resorts and hotels",
-      "Fixed price, comfortable vehicles, 24/7",
+      "Pickup from your Tabuk address",
+      "Drop-off at your AlUla hotel, resort or address",
+      "Vehicle suggested for your group and luggage",
+      "Stops can be requested and are confirmed in your quotation",
     ],
     relatedCitySlugs: ["alula", "tabuk"],
-    metaTitle: "Tabuk to AlUla Taxi Service – Reliable Private Transfer",
+    lastUpdated: "2026-11-26",
+    metaTitle: "Tabuk to AlUla Private Transfer | Distance, Time & Quotation",
     metaDescription:
-      "Travel from Tabuk to AlUla (~330 km, about 3 hr 30 min) in a comfortable private car with an English-speaking driver. No shared rides, fixed price.",
+      "Request a private transfer from Tabuk to AlUla: about 300–460 km depending on the road, usually 5½–6 hours of driving. Share your pickup and AlUla hotel for a quotation.",
     sections: [
       {
-        heading: "Tabuk to AlUla: route overview",
+        heading: "Tabuk to AlUla: distance and route",
         paragraphs: [
-          "For travellers heading from the Tabuk region to AlUla's heritage sites, the drive south crosses striking desert and mountain country. From Tabuk to AlUla is around 330 kilometres, roughly three and a half hours. We collect you from your Tabuk hotel and drive you door to door to your AlUla resort or hotel.",
-          "A private car offers comfort and reliability where public transport is limited. Our drivers know the northern roads. For the reverse direction, our <a href='/routes/alula-to-tabuk'>AlUla to Tabuk</a> transfer covers the same corridor, and travellers continuing to the holy cities can use our <a href='/routes/madinah-to-alula'>Madinah to AlUla</a> connection.",
+          "The drive from Tabuk to AlUla is about 300–460 km depending on the road taken, usually about 5.5–6 hours of driving before any stops. The main highway option follows the Tabuk–Madinah road south before turning west for AlUla.",
         ],
       },
       {
-        heading: "The scenic drive to the heritage valley",
+        heading: "Arriving in AlUla",
         paragraphs: [
-          "The route from Tabuk to AlUla runs south through desert and mountain landscapes toward the sandstone country of the heritage valley, home to the Nabataean tombs of Hegra. It is a scenic journey, and a private car lets you enjoy it in air-conditioned comfort with a rest stop where useful. Because the fare is fixed, a longer stop never changes the cost.",
-          "Arriving in AlUla, you reach one of the region's most remarkable destinations. Our <a href='/blog/alula-travel-guide-2026'>AlUla travel guide</a> covers what to see, and local services handle onward trips to Hegra, the Old Town and Elephant Rock once you arrive.",
-        ],
-      },
-      {
-        heading: "Who it suits, comfort and booking",
-        paragraphs: [
-          "The route suits travellers exploring the northwest, those combining Tabuk or NEOM with AlUla's heritage, and visitors on a wider Saudi itinerary. We match the vehicle to your group, with air-conditioned comfort, room for luggage and camera gear, and child seats on request.",
-          "Booking is quick. Share your Tabuk pickup point, your AlUla destination and your preferred time, and we confirm the vehicle and a fixed, all-in price before you travel. We operate 24/7. Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form and we will reply with a clear confirmation.",
+          "Give the name of your AlUla hotel, resort or address. The transfer is the road journey only and does not include sightseeing, guided visits or entry tickets.",
         ],
       },
     ],
     faqs: [
-      { question: "How long is the Tabuk to AlUla drive?", answer: "It is around 330 kilometres and takes roughly three and a half hours across scenic desert and mountain landscapes. With a rest stop, plan for a comfortable buffer. The fixed price does not change if traffic runs slow." },
-      { question: "Will you collect me from my Tabuk hotel?", answer: "Yes. This is a door-to-door service. Your driver meets you at your Tabuk hotel or address at the agreed time and drives you directly to your AlUla resort or hotel." },
-      { question: "Is a private car necessary for this route?", answer: "Public transport between Tabuk and AlUla is limited, so a private car is the most comfortable and reliable option, offering door-to-door service across a scenic but remote route." },
-      { question: "Can I combine this with a NEOM trip?", answer: "Yes. Tabuk is the gateway to NEOM, so many travellers combine NEOM, Tabuk and AlUla, and we can handle the whole northwest itinerary at fixed prices with one operator." },
-      { question: "Do you provide comfortable vehicles for luggage and gear?", answer: "Yes. We match the vehicle to your group, with room for luggage and camera gear, and child seats can be arranged in advance. Larger vehicles are available for groups." },
-      { question: "Is the price fixed?", answer: "Yes. The fare is agreed before you travel with no meter and no surge, so traffic or a rest stop never changes what you pay." },
+      { question: "How far is AlUla from Tabuk?", answer: "About 300–460 km by road, depending on the road taken." },
+      { question: "How long does the drive from Tabuk to AlUla take?", answer: "Usually about 5.5–6 hours of driving before any stops." },
     ],
-    keywords: ["tabuk to alula taxi", "tabuk to alula transfer", "tabuk to alula private car", "tabuk alula heritage drive", "tabuk to alula scenic route"],
+    keywords: ["tabuk to alula taxi", "tabuk to alula transfer", "tabuk to alula private car", "tabuk to alula distance", "tabuk to alula driving time"],
   },
   {
     slug: "alula-to-neom",
@@ -7367,38 +6956,30 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "riyadh-airport-to-makkah",
-    metaTitle: "Private Taxi: Riyadh Airport to Makkah",
-    metaDescription: "Private transfer from Riyadh Airport (RUH) to Makkah. Airport pickups can be requested; each is subject to availability and confirmed in your quotation.",
     from: "Riyadh Airport",
     to: "Makkah",
     category: "airport",
-    distance: "880 km",
-    duration: "8 hours 30 min",
+    // Rendered by components/makkah/TaifRiyadhRouteViews.tsx (data/makkah-pages/taif-riyadh-routes.ts).
+    distance: "900 km",
+    duration: "9½–10½ hours",
     intro:
-      "Private Umrah transfer service from King Khalid International Airport (RUH) in Riyadh directly to Makkah hotels near the Holy Haram.",
+      "A private transfer by road from King Khalid International Airport to your Makkah hotel, with the miqat stop, arranged by quotation.",
     about:
-      "Arriving at King Khalid International Airport in Riyadh for your Umrah pilgrimage? Avoid connecting flights and domestic airport transfers with our direct private transfer to Makkah. Your dedicated chauffeur meets you at arrivals, assists with baggage, and provides a peaceful, private journey directly to your Makkah hotel with optional Miqat stop coordination.",
+      "A private transfer by road from King Khalid International Airport to your Makkah hotel, with the miqat stop, arranged by quotation.",
     notes: [
-      "Meet-and-greet service across all RUH terminals (T1, T2, T3, T4, T5)",
-      "Direct drop-off at Makkah hotels in the Clock Tower, Ajyad, and Haram areas",
-      "Optional stop at designated Miqat locations for Ihram preparation",
-      "Spacious family vans and executive SUVs for pilgrims with luggage",
+      "Pickup at King Khalid International Airport",
+      "Rest stops on the way",
+      "Qarn al-Manazil miqat stop",
+      "Drop-off at your Makkah hotel",
     ],
     relatedCitySlugs: ["riyadh", "makkah"],
-    lastUpdated: "2026-08-16",
-    sections: [
-      {
-        heading: "Direct pilgrim transfer from Riyadh Airport to Makkah",
-        paragraphs: [
-          "The 880 km drive from RUH to Makkah takes around 8.5 hours via Highway 40. Pilgrims can enter Ihram or stop at a designated Miqat along the route with prior notice.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "Can the driver stop at a Miqat before entering Makkah?", answer: "Yes, inform us when booking and your chauffeur will coordinate a stop at the appropriate Miqat point." },
-      { question: "Is this transfer suitable for elderly pilgrims and families?", answer: "Yes, our private vehicles provide quiet comfort, reclining seats, and customized rest breaks for family members and elders." },
-    ],
-    keywords: ["riyadh airport to makkah taxi", "ruh to makkah transfer", "riyadh to makkah private car umrah", "riyadh airport umrah taxi"],
+    lastUpdated: "2026-11-29",
+    metaTitle: "Riyadh Airport to Makkah by Road | Private Transfer from RUH",
+    metaDescription:
+      "Landed at King Khalid International Airport? Go to Makkah by road instead of another flight: about 900 km, with rest stops and the Qarn al-Manazil miqat. Request a quotation.",
+    sections: [],
+    faqs: [],
+    keywords: [],
   },
   {
     slug: "jeddah-to-dammam",
@@ -8910,53 +8491,54 @@ const baseRoutes: Route[] = [
     from: "Jeddah Port",
     to: "Makkah",
     category: "religious",
-    distance: "90 km",
-    duration: "1 hr 20 min",
-    lastUpdated: "2026-08-19",
-    intro: "Private Umrah and passenger transfer from Jeddah Islamic Port (Cruise Terminal) directly to Makkah hotels near the Grand Mosque.",
-    about: "Arriving by cruise ship or ferry at Jeddah Islamic Port? Our private transfer meets you at the passenger cruise terminal and drives you directly to Makkah to perform Umrah or check in at your Haram-facing hotel in comfort.",
+    // Rendered by components/makkah/MakkahLongRouteViews.tsx (data/makkah-pages/makkah-long-routes.ts).
+    distance: "80 km",
+    duration: "1–1¼ hours",
+    intro:
+      "A private transfer from Jeddah Islamic Port to your Makkah hotel, arranged by quotation.",
+    about:
+      "A private transfer from Jeddah Islamic Port to your Makkah hotel, arranged by quotation.",
     notes: [
-      "Pickup directly at Jeddah Islamic Port cruise passenger terminal",
-      "Drop-off at all Makkah hotels in Clock Tower, Ibrahim Al Khalil, and Ajyad",
-      "Spacious vehicles with generous room for luggage and pilgrim families",
-      "Flexible schedule coordinated with your cruise docking times"
+      "Pickup outside Jeddah Islamic Port",
+      "Planned around your arrival",
+      "Drop-off at your Makkah hotel",
+      "Room for luggage",
     ],
     relatedCitySlugs: ["jeddah","makkah"],
-    metaTitle: "Jeddah Port to Makkah Taxi – Private Cruise Transfer",
-    metaDescription: "Private transfer from Jeddah Islamic Port to Makkah (90 km, about 1h 20m) for cruise passengers and ferry arrivals. Comfortable car, fixed price.",
-    faqs: [
-      {
-            "question": "Can cruise passengers perform Umrah during a Jeddah port call?",
-            "answer": "Yes — round-trip transfers can be coordinated around your ship's docking schedule, with a return time planned to give you a safe margin before departure. Because traffic and Umrah crowd levels can vary, confirm your preferred return time when you book."
-      }
-    ],
-    keywords: ["jeddah port to makkah taxi","jeddah cruise terminal to makkah","jeddah port umrah transfer"]
+    lastUpdated: "2026-11-29",
+    metaTitle: "Jeddah Islamic Port to Makkah Transfer | From the Ship to Your Hotel",
+    metaDescription:
+      "Arriving by sea? A private car from Jeddah Islamic Port to your hotel in Makkah, about 80 km, usually 1–1¼ hours. Send your ship and arrival time for a quotation.",
+    sections: [],
+    faqs: [],
+    keywords: [],
   },
   {
     slug: "makkah-to-jeddah-port",
     from: "Makkah",
     to: "Jeddah Port",
     category: "religious",
-    distance: "90 km",
-    duration: "1 hr 20 min",
-    lastUpdated: "2026-08-19",
-    intro: "Private transfer from Makkah hotels directly to Jeddah Islamic Port (Cruise Terminal).",
-    about: "Complete your Umrah and travel directly from your Makkah hotel lobby to Jeddah Islamic Port for your cruise embarkation or ferry departure on a smooth, fixed-price private ride.",
+    // Rendered by components/makkah/MakkahLongRouteViews.tsx (data/makkah-pages/makkah-long-routes.ts).
+    distance: "80 km",
+    duration: "1–1¼ hours",
+    intro:
+      "A private transfer from your Makkah hotel to Jeddah Islamic Port, arranged by quotation.",
+    about:
+      "A private transfer from your Makkah hotel to Jeddah Islamic Port, arranged by quotation.",
     notes: [
-      "Pickup from all Makkah hotels around the Haram",
-      "Direct drop-off at the Jeddah Islamic Port passenger terminal gates",
-      "Punctual scheduling to meet ship embarkation deadlines"
+      "Pickup from your Makkah hotel",
+      "Timed from your check-in time",
+      "Drop-off at the port terminal",
+      "Room for luggage and Zamzam",
     ],
     relatedCitySlugs: ["makkah","jeddah"],
-    metaTitle: "Makkah to Jeddah Port Transfer – Private Taxi",
-    metaDescription: "Book a private taxi from Makkah to Jeddah Islamic Port (90 km, about 1h 20m) for your cruise departure or ferry connection. Fixed price, 24/7.",
-    faqs: [
-      {
-            "question": "How early should we leave Makkah for our cruise boarding in Jeddah?",
-            "answer": "We recommend departing Makkah 3 hours before your scheduled embarkation time."
-      }
-    ],
-    keywords: ["makkah to jeddah port taxi","makkah to jeddah cruise terminal transfer"]
+    lastUpdated: "2026-11-29",
+    metaTitle: "Makkah to Jeddah Islamic Port Transfer | Planned Around Your Sailing",
+    metaDescription:
+      "A private car from your Makkah hotel to Jeddah Islamic Port, about 80 km, with the pickup worked back from your check-in time. Request a quotation.",
+    sections: [],
+    faqs: [],
+    keywords: [],
   },
   {
     slug: "red-sea-airport-to-umluj",

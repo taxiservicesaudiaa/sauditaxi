@@ -125,13 +125,13 @@ export const ziyaratTaxiServiceContent: ZiyaratTransfersHubContent = {
   connectionsCards: [
     {
       title: "Makkah to Madinah Transfers",
-      body: "A genuinely long drive of around 450 km, distinct from the shorter, multi-stop Ziyarat journeys within a single city.",
+      body: "A genuinely long drive of around 440 km, distinct from the shorter, multi-stop Ziyarat journeys within a single city.",
       href: "/routes/makkah-to-madinah",
       linkLabel: "Makkah to Madinah route",
     },
     {
       title: "Madinah to Makkah Transfers",
-      body: "The reverse leg, the same 450 km, for itineraries that begin their Ziyarat visits in Madinah before continuing to Makkah.",
+      body: "The reverse leg, the same 440 km, for itineraries that begin their Ziyarat visits in Madinah before continuing to Makkah.",
       href: "/routes/madinah-to-makkah",
       linkLabel: "Madinah to Makkah route",
     },

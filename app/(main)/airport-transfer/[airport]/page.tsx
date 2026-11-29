@@ -14,6 +14,8 @@ import { RiyadhAirportView } from "@/components/airport-transfer/RiyadhAirportVi
 import { RUH_PAGE, RUH_PAGE_FAQS, RUH_PAGE_REVIEWED } from "@/data/riyadh-airport-page";
 import { DammamAirportView } from "@/components/airport-transfer/DammamAirportView";
 import { DMM_PAGE, DMM_PAGE_FAQS, DMM_PAGE_REVIEWED } from "@/data/dammam-airport-page";
+import { TabukAirportView } from "@/components/airport-transfer/TabukAirportView";
+import { TUU_PAGE, TUU_PAGE_FAQS, TUU_PHOTOS, TUU_REVIEWED } from "@/data/tabuk-airport-page";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
 // 2026 restructuring — new page-specific AirportTransferHub component (see
@@ -44,6 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       airport.metaDescription ??
       `Private ${airport.city} airport transfer from ${airport.name} (${airport.code}). Meet-and-greet pickup, quoted before you travel.`,
     path,
+    ...(airport.slug === "tabuk-airport" ? { image: TUU_PHOTOS.castle.src } : {}),
     ...(arPath ? { alternateLanguages: { en: path, ar: arPath } } : {}),
   });
 }
@@ -257,6 +260,64 @@ export default async function AirportPage({ params }: { params: Promise<Params> 
           ]}
         />
         <DammamAirportView faqs={DMM_PAGE_FAQS} crumbs={crumbs} liveRoutes={liveRoutes} />
+      </>
+    );
+  }
+
+  // Tabuk Regional Airport has its own "north-west gateway" layout
+  // (data/tabuk-airport-page.ts).
+  if (airport.slug === "tabuk-airport") {
+    const pageUrl = absoluteUrl(path);
+    const img = TUU_PHOTOS.castle;
+    return (
+      <>
+        <SchemaScript
+          schema={[
+            breadcrumbSchema(crumbs),
+            {
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              "@id": `${pageUrl}#webpage`,
+              url: pageUrl,
+              name: airport.metaTitle,
+              description: airport.metaDescription,
+              inLanguage: "en",
+              isPartOf: { "@id": `${siteConfig.url}/#website` },
+              about: [{ "@id": `${pageUrl}#service` }, { "@id": `${pageUrl}#airport` }],
+              dateModified: TUU_REVIEWED,
+              primaryImageOfPage: {
+                "@type": "ImageObject",
+                url: absoluteUrl(img.src),
+                caption: img.alt,
+                creditText: img.credit.author,
+                ...(img.credit.licenceUrl ? { license: img.credit.licenceUrl } : {}),
+                acquireLicensePage: img.credit.source,
+              },
+            },
+            {
+              ...serviceSchema({
+                name: "Tabuk Airport Transfers (TUU)",
+                description: TUU_PAGE.hero.intro,
+                path,
+                serviceType: "Airport Transfer",
+                areaServed: "Tabuk Province, Saudi Arabia",
+                dateModified: TUU_REVIEWED,
+              }),
+              "@id": `${pageUrl}#service`,
+              availableAtOrFrom: {
+                "@type": "Airport",
+                "@id": `${pageUrl}#airport`,
+                name: airport.name,
+                alternateName: "Prince Sultan bin Abdulaziz Airport",
+                iataCode: airport.code,
+                icaoCode: "OETB",
+                address: { "@type": "PostalAddress", addressLocality: "Tabuk", addressRegion: "Tabuk Province", addressCountry: "SA" },
+              },
+            },
+            faqSchema(TUU_PAGE_FAQS),
+          ]}
+        />
+        <TabukAirportView faqs={TUU_PAGE_FAQS} crumbs={crumbs} />
       </>
     );
   }

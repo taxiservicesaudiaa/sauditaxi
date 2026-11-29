@@ -18,6 +18,9 @@ import { JEDDAH, JEDDAH_FAQS, JEDDAH_PHOTOS, JEDDAH_REVIEWED } from "@/data/jedd
 import { KhamisMushaitCityView } from "@/components/city-transfer/KhamisMushaitCityView";
 import { RiyadhCityView } from "@/components/city-transfer/RiyadhCityView";
 import { HofufCityView } from "@/components/city-transfer/HofufCityView";
+import { MakkahTaxiView } from "@/components/makkah/MakkahTaxiView";
+import { TAXI_MKK, TAXI_MKK_FAQS, TAXI_MKK_REVIEWED } from "@/data/makkah-pages/taxi-makkah";
+import { MP as MAKKAH_P } from "@/data/makkah-photos";
 import { HOFUF, HOFUF_FAQS, HOFUF_PHOTOS, HOFUF_REVIEWED } from "@/data/hofuf-city-page";
 import { KhobarCityView } from "@/components/city-transfer/KhobarCityView";
 import { KHOBAR, KHOBAR_FAQS, KHOBAR_PHOTOS, KHOBAR_REVIEWED } from "@/data/khobar-city-page";
@@ -56,7 +59,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       city.metaDescription ??
       `Private transportation in ${city.name} — airport pickup, hotel transfers, and intercity rides, priced before you travel.`,
     path,
-    ...(CITY_GEO[city.slug] ? { image: CITY_GEO[city.slug].image } : city.slug === "jeddah" ? { image: JEDDAH_PHOTOS.waterfront.src } : city.slug === "khamis-mushait" ? { image: KHAMIS_PHOTOS.city.src } : city.slug === "riyadh" ? { image: RIYADH_PHOTOS.skyline.src } : city.slug === "hofuf" ? { image: HOFUF_PHOTOS.palace.src } : city.slug === "khobar" ? { image: KHOBAR_PHOTOS.waterTower.src } : {}),
+    ...(CITY_GEO[city.slug] ? { image: CITY_GEO[city.slug].image } : city.slug === "jeddah" ? { image: JEDDAH_PHOTOS.waterfront.src } : city.slug === "khamis-mushait" ? { image: KHAMIS_PHOTOS.city.src } : city.slug === "riyadh" ? { image: RIYADH_PHOTOS.skyline.src } : city.slug === "hofuf" ? { image: HOFUF_PHOTOS.palace.src } : city.slug === "khobar" ? { image: KHOBAR_PHOTOS.waterTower.src } : city.slug === "makkah" ? { image: MAKKAH_P.plaza.src } : {}),
     ...(arPath ? { alternateLanguages: { en: path, ar: arPath } } : {}),
   });
   const g = CITY_GEO[city.slug];
@@ -188,6 +191,66 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
           ]}
         />
         <HofufCityView faqs={HOFUF_FAQS} crumbs={crumbs} />
+      </>
+    );
+  }
+
+  // Makkah has its own "journey table" layout (data/makkah-pages/taxi-makkah.ts).
+  if (city.slug === "makkah") {
+    const pageUrl = absoluteUrl(path);
+    const img = MAKKAH_P.plaza;
+    return (
+      <>
+        <SchemaScript
+          schema={[
+            breadcrumbSchema(crumbs),
+            {
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              "@id": `${pageUrl}#webpage`,
+              url: pageUrl,
+              name: city.metaTitle,
+              description: city.metaDescription,
+              inLanguage: "en",
+              isPartOf: { "@id": `${siteConfig.url}/#website` },
+              about: { "@id": `${pageUrl}#service` },
+              dateModified: TAXI_MKK_REVIEWED,
+              mentions: [
+                { "@type": "City", name: "Makkah", sameAs: "https://en.wikipedia.org/wiki/Mecca" },
+                { "@type": "Mosque", name: "Al-Masjid al-Haram", sameAs: "https://en.wikipedia.org/wiki/Great_Mosque_of_Mecca" },
+                { "@type": "Mountain", name: "Jabal al-Nour", sameAs: "https://en.wikipedia.org/wiki/Jabal_al-Nour" },
+                { "@type": "Place", name: "Mina", sameAs: "https://en.wikipedia.org/wiki/Mina,_Saudi_Arabia" },
+                { "@type": "Place", name: "Mount Arafat", sameAs: "https://en.wikipedia.org/wiki/Mount_Arafat" },
+              ],
+              primaryImageOfPage: {
+                "@type": "ImageObject",
+                url: absoluteUrl(img.src),
+                caption: img.alt,
+                creditText: img.credit.author,
+                ...(img.credit.licenceUrl ? { license: img.credit.licenceUrl } : {}),
+                acquireLicensePage: img.credit.source,
+              },
+            },
+            {
+              ...serviceSchema({
+                name: "Makkah Taxi Service",
+                description: TAXI_MKK.intro,
+                path,
+                serviceType: "Private Transfer",
+                dateModified: TAXI_MKK_REVIEWED,
+              }),
+              "@id": `${pageUrl}#service`,
+              areaServed: {
+                "@type": "City",
+                name: "Makkah",
+                sameAs: "https://en.wikipedia.org/wiki/Mecca",
+                containedInPlace: { "@type": "AdministrativeArea", name: "Makkah Province" },
+              },
+            },
+            faqSchema(TAXI_MKK_FAQS),
+          ]}
+        />
+        <MakkahTaxiView faqs={TAXI_MKK_FAQS} crumbs={crumbs} />
       </>
     );
   }

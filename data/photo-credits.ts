@@ -9,6 +9,16 @@ import { KHAMIS_PHOTOS } from "./khamis-mushait-city-page";
 import { RIYADH_PHOTOS } from "./riyadh-city-page";
 import { HOFUF_PHOTOS } from "./hofuf-city-page";
 import { KHOBAR_PHOTOS } from "./khobar-city-page";
+import { TUU_PHOTOS } from "./tabuk-airport-page";
+import { TABUK_ALULA_PHOTOS } from "./tabuk-to-alula-route";
+import { BATHA_PHOTOS } from "./dammam-to-al-batha-route";
+import { JPORT_PHOTOS } from "./jeddah-port-to-airport";
+import { JAP_PHOTOS } from "./jeddah-airport-to-port";
+import { RSM_PHOTOS } from "./jeddah-airport-to-red-sea-mall";
+import { RYH_PHOTOS } from "./riyadh-city-hub";
+import { MED_PHOTOS } from "./madinah-city-hub";
+import { MKK_PHOTOS } from "./makkah-city-hub";
+import { MAKKAH_EXTRA_PHOTOS } from "./makkah-photos";
 import { IMAGE_CREDITS } from "./image-credits";
 
 /**
@@ -56,9 +66,19 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   { page: "Private Transfers in Riyadh", href: "/taxi-service/riyadh", items: items(RIYADH_PHOTOS) },
   { page: "Private Transfers in Hofuf", href: "/taxi-service/hofuf", items: items(HOFUF_PHOTOS) },
   { page: "Private Transfers in Khobar", href: "/taxi-service/khobar", items: items(KHOBAR_PHOTOS) },
+  { page: "Tabuk Airport Transfers (TUU)", href: "/airport-transfer/tabuk-airport", items: items(TUU_PHOTOS) },
   { page: "Private Transfers in Jeddah", href: "/taxi-service/jeddah", items: items(JEDDAH_PHOTOS) },
   { page: "Jeddah to Taif", href: "/routes/jeddah-to-taif", items: items(TAIF_PHOTOS) },
   { page: "Riyadh to Yanbu", href: "/routes/riyadh-to-yanbu", items: items(YANBU_PHOTOS) },
+  { page: "Tabuk to AlUla", href: "/routes/tabuk-to-alula", items: items(TABUK_ALULA_PHOTOS) },
+  { page: "Dammam to Al Batha Border", href: "/routes/dammam-to-al-batha-border", items: items(BATHA_PHOTOS) },
+  { page: "Jeddah Islamic Port to Jeddah Airport", href: "/jeddah/jeddah-islamic-port-to-jeddah-airport", items: items(JPORT_PHOTOS) },
+  { page: "Jeddah Airport to Jeddah Islamic Port", href: "/jeddah/jeddah-airport-to-jeddah-islamic-port", items: items(JAP_PHOTOS) },
+  { page: "Jeddah Airport to Red Sea Mall", href: "/jeddah/jeddah-airport-to-red-sea-mall", items: items(RSM_PHOTOS) },
+  { page: "Riyadh City Guide", href: "/cities/riyadh", items: items(RYH_PHOTOS) },
+  { page: "Private Transfers in Madinah", href: "/cities/madinah", items: items(MED_PHOTOS) },
+  { page: "Private Transfers in Makkah", href: "/cities/makkah", items: items(MKK_PHOTOS) },
+  { page: "Makkah transfer pages", href: "/taxi-service/makkah", items: items(MAKKAH_EXTRA_PHOTOS) },
   { page: "Jubail to Dammam", href: "/routes/jubail-to-dammam", items: items(JUBAIL_DAMMAM_PHOTOS) },
   { page: "Riyadh to Abha", href: "/routes/riyadh-to-abha", items: items(RIYADH_ABHA_PHOTOS) },
   { page: "Private Transfers in Abha", href: "/taxi-service/abha", items: items(CITY_PHOTOS) },

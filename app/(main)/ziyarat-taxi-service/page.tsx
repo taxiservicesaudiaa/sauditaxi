@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
-import { ZiyaratTransfersHub } from "@/components/services/ZiyaratTransfersHub";
-import { ziyaratTaxiServiceContent } from "@/data/service-pages-v2/ziyarat-taxi-service";
+import { ZiyaratServiceView } from "@/components/makkah/ServicePageViews";
+import { ZIYARAT, ZIYARAT_FAQS, SVC_REVIEWED } from "@/data/makkah-pages/service-pages";
+import { MP } from "@/data/makkah-photos";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema, serviceSchema, faqSchema } from "@/lib/schema";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 import { SchemaScript } from "@/components/seo/SchemaScript";
 // Lightweight path-only lookup, not the full ~26,700-line content dataset
 import { getArPathForEnPathLight } from "@/data/translations/ar-index";
 
-const path = "/ziyarat-taxi-service";
+// Rebuilt in report 86: content in data/makkah-pages/service-pages.ts,
+// layout in components/makkah/ServicePageViews.tsx.
+const path = ZIYARAT.path;
 const arPath = getArPathForEnPathLight(path);
 const crumbs = [
   { name: "Home", path: "/" },
@@ -16,29 +20,57 @@ const crumbs = [
 ];
 
 export const metadata: Metadata = buildMetadata({
-  title: "Private Ziyarat Transfers | Makkah & Madinah",
-  description:
-    "Private Ziyarat transportation in Makkah and Madinah — multi-stop journeys, hotel pickup, and a driver who waits between stops, priced before you travel.",
+  title: ZIYARAT.meta.title,
+  description: ZIYARAT.meta.description,
   path,
+  image: MP.nour2024.src,
   ...(arPath ? { alternateLanguages: { en: path, ar: arPath } } : {}),
 });
 
 export default function ZiyaratTaxiPage() {
+  const pageUrl = absoluteUrl(path);
+  const img = MP.nour2024;
+  const credit = img.credit as { author: string; licenceUrl?: string; source: string };
   return (
     <>
       <SchemaScript
         schema={[
           breadcrumbSchema(crumbs),
-          serviceSchema({
-            name: "Ziyarat Transportation",
-            description: ziyaratTaxiServiceContent.dek,
-            path,
-            serviceType: "Ziyarat Transfer",
-          }),
-          faqSchema(ziyaratTaxiServiceContent.faqs),
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: ZIYARAT.meta.title,
+            description: ZIYARAT.meta.description,
+            inLanguage: "en",
+            isPartOf: { "@id": `${siteConfig.url}/#website` },
+            about: { "@id": `${pageUrl}#service` },
+            mentions: [{ "@type": "Mountain", name: "Jabal al-Nour", sameAs: "https://en.wikipedia.org/wiki/Jabal_al-Nour" }, { "@type": "Mountain", name: "Jabal Thawr", sameAs: "https://en.wikipedia.org/wiki/Jabal_Thawr" }, { "@type": "Mosque", name: "Quba Mosque", sameAs: "https://en.wikipedia.org/wiki/Quba_Mosque" }, { "@type": "Mountain", name: "Mount Uhud", sameAs: "https://en.wikipedia.org/wiki/Mount_Uhud" }, { "@type": "Mosque", name: "Masjid al-Qiblatayn", sameAs: "https://en.wikipedia.org/wiki/Masjid_al-Qiblatayn" }],
+            dateModified: SVC_REVIEWED,
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: absoluteUrl(img.src),
+              caption: img.alt,
+              creditText: credit.author,
+              ...(credit.licenceUrl ? { license: credit.licenceUrl } : {}),
+              acquireLicensePage: credit.source,
+            },
+          },
+          {
+            ...serviceSchema({
+              name: "Ziyarat by Private Car",
+              description: ZIYARAT.summary,
+              path,
+              serviceType: "Ziyarat transfer",
+              dateModified: SVC_REVIEWED,
+            }),
+            "@id": `${pageUrl}#service`,
+          },
+          faqSchema(ZIYARAT_FAQS),
         ]}
       />
-      <ZiyaratTransfersHub content={ziyaratTaxiServiceContent} crumbs={crumbs} />
+      <ZiyaratServiceView faqs={ZIYARAT_FAQS} crumbs={crumbs} />
     </>
   );
 }

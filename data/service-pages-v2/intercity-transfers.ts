@@ -49,7 +49,7 @@ export const intercityTransfersContent: IntercityTransfersHubContent = {
     routes: [
       { from: "Jeddah", to: "Makkah", distance: "85 km", duration: "1h 15m", href: "/routes/jeddah-to-makkah", note: "The most-travelled pilgrim route in the network, timed around your flight from Jeddah's airport, often the same day you land, sometimes still in ihram." },
       { from: "Jeddah", to: "Madinah", distance: "420 km", duration: "4.5–5 hours", href: "/routes/jeddah-to-madinah", note: "The longer of the two Jeddah pilgrim corridors, for travellers heading north to Madinah before Makkah on a combined itinerary." },
-      { from: "Makkah", to: "Madinah", distance: "450 km", duration: "4.5 hours", href: "/routes/makkah-to-madinah", note: "A long drive between the two holy cities, often taken with elderly or tired travellers, with a rest stop built into the plan." },
+      { from: "Makkah", to: "Madinah", distance: "440 km", duration: "4½–5 hours", href: "/routes/makkah-to-madinah", note: "A long drive between the two holy cities, often taken with elderly or tired travellers, with a rest stop built into the plan." },
       { from: "Riyadh", to: "Jeddah", distance: "950 km", duration: "9.5–10.5 hours", href: "/routes/riyadh-to-jeddah", note: "One of the longest regular intercity routes in the network — a full-day drive best planned with an early departure and rest stops." },
       { from: "Riyadh", to: "Dammam", distance: "400 km", duration: "3h 45m", href: "/routes/riyadh-to-dammam", note: "A common business route across the peninsula, manageable in a single sitting without an overnight stop." },
     ],
@@ -260,7 +260,7 @@ export const intercityTransfersContent: IntercityTransfersHubContent = {
     {
       question: "Do you provide transfers between Makkah and Madinah?",
       answer:
-        "Yes — around 450 km and 4.5 hours, with rest-stop flexibility built in for families and elderly travellers.",
+        "Yes — around 440 km and 4½–5 hours, with rest-stop flexibility built in for families and elderly travellers.",
     },
     {
       question: "Can I book a private transfer between Riyadh and Jeddah?",

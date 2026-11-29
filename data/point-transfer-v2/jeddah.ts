@@ -475,63 +475,28 @@ export const jeddahPointTransfersV2: PointTransferV2Page[] = [
 
   // ── Red Sea Mall (attraction) ────────────────────────────────────────────
   {
+    // Rendered by components/point-transfer-v2/JeddahAirportRedSeaMallView.tsx (data/jeddah-airport-to-red-sea-mall.ts).
+    // OSRM / Valhalla, 26 Nov 2026: Terminal 1 to the mall 19.6–21.9 km, 25–36 min.
     slug: "jeddah-airport-to-red-sea-mall",
     citySlug: "jeddah",
     from: "Jeddah Airport",
     to: "Red Sea Mall",
     h1: "Jeddah Airport to Red Sea Mall Private Transfer",
-    metaTitle: "Jeddah Airport to Red Sea Mall Transfer | Fixed Price",
+    metaTitle: "Jeddah Airport to Red Sea Mall Private Transfer | JED to Ash Shati",
     metaDescription:
-      "Book a private transfer from Jeddah Airport (JED) to Red Sea Mall with fixed prices, meet and greet and a quick 15-20 minute ride.",
-    distance: "~12 km",
-    duration: "15-20 min",
+      "Private transfer from King Abdulaziz International Airport (JED) to Red Sea Mall on King Abdulaziz Road: about 20–22 km, roughly 25–35 minutes. Add your onward hotel or return plans for a quotation.",
+    distance: "20–22 km",
+    duration: "25–35 min",
     content: {
       category: "attraction",
-      eyebrow: "Layover or first-stop shopping",
-      dek: "One of the shortest airport runs in Jeddah — genuinely reachable on a layover, with a hold-the-car option for the return.",
+      eyebrow: "Airport to mall private transfer",
+      dek: "From your flight to Red Sea Mall, with any onward journey arranged in your quotation.",
       stats: [
-        { label: "Distance", value: "~12 km" },
-        { label: "Drive time", value: "15-20 min", emphasis: true },
+        { label: "Distance", value: "20–22 km" },
+        { label: "Drive time", value: "25–35 min", emphasis: true },
       ],
-      blocks: [
-        {
-          type: "journeyOverview",
-          heading: "A quick first stop after landing",
-          paragraphs: [
-            "Meet and greet inside arrivals, flight tracking, then a short run through northern Jeddah's expressways. Because the trip is so brief, it fits almost any schedule — a first errand before checking into a hotel, or a layover break between connections.",
-          ],
-        },
-        {
-          type: "prepPanel",
-          heading: "For layover visits",
-          items: [
-            "Free waiting time is built into the first part of any airport pickup",
-            "Extended waiting (hold-the-car) can be agreed in advance at a fixed rate",
-            "Tell us your connection time so we plan the timing around your onward flight",
-          ],
-        },
-        {
-          type: "locationContext",
-          heading: "What's inside",
-          paragraphs: [
-            "Red Sea Mall is one of Jeddah's larger retail and entertainment destinations, spread across several floors with international fashion brands, a wide food court, supermarkets and pharmacies — a genuinely useful stop for anyone needing essentials or a proper meal after a long flight.",
-          ],
-        },
-        {
-          type: "relatedLinks",
-          heading: "Related transfers",
-          links: [
-            { label: "Jeddah Airport to Mall of Arabia", href: "/jeddah/jeddah-airport-to-mall-of-arabia" },
-            { label: "Hotels to Red Sea Mall", href: "/jeddah/hotels-to-red-sea-mall" },
-          ],
-        },
-      ],
-      faqs: [
-        { question: "How long does the drive take?", answer: "About 15-20 minutes over roughly 12 km — one of the shortest airport transfers in the city." },
-        { question: "Can the driver wait while I shop during a layover?", answer: "Yes, a hold-the-car option is available, arranged in advance at a fixed rate." },
-        { question: "Will the price change for a late-night landing?", answer: "No — fixed pricing with no night premium and no surge." },
-        { question: "Do you have larger vehicles for families?", answer: "Yes — SUVs and vans with space for luggage and shopping, on request." },
-      ],
+      blocks: [],
+      faqs: [],
     },
   },
   {
@@ -810,123 +775,53 @@ export const jeddahPointTransfersV2: PointTransferV2Page[] = [
 
   // ── Jeddah Islamic Port ──────────────────────────────────────────────────
   {
+    // Rendered by components/point-transfer-v2/JeddahAirportPortView.tsx (data/jeddah-airport-to-port.ts).
+    // OSRM / Valhalla, 26 Nov 2026: Terminal 1 to the port 29.3–43.1 km, 34–49 min.
     slug: "jeddah-airport-to-jeddah-islamic-port",
     citySlug: "jeddah",
     from: "Jeddah Airport",
     to: "Jeddah Islamic Port",
     h1: "Jeddah Airport to Jeddah Islamic Port Transfer",
-    metaTitle: "Jeddah Airport to Jeddah Islamic Port | Private Taxi",
+    metaTitle: "Jeddah Airport to Jeddah Islamic Port Transfer | Cruise & Crew",
     metaDescription:
-      "Fixed-price Jeddah Airport to Jeddah Islamic Port transfer with meet and greet, flight tracking and luggage help. Door-to-door for cruise guests, 24/7.",
-    distance: "~40 km",
-    duration: "40-55 min",
+      "Private transfer from King Abdulaziz International Airport (JED) to Jeddah Islamic Port for cruise passengers and crew joining a ship: about 30–45 km, roughly 35–50 minutes. Share your flight, ship and check-in time for a quotation.",
+    distance: "30–45 km",
+    duration: "35–50 min",
     content: {
       category: "port",
-      eyebrow: "Flying in to board",
-      dek: "Timed to your embarkation or ship-join window, with real buffer built in for terminal formalities.",
+      eyebrow: "Airport to port private transfer",
+      dek: "From your flight to your ship, planned around your cruise operator's check-in time.",
       stats: [
-        { label: "Distance", value: "~40 km" },
-        { label: "Drive time", value: "40-55 min", emphasis: true },
+        { label: "Distance", value: "30–45 km" },
+        { label: "Drive time", value: "35–50 min", emphasis: true },
       ],
-      blocks: [
-        {
-          type: "prepPanel",
-          heading: "Before you fly",
-          items: [
-            "Share your flight arrival time and embarkation/reporting time so we plan a buffer for port formalities",
-            "For crew changes, share a berth number or terminal reference if your agent has provided one",
-            "Group vehicles available for whole crews travelling together",
-          ],
-        },
-        {
-          type: "locationContext",
-          heading: "Getting through the port itself",
-          paragraphs: [
-            "Jeddah Islamic Port is one of the busiest on the Red Sea, handling cargo, container and passenger traffic, so access roads and gates can be busy at peak hours. Your driver knows the terminal approaches and takes you as close to embarkation as port security permits.",
-          ],
-        },
-        {
-          type: "timingPanel",
-          heading: "Journey timing",
-          paragraphs: [
-            "The drive follows the main expressways south toward the coast — 40 km, usually 40-55 minutes, longer at peak hours or around prayer times.",
-          ],
-        },
-        {
-          type: "relatedLinks",
-          heading: "Related transfers",
-          links: [
-            { label: "Jeddah Islamic Port to Jeddah Airport", href: "/jeddah/jeddah-islamic-port-to-jeddah-airport" },
-            { label: "Hotels to Jeddah Islamic Port", href: "/jeddah/hotels-to-jeddah-islamic-port" },
-          ],
-        },
-      ],
-      faqs: [
-        { question: "Can you get me there in time for embarkation?", answer: "Yes — tell us your flight arrival and boarding window and we plan a pickup with sensible buffer for traffic and port formalities." },
-        { question: "Do you help with luggage and kit bags?", answer: "Yes — the vehicle is sized to your group and bags in advance, whether cruise cases or seafarer kit." },
-        { question: "Can you transfer a whole ship's crew together?", answer: "Yes — a vehicle large enough for several people and their kit in one trip, usually simpler than separate cars." },
-        { question: "Is the price fixed even if my flight is delayed?", answer: "Yes — we track your flight and reasonable waiting is included at no extra cost." },
-      ],
+      blocks: [],
+      faqs: [],
     },
   },
   {
+    // Rendered by components/point-transfer-v2/JeddahPortAirportView.tsx (data/jeddah-port-to-airport.ts).
+    // OSRM / Valhalla, 26 Nov 2026: port to Terminal 1 28.8–42.8 km, 33–47 min.
     slug: "jeddah-islamic-port-to-jeddah-airport",
     citySlug: "jeddah",
     from: "Jeddah Islamic Port",
     to: "Jeddah Airport",
     h1: "Jeddah Islamic Port to Jeddah Airport Transfer",
-    metaTitle: "Jeddah Islamic Port to Jeddah Airport | Private Taxi",
+    metaTitle: "Jeddah Islamic Port to Jeddah Airport Transfer | Cruise & Crew",
     metaDescription:
-      "Book a fixed-price Jeddah Islamic Port to Jeddah Airport transfer with on-time pickup from your terminal and luggage help. Cruise departures, 24/7.",
-    distance: "~40 km",
-    duration: "40-55 min",
+      "Private transfer from Jeddah Islamic Port to King Abdulaziz International Airport (JED) for cruise passengers and crew: about 30–45 km, roughly 35–50 minutes. Share your ship, clearance time and flight for a quotation.",
+    distance: "30–45 km",
+    duration: "35–50 min",
     content: {
       category: "port",
-      eyebrow: "Disembarking to catch a flight",
-      dek: "The whole art of this leg is timing the pickup around a disembarkation that doesn't run on a fixed clock.",
+      eyebrow: "Port to airport private transfer",
+      dek: "From the ship to your flight, with the pickup planned around your expected clearance time.",
       stats: [
-        { label: "Distance", value: "~40 km" },
-        { label: "Drive time", value: "40-55 min", emphasis: true },
+        { label: "Distance", value: "30–45 km" },
+        { label: "Drive time", value: "35–50 min", emphasis: true },
       ],
-      blocks: [
-        {
-          type: "timingPanel",
-          heading: "Timing the pickup around disembarkation",
-          paragraphs: [
-            "Cruise lines publish disembarkation groups and a clearance time; ships assign crew sign-off times, and immigration/customs can add unpredictability. Tell us your flight departure and expected clearance time and we work backward — as a guide, aim to reach the airport around three hours before an international departure, two for domestic.",
-          ],
-          note: "Reasonable waiting is included, so a slow disembarkation doesn't cost extra.",
-        },
-        {
-          type: "pickupPlanning",
-          heading: "Meeting you at the terminal",
-          paragraphs: [
-            "Your driver waits at an agreed point near your terminal. Because port access is controlled, sharing your ship name, terminal or berth reference in advance lets us position the car precisely rather than searching for you at the gate.",
-          ],
-        },
-        {
-          type: "scenarios",
-          heading: "Who this is for",
-          items: [
-            { title: "Cruise passengers flying home", description: "The final step of the holiday — we handle the suitcases and get you to JED without hunting for a taxi on a busy turnaround morning." },
-            { title: "Crew signing off", description: "Sign-off timing can slip; we stay flexible and the price stays fixed regardless of when you actually clear the gate." },
-          ],
-        },
-        {
-          type: "relatedLinks",
-          heading: "Related transfers",
-          links: [
-            { label: "Jeddah Airport to Jeddah Islamic Port", href: "/jeddah/jeddah-airport-to-jeddah-islamic-port" },
-            { label: "Jeddah Islamic Port to Hotels", href: "/jeddah/jeddah-islamic-port-to-hotels" },
-          ],
-        },
-      ],
-      faqs: [
-        { question: "What time will you pick me up from the port?", answer: "We work back from your flight — roughly three hours before an international departure, two for domestic, plus drive time and a buffer." },
-        { question: "What if disembarkation is delayed?", answer: "We plan around your expected clearance rather than a rigid slot, and reasonable waiting is included." },
-        { question: "Can you take a group of crew together?", answer: "Yes, vehicles large enough for several crew and their kit in one trip." },
-        { question: "Can you offer an intercity trip instead of an airport drop?", answer: "Yes — routes like Jeddah to Madinah or Jeddah to Makkah at fixed prices, just tell us when booking." },
-      ],
+      blocks: [],
+      faqs: [],
     },
   },
   {

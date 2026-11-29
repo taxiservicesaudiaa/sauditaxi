@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
-import { UmrahTransfersHub } from "@/components/services/UmrahTransfersHub";
-import { umrahTaxiServiceContent } from "@/data/service-pages-v2/umrah-taxi-service";
+import { UmrahServiceView } from "@/components/makkah/ServicePageViews";
+import { UMRAH, UMRAH_FAQS, SVC_REVIEWED } from "@/data/makkah-pages/service-pages";
+import { MP } from "@/data/makkah-photos";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema, serviceSchema, faqSchema } from "@/lib/schema";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 import { SchemaScript } from "@/components/seo/SchemaScript";
 // Lightweight path-only lookup, not the full ~26,700-line content dataset
 import { getArPathForEnPathLight } from "@/data/translations/ar-index";
 
-const path = "/umrah-taxi-service";
+// Rebuilt in report 86: content in data/makkah-pages/service-pages.ts,
+// layout in components/makkah/ServicePageViews.tsx.
+const path = UMRAH.path;
 const arPath = getArPathForEnPathLight(path);
 const crumbs = [
   { name: "Home", path: "/" },
@@ -16,29 +20,57 @@ const crumbs = [
 ];
 
 export const metadata: Metadata = buildMetadata({
-  title: "Umrah Transportation Saudi Arabia | Private Transfers",
-  description:
-    "Private transportation for Umrah journeys — airport to Makkah, Makkah to Madinah, and hotel transfers, arranged calmly and in advance.",
+  title: UMRAH.meta.title,
+  description: UMRAH.meta.description,
   path,
+  image: MP.courtyard.src,
   ...(arPath ? { alternateLanguages: { en: path, ar: arPath } } : {}),
 });
 
 export default function UmrahTaxiPage() {
+  const pageUrl = absoluteUrl(path);
+  const img = MP.courtyard;
+  const credit = img.credit as { author: string; licenceUrl?: string; source: string };
   return (
     <>
       <SchemaScript
         schema={[
           breadcrumbSchema(crumbs),
-          serviceSchema({
-            name: "Umrah Transportation",
-            description: umrahTaxiServiceContent.dek,
-            path,
-            serviceType: "Umrah Transfer",
-          }),
-          faqSchema(umrahTaxiServiceContent.faqs),
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: UMRAH.meta.title,
+            description: UMRAH.meta.description,
+            inLanguage: "en",
+            isPartOf: { "@id": `${siteConfig.url}/#website` },
+            about: { "@id": `${pageUrl}#service` },
+            mentions: [{ "@type": "City", name: "Makkah", sameAs: "https://en.wikipedia.org/wiki/Mecca" }, { "@type": "City", name: "Madinah", sameAs: "https://en.wikipedia.org/wiki/Medina" }, { "@type": "Thing", name: "Umrah", sameAs: "https://en.wikipedia.org/wiki/Umrah" }, { "@type": "Airport", name: "King Abdulaziz International Airport", iataCode: "JED", sameAs: "https://en.wikipedia.org/wiki/King_Abdulaziz_International_Airport" }, { "@type": "Airport", name: "Prince Mohammad bin Abdulaziz International Airport", iataCode: "MED", sameAs: "https://en.wikipedia.org/wiki/Prince_Mohammad_bin_Abdulaziz_International_Airport" }],
+            dateModified: SVC_REVIEWED,
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: absoluteUrl(img.src),
+              caption: img.alt,
+              creditText: credit.author,
+              ...(credit.licenceUrl ? { license: credit.licenceUrl } : {}),
+              acquireLicensePage: credit.source,
+            },
+          },
+          {
+            ...serviceSchema({
+              name: "Umrah Transport",
+              description: UMRAH.summary,
+              path,
+              serviceType: "Umrah transfer",
+              dateModified: SVC_REVIEWED,
+            }),
+            "@id": `${pageUrl}#service`,
+          },
+          faqSchema(UMRAH_FAQS),
         ]}
       />
-      <UmrahTransfersHub content={umrahTaxiServiceContent} crumbs={crumbs} />
+      <UmrahServiceView faqs={UMRAH_FAQS} crumbs={crumbs} />
     </>
   );
 }

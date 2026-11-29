@@ -51,6 +51,13 @@ import { PointTransferV2View } from "@/components/point-transfer-v2/PointTransfe
 import { airportOps } from "@/lib/airport-ops";
 import { MakkahZiyaratTourView } from "@/components/makkah/MakkahZiyaratTourView";
 import { ZIYARAT, ZIYARAT_FAQS, ZIYARAT_PATH, ZIYARAT_REVIEWED } from "@/data/makkah-ziyarat-tour";
+import { JeddahPortAirportView } from "@/components/point-transfer-v2/JeddahPortAirportView";
+import { renderMakkahPoint } from "@/components/makkah/point-pages";
+import { JPORT, JPORT_FAQS, JPORT_PATH, JPORT_PHOTOS, JPORT_POINTS, JPORT_REVIEWED } from "@/data/jeddah-port-to-airport";
+import { JeddahAirportPortView } from "@/components/point-transfer-v2/JeddahAirportPortView";
+import { JAP, JAP_FAQS, JAP_PATH, JAP_PHOTOS, JAP_REVIEWED } from "@/data/jeddah-airport-to-port";
+import { JeddahAirportRedSeaMallView } from "@/components/point-transfer-v2/JeddahAirportRedSeaMallView";
+import { RSM, RSM_FAQS, RSM_PATH, RSM_PHOTOS, RSM_POINTS, RSM_REVIEWED } from "@/data/jeddah-airport-to-red-sea-mall";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import type { Hotel } from "@/data/hotels";
 
@@ -263,6 +270,204 @@ export default async function HotelTransferPage({
             ]}
           />
           <MakkahZiyaratTourView faqs={ZIYARAT_FAQS} crumbs={crumbs} />
+        </>
+      );
+    }
+    // /jeddah/jeddah-islamic-port-to-jeddah-airport has its own "ship to flight"
+    // layout (data/jeddah-port-to-airport.ts).
+    // Dedicated Makkah point pages (components/makkah/point-pages.tsx).
+    const makkahPage = renderMakkahPoint(v2Path, crumbs, { title: v2.metaTitle, description: v2.metaDescription });
+    if (makkahPage) return makkahPage;
+    if (v2Path === JPORT_PATH) {
+      const pageUrl = absoluteUrl(JPORT_PATH);
+      const img = JPORT_PHOTOS.port;
+      return (
+        <>
+          <SchemaScript
+            schema={[
+              breadcrumbSchema(crumbs),
+              {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "@id": `${pageUrl}#webpage`,
+                url: pageUrl,
+                name: v2.metaTitle,
+                description: v2.metaDescription,
+                inLanguage: "en",
+                isPartOf: { "@id": `${siteConfig.url}/#website` },
+                about: { "@id": `${pageUrl}#service` },
+                mentions: [
+                  {
+                    "@type": "Place",
+                    name: "Jeddah Islamic Port",
+                    alternateName: "ميناء جدة الإسلامي",
+                    geo: { "@type": "GeoCoordinates", latitude: JPORT_POINTS.port.lat, longitude: JPORT_POINTS.port.lon },
+                    sameAs: "https://en.wikipedia.org/wiki/Jeddah_Islamic_Port",
+                  },
+                  {
+                    "@type": "Airport",
+                    name: "King Abdulaziz International Airport",
+                    iataCode: "JED",
+                    icaoCode: "OEJN",
+                    sameAs: "https://en.wikipedia.org/wiki/King_Abdulaziz_International_Airport",
+                  },
+                  { "@type": "City", name: "Jeddah", sameAs: "https://en.wikipedia.org/wiki/Jeddah" },
+                ],
+                dateModified: JPORT_REVIEWED,
+                primaryImageOfPage: {
+                  "@type": "ImageObject",
+                  url: absoluteUrl(img.src),
+                  caption: img.alt,
+                  creditText: img.credit.author,
+                  ...(img.credit.licenceUrl ? { license: img.credit.licenceUrl } : {}),
+                  acquireLicensePage: img.credit.source,
+                },
+              },
+              {
+                ...serviceSchema({
+                  name: "Jeddah Islamic Port to Jeddah Airport Private Transfer",
+                  description: JPORT.glance.answer,
+                  path: JPORT_PATH,
+                  serviceType: "Port to airport transfer",
+                  areaServed: "Jeddah, Saudi Arabia",
+                  dateModified: JPORT_REVIEWED,
+                }),
+                "@id": `${pageUrl}#service`,
+              },
+              faqSchema(JPORT_FAQS),
+            ]}
+          />
+          <JeddahPortAirportView faqs={JPORT_FAQS} crumbs={crumbs} />
+        </>
+      );
+    }
+    // /jeddah/jeddah-airport-to-jeddah-islamic-port: companion "flight to ship"
+    // layout (data/jeddah-airport-to-port.ts).
+    if (v2Path === JAP_PATH) {
+      const pageUrl = absoluteUrl(JAP_PATH);
+      const img = JAP_PHOTOS.t1;
+      return (
+        <>
+          <SchemaScript
+            schema={[
+              breadcrumbSchema(crumbs),
+              {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "@id": `${pageUrl}#webpage`,
+                url: pageUrl,
+                name: v2.metaTitle,
+                description: v2.metaDescription,
+                inLanguage: "en",
+                isPartOf: { "@id": `${siteConfig.url}/#website` },
+                about: { "@id": `${pageUrl}#service` },
+                mentions: [
+                  {
+                    "@type": "Airport",
+                    name: "King Abdulaziz International Airport",
+                    iataCode: "JED",
+                    icaoCode: "OEJN",
+                    sameAs: "https://en.wikipedia.org/wiki/King_Abdulaziz_International_Airport",
+                  },
+                  {
+                    "@type": "Place",
+                    name: "Jeddah Islamic Port",
+                    alternateName: "ميناء جدة الإسلامي",
+                    geo: { "@type": "GeoCoordinates", latitude: JPORT_POINTS.port.lat, longitude: JPORT_POINTS.port.lon },
+                    sameAs: "https://en.wikipedia.org/wiki/Jeddah_Islamic_Port",
+                  },
+                  { "@type": "City", name: "Jeddah", sameAs: "https://en.wikipedia.org/wiki/Jeddah" },
+                ],
+                dateModified: JAP_REVIEWED,
+                primaryImageOfPage: {
+                  "@type": "ImageObject",
+                  url: absoluteUrl(img.src),
+                  caption: img.alt,
+                  creditText: img.credit.author,
+                  ...(img.credit.licenceUrl ? { license: img.credit.licenceUrl } : {}),
+                  acquireLicensePage: img.credit.source,
+                },
+              },
+              {
+                ...serviceSchema({
+                  name: "Jeddah Airport to Jeddah Islamic Port Private Transfer",
+                  description: JAP.answer,
+                  path: JAP_PATH,
+                  serviceType: "Airport to port transfer",
+                  areaServed: "Jeddah, Saudi Arabia",
+                  dateModified: JAP_REVIEWED,
+                }),
+                "@id": `${pageUrl}#service`,
+              },
+              faqSchema(JAP_FAQS),
+            ]}
+          />
+          <JeddahAirportPortView faqs={JAP_FAQS} crumbs={crumbs} />
+        </>
+      );
+    }
+    // /jeddah/jeddah-airport-to-red-sea-mall: "land, shop, move on" layout
+    // (data/jeddah-airport-to-red-sea-mall.ts).
+    if (v2Path === RSM_PATH) {
+      const pageUrl = absoluteUrl(RSM_PATH);
+      const img = RSM_PHOTOS.entrance;
+      return (
+        <>
+          <SchemaScript
+            schema={[
+              breadcrumbSchema(crumbs),
+              {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "@id": `${pageUrl}#webpage`,
+                url: pageUrl,
+                name: v2.metaTitle,
+                description: v2.metaDescription,
+                inLanguage: "en",
+                isPartOf: { "@id": `${siteConfig.url}/#website` },
+                about: { "@id": `${pageUrl}#service` },
+                mentions: [
+                  {
+                    "@type": "Airport",
+                    name: "King Abdulaziz International Airport",
+                    iataCode: "JED",
+                    icaoCode: "OEJN",
+                    sameAs: "https://en.wikipedia.org/wiki/King_Abdulaziz_International_Airport",
+                  },
+                  {
+                    "@type": "ShoppingCenter",
+                    name: "Red Sea Mall",
+                    address: { "@type": "PostalAddress", streetAddress: "King Abdulaziz Road, Ash Shati", addressLocality: "Jeddah", addressCountry: "SA" },
+                    geo: { "@type": "GeoCoordinates", latitude: RSM_POINTS.mall.lat, longitude: RSM_POINTS.mall.lon },
+                    sameAs: "https://en.wikipedia.org/wiki/Red_Sea_Mall",
+                  },
+                  { "@type": "City", name: "Jeddah", sameAs: "https://en.wikipedia.org/wiki/Jeddah" },
+                ],
+                dateModified: RSM_REVIEWED,
+                primaryImageOfPage: {
+                  "@type": "ImageObject",
+                  url: absoluteUrl(img.src),
+                  caption: img.alt,
+                  creditText: img.credit.author,
+                  ...(img.credit.licenceUrl ? { license: img.credit.licenceUrl } : {}),
+                  acquireLicensePage: img.credit.source,
+                },
+              },
+              {
+                ...serviceSchema({
+                  name: "Jeddah Airport to Red Sea Mall Private Transfer",
+                  description: RSM.answer,
+                  path: RSM_PATH,
+                  serviceType: "Airport transfer",
+                  areaServed: "Jeddah, Saudi Arabia",
+                  dateModified: RSM_REVIEWED,
+                }),
+                "@id": `${pageUrl}#service`,
+              },
+              faqSchema(RSM_FAQS),
+            ]}
+          />
+          <JeddahAirportRedSeaMallView faqs={RSM_FAQS} crumbs={crumbs} />
         </>
       );
     }

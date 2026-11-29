@@ -12,7 +12,7 @@ import type { Faq } from "@/data/faqs";
  *   Muzdalifah 6.9 km / 12 min · Muzdalifah → Arafat 9.8 km / 13 min ·
  *   Arafat → Haram 25.4 km / 29 min. Full loop ≈ 84 km / ≈ 2 h; without
  *   Jabal Thawr ≈ 66 km / ≈ 1.5 h. Haram → Jannat al-Mu'alla 5.3 km / 9 min;
- *   Haram → Masjid Aisha (Tan'im) 11.9 km / 15 min.
+ *   Haram → Masjid Aisha (Tan'im) 11.9 km / 15 min (re-routed 29 Nov 2026 to the mosque car park: 8.5–9.8 km).
  * Not stated (unverified): fixed or all-inclusive price, guaranteed 4–5 h /
  * 7–8 h durations, climb step counts or times, opening hours, wheelchair
  * access at any site, driver accompanying climbs.
@@ -109,8 +109,8 @@ export const ZIYARAT = {
         name: "Jannat al-Mu'alla",
         badges: ["Optional stop"],
         text: "The historic cemetery north of the Haram where, according to tradition, Khadijah, the Prophet's first wife, is buried. Entry rules apply, so many visitors pay their respects from the gate.",
-        href: null,
-        linkLabel: null,
+        href: "/makkah/makkah-historical-sites-tour",
+        linkLabel: "Makkah historical sites tour",
       },
     ],
   },

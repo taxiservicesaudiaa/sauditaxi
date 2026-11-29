@@ -320,9 +320,9 @@ const baseAirports: Airport[] = [
       "tabuk-to-alula",
       "tabuk-to-neom",
     ],
-    metaTitle: "Private Tabuk Airport Transfer (TUU) | Saudi Private Transfers",
+    metaTitle: "Tabuk Airport Transfers (TUU) | Private Transfers to Tabuk, NEOM & AlUla",
     metaDescription:
-      "Private transfer from Tabuk Airport (TUU) to Tabuk hotels, NEOM project areas, or onward to AlUla. Fixed price, meet-and-greet pickup.",
+      "Private transfers from Tabuk Regional Airport (TUU) to hotels in Tabuk, NEOM destinations, AlUla and long-distance journeys across north-western Saudi Arabia. Get a quotation.",
   },
   {
     slug: "yanbu-airport",

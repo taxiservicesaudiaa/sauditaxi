@@ -151,9 +151,9 @@ const baseCities: City[] = [
       "makkah-to-riyadh",
     ],
     nearestAirportSlug: "jeddah-airport",
-    metaTitle: "Makkah Taxi Service – Private Umrah & Ziyarat Transfers",
+    metaTitle: "Makkah Taxi Service | Private Rides to the Haram, Mina & Ziyarat",
     metaDescription:
-      "Private taxi and transfer service in Makkah for pilgrims and visitors, covering hotel pickups near the Haram, Ziyarat sites, and Jeddah Airport transfers.",
+      "A private car for rides within Makkah: hotel to the Haram area, Masjid Aisha, Jabal al-Nour, Mina and Arafat, with road distances for each. Send your pickup and time for a quotation.",
   },
   {
     slug: "madinah",

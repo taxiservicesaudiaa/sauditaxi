@@ -70,6 +70,12 @@ import { RiyadhNeomRouteView } from "@/components/routes/RiyadhNeomRouteView";
 import { RiyadhAbhaRouteView } from "@/components/routes/RiyadhAbhaRouteView";
 import { JeddahTaifRouteView } from "@/components/routes/JeddahTaifRouteView";
 import { RiyadhYanbuRouteView } from "@/components/routes/RiyadhYanbuRouteView";
+import { TabukAlulaRouteView } from "@/components/routes/TabukAlulaRouteView";
+import { DammamBathaRouteView } from "@/components/routes/DammamBathaRouteView";
+import { JeddahToMakkahView, MakkahToJeddahView, MakkahToJedAirportView } from "@/components/makkah/JeddahMakkahRouteViews";
+import { MakkahToMadinahView, MadinahToMakkahView } from "@/components/makkah/MakkahMadinahRouteViews";
+import { MakkahToTaifView, TaifToMakkahView, TifToMakkahView, RiyadhToMakkahView, RuhToMakkahView, MakkahToRiyadhView } from "@/components/makkah/TaifRiyadhRouteViews";
+import { MakkahToAbhaView, MakkahToAlulaView, MakkahToKaecView, MakkahToYanbuView, PortToMakkahView, MakkahToPortView, MakkahToDammamView } from "@/components/makkah/MakkahLongRouteViews";
 import { JubailDammamRouteView } from "@/components/routes/JubailDammamRouteView";
 import { longRoutePages } from "@/data/long-route-pages";
 
@@ -273,6 +279,7 @@ export default async function RoutePage({
               inLanguage: "en",
               isPartOf: { "@id": `${siteConfig.url}/#website` },
               about: { "@id": `${pageUrl}#service` },
+              ...(longPage.mentions ? { mentions: longPage.mentions } : {}),
               dateModified: longPage.reviewed,
               ...(longPage.image
                 ? {
@@ -297,7 +304,7 @@ export default async function RoutePage({
                 name: longPage.serviceName,
                 description: longPage.summary,
                 path,
-                serviceType: "Intercity Transfer",
+                serviceType: longPage.serviceType ?? "Intercity Transfer",
                 dateModified: longPage.reviewed,
               }),
               "@id": `${pageUrl}#service`,
@@ -313,7 +320,47 @@ export default async function RoutePage({
             faqSchema(longPage.faqs),
           ]}
         />
-        {longPage.view === "jubail-dammam" ? (
+        {longPage.view === "makkah-dammam" ? (
+          <MakkahToDammamView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "makkah-abha" ? (
+          <MakkahToAbhaView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "makkah-alula" ? (
+          <MakkahToAlulaView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "makkah-kaec" ? (
+          <MakkahToKaecView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "makkah-yanbu" ? (
+          <MakkahToYanbuView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "port-makkah" ? (
+          <PortToMakkahView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "makkah-port" ? (
+          <MakkahToPortView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "makkah-taif" ? (
+          <MakkahToTaifView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "taif-makkah" ? (
+          <TaifToMakkahView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "tif-makkah" ? (
+          <TifToMakkahView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "riyadh-makkah" ? (
+          <RiyadhToMakkahView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "ruh-makkah" ? (
+          <RuhToMakkahView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "makkah-riyadh" ? (
+          <MakkahToRiyadhView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "makkah-madinah" ? (
+          <MakkahToMadinahView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "madinah-makkah" ? (
+          <MadinahToMakkahView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "jeddah-makkah" ? (
+          <JeddahToMakkahView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "makkah-jeddah" ? (
+          <MakkahToJeddahView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "makkah-jed" ? (
+          <MakkahToJedAirportView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "dammam-batha" ? (
+          <DammamBathaRouteView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "tabuk-alula" ? (
+          <TabukAlulaRouteView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "jubail-dammam" ? (
           <JubailDammamRouteView faqs={longPage.faqs} crumbs={crumbs} />
         ) : longPage.view === "yanbu" ? (
           <RiyadhYanbuRouteView faqs={longPage.faqs} crumbs={crumbs} />

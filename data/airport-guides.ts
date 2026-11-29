@@ -553,76 +553,16 @@ export const airportGuides: Record<string, AirportGuide> = {
 
   // ── TABUK · TUU ───────────────────────────────────────────────────────────
   "tabuk-airport": {
-    lastUpdated: "2026-09-17",
+    lastUpdated: "2026-11-26",
     keywords: ["tabuk airport taxi", "tabuk regional airport transfer", "tabuk to neom taxi", "private transfer from tabuk airport", "tabuk airport pickup"],
+    // Rendered by components/airport-transfer/TabukAirportView.tsx (copy in data/tabuk-airport-page.ts).
     coreServiceParagraph:
-      "Tabuk Regional Airport serves the northwest of the Kingdom, and we provide private transfers from arrivals to Tabuk hotels, NEOM project areas, and onward toward AlUla. Your driver tracks your flight, meets you in the arrivals hall, and drives directly to your destination at a fixed price agreed before you travel, with a comfortable vehicle for the region's longer distances.",
+      "Private transfers from Tabuk Regional Airport (TUU) to hotels and addresses in Tabuk, NEOM destinations, AlUla and longer journeys, each arranged by quotation.",
     arrivingParagraphs: [
-      "Tabuk's single terminal keeps arrivals straightforward, and your driver waits in the hall with a name board. Tell us your flight and destination when you book — whether it's a city hotel, a project site, or an onward drive.",
-      "Winters in the Tabuk highlands can be genuinely cold, occasionally with frost, so pack accordingly if you're travelling outside the warmer months.",
+      "Share your flight details, destination and passengers when you request a quotation; pickup arrangements are confirmed with you individually.",
     ],
-    destinationClusters: [
-      {
-        title: "Transfers from Tabuk Airport to NEOM",
-        body: "Private transfers from TUU toward NEOM project areas, roughly 180 km, with comfortable vehicles and planned rest stops for the distance involved.",
-        href: "/routes/tabuk-to-neom",
-        linkLabel: "Tabuk to NEOM route",
-      },
-      {
-        title: "Transfers from Tabuk Airport to AlUla",
-        body: "Onward private transfers toward AlUla for heritage sightseeing at Hegra and the Old Town, with a driver experienced on the northwest's longer routes.",
-        href: "/routes/tabuk-to-alula",
-        linkLabel: "Tabuk to AlUla route",
-      },
-      {
-        title: "Tabuk City and Hotel Transfers",
-        body: "Direct pickup to Tabuk hotels and local trips around the city for business and leisure travellers, priced before you land.",
-        href: "/taxi-service/tabuk",
-        linkLabel: "Tabuk taxi service",
-      },
-    ],
-    faqs: [
-      {
-        question: "Can you take me from Tabuk Airport to NEOM?",
-        answer:
-          "Yes. We provide private transfers from Tabuk Airport toward NEOM project areas, roughly 180 km, with comfortable vehicles and rest stops for the distance involved.",
-      },
-      {
-        question: "How far is AlUla from Tabuk Airport?",
-        answer:
-          "AlUla is a long drive from Tabuk across the northwest. We provide private transfers with comfortable vehicles for the distance; request a fixed quote with your timing and travel date.",
-      },
-      {
-        question: "Where will I meet my driver at Tabuk Airport?",
-        answer:
-          "In the arrivals hall, holding a name board, ready as soon as you clear immigration and collect your luggage from the belt.",
-      },
-      {
-        question: "What happens if my flight to Tabuk is delayed?",
-        answer:
-          "We track your flight and your driver waits with free wait time, so a delay doesn't change your fixed price or your booking.",
-      },
-      {
-        question: "Can I book a Tabuk Airport to hotel transfer?",
-        answer:
-          "Yes. Share your hotel name, flight details, and pickup time, and we'll confirm a fixed price and a driver for direct pickup to your hotel.",
-      },
-      {
-        question: "Can families or business groups book private transfers from Tabuk Airport?",
-        answer:
-          "Yes. Choose an SUV, van, or minibus for groups or extra luggage, and request child seats when you book your transfer.",
-      },
-      {
-        question: "How should NEOM-bound business travellers book from Tabuk Airport?",
-        answer:
-          "Share your project site or meeting location and arrival time when booking. For frequent trips, ask our team about a corporate account for recurring bookings.",
-      },
-      {
-        question: "Is the fare fixed for long routes like Tabuk to NEOM or AlUla?",
-        answer:
-          "Yes, the price is agreed and fixed before you travel based on your exact destination, regardless of how long the drive takes on the day.",
-      },
-    ],
+    destinationClusters: [],
+    faqs: [],
   },
 
   // ── YANBU · YNB ───────────────────────────────────────────────────────────
