@@ -85,7 +85,7 @@ export const JAP = {
 
   vehicles: {
     heading: "Vehicles for passengers and luggage",
-    intro: "The vehicle depends on your passengers and bags and is agreed in your quotation, subject to availability.",
+    intro: "The vehicle depends on your passengers and bags and is agreed in your quotation.",
     childSeats: "Child seats can be requested. Tell us how many you need and the children's ages so availability can be confirmed.",
   },
 

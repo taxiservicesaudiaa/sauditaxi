@@ -124,6 +124,6 @@ export const MAKKAH_TO_JED_FAQS: Faq[] = [
   { question: "How long before my flight should I leave Makkah?", answer: "Work back from your airline's check-in close, add about 1¼–1½ hours for the drive and extra time for leaving the Haram area. Send your flight and we will suggest a pickup time." },
   { question: "Can you collect us from a hotel near the Haram?", answer: "Yes. If cars cannot reach the hotel, we agree a nearby pickup point with you." },
   { question: "Which terminal will you take us to?", answer: "The one your airline uses. Terminals are changing in 2026, so please confirm yours with the airline." },
-  { question: "We are a group of 12 with luggage. Is that possible?", answer: "A minibus seats 10–18, subject to availability. Tell us your numbers and bags." },
+  { question: "We are a group of 12 with luggage. Is that possible?", answer: "A minibus seats 10–18. Tell us your numbers and bags." },
   { question: "How do I get a price?", answer: "Send your hotel, flight number and departure time, passengers and bags, and we will reply with a quotation." },
 ];

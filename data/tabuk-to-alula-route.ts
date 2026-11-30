@@ -175,7 +175,7 @@ export const TABUK_ALULA = {
   vehicles: {
     heading: "Vehicle and luggage considerations",
     intro:
-      "The right vehicle depends on how many people are travelling, the number and size of your bags, and any special luggage, such as camera equipment, or child seats. Tell us these in your request, and the vehicle is confirmed in your quotation, subject to availability.",
+      "The right vehicle depends on how many people are travelling, the number and size of your bags, and any special luggage, such as camera equipment, or child seats. Tell us these in your request, and the vehicle is confirmed in your quotation.",
     childSeats: "Child seats can be requested. Tell us how many you need and the children's ages so availability can be confirmed.",
   },
 

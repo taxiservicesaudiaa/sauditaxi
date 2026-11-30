@@ -46,7 +46,7 @@ export interface AirportRouteOverrides {
   pureDrivingValue?: string;
 }
 
-/** RUH arrivals: no tracking or name-board promises; each pickup is subject to availability and confirmed case by case (owner policy). */
+/** RUH arrivals: no tracking or name-board promises; each pickup is confirmed case by case (owner policy). */
 function ruhArrivalOverrides(city: string, pureDrivingValue?: string): AirportRouteOverrides {
   return {
     notice: RUH_STATUS_NOTICE,
@@ -54,13 +54,13 @@ function ruhArrivalOverrides(city: string, pureDrivingValue?: string): AirportRo
     arrivalSteps: [
       { label: "Check your flight", detail: "Confirm with your airline that your flight is operating and which terminal it uses." },
       { label: "Share your details", detail: `Send your airline, flight number, the airport, your destination in ${city}, and your passenger and luggage numbers.` },
-      { label: "Receive your quotation", detail: "Whether a pickup at King Khalid International Airport can be arranged, the meeting point and the price are confirmed in your quotation." },
+      { label: "Receive your quotation", detail: "The meeting point at King Khalid International Airport and the price are confirmed in your quotation." },
       { label: "Travel", detail: `Your driver meets you at the point and time confirmed in your quotation and drives you directly to ${city}.` },
     ],
     bookingSteps: [
       { label: "Share your journey details", detail: `Flight number, arrival date and time, and your destination in ${city}.` },
       { label: "Receive your quotation", detail: "The confirmed quotation sets the price and shows what it covers." },
-      { label: "Confirm the meeting point", detail: "Each pickup at King Khalid International Airport is subject to availability and confirmed individually in your quotation." },
+      { label: "Confirm the meeting point", detail: "Each pickup at King Khalid International Airport is confirmed individually in your quotation." },
       { label: "Travel directly to your destination", detail: "Door-to-door, with luggage assistance along the way." },
     ],
     ctaText: "Share your flight details and destination — we reply with a quotation, and the confirmed quotation sets the price.",
@@ -119,7 +119,7 @@ export const airportRouteContent: Record<string, AirportRouteContent> = {
     intro:
       "King Khalid International Airport sits well north of central Riyadh, so the first thing most arrivals need isn't a taxi rank — it's a driver who already knows exactly where they're going, whether that's a downtown hotel, an office in the King Abdullah Financial District, or a family home in one of the capital's outer districts.",
     arrivalPickup: [
-      "Confirm your flight with your airline first. Whether a pickup at King Khalid International Airport can be arranged, and where you would meet your driver, is confirmed in your quotation.",
+      "Confirm your flight with your airline first. Where you meet your driver at King Khalid International Airport is confirmed in your quotation.",
       "If your flight schedule changes, message us as soon as you know — we plan around your actual landing time rather than the one printed on the ticket.",
     ],
     roadJourney: [
@@ -143,7 +143,7 @@ export const airportRouteContent: Record<string, AirportRouteContent> = {
     ],
     faqs: [
       { question: "How far is King Khalid International Airport from central Riyadh?", answer: "Around 35 km. Driving time depends on traffic and your exact destination in the city." },
-      { question: "Will someone be waiting for me after I land?", answer: "You can request an airport pickup. Each pickup is subject to availability and confirmed individually — send your flight number, terminal and destination, and the meeting point is confirmed in your quotation." },
+      { question: "Will someone be waiting for me after I land?", answer: "You can request an airport pickup. Each pickup is confirmed individually — send your flight number, terminal and destination, and the meeting point is confirmed in your quotation." },
       { question: "Can the driver take me straight to KAFD or the Diplomatic Quarter?", answer: "Yes — tell us the exact address when you book and the driver plans directly to it." },
       { question: "What if my flight is delayed?", answer: "Tell us as soon as your airline confirms a new time, and we'll review the pickup with you." },
       { question: "How is the price set?", answer: "You receive a quotation before you travel. The confirmed quotation sets the price and shows what it covers." },
@@ -1044,7 +1044,7 @@ export const airportRouteContent: Record<string, AirportRouteContent> = {
       "Jeddah's hotel districts, the Corniche and King Abdulaziz International Airport for onward connections are all possible destinations. Confirm your exact address when you request a quote.",
     ],
     vehicleLuggage:
-      "The vehicle is matched to your passenger and luggage count in your quotation. Child seats can be provided on request, subject to availability: tell us how many you need and the children's ages.",
+      "The vehicle is matched to your passenger and luggage count in your quotation. Child seats can be provided on request: tell us how many you need and the children's ages.",
     whoSuits: [
       { title: "Highlands-to-coast itineraries", description: "Suited to travellers combining an Asir stay with time in Jeddah." },
       { title: "Onward international travellers", description: "Drop-off at Jeddah's airport for a connecting flight, with timing set out in your quotation." },
@@ -1096,7 +1096,7 @@ export const airportRouteContent: Record<string, AirportRouteContent> = {
       "Riyadh's districts and business areas are spread across the capital, so confirm your exact hotel, office or address before travel.",
     ],
     vehicleLuggage:
-      "The vehicle is matched to your passenger and luggage count in your quotation. Child seats can be provided on request, subject to availability: tell us how many you need and the children's ages when you enquire.",
+      "The vehicle is matched to your passenger and luggage count in your quotation. Child seats can be provided on request: tell us how many you need and the children's ages when you enquire.",
     whoSuits: [
       { title: "Families and groups", description: "Everyone in one vehicle for the whole journey, on one quotation." },
       { title: "Travellers with heavy luggage", description: "Space set by the vehicle you're quoted rather than airline allowances." },
@@ -1111,7 +1111,7 @@ export const airportRouteContent: Record<string, AirportRouteContent> = {
       { question: "How far is Riyadh from Abha International Airport by road?", answer: "About 935–950 km, roughly 11–12 hours of driving before breaks." },
       { question: "Where will I meet my driver at Abha airport?", answer: "At the pickup point confirmed with your booking. Share your flight details when you request a quotation." },
       { question: "Can the journey be split overnight?", answer: "No. Overnight stops aren't offered on this route; it is a single-day journey with breaks." },
-      { question: "Can I request a child seat?", answer: "Yes, on request and subject to availability. Tell us how many seats you need and the children's ages." },
+      { question: "Can I request a child seat?", answer: "Yes, on request. Tell us how many seats you need and the children's ages." },
       { question: "Should I consider a connecting flight instead?", answer: "If speed matters most, a flight is much faster than 11–12 hours by road. The road suits groups, heavy luggage and travelling together in one vehicle." },
     ],
     overrides: {

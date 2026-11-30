@@ -15,7 +15,7 @@ import type { Faq } from "@/data/faqs";
  *   Prophet's Mosque 397.4–398.8 km, 238–275 min · Taif (Shubra) 180.9–185.4 km, 133–139 min
  *   Yanbu 323.6–324.8 km, 205–222 min
  *
- * Owner confirmed (30 Nov 2026): private bookings are accepted during the Hajj weeks, subject to availability.
+ * Owner confirmed (30 Nov 2026): private bookings are accepted during the Hajj weeks.
  * JED is not owner-confirmed for flight tracking, name boards, arrivals-hall meeting, waiting,
  * luggage help or rest stops; none of these is stated. Child-seat wording is the owner's.
  */
@@ -136,7 +136,7 @@ export const JED = {
     umrah:
       "Umrah travel runs all year and peaks in Ramadan. Book as early as you can, give us your exact flight and hotel, and tell us if anything changes.",
     hajj:
-      "Yes, we take private transfer bookings during the Hajj weeks, subject to availability. Arrivals and roads are at their busiest then, and travel follows the Hajj access rules and official restrictions in place at the time. Please make sure you have the permits and documents you need; we don't issue Hajj permits, can't guarantee access to restricted areas and aren't an official Hajj transport provider.",
+      "Yes, we take private transfer bookings during the Hajj weeks. Arrivals and roads are at their busiest then, and travel follows the Hajj access rules and official restrictions in place at the time. Please make sure you have the permits and documents you need; we don't issue Hajj permits, can't guarantee access to restricted areas and aren't an official Hajj transport provider.",
     points: [
       "Accurate flight and arrival details help us plan the pickup for the right terminal and time.",
       "Exact passenger and bag numbers decide the vehicle; guesses lead to a car that is too small.",
@@ -176,7 +176,7 @@ export const JED_FAQS: Faq[] = [
   { question: "Can you take me from Jeddah Airport to my hotel?", answer: "Yes, to hotels anywhere in Jeddah. Most are 20–29 km from the airport, usually 25–40 minutes." },
   { question: "Which terminal should I give when I request a transfer?", answer: "The one your airline shows for your flight. Terminals at Jeddah changed in 2026, so check with the airline and include it with your flight number." },
   { question: "How do I arrange transportation for Umrah?", answer: "Send your flight, your hotel in Makkah, the number of passengers and bags. For the whole trip, including Madinah and the return to the airport, see our Umrah transport page." },
-  { question: "Can families and pilgrim groups travel together?", answer: "Yes. Vans seat up to 9 and minibuses 10–18, subject to availability. Tell us your numbers and bags." },
+  { question: "Can families and pilgrim groups travel together?", answer: "Yes. Vans seat up to 9 and minibuses 10–18. Tell us your numbers and bags." },
   { question: "Which vehicle do I need for Zamzam water and luggage?", answer: "Count Zamzam containers as luggage. A van carries up to 8 bags; for more, ask about a minibus or two vehicles." },
   { question: "How do I request a transfer during Hajj or Ramadan?", answer: "As early as possible, with exact flight and accommodation details. In the Hajj season, transfers depend on the roads open to private cars." },
   { question: "Can I travel directly from Jeddah Airport to Taif?", answer: "Yes. Taif is about 180–185 km from the airport, usually around 2¼ hours." },

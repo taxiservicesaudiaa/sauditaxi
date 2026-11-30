@@ -291,7 +291,7 @@ export const TAIF = {
 
   vehicles: {
     heading: "Choosing a vehicle",
-    intro: "Capacities are from our fleet guide; the vehicle is confirmed in your quotation and a particular model is subject to availability.",
+    intro: "Capacities are from our fleet guide; the vehicle is confirmed in your quotation, and models shown are examples.",
     fit: {
       economy: "One or two people with light bags",
       comfort: "Couples and small families",

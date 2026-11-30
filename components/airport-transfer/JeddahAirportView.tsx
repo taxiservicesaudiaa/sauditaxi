@@ -211,7 +211,7 @@ export function JeddahAirportView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb
 
       <section aria-labelledby="veh-h" className="bg-white py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <Head id="veh-h" kicker="Vehicles" title="Choosing the right vehicle" intro="Choose by people and bags. Models are examples, and every vehicle is subject to availability." />
+          <Head id="veh-h" kicker="Vehicles" title="Choosing the right vehicle" intro="Choose by people and bags. Models are examples." />
           <div className="mt-8 overflow-x-auto rounded-2xl ring-1 ring-hairline">
             <table className="w-full min-w-[560px] text-left text-sm">
               <thead>

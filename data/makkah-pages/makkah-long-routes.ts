@@ -37,14 +37,14 @@ export const MAKKAH_TO_ABHA = {
   },
   choose: {
     heading: "Drive or fly?",
-    text: "Flights from Jeddah to Abha are much quicker. The car makes sense for families and groups with luggage, for people who want to see the mountains on the way, or for a trip with a night in Taif or Al-Baha.",
+    text: "Flights from Jeddah to Abha are much quicker. The car makes sense for families and groups with luggage, and for people who want to see the mountains on the way, stopping wherever they like.",
   },
 };
 
 export const MAKKAH_TO_ABHA_FAQS: Faq[] = [
   { question: "How far is Abha from Makkah?", answer: "About 640–700 km by road, depending on the route. The mountain road through Taif and Al-Baha is about 640 km." },
   { question: "How long does the drive take?", answer: "Usually 8–9 hours with rest stops. The mountain sections are slower than the open road." },
-  { question: "Can we break the journey?", answer: "Yes. Taif and Al-Baha are on the way. Tell us where you want to stay and we can quote the journey in two parts." },
+  { question: "Can we stop on the way?", answer: "Yes. The driver can stop wherever you need on the way, for prayer, food or rest. Taif and Al-Baha are both on the road. The transfer is one journey; we don't provide overnight stays." },
   { question: "Is it quicker to fly?", answer: "Yes, flights from Jeddah to Abha are much quicker. The car suits families and groups with luggage, and people who want to travel through the mountains." },
   { question: "How do I get a price?", answer: "Send your Makkah hotel, your Abha address, the date, passengers and bags, and we will reply with a quotation." },
 ];
@@ -58,11 +58,11 @@ export const MAKKAH_TO_ALULA = {
   summary:
     "Makkah to AlUla is about 730 km by road, usually 9–10 hours with rest stops. Many travellers break the journey in Madinah. A private transfer goes from your Makkah hotel to your AlUla stay and is arranged by quotation.",
   days: {
-    heading: "In one day, or two",
+    heading: "One journey, or two separate transfers",
     items: [
-      { tag: "One day", title: "Straight through", text: "About 730 km and 9–10 hours with stops. Leave early to arrive before dark.", km: "≈730 km" },
-      { tag: "Day 1", title: "Makkah to Madinah", text: "About 440 km. Pray in the Prophet's Mosque and rest the night.", km: "≈440 km", href: "/routes/makkah-to-madinah" },
-      { tag: "Day 2", title: "Madinah to AlUla", text: "About 340 km north through the desert to AlUla.", km: "≈340 km", href: "/routes/madinah-to-alula" },
+      { tag: "One day", title: "Straight through", text: "About 730 km and 9–10 hours with stops. Leave early to arrive before dark. The driver can stop wherever you need on the way, for prayer, food or rest.", km: "≈730 km" },
+      { tag: "Transfer 1", title: "Makkah to Madinah", text: "About 440 km. For time in Madinah first: book this on its own and stay at your own hotel.", km: "≈440 km", href: "/routes/makkah-to-madinah" },
+      { tag: "Transfer 2", title: "Madinah to AlUla", text: "About 340 km north through the desert, on the day you choose.", km: "≈340 km", href: "/routes/madinah-to-alula" },
     ],
   },
   places: [
@@ -75,7 +75,7 @@ export const MAKKAH_TO_ALULA = {
 export const MAKKAH_TO_ALULA_FAQS: Faq[] = [
   { question: "How far is AlUla from Makkah?", answer: "About 730 km by road. Going via the Prophet's Mosque in Madinah makes it about 775 km." },
   { question: "How long is the drive?", answer: "Usually 9–10 hours with rest stops if you go straight through." },
-  { question: "Can we stop overnight in Madinah?", answer: "Yes, and many people do. We can quote it as two journeys: Makkah to Madinah, then Madinah to AlUla." },
+  { question: "Can we spend time in Madinah on the way?", answer: "We don't provide overnight stays within a transfer. If you want time in Madinah, book Makkah to Madinah and, on a later day, Madinah to AlUla as two separate transfers." },
   { question: "Can you drive us around AlUla too?", answer: "Tell us what you need once you are there and we will let you know what we can arrange." },
   { question: "How do I get a price?", answer: "Send your Makkah hotel, where you are staying in AlUla, the date, passengers and bags, and we will reply with a quotation." },
 ];
@@ -204,23 +204,23 @@ export const MAKKAH_TO_DAMMAM = {
   intro:
     "From the Red Sea side of the country to the Gulf is about 1,280 km, the longest journey most families make by road in Saudi Arabia. A private car takes you from your Makkah hotel across the country to your door in Dammam, Khobar or Dhahran, in one long day or two easier ones.",
   summary:
-    "Makkah to Dammam is about 1,280 km by road via Riyadh, usually 14–15 hours with rest stops, or two days with a night in Riyadh. A private transfer goes from your Makkah hotel to your address in the Eastern Province and is arranged by quotation.",
+    "Makkah to Dammam is about 1,280 km by road via Riyadh, usually 14–15 hours with stops wherever you need. A private transfer goes from your Makkah hotel to your address in the Eastern Province and is arranged by quotation.",
   split: [
     { label: "Makkah → Riyadh", km: "≈870 km", time: "9–10 hours with stops" },
     { label: "Riyadh → Dammam", km: "≈410 km", time: "about 4 hours" },
   ],
   options: [
     { title: "In one day", text: "About 14–15 hours with stops. Possible, but long for children and older travellers.", tag: "≈1,280 km" },
-    { title: "Two days, a night in Riyadh", text: "The way most families do it. You book the hotel; we quote both days together.", tag: "Recommended" },
+    { title: "Stops on the way", text: "The driver can stop wherever you need on the way, for prayer, food or rest. The transfer is one journey; overnight stays aren't provided.", tag: "As you need" },
     { title: "Fly instead", text: "Flights from Jeddah to Dammam are much quicker. The car is for those who want their luggage, their family and the road.", tag: "Faster" },
   ],
 };
 
 export const MAKKAH_TO_DAMMAM_FAQS: Faq[] = [
   { question: "How far is Dammam from Makkah by road?", answer: "About 1,280 km from the Haram to central Dammam, through Riyadh." },
-  { question: "How long does the drive take?", answer: "Usually 14–15 hours with rest stops if you go in one day. Most families split it with a night in Riyadh." },
-  { question: "Can we stop overnight in Riyadh?", answer: "Yes. Book your hotel and tell us the dates, and both days are quoted together." },
+  { question: "How long does the drive take?", answer: "Usually 14–15 hours including stops. It is a very long day, so an early start helps." },
+  { question: "Can we stop on the way?", answer: "Yes. The driver can stop wherever you need on the way, for prayer, food or rest. We don't provide overnight stays; the transfer is one continuous journey." },
   { question: "Can you take us to Khobar or Dhahran instead?", answer: "Yes. Give us the address; Khobar and Dhahran are next to Dammam." },
   { question: "Is it better to fly?", answer: "If time matters most, yes. The car suits families and groups with a lot of luggage who would rather travel door to door." },
-  { question: "How do I get a price?", answer: "Send your Makkah hotel, your address in the Eastern Province, the date, passengers, bags and whether you want a night in Riyadh, and we will reply with a quotation." },
+  { question: "How do I get a price?", answer: "Send your Makkah hotel, your address in the Eastern Province, the date, passengers and bags, and we will reply with a quotation." },
 ];

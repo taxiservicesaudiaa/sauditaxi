@@ -27,7 +27,7 @@ export const ZIYARAT = {
     h1: "Makkah Ziyarat Tour: Private Car and Custom Itinerary",
     intro:
       "Explore Makkah's historic Ziyarat sites with a private vehicle and driver. Choose a shorter visit, or ask for a longer itinerary covering Jabal al-Noor, Jabal Thawr and the Hajj sites around Mina, Muzdalifah and Arafat. Share your preferred stops and schedule, and you'll receive a quotation before you confirm.",
-    points: ["A private vehicle and driver", "Custom itinerary options", "Half-day and full-day requests, subject to availability", "A quotation before you confirm"],
+    points: ["A private vehicle and driver", "Custom itinerary options", "Half-day and full-day requests", "A quotation before you confirm"],
     image: {
       src: "/images/ziyarat/makkah-ziyarat-tour.webp",
       alt: "Pilgrims on Jabal al-Rahmah in the plain of Arafat, with the white pillar on its summit",
@@ -312,7 +312,7 @@ export const ZIYARAT_FAQS: Faq[] = [
   {
     question: "Can I choose a half-day or full-day itinerary?",
     answer:
-      "Yes, you can request either, subject to availability. A half day usually leaves out Jabal Thawr; a full day covers the whole loop. Neither duration is guaranteed for every combination of stops.",
+      "Yes, you can request either. A half day usually leaves out Jabal Thawr; a full day covers the whole loop. Neither duration is guaranteed for every combination of stops.",
   },
   {
     question: "Which vehicle should I choose for my family or group?",

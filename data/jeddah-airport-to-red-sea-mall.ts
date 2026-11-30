@@ -111,7 +111,7 @@ export const RSM = {
   families: {
     heading: "Families, groups and luggage",
     text:
-      "Arriving with suitcases and heading to a mall is easier when the vehicle has room for both your party and your bags. Tell us your passengers and luggage, and a suitable vehicle is agreed in your quotation, subject to availability.",
+      "Arriving with suitcases and heading to a mall is easier when the vehicle has room for both your party and your bags. Tell us your passengers and luggage, and a suitable vehicle is agreed in your quotation.",
     childSeats: "Child seats can be requested. Tell us how many you need and the children's ages so availability can be confirmed.",
   },
 

@@ -492,7 +492,7 @@ const baseRoutes: Route[] = [
       { question: "Do you offer pickup directly from King Fahd International Airport?", answer: "Yes. We track your flight, your driver meets you at the meeting point confirmed in your booking, and free waiting time is included if your flight lands late." },
       { question: "Can I book this transfer from the Bahrain Causeway directly?", answer: "Yes, we can collect you on the Saudi side of the Causeway once you clear the crossing and drive directly on to Riyadh in the same booking." },
       { question: "How long does the Dammam to Riyadh taxi take?", answer: "The drive covers about 400 kilometres via the Riyadh–Dammam expressway (Highway 40) and takes roughly three hours forty-five minutes under normal traffic conditions." },
-      { question: "Can you time the drop-off for a same-day Riyadh flight connection?", answer: "Yes, you can request it — share your onward flight number, terminal and departure time when you request a quote. Each drop-off at King Khalid International Airport is subject to availability and confirmed in your quotation; check your flight status with your airline before you travel." },
+      { question: "Can you time the drop-off for a same-day Riyadh flight connection?", answer: "Yes, you can request it — share your onward flight number, terminal and departure time when you request a quote. Each drop-off at King Khalid International Airport is confirmed in your quotation; check your flight status with your airline before you travel." },
       { question: "What vehicle suits a family connecting from the Causeway?", answer: "An SUV or van is generally the better choice for families with extra luggage from a Causeway crossing — mention your group size when requesting a quote." },
       { question: "Are road tolls or other charges included?", answer: "Any charges depend on your route and are reflected in your quotation. The confirmed quotation sets the price and shows what it covers." },
       { question: "How is the price for this transfer set?", answer: "You receive a quotation for your journey before you travel. The confirmed quotation sets the price and shows what it covers; if your plans change — for example an extra stop or a different pickup address — tell us so the quotation can be updated." },
@@ -5467,7 +5467,7 @@ const baseRoutes: Route[] = [
       {
         heading: "Best time to travel this route",
         paragraphs: [
-          "If your trip connects to a flight from Riyadh, share the flight number and departure time when you request your quote. Drop-offs at King Khalid International Airport can be requested; each is subject to availability and confirmed in your quotation. Check your flight's status and terminal with your airline before you set off. Otherwise, choose the departure time that suits you.",
+          "If your trip connects to a flight from Riyadh, share the flight number and departure time when you request your quote. Drop-offs at King Khalid International Airport can be requested; each is confirmed in your quotation. Check your flight's status and terminal with your airline before you set off. Otherwise, choose the departure time that suits you.",
         ],
       },
       {
@@ -5497,7 +5497,7 @@ const baseRoutes: Route[] = [
     ],
     faqs: [
       { question: "How long does the Qassim to Riyadh journey take?", answer: "It depends on your exact addresses in Qassim and Riyadh, traffic on the day and any rest stops you ask for. If you need to reach Riyadh by a set time — for example, for a flight — share that time when you request a quote so the pickup can be planned around it." },
-      { question: "Can you drop me directly at Riyadh airport?", answer: "You can request a drop-off at King Khalid International Airport. Each drop-off is subject to availability and confirmed individually — share your flight number, terminal and departure time when you request a quote." },
+      { question: "Can you drop me directly at Riyadh airport?", answer: "You can request a drop-off at King Khalid International Airport. Each drop-off is confirmed individually — share your flight number, terminal and departure time when you request a quote." },
       { question: "How is the price for this transfer set?", answer: "You receive a quotation for your journey before you travel. The confirmed quotation sets the price and shows what it covers, so check it includes anything you need, such as extra stops or waiting time." },
       { question: "Where can I be picked up in Qassim?", answer: "Anywhere — a home, hotel, farm, or a location in Buraidah or Unaizah. Just share your exact pickup point when booking." },
       { question: "Can I bring farm produce or dates purchased in Qassim?", answer: "Yes. Enter your luggage in the quote form and mention any large items or produce in the message, so a vehicle with enough space can be offered in your quotation." },
@@ -6104,7 +6104,7 @@ const baseRoutes: Route[] = [
   {
     // OSRM 24 Nov 2026, central Abha → central Riyadh: 945 km / 11.5 h;
     // Valhalla 955 km / 12.2 h. Owner: overnight stops not offered; child
-    // seats on request, subject to availability. Return-journey intent; the
+    // seats on request. Return-journey intent; the
     // outbound story lives on /routes/riyadh-to-abha.
     slug: "abha-to-riyadh",
     from: "Abha",
@@ -6157,7 +6157,7 @@ const baseRoutes: Route[] = [
       {
         heading: "Families, luggage and child seats",
         paragraphs: [
-          "The vehicle is matched to your passenger and luggage count in the quotation, from a sedan for a couple to a van or minibus for a larger family. Child seats can be provided on request, subject to availability: tell us how many you need and the children's ages when you enquire.",
+          "The vehicle is matched to your passenger and luggage count in the quotation, from a sedan for a couple to a van or minibus for a larger family. Child seats can be provided on request: tell us how many you need and the children's ages when you enquire.",
         ],
       },
       {
@@ -6171,7 +6171,7 @@ const baseRoutes: Route[] = [
       { question: "How far is Riyadh from Abha by road?", answer: "About 940–960 km from central Abha to central Riyadh, depending on your exact pickup and drop-off points." },
       { question: "How long is the drive from Abha to Riyadh?", answer: "Roughly 11–12 hours of driving before breaks. Overnight stops aren't offered, so it is planned as one long day." },
       { question: "Can the transfer take me to King Khalid International Airport?", answer: "Yes. Share your departure time when you request a quote and the timing is set out in your quotation. Flight changes aren't tracked automatically, so message us if anything changes." },
-      { question: "Can I request a child seat for the journey?", answer: "Yes, on request and subject to availability. Tell us how many seats you need and the children's ages when you enquire." },
+      { question: "Can I request a child seat for the journey?", answer: "Yes, on request. Tell us how many seats you need and the children's ages when you enquire." },
       { question: "How is the price for Abha to Riyadh worked out?", answer: "It is quotation-based. Share your pickup, destination, date, passengers and luggage; the confirmed quotation sets the price and explains what it covers." },
       { question: "Is there a transfer from Riyadh to Abha?", answer: "Yes. See our <a href='/routes/riyadh-to-abha'>Riyadh to Abha</a> page for the journey south." },
     ],
@@ -6695,38 +6695,30 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "riyadh-airport-to-jeddah",
-    metaTitle: "Riyadh Airport to Jeddah Private Transfer",
-    metaDescription: "Private transfer from Riyadh Airport (RUH) to Jeddah. Airport pickups can be requested; each is subject to availability and confirmed in your quotation.",
     from: "Riyadh Airport",
     to: "Jeddah",
     category: "airport",
-    distance: "950 km",
-    duration: "9 hours",
+    // Rebuilt in report 85: rendered by components/routes/RuhJeddahRouteView.tsx (data/riyadh-airport-to-jeddah-route.ts).
+    distance: "980–1,000 km",
+    duration: "9½–11 hours",
+    lastUpdated: "2026-11-30",
     intro:
-      "Private transfer from King Khalid International Airport (RUH) to Jeddah; each airport pickup is subject to availability and confirmed in your quotation.",
+      "A private road transfer from King Khalid International Airport (RUH) to your address in Jeddah, arranged by quotation; each airport pickup is confirmed individually.",
     about:
-      "Arriving at King Khalid International Airport (RUH) and heading to Jeddah? Our dedicated long-distance transfer service meets you directly at Terminal 1, 2, 3, 4, or 5 and transports you straight to Jeddah in a private, late-model vehicle. Ideal for travellers with heavy luggage, families, or those seeking an overland journey without flight transfers.",
+      "A private road transfer from King Khalid International Airport (RUH) to your address in Jeddah, arranged by quotation; each airport pickup is confirmed individually.",
     notes: [
-      "Meet-and-greet pickup across all King Khalid Airport (RUH) terminals",
-      "Direct door-to-door transfer to all Jeddah districts and resorts",
-      "Flight monitoring ensures punctual curbside or arrivals meet",
-      "Fixed comprehensive rates with zero hidden costs",
+      "Pickup at King Khalid International Airport, confirmed individually",
+      "About 980–1,000 km on Highway 40",
+      "Drop-off at your Jeddah hotel or address",
+      "The confirmed quotation sets the price",
     ],
     relatedCitySlugs: ["riyadh", "jeddah"],
-    lastUpdated: "2026-08-16",
-    sections: [
-      {
-        heading: "Seamless RUH airport departure to Western Province",
-        paragraphs: [
-          "Skip taxi queues and transfer shuttles at RUH. Your chauffeur handles luggage loading and guides you onto Highway 40 toward the Western Province, offering an efficient, private travel solution.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "Which terminals are served at Riyadh Airport?", answer: "We provide pickup across Terminals 1, 2, 3, 4, and 5 at King Khalid International Airport (RUH)." },
-      { question: "Can we be dropped off anywhere in Jeddah?", answer: "Yes, drop-off is provided to any hotel, Corniche resort, residential address, or seaport in Jeddah." },
-    ],
-    keywords: ["riyadh airport to jeddah taxi", "ruh to jeddah private transfer", "riyadh airport to jeddah car service"],
+    metaTitle: "Riyadh Airport to Jeddah by Private Car | RUH to Jeddah, About 1,000 km",
+    metaDescription:
+      "Landed at King Khalid International Airport and heading for Jeddah? A private car on Highway 40, about 980–1,000 km and 9½–11 hours of driving. Request a quotation.",
+    sections: [],
+    faqs: [],
+    keywords: [],
   },
   {
     slug: "tabuk-to-neom",
@@ -7040,7 +7032,7 @@ const baseRoutes: Route[] = [
   {
     slug: "riyadh-airport-to-madinah",
     metaTitle: "Private Taxi: Riyadh Airport to Madinah",
-    metaDescription: "Private transfer from Riyadh Airport (RUH) to Madinah. Airport pickups can be requested; each is subject to availability and confirmed in your quotation.",
+    metaDescription: "Private transfer from Riyadh Airport (RUH) to Madinah. Airport pickups can be requested; each is confirmed in your quotation.",
     from: "Riyadh Airport",
     to: "Madinah",
     category: "airport",
@@ -7093,7 +7085,7 @@ const baseRoutes: Route[] = [
       "About 680–690 km, roughly 7.5–8 hours of driving before breaks",
       "Pickup at the Abha or Khamis Mushait address you confirm",
       "Drop-off at any Jeddah address or King Abdulaziz International Airport",
-      "Quotation-based pricing; child seats on request, subject to availability",
+      "Quotation-based pricing; child seats on request",
     ],
     relatedCitySlugs: ["abha", "jeddah"],
     lastUpdated: "2026-11-24",
@@ -7484,7 +7476,7 @@ const baseRoutes: Route[] = [
       "About 680–690 km, roughly 7.5–8 hours of driving before breaks",
       "Pickup across Jeddah, including King Abdulaziz International Airport",
       "Drop-off at the Abha hotel, home or mountain address you confirm",
-      "Quotation-based pricing; child seats on request, subject to availability",
+      "Quotation-based pricing; child seats on request",
     ],
     relatedCitySlugs: ["jeddah", "abha"],
     lastUpdated: "2026-11-24",
@@ -7867,7 +7859,7 @@ const baseRoutes: Route[] = [
       "About 1,140–1,190 km, roughly 13.5–15 hours of driving before breaks",
       "Pickup across Riyadh, including King Khalid International Airport",
       "Drop-off at your Jazan hotel, address or the Farasan ferry terminal",
-      "Quotation-based pricing; child seats on request, subject to availability",
+      "Quotation-based pricing; child seats on request",
     ],
     relatedCitySlugs: ["riyadh", "jazan"],
     sections: [
@@ -7908,7 +7900,7 @@ const baseRoutes: Route[] = [
       "About 1,140–1,190 km, roughly 13.5–15 hours of driving before breaks",
       "Pickup in Jazan, at Jazan Airport or at the Jazan ferry terminal",
       "Drop-off at any Riyadh address or King Khalid International Airport",
-      "Quotation-based pricing; child seats on request, subject to availability",
+      "Quotation-based pricing; child seats on request",
     ],
     relatedCitySlugs: ["jazan", "riyadh"],
     sections: [
@@ -8001,7 +7993,7 @@ const baseRoutes: Route[] = [
     ],
     relatedCitySlugs: ["riyadh"],
     metaTitle: "Private Taxi: Riyadh Airport to Riyadh",
-    metaDescription: "Private transfer from Riyadh Airport (RUH) into Riyadh. Airport pickups can be requested; each is subject to availability and confirmed in your quotation.",
+    metaDescription: "Private transfer from Riyadh Airport (RUH) into Riyadh. Airport pickups can be requested; each is confirmed in your quotation.",
     faqs: [
       {
             "question": "Where will my driver meet me at King Khalid International Airport?",
@@ -8030,7 +8022,7 @@ const baseRoutes: Route[] = [
     distance: "35 km",
     duration: "30-45 min",
     lastUpdated: "2026-08-19",
-    intro: "Private transfer from Riyadh hotels and offices to King Khalid International Airport (RUH); each airport drop-off is subject to availability and confirmed in your quotation.",
+    intro: "Private transfer from Riyadh hotels and offices to King Khalid International Airport (RUH); each airport drop-off is confirmed in your quotation.",
     about: "Our private Riyadh to RUH Airport transfer collects you from your hotel, home, or office across Riyadh, handles your luggage, and drives you directly to Terminals 1, 2, 3, 4, or 5 at a fixed price agreed before you travel.",
     notes: [
       "Punctual pickup from all Riyadh hotels, compounds, and business towers",
@@ -8040,7 +8032,7 @@ const baseRoutes: Route[] = [
     ],
     relatedCitySlugs: ["riyadh"],
     metaTitle: "Private Taxi: Riyadh to Riyadh Airport (RUH)",
-    metaDescription: "Private transfer from Riyadh to King Khalid Airport (RUH). Drop-offs can be requested; each is subject to availability and confirmed in your quotation.",
+    metaDescription: "Private transfer from Riyadh to King Khalid Airport (RUH). Drop-offs can be requested; each is confirmed in your quotation.",
     faqs: [
       {
             "question": "How far in advance should I arrange pickup before my flight?",

@@ -228,7 +228,7 @@ export const RYH = {
 
   vehicles: {
     heading: "Choosing a vehicle",
-    intro: "Tell us how many passengers and bags you have, and a suitable vehicle is agreed in your quotation, subject to availability.",
+    intro: "Tell us how many passengers and bags you have, and a suitable vehicle is agreed in your quotation.",
     fit: {
       economy: "One or two travellers with light luggage around the city.",
       comfort: "A comfortable choice for most city and airport journeys.",
@@ -274,7 +274,7 @@ export const RYH_FAQS: Faq[] = [
   { question: "Can I arrange a transfer to Diriyah?", answer: "Yes. Diriyah is on the north-western edge of Riyadh. Give your pickup and preferred time, and mention a return journey if you need one." },
   { question: "Can I travel from Riyadh to Jeddah or Madinah?", answer: "Yes. Both have their own route pages with distance and timing, and each journey is arranged by quotation." },
   { question: "Can I arrange an airport pickup and hotel transfer?", answer: "Yes. Share your flight and hotel or address. Pickup arrangements at King Khalid International Airport are confirmed with you individually." },
-  { question: "Can families request larger vehicles?", answer: "Yes. Tell us your passengers and bags, and a suitable vehicle such as an SUV, van or minibus can be agreed in your quotation, subject to availability." },
+  { question: "Can families request larger vehicles?", answer: "Yes. Tell us your passengers and bags, and a suitable vehicle such as an SUV, van or minibus can be agreed in your quotation." },
   { question: "Can I request a child seat?", answer: "Yes. Child seats can be requested. Tell us how many you need and the children's ages so availability can be confirmed." },
   { question: "Can I request several stops in Riyadh?", answer: "Yes. List the addresses and timings in your request, and the journeys you need are quoted." },
   { question: "How do I receive a quotation?", answer: "Send your pickup, destination, date, time, passengers and luggage through the form on this page or on WhatsApp, and we will reply with a quotation." },

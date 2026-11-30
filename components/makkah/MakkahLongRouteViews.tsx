@@ -95,7 +95,7 @@ export function MakkahToAbhaView({ faqs, crumbs }: P) {
         </div>
       </section>
 
-      <QuoteBlock bg={FOREST} title="Request your Makkah to Abha quotation" text="Your Makkah hotel, your Abha address, the date, passengers and bags, and any overnight stop." wa="Hello! I'd like a quotation for a private transfer from Makkah to Abha." service="Makkah to Abha transfer" route="makkah-to-abha" pickup="Makkah" dropoff="Abha" ph="Your address in Abha" msg="Overnight in Taif or Al-Baha, bags, child seats" />
+      <QuoteBlock bg={FOREST} title="Request your Makkah to Abha quotation" text="Your Makkah hotel, your Abha address, the date, passengers and bags." wa="Hello! I'd like a quotation for a private transfer from Makkah to Abha." service="Makkah to Abha transfer" route="makkah-to-abha" pickup="Makkah" dropoff="Abha" ph="Your address in Abha" msg="Stops you'd like, bags, child seats" />
       <FaqList faqs={faqs} title="Makkah to Abha questions" bg="bg-offwhite" />
     </>
   );
@@ -152,11 +152,11 @@ export function MakkahToAlulaView({ faqs, crumbs }: P) {
         <div className="mx-auto mt-8 flex max-w-6xl flex-wrap gap-2 px-4 sm:px-6 lg:px-8">
           <Chip href="/taxi-service/alula" label="Rides around AlUla" />
           <Chip href="/distance/makkah-to-madinah-distance" label="Makkah to Madinah distance" />
-          <Chip href="/cities/madinah" label="A night in Madinah" />
+          <Chip href="/cities/madinah" label="Transfers in Madinah" />
         </div>
       </section>
 
-      <QuoteBlock bg={SANDSTONE} sectionBg="bg-offwhite" title="Request your Makkah to AlUla quotation" text="Your Makkah hotel, where you are staying in AlUla, the date, passengers and whether you want a night in Madinah." wa="Hello! I'd like a quotation for a private transfer from Makkah to AlUla." service="Makkah to AlUla transfer" route="makkah-to-alula" pickup="Makkah" dropoff="AlUla" ph="Your hotel or resort in AlUla" msg="One day or a night in Madinah, bags, child seats" />
+      <QuoteBlock bg={SANDSTONE} sectionBg="bg-offwhite" title="Request your Makkah to AlUla quotation" text="Your Makkah hotel, where you are staying in AlUla, the date, passengers and bags." wa="Hello! I'd like a quotation for a private transfer from Makkah to AlUla." service="Makkah to AlUla transfer" route="makkah-to-alula" pickup="Makkah" dropoff="AlUla" ph="Your hotel or resort in AlUla" msg="Stops you'd like, bags, child seats" />
       <FaqList faqs={faqs} title="Makkah to AlUla questions" />
     </>
   );
@@ -443,7 +443,7 @@ export function MakkahToDammamView({ faqs, crumbs }: P) {
 
       <section aria-labelledby="opt-h" className="bg-offwhite py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <Head id="opt-h" kicker="Choose" title="One day, two days, or the plane" />
+          <Head id="opt-h" kicker="Choose" title="Drive it in a day, or fly" />
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
             {DM.options.map((o, i) => (
               <li key={o.title} className={`rounded-3xl p-6 ${i === 1 ? "text-white" : "bg-white ring-1 ring-hairline"}`} style={i === 1 ? { background: GULF } : undefined}>
@@ -462,7 +462,7 @@ export function MakkahToDammamView({ faqs, crumbs }: P) {
         </div>
       </section>
 
-      <QuoteBlock bg={GULF} title="Request your Makkah to Dammam quotation" text="Your Makkah hotel, your Eastern Province address, the date, passengers, bags and whether you want a night in Riyadh." wa="Hello! I'd like a quotation for a private transfer from Makkah to Dammam." service="Makkah to Dammam transfer" route="makkah-to-dammam" pickup="Makkah" dropoff="Dammam" ph="Your address in Dammam, Khobar or Dhahran" msg="One day or a night in Riyadh, bags, child seats" />
+      <QuoteBlock bg={GULF} title="Request your Makkah to Dammam quotation" text="Your Makkah hotel, your Eastern Province address, the date, passengers, and bags." wa="Hello! I'd like a quotation for a private transfer from Makkah to Dammam." service="Makkah to Dammam transfer" route="makkah-to-dammam" pickup="Makkah" dropoff="Dammam" ph="Your address in Dammam, Khobar or Dhahran" msg="Stops you'd like, bags, child seats" />
       <FaqList faqs={faqs} title="Makkah to Dammam questions" bg="bg-offwhite" />
     </>
   );

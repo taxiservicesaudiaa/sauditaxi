@@ -234,7 +234,7 @@ export const MKK_HUB = {
 
   vehicles: {
     heading: "Vehicle options for families and groups",
-    intro: "Tell us your passengers and luggage, and a suitable vehicle is agreed in your quotation, subject to availability.",
+    intro: "Tell us your passengers and luggage, and a suitable vehicle is agreed in your quotation.",
     fit: {
       economy: "One or two travellers with light luggage.",
       comfort: "A comfortable choice for most city and airport journeys.",
@@ -287,7 +287,7 @@ export const MKK_HUB_FAQS: Faq[] = [
   { question: "Can I arrange a transfer to Masjid Aisha?", answer: "Yes. Masjid Aisha at Tan'im is about 8–10 km from the Haram by road, and a transfer can be requested from your hotel." },
   { question: "Can I travel from Makkah to Madinah?", answer: "Yes. The Makkah to Madinah route page has the distance and timing, and the journey is arranged by quotation." },
   { question: "What is the difference between Mina, Arafat and Muzdalifah?", answer: "They are three sites of the Hajj east of Makkah: Mina, the valley of tents closest to the city; Arafat, the plain further out; and Muzdalifah, the plain between them where pilgrims stop on their way back from Arafat." },
-  { question: "Can families request a van or SUV?", answer: "Yes. Tell us your passengers and bags, and an SUV, van or minibus can be agreed in your quotation, subject to availability." },
+  { question: "Can families request a van or SUV?", answer: "Yes. Tell us your passengers and bags, and an SUV, van or minibus can be agreed in your quotation." },
   { question: "Can I request child seats?", answer: "Yes. Child seats can be requested. Tell us how many you need and the children's ages so availability can be confirmed." },
   { question: "Can I arrange transportation for several destinations?", answer: "Yes. List the places and timings in your request, and the journeys you need are quoted." },
   { question: "How can I receive a private-transfer quotation?", answer: "Send your pickup, destination, date, time, passengers and luggage through the form on this page or on WhatsApp, and we will reply with a quotation." },

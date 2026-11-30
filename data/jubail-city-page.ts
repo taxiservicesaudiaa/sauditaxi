@@ -189,7 +189,7 @@ export const JUBAIL_FAQS: Faq[] = [
   { question: "Can I book a transfer from Dammam Airport to Jubail?", answer: "Yes. King Fahd International Airport (DMM) is about 79 km from old Jubail and about 104 km from Jubail Industrial City. Send your flight and exact destination; we follow your flight." },
   { question: "How do I give you my site gate or entrance details?", answer: "Add them in the message box of the quote form or on WhatsApp: company, site name, gate number or meeting point, and a site contact if you have one." },
   { question: "Can your car drive inside an industrial plant?", answer: "Only where your host has arranged access for the vehicle. Otherwise we collect you at the gate or the approved meeting point." },
-  { question: "Can several engineers or contractors travel together?", answer: "Yes. Tell us how many people and how much equipment, and we suggest a larger car, a van or a minibus, subject to availability." },
+  { question: "Can several engineers or contractors travel together?", answer: "Yes. Tell us how many people and how much equipment, and we suggest a larger car, a van or a minibus." },
   { question: "Do you go between Jubail and Khobar?", answer: "Yes. Khobar is about 100–130 km away depending on where in Jubail you start, usually 1¼–1½ hours." },
   { question: "Can I book a private transfer from Jubail to Riyadh?", answer: "Yes. Riyadh is about 455–470 km by road, usually 4½–5 hours with a short stop." },
   { question: "Can you take us from our hotel to Al-Fanateer beach?", answer: "Yes. Al-Fanateer is about 15–17 km from old Jubail and from the centre of the Industrial City. We can collect you again later." },

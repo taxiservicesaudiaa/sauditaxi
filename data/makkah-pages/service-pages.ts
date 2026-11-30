@@ -66,7 +66,7 @@ export const UMRAH_FAQS: Faq[] = [
   { question: "How far is Madinah from Makkah?", answer: "About 440 km by road, usually 4½–5 hours with a rest stop." },
   { question: "Do you stop at the miqat?", answer: "Yes, when your route passes one: Dhul Hulaifah from Madinah, Qarn al-Manazil or Wadi Muharram from Taif. Tell us when you book." },
   { question: "Can you take us right up to the Haram?", answer: "Cars cannot enter the area around the mosque. We drive you to your hotel or the nearest point open to vehicles that day." },
-  { question: "What vehicles do you have?", answer: "Sedans, larger cars, vans and minibuses, subject to availability. Tell us your group size and bags and we suggest one." },
+  { question: "What vehicles do you have?", answer: "Sedans, larger cars, vans and minibuses. Tell us your group size and bags and we suggest one." },
   { question: "How do I get a price?", answer: "Send your plan through the form or WhatsApp and we will reply with a quotation for each leg." },
 ];
 

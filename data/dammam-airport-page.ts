@@ -279,7 +279,7 @@ export const DMM_PAGE = {
   vehicles: {
     heading: "Choosing a suitable vehicle",
     intro:
-      "Passenger numbers and luggage decide the vehicle more than taste does. Give accurate counts and the quotation will suggest a suitable class; a particular vehicle is subject to availability.",
+      "Passenger numbers and luggage decide the vehicle more than taste does. Give accurate counts and the quotation will suggest a suitable class; a particular vehicle can be requested.",
     fit: {
       economy: "One or two people with light bags into Dammam.",
       comfort: "A comfortable default for most city transfers.",

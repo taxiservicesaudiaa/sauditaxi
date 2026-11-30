@@ -279,7 +279,7 @@ export const HOME_FAQS_EN: Faq[] = [
   { question: "Can I arrange transport for Umrah or Hajj?", answer: "Yes, private road transport for the journeys around your trip. We are not a Hajj or Umrah operator and do not issue permits or packages." },
   { question: "Can I request Ziyarat transport?", answer: "Yes. Tell us the historic sites you would like to visit and your timings, and we will quote for the transport." },
   { question: "Do you offer long-distance transfers?", answer: "Yes. Routes such as Riyadh to Jeddah, Riyadh to AlUla and Riyadh to Abha are arranged as private journeys by quotation." },
-  { question: "Can I request a family or group vehicle?", answer: "Yes. Tell us the number of passengers and bags, and a suitable vehicle will be suggested in your quotation, subject to availability." },
+  { question: "Can I request a family or group vehicle?", answer: "Yes. Tell us the number of passengers and bags, and a suitable vehicle will be suggested in your quotation." },
   { question: "Do you offer transfers to neighbouring countries?", answer: "Selected road transfers to Bahrain, Kuwait, Qatar, the UAE, Oman, Jordan, Iraq and Yemen can be requested; the route and crossing are confirmed in your quotation. Travel documents, entry permission and border formalities are your own responsibility." },
   { question: "How is the quotation confirmed?", answer: "Review the quotation we send; the booking is made when you confirm it, and any payment or cancellation terms are set out in the quotation." },
 ];

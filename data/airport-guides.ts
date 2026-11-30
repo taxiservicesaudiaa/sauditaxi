@@ -57,10 +57,10 @@ export const airportGuides: Record<string, AirportGuide> = {
     lastUpdated: "2026-11-02",
     keywords: ["riyadh airport taxi", "king khalid airport transfer", "RUH airport pickup", "riyadh airport to hotel", "private transfer from riyadh airport"],
     coreServiceParagraph:
-      "We provide private, pre-booked road transfers to and from Riyadh — hotels, offices and homes in the city, and onward journeys to other Saudi cities and neighbouring countries. Tell us your pickup point, destination, travel date, passengers and luggage, and we reply with a quotation; the confirmed quotation sets the price and shows what it covers. Pickups and drop-offs at King Khalid International Airport can be requested; each is subject to availability and confirmed individually in your quotation.",
+      "We provide private, pre-booked road transfers to and from Riyadh — hotels, offices and homes in the city, and onward journeys to other Saudi cities and neighbouring countries. Tell us your pickup point, destination, travel date, passengers and luggage, and we reply with a quotation; the confirmed quotation sets the price and shows what it covers. Pickups and drop-offs at King Khalid International Airport can be requested; each is confirmed individually in your quotation.",
     arrivingParagraphs: [
       "Before arranging anything, confirm with your airline that your flight is operating and which airport and terminal it now uses. King Khalid International Airport is organised across several terminals, so share your airline and flight number when you request a quote.",
-      "If your flight now uses a different airport, tell us which one — we can quote a road transfer between that airport and your address in Riyadh. Whether a pickup or drop-off at King Khalid International Airport can be arranged, and where you would meet your driver, is confirmed in your quotation.",
+      "If your flight now uses a different airport, tell us which one — we can quote a road transfer between that airport and your address in Riyadh. Pickups and drop-offs at King Khalid International Airport are available, and where you meet your driver is confirmed in your quotation.",
     ],
     destinationClusters: [
       {
@@ -97,7 +97,7 @@ export const airportGuides: Record<string, AirportGuide> = {
       {
         question: "Can you pick me up or drop me off at Riyadh airport?",
         answer:
-          "Yes, you can request a pickup or drop-off at King Khalid International Airport. Each transfer is subject to availability and confirmed individually: send your flight number, terminal, pickup requirements and destination, and the meeting point and price are confirmed in your quotation.",
+          "Yes, you can request a pickup or drop-off at King Khalid International Airport. Each transfer is confirmed individually: send your flight number, terminal, pickup requirements and destination, and the meeting point and price are confirmed in your quotation.",
       },
       {
         question: "My flight was moved to another airport. Can you drive me to Riyadh?",
@@ -504,7 +504,7 @@ export const airportGuides: Record<string, AirportGuide> = {
         { title: "After landing", detail: "Collect your luggage and go to the pickup point confirmed with your booking for the drive to your destination." },
       ],
       familyParagraph:
-        "Travelling with children, older relatives or a larger group? Tell us your passenger and luggage numbers when you enquire so a suitable SUV, van or minibus can be quoted. Child seats can be provided on request, subject to availability: please share the number of seats and the children's ages.",
+        "Travelling with children, older relatives or a larger group? Tell us your passenger and luggage numbers when you enquire so a suitable SUV, van or minibus can be quoted. Child seats can be provided on request: please share the number of seats and the children's ages.",
       bookingIntro: "Four steps from your first message to a confirmed pickup.",
       bookingSteps: [
         { title: "1. Send your journey details", detail: "Your flight details, arrival date and destination (hotel, city or onward route) by WhatsApp or the quote form." },
@@ -533,7 +533,7 @@ export const airportGuides: Record<string, AirportGuide> = {
       },
       {
         question: "Can families or groups book private transfers from Abha Airport?",
-        answer: "Yes. Share your passenger and luggage numbers so a suitable vehicle can be quoted. Child seats can be provided on request, subject to availability; tell us the number of seats and the children's ages.",
+        answer: "Yes. Share your passenger and luggage numbers so a suitable vehicle can be quoted. Child seats can be provided on request; tell us the number of seats and the children's ages.",
       },
       {
         question: "Can I book an Abha Airport to hotel transfer?",
@@ -772,7 +772,7 @@ export const airportGuides: Record<string, AirportGuide> = {
         { title: "After landing", detail: "Collect your luggage and go to the pickup point confirmed with your booking for the drive to your destination." },
       ],
       familyParagraph:
-        "Travelling with children, a larger group or extra luggage for Farasan? Tell us your passenger and luggage numbers, and describe any equipment with rough sizes, so a suitable vehicle can be quoted. Child seats can be provided on request, subject to availability: please share the number of seats and the children's ages.",
+        "Travelling with children, a larger group or extra luggage for Farasan? Tell us your passenger and luggage numbers, and describe any equipment with rough sizes, so a suitable vehicle can be quoted. Child seats can be provided on request: please share the number of seats and the children's ages.",
       bookingIntro: "Four steps from your first message to a confirmed pickup.",
       bookingSteps: [
         { title: "1. Send your journey details", detail: "Your flight details, arrival date and destination, plus your ferry departure time if you're continuing to Farasan." },
@@ -805,7 +805,7 @@ export const airportGuides: Record<string, AirportGuide> = {
       },
       {
         question: "Can families or groups book private transfers from Jazan Airport?",
-        answer: "Yes. Share your passenger and luggage numbers so a suitable vehicle can be quoted. Child seats can be provided on request, subject to availability; tell us the number of seats and the children's ages.",
+        answer: "Yes. Share your passenger and luggage numbers so a suitable vehicle can be quoted. Child seats can be provided on request; tell us the number of seats and the children's ages.",
       },
       {
         question: "Can you connect Jazan Airport with Abha, Najran or Riyadh?",

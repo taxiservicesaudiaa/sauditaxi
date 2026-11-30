@@ -95,7 +95,7 @@ const baseAirports: Airport[] = [
     intro:
       "King Khalid International Airport (RUH) is the main airport serving the Saudi capital. Check your flight with your airline, then tell us your journey — we confirm what can be arranged in a quotation.",
     about:
-      "We arrange private, pre-booked road transfers to and from Riyadh. Pickups and drop-offs at King Khalid International Airport can be requested; each one is subject to availability and confirmed individually in the customer's quotation.",
+      "We arrange private, pre-booked road transfers to and from Riyadh. Pickups and drop-offs at King Khalid International Airport can be requested; each one is confirmed individually in the customer's quotation.",
     terminals: ["Terminal 1 & 2 (international)", "Terminal 3 & 4 (domestic)", "Terminal 5 (low-cost)"],
     popularDestinations: ["Riyadh city", "Diriyah", "Dammam", "Qassim", "AlUla"],
     // City-origin routes while RUH pickups/drop-offs are confirmed case by case (owner policy, Nov 2026).
@@ -132,7 +132,7 @@ const baseAirports: Airport[] = [
         },
         {
           title: "Confirm the Meeting Point",
-          detail: "Each airport pickup or drop-off is subject to availability. If it can be arranged, the meeting point and time are confirmed in your quotation before you travel.",
+          detail: "The meeting point and time for your airport pickup or drop-off are confirmed in your quotation before you travel.",
         },
       ],
       familyParagraph:

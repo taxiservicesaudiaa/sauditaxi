@@ -134,7 +134,7 @@ export const makkahRoutes: Route[] = [
       "A private transfer from your Makkah hotel to your stay in AlUla, arranged by quotation.",
     notes: [
       "Pickup from your Makkah hotel",
-      "One day, or a night in Madinah",
+      "Stops wherever you need",
       "Rest stops on the way",
       "Drop-off at your AlUla hotel or resort",
     ],
@@ -142,7 +142,7 @@ export const makkahRoutes: Route[] = [
     lastUpdated: "2026-11-29",
     metaTitle: "Makkah to AlUla Private Transfer | In One Day or via Madinah",
     metaDescription:
-      "From your Makkah hotel to AlUla: about 730 km, 9–10 hours with stops, or two days with a night in Madinah. Request a quotation.",
+      "From your Makkah hotel to AlUla: about 730 km, 9–10 hours with stops wherever you need. Request a quotation.",
     sections: [],
     faqs: [],
     keywords: [],
@@ -166,13 +166,13 @@ export const makkahRoutes: Route[] = [
     notes: [
       "About 1,250–1,300 km, roughly 12–13 hours of driving before stops",
       "Flying from Jeddah is much faster; the car suits families, groups and luggage",
-      "Stops for prayer, meals and fuel agreed with you; overnight in Riyadh on request",
+      "Stops for prayer, meals and rest wherever you need",
       "Drop-off in Dammam, Khobar or Dhahran",
     ],
     relatedCitySlugs: ["makkah", "dammam", "riyadh"],
     metaTitle: "Makkah to Dammam Private Transfer | About 1,280 km via Riyadh",
     metaDescription:
-      "From your Makkah hotel to Dammam, Khobar or Dhahran: about 1,280 km through Riyadh, 14–15 hours with stops or two days with a night in Riyadh. Request a quotation.",
+      "From your Makkah hotel to Dammam, Khobar or Dhahran: about 1,280 km through Riyadh, 14–15 hours including stops wherever you need. Request a quotation.",
     keywords: [
       "makkah to dammam private transfer",
       "makkah to dammam taxi",
@@ -197,14 +197,14 @@ export const makkahRoutes: Route[] = [
     notes: [
       "Pickup from your Makkah hotel",
       "Through Taif and Al-Baha",
-      "Overnight stops can be quoted",
+      "Stops wherever you need",
       "Drop-off at your Abha address",
     ],
     relatedCitySlugs: ["makkah", "abha"],
     lastUpdated: "2026-11-29",
     metaTitle: "Makkah to Abha Private Transfer | Through Taif and Al-Baha",
     metaDescription:
-      "From your Makkah hotel to Abha in the Asir mountains: about 640–700 km, 8–9 hours with stops, through Taif and Al-Baha. Overnight stops can be quoted. Request a quotation.",
+      "From your Makkah hotel to Abha in the Asir mountains: about 640–700 km, 8–9 hours with stops, through Taif and Al-Baha, with stops wherever you need. Request a quotation.",
     sections: [],
     faqs: [],
     keywords: [],

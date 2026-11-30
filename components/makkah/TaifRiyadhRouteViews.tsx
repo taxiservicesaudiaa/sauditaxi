@@ -350,7 +350,7 @@ export function RiyadhToMakkahView({ faqs, crumbs }: P) {
 
       <section className="bg-white py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <Quote title="Request your Riyadh to Makkah quotation" text="Your Riyadh pickup, your Makkah hotel, the date, passengers and bags." bg={DUNE} wa="Hello! I'd like a quotation for a private transfer from Riyadh to Makkah." service="Riyadh to Makkah transfer" route="riyadh-to-makkah" pickup="Riyadh" dropoff="Makkah" ph="Your hotel in Makkah" msg="Start time, miqat stop, a night in Taif, child seats" />
+          <Quote title="Request your Riyadh to Makkah quotation" text="Your Riyadh pickup, your Makkah hotel, the date, passengers and bags." bg={DUNE} wa="Hello! I'd like a quotation for a private transfer from Riyadh to Makkah." service="Riyadh to Makkah transfer" route="riyadh-to-makkah" pickup="Riyadh" dropoff="Makkah" ph="Your hotel in Makkah" msg="Start time, miqat stop, stops you'd like, child seats" />
         </div>
       </section>
       <FaqList faqs={faqs} title="Riyadh to Makkah questions" bg="bg-offwhite" />
@@ -489,7 +489,7 @@ export function MakkahToRiyadhView({ faqs, crumbs }: P) {
 
       <section className="bg-white py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <Quote title="Request your Makkah to Riyadh quotation" text="Your Makkah hotel, your Riyadh address, the date, passengers and bags." bg={NIGHT} wa="Hello! I'd like a quotation for a private transfer from Makkah to Riyadh." service="Makkah to Riyadh transfer" route="makkah-to-riyadh" pickup="Makkah" dropoff="Riyadh" ph="Your address in Riyadh" msg="Start time, a night in Taif, bags and Zamzam, child seats" />
+          <Quote title="Request your Makkah to Riyadh quotation" text="Your Makkah hotel, your Riyadh address, the date, passengers and bags." bg={NIGHT} wa="Hello! I'd like a quotation for a private transfer from Makkah to Riyadh." service="Makkah to Riyadh transfer" route="makkah-to-riyadh" pickup="Makkah" dropoff="Riyadh" ph="Your address in Riyadh" msg="Start time, stops you'd like, bags and Zamzam, child seats" />
         </div>
       </section>
       <FaqList faqs={faqs} title="Makkah to Riyadh questions" bg="bg-offwhite" />

@@ -18,7 +18,7 @@ import type { Faq } from "@/data/faqs";
  *   Jeddah 695–705 km, ≈7.5–8 h. Makkah → Abha not re-measured: no figure.
  * - Operations: quotation-based pricing; AHB arrangements NOT confirmed (no
  *   flight tracking, arrivals hall, name board, free waiting or luggage help);
- *   child seats on request, subject to availability (number + ages); overnight
+ *   child seats on request, (number + ages); overnight
  *   stops not offered on Abha–Riyadh. Sightseeing, waiting and guided visits
  *   are not part of an ordinary transfer unless quoted.
  * - Photos: Wikimedia Commons; licences re-checked via the Wikipedia API
@@ -274,9 +274,9 @@ export const ABHA_CITY = {
   vehicles: {
     heading: "Family and group travel",
     intro:
-      "Vehicles are matched to your passenger and luggage count in the quotation; a particular model is subject to availability. Capacities below come from our fleet guide.",
+      "Vehicles are matched to your passenger and luggage count in the quotation; models shown are examples. Capacities below come from our fleet guide.",
     childSeats:
-      "Child seats can be provided on request, subject to availability. Please share the number of seats required and the children's ages when you enquire.",
+      "Child seats can be provided on request. Please share the number of seats required and the children's ages when you enquire.",
     fit: {
       economy: "One or two people around the city",
       comfort: "Couples and small families",
@@ -336,7 +336,7 @@ export const ABHA_CITY_FAQS: Faq[] = [
   { question: "Is Abha suitable for family sightseeing?", answer: "Yes. The cooler climate, parks and viewpoints suit families; plan for changeable mountain weather and tell us your group size so a suitable vehicle is quoted." },
   { question: "Can I request multiple stops?", answer: "Yes. List each stop and how long you'd like there. Stops and any waiting are included only when they are set out in your quotation." },
   { question: "Which vehicle should I choose for my group?", answer: "Sedans take up to three passengers, an SUV up to five, a van up to nine and a minibus 10–18. The vehicle is confirmed in your quotation based on passengers and luggage." },
-  { question: "Are child seats available?", answer: "Child seats can be provided on request, subject to availability. Share the number of seats and the children's ages when you enquire." },
+  { question: "Are child seats available?", answer: "Child seats can be provided on request. Share the number of seats and the children's ages when you enquire." },
   { question: "Can I book a transfer from Abha to Riyadh?", answer: "Yes. It is about 940–960 km, roughly 11–12 hours of driving before breaks, planned as a single-day journey. See the Abha to Riyadh page for details." },
   { question: "Can I travel from Abha to Jeddah?", answer: "Yes. It is about 680–690 km by road, roughly 7.5–8 hours of driving before breaks, down to the coast and north along Highway 5." },
   { question: "How is the quotation calculated?", answer: "It is based on your route, distance, vehicle, timing and any stops or waiting you ask for. The confirmed quotation sets the price and explains what it covers." },

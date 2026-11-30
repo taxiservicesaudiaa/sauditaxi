@@ -14,6 +14,7 @@ import { TABUK_ALULA, TABUK_ALULA_FAQS, TABUK_ALULA_PATH, TABUK_ALULA_PHOTOS, TA
 import { BATHA, BATHA_FAQS, BATHA_PATH, BATHA_PHOTOS, BATHA_POINTS, BATHA_REVIEWED } from "@/data/dammam-to-al-batha-route";
 import { JEDDAH_TO_MAKKAH, JEDDAH_TO_MAKKAH_FAQS, MAKKAH_TO_JEDDAH, MAKKAH_TO_JEDDAH_FAQS, MAKKAH_TO_JED, MAKKAH_TO_JED_FAQS, JM_REVIEWED } from "@/data/makkah-pages/jeddah-makkah-routes";
 import { MP as MAKKAH_P } from "@/data/makkah-photos";
+import { RUH_JED, RUH_JED_FAQS, RUH_JED_PATH, RUH_JED_REVIEWED } from "@/data/riyadh-airport-to-jeddah-route";
 import { MAKKAH_TO_MADINAH, MAKKAH_TO_MADINAH_FAQS, MADINAH_TO_MAKKAH, MADINAH_TO_MAKKAH_FAQS, MM_REVIEWED } from "@/data/makkah-pages/makkah-madinah-routes";
 import { MAKKAH_TO_TAIF, MAKKAH_TO_TAIF_FAQS, TAIF_TO_MAKKAH, TAIF_TO_MAKKAH_FAQS, TIF_TO_MAKKAH, TIF_TO_MAKKAH_FAQS, RIYADH_TO_MAKKAH, RIYADH_TO_MAKKAH_FAQS, RUH_TO_MAKKAH, RUH_TO_MAKKAH_FAQS, MAKKAH_TO_RIYADH, MAKKAH_TO_RIYADH_FAQS, TR_REVIEWED } from "@/data/makkah-pages/taif-riyadh-routes";
 import { MAKKAH_TO_ABHA, MAKKAH_TO_ABHA_FAQS, MAKKAH_TO_ALULA, MAKKAH_TO_ALULA_FAQS, MAKKAH_TO_KAEC, MAKKAH_TO_KAEC_FAQS, MAKKAH_TO_YANBU, MAKKAH_TO_YANBU_FAQS, PORT_TO_MAKKAH, PORT_TO_MAKKAH_FAQS, MAKKAH_TO_PORT, MAKKAH_TO_PORT_FAQS, LR_REVIEWED, MAKKAH_TO_DAMMAM, MAKKAH_TO_DAMMAM_FAQS } from "@/data/makkah-pages/makkah-long-routes";
@@ -45,7 +46,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -65,6 +66,28 @@ export interface LongRoutePage {
 }
 
 export const longRoutePages: Record<string, LongRoutePage> = {
+  // Rebuilt in report 85: components/routes/RuhJeddahRouteView.tsx (data/riyadh-airport-to-jeddah-route.ts).
+  "riyadh-airport-to-jeddah": {
+    path: RUH_JED_PATH,
+    reviewed: RUH_JED_REVIEWED,
+    h1: RUH_JED.h1,
+    summary: RUH_JED.summary,
+    faqs: RUH_JED_FAQS,
+    serviceName: "Riyadh Airport to Jeddah Private Transfer",
+    serviceType: "Airport Transfer",
+    areaServed: ["Riyadh", "Jeddah"],
+    view: "ruh-jeddah",
+    image: { src: MAKKAH_P.tuwaiq.src, alt: MAKKAH_P.tuwaiq.alt, credit: MAKKAH_P.tuwaiq.credit },
+    places: [{ name: "Riyadh", lat: 24.9576, lon: 46.6988, region: "Riyadh Province" }, { name: "Jeddah", lat: 21.5527, lon: 39.1628, region: "Makkah Province" }],
+    mentions: [
+      { "@type": "Airport", name: "King Khalid International Airport", iataCode: "RUH", sameAs: "https://en.wikipedia.org/wiki/King_Khalid_International_Airport" },
+      { "@type": "City", name: "Jeddah", sameAs: "https://en.wikipedia.org/wiki/Jeddah" },
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "Place", name: "Highway 40 (Saudi Arabia)", sameAs: "https://en.wikipedia.org/wiki/Highway_40_(Saudi_Arabia)" },
+      { "@type": "Place", name: "Tuwaiq Escarpment", sameAs: "https://en.wikipedia.org/wiki/Tuwaiq_Escarpment" },
+    ],
+    ogImage: MAKKAH_P.tuwaiq.src,
+  },
   // Rebuilt in report 85: components/makkah/MakkahLongRouteViews.tsx (data/makkah-pages/makkah-long-routes.ts).
   "makkah-to-dammam": {
     path: MAKKAH_TO_DAMMAM.path,

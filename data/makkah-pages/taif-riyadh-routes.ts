@@ -169,7 +169,7 @@ export const RIYADH_TO_MAKKAH_FAQS: Faq[] = [
   { question: "How long does the drive take?", answer: "Usually 9–10 hours including rest stops. The driving alone is about 8–9½ hours." },
   { question: "Where do we enter ihram?", answer: "At Qarn al-Manazil, the miqat at As-Sail al-Kabir, about 84 km before Makkah. The stop is planned into the journey." },
   { question: "Can we stop on the way?", answer: "Yes. Tell the driver when you want to stop for prayer, food or rest." },
-  { question: "Can we split the journey with a night in Taif?", answer: "Yes. Tell us where you want to stay and we can quote two journeys: Riyadh to Taif, then Taif to Makkah." },
+  { question: "Can we break the journey overnight?", answer: "No, we don't provide overnight stays. The driver can stop wherever you need on the way, for prayer, food or rest." },
   { question: "How do I get a price?", answer: "Send your Riyadh pickup, your Makkah hotel, the date, passengers and bags, and we will reply with a quotation." },
 ];
 
@@ -223,10 +223,10 @@ export const MAKKAH_TO_RIYADH = {
   summary:
     "Makkah to Riyadh is about 870 km by road from Al-Masjid al-Haram to central Riyadh, usually 9–10 hours with rest stops. A private transfer goes from your Makkah hotel to your Riyadh address and is arranged by quotation.",
   options: {
-    heading: "Straight through, or break the journey?",
+    heading: "One long day, with stops as you need",
     items: [
       { title: "In one day", text: "Leave after Fajr or breakfast and arrive in Riyadh in the evening. The most common choice.", tag: "9–10 hours" },
-      { title: "A night in Taif", text: "Drive 88 km up to Taif, spend the night in the cool, and do the rest the next day.", tag: "Two journeys" },
+      { title: "Stops on the way", text: "The driver can stop wherever you need on the way, for prayer, food or rest. Overnight stays aren't provided.", tag: "As you need" },
     ],
   },
   checklist: {
@@ -244,7 +244,7 @@ export const MAKKAH_TO_RIYADH_FAQS: Faq[] = [
   { question: "How far is Riyadh from Makkah by road?", answer: "About 870 km from the Haram to central Riyadh." },
   { question: "How long does the drive take?", answer: "Usually 9–10 hours with rest stops." },
   { question: "Can we stop on the way?", answer: "Yes. Tell the driver when you want to stop for prayer, food or rest." },
-  { question: "Can we stay a night in Taif on the way?", answer: "Yes. We can quote the journey as two parts, Makkah to Taif and Taif to Riyadh." },
+  { question: "Can we stay a night on the way?", answer: "No, we don't provide overnight stays. The driver can stop wherever you need on the way, for prayer, food or rest." },
   { question: "We have a lot of luggage. Is that a problem?", answer: "Tell us the number of bags and Zamzam containers, and a vehicle with enough space is agreed in your quotation." },
   { question: "How do I get a price?", answer: "Send your Makkah hotel, your Riyadh address, the date, passengers and bags, and we will reply with a quotation." },
 ];

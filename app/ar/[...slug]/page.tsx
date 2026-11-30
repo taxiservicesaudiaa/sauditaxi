@@ -992,14 +992,26 @@ export default async function ArabicPage({
         ...(arCityPage ? [{ label: `خدمة تاكسي ${arCityPage.breadcrumbs[arCityPage.breadcrumbs.length - 1]?.name ?? ""}`, href: arPath(arCityPage) }] : []),
       ];
 
-      const arrivalSteps = [
+      // Owner-corrected wording for RUH → Jeddah (report 85); every other airport route keeps the shared steps.
+      const isRuhJeddah = enRoute.slug === "riyadh-airport-to-jeddah";
+      const arrivalSteps = isRuhJeddah ? [
+        { label: "تأكد من رحلتك وصالتك", detail: "قد تتغير مواعيد الرحلات وترتيبات الصالات، فتأكد منها مع شركة الطيران قبل السفر." },
+        { label: "شارك تفاصيل رحلتك", detail: "أرسل رقم الرحلة وموعد الوصول وعنوانك في جدة وعدد الركاب والحقائب." },
+        { label: "تحديد مكان الاستقبال", detail: "يُحدَّد مكان الاستقبال في مطار الملك خالد معك بشكل فردي. نعمل على مدار الساعة، لذا يناسبنا أي موعد وصول." },
+        { label: "الانطلاق إلى جدة", detail: "تُنقل مباشرة إلى عنوانك في جدة، مع التوقف حيثما تحتاج على الطريق، وفق عرض السعر المؤكد." },
+      ] : [
         { label: "تبدأ متابعة رحلتك الجوية", detail: "نتابع رقم رحلتك فور الحجز، لنعرف موعد هبوطها الفعلي حتى لو تغيّر." },
         { label: "يستقبلك السائق في صالة الوصول", detail: page.sections[0]?.paragraphs[0] ?? "ينتظرك سائقك داخل صالة الوصول بلافتة تحمل اسمك، بعد استلام الأمتعة مباشرة." },
         ...(page.sections[0]?.paragraphs[1] ? [{ label: "الطريق إلى الوجهة", detail: page.sections[0].paragraphs[1] }] : []),
         { label: "الانطلاق مباشرة إلى وجهتك", detail: `يساعدك السائق بأمتعتك، وتُنقل مباشرة نحو ${arCity} بالسعر الثابت المتفق عليه عند الحجز.` },
       ];
 
-      const bookingSteps = [
+      const bookingSteps = isRuhJeddah ? [
+        { label: "شارك تفاصيل رحلتك", detail: "رقم الرحلة، تاريخ ووقت الوصول، وعنوانك في جدة." },
+        { label: "استلم عرض السعر", detail: "يحدد عرض السعر المؤكد السعر وما يشمله." },
+        { label: "أكّد الحجز", detail: "يُثبَّت الحجز عند تأكيدك لعرض السعر، ويُحدَّد مكان الاستقبال معك." },
+        { label: "انطلق إلى جدة", detail: "من نقطة الاستقبال المتفق عليها إلى عنوانك، مع التوقف حيثما تحتاج." },
+      ] : [
         { label: "شارك تفاصيل رحلتك", detail: `رقم الرحلة، تاريخ ووقت الوصول، ووجهتك في ${arCity}.` },
         { label: "استلم سعرًا ثابتًا", detail: "يُؤكَّد السعر قبل السفر — دون عداد ودون رسوم مفاجئة." },
         { label: "استقبل سائقك عند الوصول", detail: "ينتظرك السائق في صالة الوصول، مع متابعة رحلتك في حال أي تأخير." },
@@ -1069,11 +1081,11 @@ export default async function ArabicPage({
             faqsHeading="الأسئلة الشائعة"
             faqs={page.faqs}
             ctaHeading="جاهز لحجز هذا النقل؟"
-            ctaText={`شاركنا رقم رحلتك ووجهتك في ${arCity}، ونرد بسعر ثابت قبل السفر.`}
+            ctaText={isRuhJeddah ? "شاركنا رقم رحلتك وعنوانك في جدة، ونرد بعرض سعر. نعمل على مدار الساعة." : `شاركنا رقم رحلتك ووجهتك في ${arCity}، ونرد بسعر ثابت قبل السفر.`}
             ctaLabel="اطلب عرض سعر"
             ctaHref="/ar/اطلب-عرض-سعر"
             formHeading={`${arAirport} ← ${arCity}`}
-            formSubheading="سعر ثابت لنقل مطارك."
+            formSubheading={isRuhJeddah ? "عرض سعر لنقلك من مطار الرياض إلى جدة." : "سعر ثابت لنقل مطارك."}
             formSlot={
               <QuoteForm
                 serviceType={`نقل ${arAirport} إلى ${arCity}`}

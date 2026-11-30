@@ -273,7 +273,7 @@ export const ABHA = {
   vehicles: {
     heading: "Choosing the right vehicle",
     intro:
-      "The right vehicle depends on your actual passenger and luggage count, and it is confirmed in your quotation. Capacities below are from our fleet guide; a particular model is subject to availability. Child seats can be provided on request: say how many you need when you enquire so availability can be confirmed.",
+      "The right vehicle depends on your actual passenger and luggage count, and it is confirmed in your quotation. Capacities below are from our fleet guide; models shown are examples. Child seats can be provided on request: say how many you need when you enquire so availability can be confirmed.",
     fit: {
       economy: ["One or two people travelling light", "Compact for a 12-hour day; fine for a solo traveller"],
       comfort: ["Couples or small parties", "More room and luggage space for a long drive"],

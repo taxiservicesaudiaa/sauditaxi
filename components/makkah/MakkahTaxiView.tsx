@@ -111,7 +111,7 @@ export function MakkahTaxiView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb[] 
           </div>
           <div>
             <h2 className="text-2xl font-bold text-ink">Vehicles</h2>
-            <p className="mt-2 text-ink-soft">The vehicle is agreed in your quotation, subject to availability.</p>
+            <p className="mt-2 text-ink-soft">The vehicle is agreed in your quotation.</p>
             <ul className="mt-5 divide-y divide-hairline rounded-2xl ring-1 ring-hairline">
               {vehicles.map((v) => (
                 <li key={v.id} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">

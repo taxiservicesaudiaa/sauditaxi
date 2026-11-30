@@ -210,7 +210,7 @@ export const MED_HUB = {
 
   vehicles: {
     heading: "Vehicle options for different groups",
-    intro: "Tell us your passengers and luggage, and a suitable vehicle is agreed in your quotation, subject to availability.",
+    intro: "Tell us your passengers and luggage, and a suitable vehicle is agreed in your quotation.",
     fit: {
       economy: "One or two travellers with light luggage.",
       comfort: "A comfortable choice for most city and airport journeys.",
@@ -264,7 +264,7 @@ export const MED_HUB_FAQS: Faq[] = [
   { question: "Can I arrange a private Ziyarat transfer?", answer: "Yes. Tell us the places you would like to visit and your timings, and the journeys are quoted. Arrangements are confirmed in your quotation." },
   { question: "Can I travel from Madinah to Makkah?", answer: "Yes. The Madinah to Makkah route page has the distance and timing, and the journey is arranged by quotation." },
   { question: "Where is Dhul Hulaifah (Abyar Ali)?", answer: "It is the miqat for those travelling from Madinah to Makkah, about 14 km from the Haram. A stop there can be requested on the way to Makkah." },
-  { question: "Can families and Umrah groups request larger vehicles?", answer: "Yes. Tell us your passengers and bags, and an SUV, van or minibus can be agreed in your quotation, subject to availability." },
+  { question: "Can families and Umrah groups request larger vehicles?", answer: "Yes. Tell us your passengers and bags, and an SUV, van or minibus can be agreed in your quotation." },
   { question: "Can I request child seats?", answer: "Yes. Child seats can be requested. Tell us how many you need and the children's ages so availability can be confirmed." },
   { question: "Can I arrange transportation for several destinations?", answer: "Yes. List the places and timings in your request, and the journeys you need are quoted." },
   { question: "How do I receive a quotation?", answer: "Send your pickup, destination, date, time, passengers and luggage through the form on this page or on WhatsApp, and we will reply with a quotation." },

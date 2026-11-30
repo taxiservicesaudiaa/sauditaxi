@@ -70,7 +70,7 @@ export const TAXI_MKK_FAQS: Faq[] = [
   { question: "How far are hotels in Aziziyah from the Haram?", answer: "About 7–9 km by road. At quiet times it is a short drive; around prayers and in Ramadan it can take much longer." },
   { question: "Can I book a car for a few hours to visit several places?", answer: "Yes. List the places and your timings, and we will quote for the journeys and any waiting you need." },
   { question: "Do you go to Masjid Aisha?", answer: "Yes. It is about 8–10 km by road from the Haram at Tan'im, and many visitors go there for Umrah." },
-  { question: "Can we travel as a group of ten?", answer: "Yes. A van seats up to nine and a minibus 10–18, subject to availability. Tell us your numbers and bags." },
+  { question: "Can we travel as a group of ten?", answer: "Yes. A van seats up to nine and a minibus 10–18. Tell us your numbers and bags." },
   { question: "Can you take us from Makkah to Jeddah Airport?", answer: "Yes. It is about 90–100 km. Tell us your flight time and terminal and we will suggest a pickup time." },
   { question: "Can I request a child seat?", answer: "Yes. Tell us how many you need and the children's ages so availability can be confirmed." },
   { question: "How do I get a price?", answer: "Send your pickup, destination, date, time, passengers and bags through the form or on WhatsApp, and we will reply with a quotation." },

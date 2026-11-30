@@ -7,7 +7,7 @@ import type { Faq } from "@/data/faqs";
  * shared AirportTransferHub.
  *
  * RUH policy (owner, Nov 2026): pickups and drop-offs at King Khalid
- * International Airport are subject to availability and confirmed
+ * International Airport are confirmed
  * individually; the meeting point is confirmed in the quotation; pricing is
  * quotation-based. Not stated here: flight tracking, automatic adjustments,
  * arrivals-hall pickup, name boards, free waiting, 24/7, terminal allocation.
@@ -27,7 +27,7 @@ export const RUH_PAGE = {
     h1: "Private Riyadh Airport Transfers (RUH)",
     intro: [
       "King Khalid International Airport is Riyadh's main airport, north of the city. We arrange private, pre-booked road transfers to and from it: to your hotel, home or office in the capital, or straight on to another Saudi city.",
-      "Tell us your flight, your destination and who's travelling, and we reply with a quotation. Every airport pickup and drop-off is subject to availability and confirmed individually, and the quotation sets out the meeting point and the price before anything is booked.",
+      "Tell us your flight, your destination and who's travelling, and we reply with a quotation. Every airport pickup and drop-off is confirmed individually, and the quotation sets out the meeting point and the price before anything is booked.",
     ],
     whatsappMessage: "Hello! I'd like a quote for a private transfer involving King Khalid International Airport (RUH).",
     ctaPrimary: "Request a Quotation",
@@ -179,7 +179,7 @@ export const RUH_PAGE_FAQS: Faq[] = [
   },
   {
     question: "Can I request airport pickup and drop-off?",
-    answer: "Yes, you can request either. Each pickup or drop-off at King Khalid International Airport is subject to availability and confirmed individually in your quotation.",
+    answer: "Yes, you can request either. Each pickup or drop-off at King Khalid International Airport is confirmed individually in your quotation.",
   },
   {
     question: "How is the meeting point confirmed?",

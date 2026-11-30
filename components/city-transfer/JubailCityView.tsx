@@ -215,7 +215,7 @@ export function JubailCityView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb[] 
 
       <section aria-labelledby="veh-h" className="bg-sand py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <Head id="veh-h" kicker="Vehicles" title="Choosing the right vehicle" intro="Pick by the number of people and bags. Laptops, tools and sample cases count as luggage. All vehicles are subject to availability, and models are examples." />
+          <Head id="veh-h" kicker="Vehicles" title="Choosing the right vehicle" intro="Pick by the number of people and bags. Laptops, tools and sample cases count as luggage. Models are examples." />
           <div className="mt-8 overflow-x-auto rounded-2xl bg-white ring-1 ring-hairline">
             <table className="w-full min-w-[560px] text-left text-sm">
               <thead>

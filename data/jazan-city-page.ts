@@ -28,7 +28,7 @@ import type { Faq } from "@/data/faqs";
  *   records were corrected to 1,140–1,190 km / ≈13.5–15 h (report 57).
  * - Operations: quotation-based; GIZ meeting point confirmed individually; no
  *   flight tracking, name boards, free waiting or luggage help; child seats on
- *   request, subject to availability; road transfers to the Jazan ferry terminal
+ *   request; road transfers to the Jazan ferry terminal
  *   and return pickups from it (owner confirmed 24 Nov 2026); the crossing,
  *   tickets, schedules and transport on Farasan are not included.
  * - Photos: Wikimedia Commons, licences checked via the Wikipedia API
@@ -289,11 +289,11 @@ export const JAZAN = {
   families: {
     heading: "Families, groups and luggage",
     intro:
-      "Ferry trips, family holidays and business visits need very different amounts of space. Tell us exactly how many people and bags are travelling, and the quotation suggests a vehicle; any particular model is subject to availability.",
+      "Ferry trips, family holidays and business visits need very different amounts of space. Tell us exactly how many people and bags are travelling, and the quotation suggests a vehicle; models shown are examples.",
     equipment:
       "Heading to Farasan with dive gear, coolers or other equipment? Describe each item and its rough size when you enquire. Whether it fits, and in which vehicle, is confirmed in your quotation; specialist equipment isn't guaranteed to fit.",
     childSeats:
-      "Child seats can be provided on request, subject to availability. Please share the number of seats required and the children's ages when enquiring.",
+      "Child seats can be provided on request. Please share the number of seats required and the children's ages when enquiring.",
     fit: {
       economy: "One or two people around the city",
       comfort: "Couples and small families",
@@ -356,9 +356,9 @@ export const JAZAN_FAQS: Faq[] = [
   { question: "Can I travel from Jazan to the Fayfa Mountains?", answer: "Yes. Fayfa is about 100 km from Jazan by road, on steep and winding mountain roads, so allow extra time. Say whether you need a return or waiting time so it can be quoted." },
   { question: "Can I book a transfer from Jazan to Abha?", answer: "Yes. Abha is about 200–215 km north of Jazan, roughly 2.5–3 hours of driving. Request it through the form with your exact addresses." },
   { question: "Can I travel from Jazan to Najran?", answer: "Yes, it can be requested. Najran is about 325–330 km from Jazan, roughly 5–6 hours of driving." },
-  { question: "Are private vehicles available for families and groups?", answer: "SUVs, vans and minibuses can be requested for larger parties; the vehicle is confirmed in your quotation based on passengers and luggage, subject to availability." },
+  { question: "Are private vehicles available for families and groups?", answer: "SUVs, vans and minibuses can be requested for larger parties; the vehicle is confirmed in your quotation based on passengers and luggage." },
   { question: "Can I carry luggage and diving equipment?", answer: "Describe your luggage and equipment, with rough sizes, when you enquire. Whether it fits, and in which vehicle, is confirmed in the quotation." },
-  { question: "Are child seats available?", answer: "Child seats can be provided on request, subject to availability. Share the number of seats and the children's ages when you enquire." },
+  { question: "Are child seats available?", answer: "Child seats can be provided on request. Share the number of seats and the children's ages when you enquire." },
   { question: "Can I request multiple stops?", answer: "Yes, for example the corniche, a shopping stop and the ferry terminal. Name each stop and the time you want there; stops and waiting count only when your quotation lists them." },
   { question: "How is the transfer quotation calculated?", answer: "Distance, the vehicle needed for your group and luggage, the time of travel, and any extra stops, returns or waiting. The confirmed quotation sets the price and explains what it covers." },
 ];

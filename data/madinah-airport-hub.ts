@@ -46,7 +46,7 @@ export const MADINAH_HUB = {
     { label: "IATA code", value: "MED" },
     { label: "Service", value: "Private airport transfer" },
     { label: "Destination", value: "Madinah hotels and city locations" },
-    { label: "Vehicle options", value: "Sedan to minibus, subject to availability" },
+    { label: "Vehicle options", value: "Sedan to minibus" },
     { label: "Journey time", value: "Varies with destination and traffic" },
   ],
   arrival: {

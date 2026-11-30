@@ -144,7 +144,7 @@ export const JPORT = {
   vehicles: {
     heading: "Group and luggage planning",
     intro:
-      "The vehicle depends on how many are travelling, how many bags you have and their size, whether your group travels together, and any special requirements. It is agreed in your quotation, subject to availability.",
+      "The vehicle depends on how many are travelling, how many bags you have and their size, whether your group travels together, and any special requirements. It is agreed in your quotation.",
     childSeats: "Child seats can be requested. Tell us how many you need and the children's ages so availability can be confirmed.",
   },
 

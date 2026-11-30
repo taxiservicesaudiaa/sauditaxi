@@ -188,7 +188,7 @@ export const BATHA = {
   vehicles: {
     heading: "Vehicle and luggage considerations",
     intro:
-      "The vehicle depends on how many are travelling, how much luggage you have, any group requirements, special equipment or child seats. It is agreed in your quotation, subject to availability.",
+      "The vehicle depends on how many are travelling, how much luggage you have, any group requirements, special equipment or child seats. It is agreed in your quotation.",
     childSeats: "Child seats can be requested. Tell us how many you need and the children's ages so availability can be confirmed.",
   },
 

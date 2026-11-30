@@ -101,7 +101,7 @@ export const JUBAIL_RIYADH = {
   airport: {
     heading: "Private Transfer from Jubail to King Khalid International Airport",
     intro:
-      "If you're flying out of Riyadh, you can ask for King Khalid International Airport (RUH) as your drop-off. Airport drop-offs are subject to availability and confirmed individually in your quotation. Work backwards from your flight:",
+      "If you're flying out of Riyadh, you can ask for King Khalid International Airport (RUH) as your drop-off. Airport drop-offs are confirmed individually in your quotation. Work backwards from your flight:",
     timeline: [
       { label: "Your flight", text: "Departure time from your ticket" },
       { label: "Airline check-in", text: "Your airline's recommended arrival time" },
@@ -229,7 +229,7 @@ export const JUBAIL_RIYADH_FAQS: Faq[] = [
   {
     question: "Can I book a transfer to King Khalid International Airport?",
     answer:
-      "You can request King Khalid International Airport as your drop-off. Airport drop-offs are subject to availability and confirmed individually in your quotation. Send your airline, flight number and departure time.",
+      "You can request King Khalid International Airport as your drop-off. Airport drop-offs are confirmed individually in your quotation. Send your airline, flight number and departure time.",
   },
   {
     question: "How much time should I allow before my flight?",
