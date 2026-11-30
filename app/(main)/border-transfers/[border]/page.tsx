@@ -16,6 +16,8 @@ import { UaeBorderView } from "@/components/border-hub/UaeBorderView";
 import { UAE, UAE_FAQS, UAE_PHOTO, UAE_REVIEWED } from "@/data/uae-border-page";
 import { QatarBorderView } from "@/components/border-hub/QatarBorderView";
 import { QATAR, QATAR_FAQS, QATAR_PHOTOS, QATAR_REVIEWED } from "@/data/qatar-border-page";
+import { JordanBorderView } from "@/components/border-hub/JordanBorderView";
+import { JORDAN, JORDAN_FAQS, JORDAN_PHOTOS, JORDAN_REVIEWED } from "@/data/jordan-border-page";
 
 // Border Hub redesign — "crossing logistics" editorial identity (see
 // components/border-hub/BorderHubView.tsx), the most specialized of the
@@ -90,6 +92,66 @@ export default async function BorderPage({
     { name: "Border Transfers", path: "/border-transfers" },
     { name: border.country, path },
   ];
+
+  // The Jordan border has its own "two crossings" layout (data/jordan-border-page.ts, report 89).
+  if (border.slug === "jordan-border") {
+    const pageUrl = absoluteUrl(path);
+    const hero = JORDAN_PHOTOS.hero;
+    return (
+      <>
+        <SchemaScript
+          schema={[
+            breadcrumbSchema(crumbs),
+            {
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              "@id": `${pageUrl}#webpage`,
+              url: pageUrl,
+              name: border.metaTitle,
+              description: border.metaDescription,
+              inLanguage: "en",
+              isPartOf: { "@id": `${siteConfig.url}/#website` },
+              about: { "@id": `${pageUrl}#service` },
+              mentions: [
+                { "@type": "Place", name: "Al Haditha border crossing", geo: { "@type": "GeoCoordinates", latitude: 31.5145, longitude: 37.1192 } },
+                { "@type": "Place", name: "Al Durra border crossing", geo: { "@type": "GeoCoordinates", latitude: 29.3476, longitude: 34.9569 } },
+                { "@type": "Country", name: "Jordan", sameAs: "https://en.wikipedia.org/wiki/Jordan" },
+                { "@type": "City", name: "Haql", sameAs: "https://en.wikipedia.org/wiki/Haql" },
+                { "@type": "City", name: "Aqaba", sameAs: "https://en.wikipedia.org/wiki/Aqaba" },
+                { "@type": "City", name: "Amman", sameAs: "https://en.wikipedia.org/wiki/Amman" },
+                { "@type": "City", name: "Tabuk", sameAs: "https://en.wikipedia.org/wiki/Tabuk,_Saudi_Arabia" },
+                { "@type": "City", name: "Hail", sameAs: "https://en.wikipedia.org/wiki/Ha%27il" },
+                { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+                { "@type": "City", name: "AlUla", sameAs: "https://en.wikipedia.org/wiki/AlUla" },
+              ],
+              dateModified: JORDAN_REVIEWED,
+              primaryImageOfPage: {
+                "@type": "ImageObject",
+                url: absoluteUrl(hero.src),
+                caption: hero.alt,
+                creditText: hero.credit.author,
+                license: hero.credit.licenceUrl,
+                acquireLicensePage: hero.credit.source,
+              },
+            },
+            {
+              ...serviceSchema({
+                name: "Saudi Arabia to Jordan Border Transfer (Saudi side)",
+                description: JORDAN.intro,
+                path,
+                serviceType: "Border Transfer",
+                areaServed: "Tabuk, Hail, Riyadh and AlUla, Saudi Arabia",
+                dateModified: JORDAN_REVIEWED,
+              }),
+              "@id": `${pageUrl}#service`,
+            },
+            faqSchema(JORDAN_FAQS),
+          ]}
+        />
+        <JordanBorderView faqs={JORDAN_FAQS} crumbs={crumbs} />
+      </>
+    );
+  }
 
   // The Qatar border has its own "route line" layout (data/qatar-border-page.ts, report 88).
   if (border.slug === "qatar-border") {

@@ -151,9 +151,9 @@ const baseBorders: Border[] = [
       "Onward Jordan transport arranged separately",
     ],
     relatedCitySlugs: ["tabuk", "hail", "alula"],
-    metaTitle: "Saudi Arabia to Jordan Border Transfer – Private Taxi",
+    metaTitle: "Saudi Arabia to Jordan Border Transfer | Al Haditha & Al Durra",
     metaDescription:
-      "Private taxi to the Al Haditha border crossing between Saudi Arabia and Jordan from Tabuk, Hail, and northern Saudi Arabia. Fixed price.",
+      "Private road transfer from Tabuk, Hail, Riyadh or AlUla to the Saudi side of the Jordan border: Al Haditha for Amman or Al Durra near Haql for Aqaba. Request a quotation.",
   },
 ];
 

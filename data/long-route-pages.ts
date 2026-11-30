@@ -12,7 +12,7 @@ import { JUBAIL_DAMMAM, JUBAIL_DAMMAM_FAQS, JUBAIL_DAMMAM_PATH, JUBAIL_DAMMAM_PH
 import { DAMMAM_KHAFJI, DAMMAM_KHAFJI_FAQS, DAMMAM_KHAFJI_PATH, DAMMAM_KHAFJI_REVIEWED } from "@/data/dammam-to-al-khafji-route";
 import { TABUK_ALULA, TABUK_ALULA_FAQS, TABUK_ALULA_PATH, TABUK_ALULA_PHOTOS, TABUK_ALULA_REVIEWED } from "@/data/tabuk-to-alula-route";
 import { BATHA, BATHA_FAQS, BATHA_PATH, BATHA_PHOTOS, BATHA_POINTS, BATHA_REVIEWED } from "@/data/dammam-to-al-batha-route";
-import { JEDDAH_TO_MAKKAH, JEDDAH_TO_MAKKAH_FAQS, MAKKAH_TO_JEDDAH, MAKKAH_TO_JEDDAH_FAQS, MAKKAH_TO_JED, MAKKAH_TO_JED_FAQS, JM_REVIEWED } from "@/data/makkah-pages/jeddah-makkah-routes";
+import { JEDDAH_TO_MAKKAH, JEDDAH_TO_MAKKAH_FAQS, MAKKAH_TO_JEDDAH, MAKKAH_TO_JEDDAH_FAQS, MAKKAH_TO_JED, MAKKAH_TO_JED_FAQS, JM_REVIEWED, MJ_REVIEWED } from "@/data/makkah-pages/jeddah-makkah-routes";
 import { MP as MAKKAH_P } from "@/data/makkah-photos";
 import { RUH_JED, RUH_JED_FAQS, RUH_JED_PATH, RUH_JED_REVIEWED } from "@/data/riyadh-airport-to-jeddah-route";
 import { MAKKAH_TO_MADINAH, MAKKAH_TO_MADINAH_FAQS, MADINAH_TO_MAKKAH, MADINAH_TO_MAKKAH_FAQS, MM_REVIEWED } from "@/data/makkah-pages/makkah-madinah-routes";
@@ -298,7 +298,7 @@ export const longRoutePages: Record<string, LongRoutePage> = {
   },
   "makkah-to-jeddah": {
     path: MAKKAH_TO_JEDDAH.path,
-    reviewed: JM_REVIEWED,
+    reviewed: MJ_REVIEWED,
     h1: MAKKAH_TO_JEDDAH.h1,
     summary: MAKKAH_TO_JEDDAH.summary,
     faqs: MAKKAH_TO_JEDDAH_FAQS,
@@ -307,7 +307,15 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     view: "makkah-jeddah",
     image: { src: MAKKAH_P.jeddahWaterfront.src, alt: MAKKAH_P.jeddahWaterfront.alt, credit: MAKKAH_P.jeddahWaterfront.credit },
     places: [{ name: "Jeddah", lat: 21.486, lon: 39.1877, region: "Makkah Province" }, { name: "Makkah", lat: 21.4246, lon: 39.8249, region: "Makkah Province" }],
-    mentions: [{ "@type": "City", name: "Makkah", sameAs: "https://en.wikipedia.org/wiki/Mecca" }, { "@type": "City", name: "Jeddah", sameAs: "https://en.wikipedia.org/wiki/Jeddah" }],
+    mentions: [
+      { "@type": "City", name: "Makkah", sameAs: "https://en.wikipedia.org/wiki/Mecca" },
+      { "@type": "City", name: "Jeddah", sameAs: "https://en.wikipedia.org/wiki/Jeddah" },
+      { "@type": "Mosque", name: "Al-Masjid al-Haram", sameAs: "https://en.wikipedia.org/wiki/Great_Mosque_of_Mecca" },
+      { "@type": "Place", name: "Al-Balad (Historic Jeddah)", sameAs: "https://en.wikipedia.org/wiki/Al-Balad,_Jeddah" },
+      { "@type": "Place", name: "Jeddah Corniche", sameAs: "https://en.wikipedia.org/wiki/Jeddah_Corniche" },
+      { "@type": "Place", name: "King Fahd's Fountain", sameAs: "https://en.wikipedia.org/wiki/King_Fahd%27s_Fountain" },
+      { "@type": "Airport", name: "King Abdulaziz International Airport", iataCode: "JED", sameAs: "https://en.wikipedia.org/wiki/King_Abdulaziz_International_Airport" },
+    ],
     ogImage: MAKKAH_P.jeddahWaterfront.src,
   },
   "makkah-to-jeddah-airport": {

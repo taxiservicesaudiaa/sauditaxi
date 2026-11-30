@@ -1,16 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, ChevronRight, Clock, Plane, Send } from "lucide-react";
+import { ArrowRight, Car, Check, ChevronRight, Clock, Luggage, MessageCircle, Plane, Send, Users } from "lucide-react";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import type { Faq } from "@/data/faqs";
 import { MP } from "@/data/makkah-photos";
-import { JEDDAH_TO_MAKKAH as JM, MAKKAH_TO_JEDDAH as MJ, MAKKAH_TO_JED as MA } from "@/data/makkah-pages/jeddah-makkah-routes";
+import { JEDDAH_TO_MAKKAH as JM, MAKKAH_TO_JEDDAH as MJ, MAKKAH_TO_JED as MA, MJ_PHOTOS } from "@/data/makkah-pages/jeddah-makkah-routes";
+import { JEDDAH_PHOTOS } from "@/data/jeddah-city-page";
+import { vehicles } from "@/data/vehicles";
+import { whatsappLink } from "@/lib/site";
 import { Chip, FaqList, Head, Pic, QuotePanel, lightHeroBg, LIGHT_HERO_PAD } from "@/components/makkah/kit";
 
 /**
  * Three Jeddah ⇄ Makkah route pages (report 81), each with its own layout:
  *  - JeddahToMakkahView: road-strip hero, distance table, three use cases.
- *  - MakkahToJeddahView: centred hero, destination photo grid, checklist.
+ *  - MakkahToJeddahView (rebuilt, report 90): editorial sand hero, journey story, destination cards,
+ *    Zamzam and luggage, checklist, vehicle cards, airport banner, booking line.
  *  - MakkahToJedAirportView: dark airport hero, planning-factor table, morning checklist.
  */
 
@@ -118,79 +122,202 @@ export function JeddahToMakkahView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crum
 }
 
 export function MakkahToJeddahView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb[] }) {
-  const TEAL = "#0b1726";
+  // Report 90: editorial domestic-route layout. Brand palette only.
+  const MID = "#0b1726";
+  const DEST_PHOTO = { balad: JEDDAH_PHOTOS.balad, rahmah: JEDDAH_PHOTOS.rahmah, fountain: JEDDAH_PHOTOS.fountain, tahlia: MJ_PHOTOS.tahlia } as const;
+  const WA = "Hello! I'd like a quotation for a private transfer from Makkah to Jeddah.";
   return (
     <>
-      <section className={`pb-14 text-center ${LIGHT_HERO_PAD}`} style={lightHeroBg("#f3ede3")}>
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <div className="flex justify-center"><Breadcrumbs items={crumbs} /></div>
-          <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-brass">{MJ.kicker}</p>
-          <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">{MJ.h1}</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">{MJ.intro}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href="#quote" className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white" style={{ background: TEAL }}>
-              <Send className="size-4" aria-hidden="true" /> Get a Makkah to Jeddah Quote
-            </a>
-            <Link href="/routes/makkah-to-jeddah-airport" className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-6 py-3 text-sm font-semibold text-ink hover:border-brass">
-              Flying out? Airport transfer <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
+      {/* Hero: sand, editorial headline with overlapping photo */}
+      <section className={`pb-16 ${LIGHT_HERO_PAD}`} style={lightHeroBg("#f3ede3")}>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs items={crumbs} />
+          <div className="mt-6 grid grid-cols-1 items-end gap-10 lg:grid-cols-[1.1fr_1fr]">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-ink-muted">{MJ.kicker}</p>
+              <h1 className="mt-3 text-4xl font-bold leading-[1.05] tracking-tight text-ink sm:text-6xl">{MJ.h1}</h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">{MJ.intro}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href="#quote" className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white transition hover:opacity-90" style={{ background: MID }}>
+                  <Send className="size-4" aria-hidden="true" /> Get a Makkah to Jeddah Quote
+                </a>
+                <a href={whatsappLink(WA)} className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-brass">
+                  <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
+                </a>
+              </div>
+              <p className="mt-5 text-sm text-ink-soft">
+                Flying home instead?{" "}
+                <Link href={MJ.airport.href} className="font-semibold text-midnight underline decoration-brass underline-offset-4 hover:text-brass">{MJ.airport.label}</Link>
+              </p>
+            </div>
+            <Pic p={MP.jeddahWaterfront} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 45vw, 100vw" priority caption />
           </div>
-          <p className="mt-6 text-sm font-semibold text-ink">≈80–90 km · around 1–1¼ hours</p>
+          <dl className="mt-10 grid grid-cols-2 overflow-hidden rounded-2xl bg-white ring-1 ring-hairline lg:grid-cols-4">
+            {MJ.facts.map((f, i) => (
+              <div key={f.k} className={`p-4 ${i % 2 ? "border-l border-hairline" : ""} ${i > 1 ? "border-t border-hairline lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}>
+                <dt className="text-xs uppercase tracking-wider text-ink-muted">{f.k}</dt>
+                <dd className="mt-1 font-bold text-ink">{f.v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      <section aria-labelledby="dest-h" className="bg-white py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <Head id="dest-h" kicker="Jeddah" title={MJ.destinations.heading} />
-          <ul className="mt-8 grid gap-5 md:grid-cols-3">
-            {MJ.destinations.items.map((d, i) => (
-              <li key={d.name} className="overflow-hidden rounded-3xl bg-offwhite ring-1 ring-hairline">
-                <Pic p={MP[d.photo]} ratio="aspect-[4/3]" sizes="(min-width: 768px) 32vw, 100vw" rounded="rounded-none" priority={i === 0} />
-                <div className="p-5">
-                  <h3 className="text-lg font-bold text-ink">{d.name}</h3>
-                  <p className="mt-1 text-sm text-ink-soft">{d.text}</p>
-                  <p className="mt-2 text-xs text-ink-muted">{MP[d.photo].caption}</p>
+      {/* Journey story */}
+      <section aria-labelledby="jr-h" className="bg-white py-16">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:px-8">
+          <div>
+            <Head id="jr-h" kicker="The drive" title={MJ.journey.heading} />
+            {MJ.journey.paragraphs.map((p, i) => (
+              <p key={p.slice(0, 24)} className={`mt-4 text-lg leading-relaxed text-ink-soft ${i === 0 ? "first-letter:float-left first-letter:mr-2 first-letter:text-5xl first-letter:font-bold first-letter:leading-none first-letter:text-brass" : ""}`}>{p}</p>
+            ))}
+          </div>
+          <div>
+            <Pic p={MP.gate} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 40vw, 100vw" caption />
+            <dl className="mt-6 divide-y divide-hairline rounded-2xl bg-offwhite px-5 ring-1 ring-hairline">
+              {MJ.journey.legs.map((l) => (
+                <div key={l.k} className="py-3">
+                  <dt className="text-sm font-bold text-ink">{l.k}</dt>
+                  <dd className="text-sm text-ink-soft">{l.v}</dd>
                 </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* Destinations */}
+      <section aria-labelledby="dest-h" className="bg-offwhite py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <Head id="dest-h" kicker="Jeddah" title={MJ.destinations.heading} intro={MJ.destinations.intro} />
+          <ul className="mt-8 grid gap-6 md:grid-cols-2">
+            {MJ.destinations.items.map((d) => {
+              const ph = DEST_PHOTO[d.photo];
+              return (
+                <li key={d.name} className="flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-hairline">
+                  <div className="relative aspect-[16/9]">
+                    <Image src={ph.src} alt={ph.alt} fill sizes="(min-width: 768px) 48vw, 100vw" className="object-cover" />
+                    <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-ink shadow-sm">
+                      <Clock className="size-3.5 text-brass" aria-hidden="true" /> {d.km} · {d.time}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="text-xl font-bold text-ink">{d.name}</h3>
+                    <p className="mt-2 text-ink-soft">{d.text}</p>
+                    <p className="mt-3 border-l-2 border-brass pl-3 text-sm text-ink">{d.why}</p>
+                    <p className="mt-3 text-xs text-ink-muted">{ph.caption}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* Zamzam and luggage */}
+      <section aria-labelledby="lg-h" className="py-16 text-white" style={{ background: MID }}>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <Head id="lg-h" kicker="Bags and Zamzam" title={MJ.luggage.heading} intro={MJ.luggage.intro} light />
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {MJ.luggage.items.map((it) => (
+              <li key={it.title} className="rounded-2xl bg-white/[0.06] p-5 ring-1 ring-white/10">
+                <h3 className="font-bold text-brass-soft">{it.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/80">{it.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-white/65">{MJ.luggage.note}</p>
+        </div>
+      </section>
+
+      {/* Checklist */}
+      <section aria-labelledby="chk-h" className="bg-sand py-16">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <Head id="chk-h" kicker="Checkout day" title={MJ.checklist.heading} />
+          <ol className="mt-8 space-y-3">
+            {MJ.checklist.items.map((it, i) => (
+              <li key={it} className="flex items-start gap-4 rounded-2xl bg-white p-4 ring-1 ring-hairline">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-midnight text-sm font-bold text-white">{i + 1}</span>
+                <span className="pt-1 text-ink">{it}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Vehicles */}
+      <section aria-labelledby="veh-h" className="bg-white py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <Head id="veh-h" kicker="Vehicles" title={MJ.vehicles.heading} intro={MJ.vehicles.intro} />
+          <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+            {vehicles.map((v) => (
+              <li key={v.id} className="flex flex-col rounded-2xl bg-offwhite p-4 text-center ring-1 ring-hairline">
+                <Car className="mx-auto size-7 text-brass" aria-hidden="true" />
+                <p className="mt-2 font-bold text-ink">{v.name}</p>
+                <p className="mt-2 flex items-center justify-center gap-1.5 text-sm text-ink"><Users className="size-4 text-ink-muted" aria-hidden="true" /> {v.passengers}</p>
+                <p className="mt-1 flex items-center justify-center gap-1.5 text-sm text-ink"><Luggage className="size-4 text-ink-muted" aria-hidden="true" /> {v.luggage}</p>
+                <p className="mt-3 text-xs text-ink-muted">{v.examples}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section aria-labelledby="chk-h" className="py-16 text-white" style={{ background: TEAL }}>
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1fr] lg:px-8">
-          <div>
-            <h2 id="chk-h" className="text-2xl font-bold">{MJ.checklist.heading}</h2>
-            <ul className="mt-5 space-y-3">
-              {MJ.checklist.items.map((it) => (
-                <li key={it} className="flex gap-3 text-white/90">
-                  <Check className="mt-0.5 size-5 shrink-0 text-brass" aria-hidden="true" /> {it}
-                </li>
-              ))}
-            </ul>
+      {/* Airport alternative */}
+      <section aria-labelledby="ap-h" className="bg-white pb-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-6 rounded-3xl border border-hairline bg-offwhite p-6 sm:p-8 md:grid-cols-[auto_1fr_auto]">
+            <span className="flex size-14 items-center justify-center rounded-2xl text-brass" style={{ background: MID }}><Plane className="size-7" aria-hidden="true" /></span>
+            <div>
+              <h2 id="ap-h" className="text-xl font-bold text-ink">{MJ.airport.heading}</h2>
+              <p className="mt-1 text-ink-soft">{MJ.airport.text}</p>
+            </div>
+            <Link href={MJ.airport.href} className="inline-flex items-center gap-2 justify-self-start rounded-full px-5 py-2.5 text-sm font-bold text-white md:justify-self-end" style={{ background: MID }}>
+              {MJ.airport.label} <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
           </div>
-          <Pic p={MP.night} ratio="aspect-[3/2]" sizes="(min-width: 1024px) 45vw, 100vw" caption light />
         </div>
       </section>
 
-      <section className="bg-offwhite py-16">
+      {/* Booking */}
+      <section aria-labelledby="bk-h" className="bg-offwhite py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-wrap gap-2">
+          <Head id="bk-h" kicker="Booking" title={MJ.booking.heading} />
+          <ol className="relative mt-10 grid gap-6 md:grid-cols-5">
+            <span aria-hidden="true" className="absolute left-0 right-0 top-[18px] hidden h-0.5 bg-brass/60 md:block" />
+            {MJ.booking.items.map((s, i) => (
+              <li key={s.title} className="relative flex gap-4 md:block">
+                <span className="relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full bg-midnight text-sm font-bold text-white ring-4 ring-offwhite">{i + 1}</span>
+                <span className="md:mt-4 md:block">
+                  <span className="block font-bold text-ink">{s.title}</span>
+                  <span className="block text-sm text-ink-soft">{s.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-10 flex flex-wrap items-center gap-2 text-sm">
+            <span className="mr-1 font-semibold text-ink">Related:</span>
             <Chip href="/routes/jeddah-to-makkah" label="Jeddah to Makkah" />
+            <Chip href="/airport-transfer/jeddah-airport" label="Jeddah Airport transfers" />
             <Chip href="/taxi-service/jeddah" label="Private transfers in Jeddah" />
             <Chip href="/taxi-service/makkah" label="Private transfers in Makkah" />
           </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <QuotePanel
-            title="Request your Makkah to Jeddah quotation"
-            text="Your Makkah pickup, your Jeddah address, the date and passengers."
-            bg={TEAL}
-            wa="Hello! I'd like a quotation for a private transfer from Makkah to Jeddah."
-            form={{ serviceType: "Makkah to Jeddah transfer", route: "makkah-to-jeddah", pickup: "Makkah", dropoff: "Jeddah", dropoffPlaceholder: "Your hotel or address in Jeddah", messagePlaceholder: "Bags and Zamzam, child seats" }}
+            title={MJ.cta.heading}
+            text={MJ.cta.text}
+            bg={MID}
+            wa={WA}
+            form={{ serviceType: "Makkah to Jeddah transfer", route: "makkah-to-jeddah", pickup: "Makkah", dropoff: "Jeddah", dropoffPlaceholder: "Your hotel or address in Jeddah", messagePlaceholder: "Hotel name, number of suitcases and Zamzam containers, child seats (with ages), anything else we should know" }}
           />
         </div>
       </section>
 
-      <FaqList faqs={faqs} title="Makkah to Jeddah questions" />
+      <FaqList faqs={faqs} title="Makkah to Jeddah questions" bg="bg-offwhite" />
     </>
   );
 }

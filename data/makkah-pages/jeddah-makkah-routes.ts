@@ -58,40 +58,126 @@ export const JEDDAH_TO_MAKKAH_FAQS: Faq[] = [
   { question: "How do I get a price?", answer: "Send your Jeddah address, your destination in Makkah, the date, time and number of passengers, and we will reply with a quotation." },
 ];
 
+/**
+ * /routes/makkah-to-jeddah (rebuilt, report 90). Routing from Al-Masjid al-Haram (21.4246, 39.8249),
+ * OSRM / Valhalla, 30 Nov 2026, free-flow:
+ *   Al-Balad (21.4860, 39.1877) 80.3 / 80.2 km, 55 / 59 min · Tahlia St (21.5527, 39.1628) 85.5 / 85.6 km, 59 / 67 min
+ *   King Fahd's Fountain, Corniche Rd (21.5157, 39.1450) 89.1 / 89.2 km, 75 / 86 min
+ *   Jeddah Waterfront (21.5989, 39.1064) 100.8 / 106.0 km, 74 / 82 min
+ *   Main road: Highway 40, the Makkah–Jeddah Expressway (≈61 km of the Al-Balad route).
+ *   JED Terminal 1 (report 81): 92.1–93.1 km, 71–72 min.
+ * Owner-confirmed (30 Nov 2026): 24/7; stops on request; child seats on request (verbatim wording).
+ * Not claimed: fixed prices, free waiting, luggage help, guaranteed arrival times, vehicle access to every
+ * central Makkah hotel (pickup point confirmed individually).
+ */
+export const MJ_REVIEWED = "2026-11-30";
+
+export const MJ_PHOTOS = {
+  tahlia: {
+    src: "/images/jeddah/tahlia-street-aerial.webp",
+    alt: "A wide, palm-lined avenue in central Jeddah seen from above, with traffic, office buildings and low-rise districts stretching to the horizon",
+    caption: "Tahlia Street in central Jeddah",
+    w: 1600,
+    h: 1200,
+    credit: { title: "Tahlia Street Jeddah Saudi Arabia", author: "Ammar shaker", licence: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Tahlia_Street_Jeddah_Saudi_Arabia.JPG" },
+  },
+};
+
 export const MAKKAH_TO_JEDDAH = {
   path: "/routes/makkah-to-jeddah",
   h1: "Private Transfer from Makkah to Jeddah",
-  kicker: "From Makkah to the city of Jeddah",
+  kicker: "Makkah hotel → your Jeddah address",
   intro:
-    "Finished in Makkah and spending time in Jeddah before you fly home? A private car takes you from your Makkah hotel to your Jeddah hotel, a relative's home, Al-Balad or the Corniche, about 80–90 km away.",
+    "Your Umrah is complete and the next part of the trip is Jeddah. A private car collects you from your Makkah hotel and takes you, your family, your suitcases and your Zamzam to the exact hotel, home or place in Jeddah that you choose.",
   summary:
-    "Makkah to Jeddah is about 80–90 km by road from the Haram to central Jeddah, usually around an hour to an hour and a quarter. A private transfer takes you to your address in Jeddah and is arranged by quotation.",
-  destinations: {
-    heading: "Where people go in Jeddah",
-    items: [
-      { name: "Al-Balad", text: "The old town's coral-stone houses and souqs, about 80 km from the Haram.", photo: "alBalad" as const },
-      { name: "The Corniche", text: "Hotels and the long seafront in the north of the city.", photo: "jeddahWaterfront" as const },
-      { name: "King Fahd's Fountain area", text: "Seafront hotels and evening walks on the water.", photo: "fountain" as const },
+    "Makkah to Jeddah is about 80–90 km by road from the Haram to central Jeddah, usually around 1–1¼ hours of driving on the Makkah–Jeddah Expressway. A private transfer takes you from your Makkah hotel to your exact address in Jeddah and is arranged by quotation.",
+  facts: [
+    { k: "Haram to central Jeddah", v: "≈80–90 km" },
+    { k: "Driving time", v: "About 1–1¼ hours" },
+    { k: "Main road", v: "Makkah–Jeddah Expressway" },
+    { k: "We work", v: "24/7" },
+  ],
+  journey: {
+    heading: "Understanding the journey",
+    paragraphs: [
+      "The car collects you at your hotel or at a pickup point agreed with you. Near the Haram, vehicle access depends on the exact street and the time of day, so if a car can't reach your hotel entrance we confirm a nearby point with you in advance.",
+      "From there the road leaves the valley of Makkah, passes under the great arch of the Makkah Gate and runs west on the Makkah–Jeddah Expressway. In about an hour the city of Jeddah begins, and the driver takes you through it to the address in your quotation: a hotel lobby, a relative's front door or the edge of the old town.",
+      "The exact time depends on where you start, where you're going and the traffic. Leaving the central area at prayer times or in Ramadan, and crossing Jeddah at rush hour, both add to it.",
+    ],
+    legs: [
+      { k: "Makkah city to Jeddah city", v: "≈80–90 km, about 1–1¼ hours" },
+      { k: "Makkah hotel to Jeddah Airport", v: "≈90–100 km, a separate transfer planned around your flight" },
+      { k: "Makkah hotel to a specific address", v: "Quoted for your exact pickup and drop-off" },
     ],
   },
-  checklist: {
-    heading: "Before you leave your Makkah hotel",
+  destinations: {
+    heading: "Where travellers go in Jeddah",
+    intro: "Distances are measured from the Haram in free-flowing traffic. Each transfer is quoted to the place you choose.",
     items: [
-      "Check out with time to spare; cars may need to wait outside the central area.",
-      "Count your bags, including any Zamzam containers, and tell us the total.",
-      "Give us the exact Jeddah address or hotel name.",
-      "Flying straight out? Book the Makkah to Jeddah Airport transfer instead.",
+      { name: "Al-Balad, historic Jeddah", km: "≈80 km", time: "about 1 hour", text: "The old town of coral-stone houses, carved wooden balconies and covered souqs, a UNESCO World Heritage Site.", why: "For an afternoon among the old merchant houses, or a hotel close to the souqs.", photo: "balad" as const },
+      { name: "The Corniche and Jeddah Waterfront", km: "≈100–105 km", time: "1¼–1½ hours", text: "The long Red Sea seafront in the north of the city, with promenades, beaches and seafront hotels.", why: "For a few relaxed days by the sea before the flight home.", photo: "rahmah" as const },
+      { name: "King Fahd's Fountain area", km: "≈89 km", time: "1¼–1½ hours", text: "The seafront around the fountain that shoots water high above the Red Sea, best seen in the evening.", why: "For evening walks on the water and hotels along the Corniche.", photo: "fountain" as const },
+      { name: "Hotels and residential districts", km: "≈85 km to central Jeddah", time: "1–1¼ hours", text: "Central streets such as Tahlia, business hotels and the residential districts where many families stay with relatives.", why: "For a hotel near shopping and restaurants, or a family home.", photo: "tahlia" as const },
     ],
+  },
+  luggage: {
+    heading: "Travelling with Zamzam and luggage",
+    intro: "At the end of an Umrah trip most families carry more than they arrived with. Tell us exactly what you're bringing, and the vehicle in your quotation is chosen to fit it.",
+    items: [
+      { title: "Suitcases and cabin bags", text: "Count every bag, including small ones, and tell us how many are large suitcases." },
+      { title: "Zamzam containers", text: "Tell us how many containers you have. They are heavy and take up luggage space." },
+      { title: "Larger items", text: "Wheelchairs, pushchairs or extra boxes: mention them so there is room." },
+      { title: "Families and groups", text: "Tell us how many adults and children are travelling, so everyone has a seat." },
+    ],
+    note: "If you are flying later, check your airline's own rules for carrying Zamzam.",
+  },
+  checklist: {
+    heading: "Before leaving your Makkah hotel",
+    items: [
+      "Confirm the pickup location and time with us.",
+      "Leave enough time to check out of the hotel.",
+      "Share the exact hotel name or address in Jeddah.",
+      "Tell us how many passengers and bags there are.",
+      "Mention Zamzam containers and any child seats you need.",
+    ],
+  },
+  vehicles: {
+    heading: "Choosing the right vehicle",
+    intro: "Pick a vehicle by the number of people and, at the end of Umrah, by the luggage and Zamzam you're carrying. A family with several large suitcases is usually more comfortable in an SUV or van than a saloon. The vehicle category is confirmed in your quotation; models are examples.",
+  },
+  airport: {
+    heading: "Flying home from Jeddah?",
+    text: "If you're going straight from Makkah to King Abdulaziz International Airport, book the Makkah to Jeddah Airport transfer instead. It is quoted from your hotel, your terminal and your flight details, so the pickup time is planned around your departure.",
+    href: "/routes/makkah-to-jeddah-airport",
+    label: "Makkah to Jeddah Airport transfer",
+  },
+  booking: {
+    heading: "How booking works",
+    items: [
+      { title: "Makkah pickup", text: "Your hotel or pickup location in Makkah." },
+      { title: "Jeddah destination", text: "The hotel, address or place in Jeddah." },
+      { title: "Your details", text: "Date, time, passengers, bags and Zamzam." },
+      { title: "Your quotation", text: "Receive it and review the price and vehicle." },
+      { title: "Confirm", text: "Your transfer is booked once you confirm." },
+    ],
+  },
+  cta: {
+    heading: "Ready to Travel from Makkah to Jeddah?",
+    text: "Share your Makkah pickup, your Jeddah destination, the date and how many passengers and bags there are. We'll reply with a quotation.",
   },
 };
 
 export const MAKKAH_TO_JEDDAH_FAQS: Faq[] = [
-  { question: "How far is Jeddah from Makkah?", answer: "About 80–90 km by road from the Haram to central Jeddah." },
-  { question: "How long is the drive?", answer: "Usually around an hour to an hour and a quarter. Leaving the Haram area at busy times can add to it." },
-  { question: "Can you take us to Al-Balad or the Corniche?", answer: "Yes. Give us the address or the place, and the transfer is quoted to it." },
-  { question: "We are flying the same day. Which transfer do I need?", answer: "Book the Makkah to Jeddah Airport transfer, which is planned around your flight." },
-  { question: "We have a lot of luggage and Zamzam. Is that a problem?", answer: "Tell us the number of bags and containers, and a vehicle with enough space is agreed in your quotation." },
-  { question: "How do I get a price?", answer: "Send your Makkah pickup, your Jeddah destination, the date, time, passengers and bags, and we will reply with a quotation." },
+  { question: "How far is Jeddah from Makkah?", answer: "About 80–90 km by road from the Haram to central Jeddah. The seafront in the north of the city is further, around 100 km." },
+  { question: "How long does the drive take?", answer: "Usually around 1–1¼ hours to central Jeddah in normal traffic. Leaving the Haram area at busy times, and traffic inside Jeddah, can add to it." },
+  { question: "Can you take us to a hotel or private address in Jeddah?", answer: "Yes. Give us the hotel name or the address, and the transfer is quoted to that exact place." },
+  { question: "Can you take us to Al-Balad or the Corniche?", answer: "Yes. Al-Balad is about 80 km from the Haram and the northern seafront around 100 km. Tell us where you want to go and it is included in your quotation." },
+  { question: "Can I travel directly from Makkah to Jeddah Airport?", answer: "Yes. Book the Makkah to Jeddah Airport transfer, which is quoted from your hotel, terminal and flight details." },
+  { question: "Can we travel with Zamzam water and luggage?", answer: "Yes. Tell us how many bags and Zamzam containers you have, and a vehicle with enough space is agreed in your quotation." },
+  { question: "Which vehicle is suitable for a family?", answer: "It depends on how many people and bags there are. Families with several suitcases and Zamzam often choose an SUV or a van; larger groups can request a minibus." },
+  { question: "Can I request child seats?", answer: "Child seats can be requested. Please tell us how many you need and the children's ages so availability can be confirmed." },
+  { question: "How do I get a quotation?", answer: "Send your Makkah pickup, Jeddah destination, date, time, passengers and bags through the form or WhatsApp, and we'll reply with a quotation." },
+  { question: "Can I request a particular pickup time?", answer: "Yes. Tell us the time you'd like to leave your hotel, and it is confirmed with your quotation. We work 24/7, including early-morning and late-night departures." },
 ];
 
 export const MAKKAH_TO_JED = {

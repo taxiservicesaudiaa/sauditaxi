@@ -958,7 +958,7 @@ const baseRoutes: Route[] = [
     lastUpdated: "2026-11-29",
     metaTitle: "Makkah to Jeddah Private Transfer | Hotels, Al-Balad & Corniche",
     metaDescription:
-      "Private car from your Makkah hotel to Jeddah: Al-Balad, the Corniche, hotels or a relative's home, about 80–90 km. Send your Jeddah address for a quotation.",
+      "Private car from your Makkah hotel to your Jeddah hotel, home, Al-Balad or the Corniche, about 80–90 km. Room for luggage and Zamzam. Send your Jeddah address for a quotation.",
     sections: [],
     faqs: [],
     keywords: [],
