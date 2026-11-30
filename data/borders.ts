@@ -88,9 +88,9 @@ const baseBorders: Border[] = [
       "riyadh-to-qatar-border",
       "dammam-to-qatar-border",
     ],
-    metaTitle: "Saudi Arabia to Qatar Border Transfer – Private Car",
+    metaTitle: "Saudi Arabia to Qatar Border Transfer | Private Car to Salwa",
     metaDescription:
-      "Private taxi to the Salwa border crossing between Saudi Arabia and Qatar from Riyadh, Dammam, and the Eastern Province. Fixed price, rest stops.",
+      "Private road transfer from Riyadh, Dammam, Khobar or Hofuf to the Saudi side of Salwa Border Crossing (Qatar side: Abu Samra). Onward Qatar travel is arranged separately. Request a quotation.",
   },
   {
     slug: "uae-border",
@@ -109,9 +109,9 @@ const baseBorders: Border[] = [
       "Onward UAE transport arranged separately",
     ],
     relatedCitySlugs: ["dammam", "khobar", "hofuf"],
-    metaTitle: "Saudi Arabia to UAE Border Transfer – Private Taxi",
+    metaTitle: "Saudi Arabia to UAE Border Transfer | Private Car to Al Batha",
     metaDescription:
-      "Private taxi to the Al Batha border crossing between Saudi Arabia and the UAE from Dammam, Khobar, and the Eastern Province. Fixed price.",
+      "Private road transfer from Dammam, Khobar, Hofuf or Riyadh to the Saudi side of Al Batha Border Crossing (UAE side: Al Ghuwaifat). Onward UAE travel is arranged separately. Request a quotation.",
   },
   {
     slug: "kuwait-border",

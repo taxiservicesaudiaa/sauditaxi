@@ -255,7 +255,7 @@ export const cityGuides: Record<string, CityGuide> = {
           kind: "prose",
           paragraphs: [
             "Most Makkah arrivals land at King Abdulaziz International Airport (JED), roughly 90 km away — typically a 60-90 minute drive to hotels near the Haram, depending on traffic and your exact hotel. Your driver tracks your flight and meets you in the arrivals hall, then drives directly to your Makkah hotel at a fixed price agreed before you travel. See our <a href='/airport-transfer/jeddah-airport'>Jeddah Airport transfer page</a> for the full arrival process.",
-            "A smaller number of arrivals connect through Taif Regional Airport, particularly pilgrims combining Umrah with a highland stay — the drive down the Al Hada mountain road takes roughly 90 minutes.",
+            "A smaller number of arrivals connect through Taif International Airport, particularly pilgrims combining Umrah with a highland stay — the drive down the Al Hada mountain road takes roughly 90 minutes.",
           ],
         },
       },
@@ -829,7 +829,7 @@ export const cityGuides: Record<string, CityGuide> = {
         block: {
           kind: "prose",
           paragraphs: [
-            "Taif Regional Airport (TIF) is a short transfer from central Taif. Your driver tracks your flight and meets you in the arrivals hall with a name board, then drives directly to your hotel. See our <a href='/airport-transfer/taif-airport'>Taif Airport transfer page</a> for the full arrival process.",
+            "Taif International Airport (TIF) is a short transfer from central Taif. Your driver tracks your flight and meets you in the arrivals hall with a name board, then drives directly to your hotel. See our <a href='/airport-transfer/taif-airport'>Taif Airport transfer page</a> for the full arrival process.",
           ],
         },
       },
@@ -869,7 +869,7 @@ export const cityGuides: Record<string, CityGuide> = {
         block: {
           kind: "bullets",
           intro: "Common pickup and drop-off points our drivers know well:",
-          items: ["Taif Regional Airport", "Al Hada Mountain", "Taif Cable Car", "Al Shafa", "Shubra Palace"],
+          items: ["Taif International Airport", "Al Hada Mountain", "Taif Cable Car", "Al Shafa", "Shubra Palace"],
         },
       },
       {
@@ -901,7 +901,7 @@ export const cityGuides: Record<string, CityGuide> = {
       },
       {
         question: "How far is Taif from its own regional airport?",
-        answer: "Taif Regional Airport is a short transfer from central Taif; we provide meet-and-greet pickup with flight tracking included.",
+        answer: "Taif International Airport is a short transfer from central Taif; we provide meet-and-greet pickup with flight tracking included.",
       },
       {
         question: "Can I visit Al Shafa on a Taif sightseeing trip?",

@@ -262,15 +262,15 @@ const baseAirports: Airport[] = [
   },
   {
     slug: "taif-airport",
-    name: "Taif Regional Airport",
+    name: "Taif International Airport",
     code: "TIF",
     city: "Taif",
     citySlug: "taif",
     region: "Makkah Province",
     intro:
-      "Taif Regional Airport (TIF) serves the cool mountain city above Makkah, with private transfers to Taif resorts, Makkah, and Jeddah.",
+      "Taif International Airport (TIF) serves the cool mountain city above Makkah, with private transfers to Taif resorts, Makkah, and Jeddah.",
     about:
-      "Our TIF airport service provides meet-and-greet arrivals and scenic transfers down the Al Hada mountain road to Makkah, plus rides to Taif's rose farms and the cable car. A popular choice for pilgrims combining Umrah with a highland stay.",
+      "Our TIF service takes arriving passengers to Taif hotels, down to Makkah via As-Sail al-Kabir, and on to Jeddah and other cities, with the pickup point confirmed for your flight.",
     terminals: ["Main terminal"],
     popularDestinations: ["Taif", "Makkah", "Jeddah", "Al Hada"],
     popularRoutes: [
@@ -278,9 +278,9 @@ const baseAirports: Airport[] = [
       "taif-to-makkah",
       "taif-to-jeddah",
     ],
-    metaTitle: "Private Taif Airport Transfer (TIF) | Saudi Private Transfers",
+    metaTitle: "Taif Airport Transfers (TIF) | Private Car to Taif, Makkah & Jeddah",
     metaDescription:
-      "Private transfer from Taif Airport (TIF) down the Al Hada road to Makkah, or onward to Jeddah and Taif hotels. Fixed price, meet-and-greet pickup.",
+      "Private transfers from Taif International Airport (TIF) to Taif hotels (≈34 km), Makkah (≈111 km), Jeddah and beyond. Available 24/7; send your flight and destination for a quotation.",
   },
   {
     slug: "abha-airport",

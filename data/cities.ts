@@ -310,7 +310,7 @@ const baseCities: City[] = [
       "Taif Cable Car",
       "Al Shafa",
       "Shubra Palace",
-      "Taif Regional Airport",
+      "Taif International Airport",
     ],
     popularDestinations: ["Makkah", "Jeddah", "Madinah", "Abha"],
     popularRoutes: [

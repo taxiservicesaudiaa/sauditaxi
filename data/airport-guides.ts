@@ -382,9 +382,9 @@ export const airportGuides: Record<string, AirportGuide> = {
   // ── TAIF · TIF ────────────────────────────────────────────────────────────
   "taif-airport": {
     lastUpdated: "2026-09-17",
-    keywords: ["taif airport taxi", "taif regional airport transfer", "taif airport to makkah", "private transfer from taif airport", "taif to jeddah transfer"],
+    keywords: ["taif airport taxi", "taif international airport transfer", "taif airport to makkah", "private transfer from taif airport", "taif to jeddah transfer"],
     coreServiceParagraph:
-      "Taif Regional Airport serves the cool mountain city above Makkah, and we provide private transfers from arrivals to your Taif hotel or onward down the mountain to Makkah and Jeddah. Your driver tracks your flight, meets you in the arrivals hall, and drives directly to your destination at a fixed price agreed before you travel, with luggage assistance and a larger vehicle available on request.",
+      "Taif International Airport serves the cool mountain city above Makkah, and we provide private transfers from arrivals to your Taif hotel or onward down the mountain to Makkah and Jeddah. Your driver tracks your flight, meets you in the arrivals hall, and drives directly to your destination at a fixed price agreed before you travel, with luggage assistance and a larger vehicle available on request.",
     arrivingParagraphs: [
       "Taif's single terminal keeps arrivals simple: clear immigration, collect your bags, and meet your driver in the arrivals hall. Share your flight number and hotel when you book so your driver is ready as you exit.",
       "Taif's higher altitude — around 1,800 metres — makes it noticeably cooler than Makkah and Jeddah, a detail worth knowing if you're arriving straight from the coast and packed for the heat.",

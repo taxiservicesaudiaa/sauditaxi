@@ -67,7 +67,7 @@ export const airportTransfersContent: AirportTransfersHubContent = {
   moreAirportsNote: {
     text: "We also cover",
     links: [
-      { label: "Taif Regional Airport (TIF)", href: "/airport-transfer/taif-airport" },
+      { label: "Taif International Airport (TIF)", href: "/airport-transfer/taif-airport" },
       { label: "AlUla — Prince Abdul Majeed bin Abdulaziz Airport (ULH)", href: "/airport-transfer/alula-airport" },
     ],
   },

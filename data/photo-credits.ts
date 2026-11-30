@@ -21,6 +21,9 @@ import { MKK_PHOTOS } from "./makkah-city-hub";
 import { MAKKAH_EXTRA_PHOTOS } from "./makkah-photos";
 import { JUBAIL_PHOTOS } from "@/data/jubail-city-page";
 import { JED_PHOTOS } from "@/data/jeddah-airport-page";
+import { TIF_PHOTOS } from "@/data/taif-airport-page";
+import { UAE_PHOTO } from "@/data/uae-border-page";
+import { QATAR_PHOTOS } from "@/data/qatar-border-page";
 import { IMAGE_CREDITS } from "./image-credits";
 
 /**
@@ -83,6 +86,9 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   { page: "Makkah transfer pages", href: "/taxi-service/makkah", items: items(MAKKAH_EXTRA_PHOTOS) },
   { page: "Private Transfers in Jubail", href: "/taxi-service/jubail", items: items(JUBAIL_PHOTOS) },
   { page: "Jeddah Airport Transfers", href: "/airport-transfer/jeddah-airport", items: items(JED_PHOTOS) },
+  { page: "Taif Airport Transfers", href: "/airport-transfer/taif-airport", items: items(TIF_PHOTOS) },
+  { page: "Saudi Arabia to UAE Border Transfer", href: "/border-transfers/uae-border", items: items({ hero: UAE_PHOTO }) },
+  { page: "Saudi Arabia to Qatar Border Transfer", href: "/border-transfers/qatar-border", items: items(QATAR_PHOTOS) },
   { page: "Jubail to Dammam", href: "/routes/jubail-to-dammam", items: items(JUBAIL_DAMMAM_PHOTOS) },
   { page: "Riyadh to Abha", href: "/routes/riyadh-to-abha", items: items(RIYADH_ABHA_PHOTOS) },
   { page: "Private Transfers in Abha", href: "/taxi-service/abha", items: items(CITY_PHOTOS) },

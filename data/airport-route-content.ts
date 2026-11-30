@@ -92,6 +92,26 @@ function jedArrivalOverrides(city: string, pureDrivingValue?: string): AirportRo
   };
 }
 
+/** TIF arrivals (report 86): 24/7 (owner-confirmed); pickup point confirmed individually; no flight-tracking,
+ * name-board, arrivals-hall or luggage-help promises; stops wherever the client needs, no overnight stays. */
+function tifArrivalOverrides(city: string): AirportRouteOverrides {
+  return {
+    arrivalSteps: [
+      { label: "Share your flight", detail: `Send your flight number, arrival time, your destination in ${city}, and your passenger and luggage numbers.` },
+      { label: "Pickup point confirmed", detail: "The pickup point at Taif International Airport is confirmed with you individually before you travel. We work 24/7." },
+      { label: "Direct transfer", detail: `You're driven directly to ${city}, stopping wherever you need on the way, as set out in your confirmed quotation.` },
+    ],
+    bookingSteps: [
+      { label: "Share your journey details", detail: `Flight number, arrival date and time, and your destination in ${city}.` },
+      { label: "Receive your quotation", detail: "With the price and a recommended vehicle." },
+      { label: "Confirm", detail: "Your transfer is booked once you confirm the quotation and pickup arrangements." },
+      { label: "Travel", detail: "Meet your driver at the pickup point confirmed with you." },
+    ],
+    ctaText: "Share your flight number and destination — we reply with a quotation for you to confirm before you travel.",
+    formSubheading: "Request a quotation for your airport transfer.",
+  };
+}
+
 /** DMM arrivals (owner-confirmed): flight tracking and free waiting (no stated duration); no name board. */
 function dmmArrivalOverrides(city: string, meeting: string): AirportRouteOverrides {
   return {
@@ -528,7 +548,7 @@ export const airportRouteContent: Record<string, AirportRouteContent> = {
     intro:
       "Taif's regional airport is a smaller, quieter alternative to flying into Jeddah for pilgrims and visitors whose real destination is Makkah — the appeal is less about the airport itself and more about what comes after: a scenic descent down the Al Hada mountain road rather than a flat highway drive.",
     arrivalPickup: [
-      "Taif Regional Airport has a single, straightforward arrivals area — your driver tracks your flight and waits there once you've cleared customs, holding a name board.",
+      "Taif International Airport has a single, straightforward arrivals area — your driver tracks your flight and waits there once you've cleared customs, holding a name board.",
     ],
     roadJourney: [
       "The route down to Makkah follows the Al Hada mountain road, descending from Taif's elevated, cooler climate toward the lower desert plain around the Holy City. At roughly 100 km and 1.5 hours, it's a shorter journey than most other airport-to-Makkah routes, but the mountain descent itself is part of the experience — expect switchbacks and a change in scenery rather than a flat, monotonous drive.",
@@ -543,7 +563,7 @@ export const airportRouteContent: Record<string, AirportRouteContent> = {
       { title: "Families with luggage", description: "One vehicle for the whole group rather than splitting across shared transport." },
     ],
     checklist: [
-      "Flight number and arrival time at Taif Regional Airport",
+      "Flight number and arrival time at Taif International Airport",
       "Makkah hotel name or area (Clock Tower, Ajyad, or elsewhere near the Haram)",
       "Passenger and luggage count",
       "Any mobility needs for the mountain descent, if relevant",
@@ -559,34 +579,35 @@ export const airportRouteContent: Record<string, AirportRouteContent> = {
 
   "taif-airport-to-madinah": {
     intro:
-      "This is one of the longer airport transfers in the network — pilgrims and visitors who land in Taif but are heading first to Madinah rather than Makkah, usually because of flight scheduling rather than geography, since Taif sits much closer to Makkah than to Madinah.",
+      "Some pilgrims and visitors land at Taif International Airport but begin their trip in Madinah, usually because of their flights rather than geography, since Taif is much closer to Makkah. A private car takes you from the airport to your hotel near the Prophet's Mosque.",
     arrivalPickup: [
-      "Your flight into Taif Regional Airport is tracked, and your driver waits in the arrivals area once you've cleared customs.",
+      "Send your flight number and arrival time; the pickup point at Taif International Airport is confirmed with you individually.",
     ],
     roadJourney: [
-      "At around 530 km and roughly 5 hours of driving, this is a genuine long-distance leg — longer than the Taif to Makkah route by a wide margin, since it involves travelling north past Makkah's surrounding region toward Madinah. Rest-stop pacing is worked out with you at booking rather than fixed in advance.",
+      "At about 535 km and roughly 5¼–6 hours of driving before stops, this is a long journey north from the airport. The driver can stop wherever you need on the way, for prayer, food or rest.",
     ],
     destinationArrival: [
-      "Drop-off is arranged at a hotel near the Prophet's Mosque, confirmed with you before you travel.",
+      "Drop-off is at your hotel near the Prophet's Mosque, or the nearest point open to vehicles that day, confirmed with you before you travel.",
     ],
     vehicleLuggage:
-      "Given the distance, an SUV or van is generally a better choice than a sedan for comfort over the five-hour drive, particularly for families or anyone travelling with pilgrim luggage.",
+      "For a drive this long, an SUV or van is usually more comfortable than a sedan, particularly for families or anyone travelling with pilgrim luggage.",
     whoSuits: [
-      { title: "Pilgrims beginning in Madinah", description: "Suited to travellers whose itinerary starts at the Prophet's Mosque before continuing to Makkah later." },
-      { title: "Families and groups with luggage", description: "One vehicle for the full five-hour journey, with the pacing agreed at booking." },
+      { title: "Pilgrims beginning in Madinah", description: "For itineraries that start at the Prophet's Mosque before continuing to Makkah later." },
+      { title: "Families and groups with luggage", description: "One vehicle for the whole journey, chosen for your group and bags." },
     ],
     checklist: [
-      "Flight number and arrival time at Taif Regional Airport",
-      "Madinah hotel name or area near the Haram",
-      "Preferred pacing — one long drive or a stop along the way",
+      "Flight number and arrival time at Taif International Airport",
+      "Madinah hotel name",
+      "Any stops you'd like on the way",
       "Passenger and luggage count",
     ],
     faqs: [
-      { question: "How long is the drive from Taif Airport to Madinah?", answer: "Around 5 hours for roughly 530 km of driving — one of the longer airport transfers we offer." },
-      { question: "Is there a shorter way to reach Madinah?", answer: "Flying directly into Madinah's own airport is shorter if your itinerary allows it; this route exists for travellers whose flights land in Taif first." },
-      { question: "Can we stop along the way?", answer: "Yes, tell us your preference when booking — one continuous drive or a planned stop." },
-      { question: "What vehicle is best for this journey?", answer: "We generally recommend an SUV or van given the distance, especially for families with luggage." },
+      { question: "How long is the drive from Taif Airport to Madinah?", answer: "Roughly 5¼–6 hours of driving for about 535 km, before stops." },
+      { question: "Is there a shorter way to reach Madinah?", answer: "Flying directly into Madinah's own airport is shorter if your itinerary allows it; this transfer is for travellers whose flights land in Taif." },
+      { question: "Can we stop along the way?", answer: "Yes. The driver can stop wherever you need, for prayer, food or rest. We don't provide overnight stays." },
+      { question: "What vehicle is best for this journey?", answer: "An SUV or van is usually best for the distance, especially for families with luggage." },
     ],
+    overrides: tifArrivalOverrides("Madinah"),
   },
 
   "alula-airport-to-madinah": {

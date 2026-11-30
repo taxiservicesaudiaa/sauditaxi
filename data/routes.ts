@@ -3867,61 +3867,27 @@ const baseRoutes: Route[] = [
     from: "Taif Airport",
     to: "Madinah",
     category: "airport",
-    distance: "~530 km",
-    duration: "5 hours",
+    // Corrected in report 86 (Taif Airport follow-up): content in data/airport-route-content.ts.
+    distance: "535 km",
+    duration: "5¼–6 hours",
+    lastUpdated: "2026-11-30",
     intro:
-      "A long-distance private transfer from Taif Airport to Madinah. We meet you at arrivals and drive you to the Prophet's Mosque area, door to door, with rest stops.",
+      "A private transfer from Taif International Airport (TIF) to your hotel in Madinah, arranged by quotation; the airport pickup point is confirmed individually.",
     about:
-      "For pilgrims and visitors arriving at Taif and continuing to Madinah, a private car offers a comfortable, door-to-door journey. We meet you at Taif Regional Airport, help with luggage, and drive you to your Madinah hotel near the Haram, with rest-stop flexibility and a fixed price agreed in advance.",
+      "A private transfer from Taif International Airport (TIF) to your hotel in Madinah, arranged by quotation; the airport pickup point is confirmed individually.",
     notes: [
-      "Meet-and-greet pickup at Taif Regional Airport (TIF)",
-      "Comfortable long-distance drive with rest stops",
-      "Direct drop-off at Madinah hotels near the Haram",
-      "Flight tracking, fixed price, family vehicles, 24/7",
+      "Pickup at Taif International Airport, confirmed individually",
+      "About 535 km, 5¼–6 hours of driving",
+      "Stops wherever you need on the way",
+      "Drop-off at your Madinah hotel",
     ],
     relatedCitySlugs: ["madinah", "taif"],
-    metaTitle: "Taif Airport Taxi to Madinah – Fixed-Price Transfer",
+    metaTitle: "Taif Airport to Madinah Private Transfer | About 535 km from TIF",
     metaDescription:
-      "Private car from Taif Airport to Madinah (~530 km, about 5 hours) with meet-and-greet pickup and a fixed fare agreed before you travel. Book online.",
-    sections: [
-      {
-        heading: "Taif Airport to Madinah: route overview",
-        paragraphs: [
-          "The journey from Taif Regional Airport to Madinah is a long-distance drive of around 530 kilometres, and a private car makes it a relaxed, door-to-door experience for pilgrims and visitors. In free-flowing conditions the driving time is roughly five hours. We meet you at arrivals, help with your luggage, and drive you all the way to your Madinah hotel near the Prophet's Mosque.",
-          "It is a route used by pilgrims combining the holy cities with a highland arrival, and by travellers who prefer the comfort and luggage freedom of a car over connecting flights. Our drivers plan sensible rest stops, and for the wider pilgrim journey our <a href='/umrah-taxi-service'>Umrah taxi service</a> covers transfers across the holy cities. Our <a href='/airport-transfer/taif-airport'>Taif airport transfers</a> page has more on arrivals at TIF.",
-        ],
-      },
-      {
-        heading: "A comfortable long-distance journey",
-        paragraphs: [
-          "A five-hour drive is only pleasant in the right vehicle, so we use clean, air-conditioned cars chosen for distance and matched to your group and luggage, with rest stops for refreshments and prayer built in as needed. Because the fare is fixed, a longer break or a slower stretch never changes the cost, which is a relief for families and elderly pilgrims.",
-          "Travelling by private car means no connecting-flight queues or baggage limits, and no onward transfer to arrange. You are met at Taif and dropped at your Madinah door. For onward travel to Makkah, our <a href='/routes/madinah-to-makkah'>Madinah to Makkah</a> transfer connects the two holy cities, and our <a href='/taxi-service/madinah'>Madinah taxi service</a> covers local trips.",
-        ],
-      },
-      {
-        heading: "Meet and greet and who it suits",
-        paragraphs: [
-          "We track your flight, so your driver is in position whenever you land, with free waiting time included after arrival. You are met at the terminal with a name board and helped with your luggage. Child seats can be arranged in advance, and larger vehicles are available for families and groups travelling together with plenty of luggage.",
-          "The route suits pilgrims arriving for Umrah who begin in Madinah, families travelling together, and visitors combining Taif with the holy city. Comfortable, unhurried travel with prayer stops is exactly what a private transfer provides on a journey of this length.",
-        ],
-      },
-      {
-        heading: "Booking your Taif Airport to Madinah transfer",
-        paragraphs: [
-          "Booking is straightforward. Share your flight number, arrival date and your Madinah hotel, and we confirm a suitable long-distance vehicle and a fixed, all-in price before you travel. We operate 24/7, and no deposit is needed simply to see a fare.",
-          "Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form and we will reply with a clear confirmation. Whether you are arriving for Umrah or a wider Saudi trip, we make the long journey from Taif Airport to Madinah calm and comfortable.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How long is the Taif Airport to Madinah drive?", answer: "It is around 530 kilometres, roughly five hours of driving in free-flowing conditions. With rest stops for refreshments and prayer, plan for a comfortable buffer. The fixed price does not change if traffic runs slow." },
-      { question: "Do you make prayer and rest stops?", answer: "Yes. On a journey of this length we build in rest stops for refreshments and prayer as needed, so the drive stays comfortable for families and elderly pilgrims. Because the fare is fixed, a longer break never adds to the cost." },
-      { question: "Will the driver meet me at Taif airport?", answer: "Yes. Your driver waits at arrivals at Taif Regional Airport with a name board, tracks your flight so timing adjusts to your landing, and helps with your luggage. Free waiting time after arrival is included." },
-      { question: "Can you drop me near the Prophet's Mosque?", answer: "Yes. We drive you door to door to your Madinah hotel, including addresses near the Haram, with room for luggage. Just share your hotel name when booking." },
-      { question: "Do you provide family vehicles and child seats?", answer: "Yes. We match the vehicle to your group, with space for families and luggage, and child seats can be arranged in advance. Larger vehicles are available for groups." },
-      { question: "Is the price fixed?", answer: "Yes. The fare is agreed before you travel with no meter and no surge, so traffic or a longer stop never changes what you pay." },
-    ],
-    keywords: ["taif airport to madinah taxi", "taif airport to madinah transfer", "tif to madinah private car", "taif to madinah umrah taxi", "taif airport madinah drive"],
+      "A private car from Taif International Airport (TIF) to your hotel in Madinah: about 535 km and 5¼–6 hours of driving, with stops wherever you need. Request a quotation.",
+    sections: [],
+    faqs: [],
+    keywords: [],
   },
   {
     slug: "alula-airport-to-madinah",

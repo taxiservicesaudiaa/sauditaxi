@@ -16,6 +16,8 @@ import { DammamAirportView } from "@/components/airport-transfer/DammamAirportVi
 import { DMM_PAGE, DMM_PAGE_FAQS, DMM_PAGE_REVIEWED } from "@/data/dammam-airport-page";
 import { JED, JED_FAQS, JED_PHOTOS, JED_REVIEWED } from "@/data/jeddah-airport-page";
 import { JeddahAirportView } from "@/components/airport-transfer/JeddahAirportView";
+import { TIF, TIF_FAQS, TIF_PHOTOS, TIF_REVIEWED } from "@/data/taif-airport-page";
+import { TaifAirportView } from "@/components/airport-transfer/TaifAirportView";
 import { TabukAirportView } from "@/components/airport-transfer/TabukAirportView";
 import { TUU_PAGE, TUU_PAGE_FAQS, TUU_PHOTOS, TUU_REVIEWED } from "@/data/tabuk-airport-page";
 import { absoluteUrl, siteConfig } from "@/lib/site";
@@ -50,6 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     path,
     ...(airport.slug === "tabuk-airport" ? { image: TUU_PHOTOS.castle.src } : {}),
     ...(airport.slug === "jeddah-airport" ? { image: JED_PHOTOS.aerial.src } : {}),
+    ...(airport.slug === "taif-airport" ? { image: TIF_PHOTOS.city.src } : {}),
     ...(arPath ? { alternateLanguages: { en: path, ar: arPath } } : {}),
   });
 }
@@ -208,6 +211,72 @@ export default async function AirportPage({ params }: { params: Promise<Params> 
           ]}
         />
         <RiyadhAirportView faqs={RUH_PAGE_FAQS} crumbs={crumbs} routeLabels={routeLabels} />
+      </>
+    );
+  }
+
+  // Taif International Airport has its own "highland gateway" layout (data/taif-airport-page.ts, report 86).
+  if (airport.slug === "taif-airport") {
+    const pageUrl = absoluteUrl(path);
+    const img = TIF_PHOTOS.city;
+    return (
+      <>
+        <SchemaScript
+          schema={[
+            breadcrumbSchema(crumbs),
+            {
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              "@id": `${pageUrl}#webpage`,
+              url: pageUrl,
+              name: airport.metaTitle,
+              description: airport.metaDescription,
+              inLanguage: "en",
+              isPartOf: { "@id": `${siteConfig.url}/#website` },
+              about: [{ "@id": `${pageUrl}#service` }, { "@id": `${pageUrl}#airport` }],
+              mentions: [
+                { "@type": "City", name: "Taif", sameAs: "https://en.wikipedia.org/wiki/Taif" },
+                { "@type": "City", name: "Makkah", sameAs: "https://en.wikipedia.org/wiki/Mecca" },
+                { "@type": "City", name: "Jeddah", sameAs: "https://en.wikipedia.org/wiki/Jeddah" },
+                { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+                { "@type": "City", name: "Madinah", sameAs: "https://en.wikipedia.org/wiki/Medina" },
+                { "@type": "Place", name: "Qarn al-Manazil (As-Sail al-Kabir)" },
+              ],
+              dateModified: TIF_REVIEWED,
+              primaryImageOfPage: {
+                "@type": "ImageObject",
+                url: absoluteUrl(img.src),
+                caption: img.alt,
+                creditText: img.credit.author,
+                license: img.credit.licenceUrl,
+                acquireLicensePage: img.credit.source,
+              },
+            },
+            {
+              ...serviceSchema({
+                name: "Taif Airport Transfers (TIF)",
+                description: TIF.intro,
+                path,
+                serviceType: "Airport Transfer",
+                areaServed: "Taif, Makkah, Jeddah and western Saudi Arabia",
+                dateModified: TIF_REVIEWED,
+              }),
+              "@id": `${pageUrl}#service`,
+              availableAtOrFrom: {
+                "@type": "Airport",
+                "@id": `${pageUrl}#airport`,
+                name: "Taif International Airport",
+                alternateName: "Taif Regional Airport",
+                iataCode: "TIF",
+                icaoCode: "OETF",
+                sameAs: "https://en.wikipedia.org/wiki/Taif_International_Airport",
+                address: { "@type": "PostalAddress", addressLocality: "Taif", addressRegion: "Makkah Province", addressCountry: "SA" },
+              },
+            },
+            faqSchema(TIF_FAQS),
+          ]}
+        />
+        <TaifAirportView faqs={TIF_FAQS} crumbs={crumbs} />
       </>
     );
   }

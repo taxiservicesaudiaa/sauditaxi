@@ -95,7 +95,7 @@ export const HOME_EN = {
       { code: "JED", city: "Jeddah", name: "King Abdulaziz International Airport", text: "Jeddah's gateway, about 100–110 km by road from Makkah; several terminals including the Hajj Terminal.", href: "/airport-transfer/jeddah-airport", photo: "jed" as HomePhotoKey },
       { code: "DMM", city: "Dammam", name: "King Fahd International Airport", text: "For Dammam, Khobar and Dhahran. Flights are tracked to coordinate DMM pickups.", href: "/airport-transfer/dammam-airport", photo: "dmm" as HomePhotoKey },
       { code: "MED", city: "Madinah", name: "Prince Mohammad bin Abdulaziz International Airport", text: "For hotels near the Prophet's Mosque and journeys to Makkah.", href: "/airport-transfer/madinah-airport", photo: null },
-      { code: "TIF", city: "Taif", name: "Taif Regional Airport", text: "For Taif's mountain resorts and the road down to Makkah or Jeddah.", href: "/airport-transfer/taif-airport", photo: "taif" as HomePhotoKey },
+      { code: "TIF", city: "Taif", name: "Taif International Airport", text: "For Taif's mountain resorts and the road down to Makkah or Jeddah.", href: "/airport-transfer/taif-airport", photo: "taif" as HomePhotoKey },
       { code: "AHB", city: "Abha", name: "Abha International Airport", text: "Between Abha and Khamis Mushait in the Asir highlands.", href: "/airport-transfer/abha-airport", photo: "abha" as HomePhotoKey },
       { code: "GIZ", city: "Jazan", name: "King Abdullah bin Abdulaziz International Airport", text: "About 4 km from central Jazan and close to the Farasan ferry terminal.", href: "/airport-transfer/jazan-airport", photo: "jazan" as HomePhotoKey },
     ],

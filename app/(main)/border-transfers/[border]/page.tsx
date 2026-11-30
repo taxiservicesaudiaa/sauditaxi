@@ -11,6 +11,11 @@ import { buildMetadata } from "@/lib/seo";
 // Lightweight path-only lookup, not the full ~26,700-line content dataset
 import { getArPathForEnPathLight } from "@/data/translations/ar-index";
 import { breadcrumbSchema, serviceSchema, faqSchema } from "@/lib/schema";
+import { absoluteUrl, siteConfig } from "@/lib/site";
+import { UaeBorderView } from "@/components/border-hub/UaeBorderView";
+import { UAE, UAE_FAQS, UAE_PHOTO, UAE_REVIEWED } from "@/data/uae-border-page";
+import { QatarBorderView } from "@/components/border-hub/QatarBorderView";
+import { QATAR, QATAR_FAQS, QATAR_PHOTOS, QATAR_REVIEWED } from "@/data/qatar-border-page";
 
 // Border Hub redesign — "crossing logistics" editorial identity (see
 // components/border-hub/BorderHubView.tsx), the most specialized of the
@@ -85,6 +90,119 @@ export default async function BorderPage({
     { name: "Border Transfers", path: "/border-transfers" },
     { name: border.country, path },
   ];
+
+  // The Qatar border has its own "route line" layout (data/qatar-border-page.ts, report 88).
+  if (border.slug === "qatar-border") {
+    const pageUrl = absoluteUrl(path);
+    const hero = QATAR_PHOTOS.hero;
+    return (
+      <>
+        <SchemaScript
+          schema={[
+            breadcrumbSchema(crumbs),
+            {
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              "@id": `${pageUrl}#webpage`,
+              url: pageUrl,
+              name: border.metaTitle,
+              description: border.metaDescription,
+              inLanguage: "en",
+              isPartOf: { "@id": `${siteConfig.url}/#website` },
+              about: { "@id": `${pageUrl}#service` },
+              mentions: [
+                { "@type": "Place", name: "Salwa Border Crossing", geo: { "@type": "GeoCoordinates", latitude: 24.7197, longitude: 50.8039 } },
+                { "@type": "Place", name: "Abu Samra", sameAs: "https://en.wikipedia.org/wiki/Abu_Samra" },
+                { "@type": "Country", name: "Qatar", sameAs: "https://en.wikipedia.org/wiki/Qatar" },
+                { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+                { "@type": "City", name: "Dammam", sameAs: "https://en.wikipedia.org/wiki/Dammam" },
+                { "@type": "City", name: "Khobar", sameAs: "https://en.wikipedia.org/wiki/Khobar" },
+                { "@type": "City", name: "Hofuf", sameAs: "https://en.wikipedia.org/wiki/Hofuf" },
+              ],
+              dateModified: QATAR_REVIEWED,
+              primaryImageOfPage: {
+                "@type": "ImageObject",
+                url: absoluteUrl(hero.src),
+                caption: hero.alt,
+                creditText: hero.credit.author,
+                license: hero.credit.licenceUrl,
+                acquireLicensePage: hero.credit.source,
+              },
+            },
+            {
+              ...serviceSchema({
+                name: "Saudi Arabia to Qatar Border Transfer (to Salwa, Saudi side)",
+                description: QATAR.intro,
+                path,
+                serviceType: "Border Transfer",
+                areaServed: "Eastern Province and Riyadh, Saudi Arabia",
+                dateModified: QATAR_REVIEWED,
+              }),
+              "@id": `${pageUrl}#service`,
+            },
+            faqSchema(QATAR_FAQS),
+          ]}
+        />
+        <QatarBorderView faqs={QATAR_FAQS} crumbs={crumbs} />
+      </>
+    );
+  }
+
+  // The UAE border has its own "where the transfer ends" layout (data/uae-border-page.ts, report 87).
+  if (border.slug === "uae-border") {
+    const pageUrl = absoluteUrl(path);
+    return (
+      <>
+        <SchemaScript
+          schema={[
+            breadcrumbSchema(crumbs),
+            {
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              "@id": `${pageUrl}#webpage`,
+              url: pageUrl,
+              name: border.metaTitle,
+              description: border.metaDescription,
+              inLanguage: "en",
+              isPartOf: { "@id": `${siteConfig.url}/#website` },
+              about: { "@id": `${pageUrl}#service` },
+              mentions: [
+                { "@type": "Place", name: "Al Batha Border Crossing", geo: { "@type": "GeoCoordinates", latitude: 24.1269, longitude: 51.5784 } },
+                { "@type": "Place", name: "Al Ghuwaifat", sameAs: "https://en.wikipedia.org/wiki/Ghuwaifat" },
+                { "@type": "Country", name: "United Arab Emirates", sameAs: "https://en.wikipedia.org/wiki/United_Arab_Emirates" },
+                { "@type": "City", name: "Dammam", sameAs: "https://en.wikipedia.org/wiki/Dammam" },
+                { "@type": "City", name: "Khobar", sameAs: "https://en.wikipedia.org/wiki/Khobar" },
+                { "@type": "City", name: "Hofuf", sameAs: "https://en.wikipedia.org/wiki/Hofuf" },
+                { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+              ],
+              dateModified: UAE_REVIEWED,
+              primaryImageOfPage: {
+                "@type": "ImageObject",
+                url: absoluteUrl(UAE_PHOTO.src),
+                caption: UAE_PHOTO.alt,
+                creditText: UAE_PHOTO.credit.author,
+                license: UAE_PHOTO.credit.licenceUrl,
+                acquireLicensePage: UAE_PHOTO.credit.source,
+              },
+            },
+            {
+              ...serviceSchema({
+                name: "Saudi Arabia to UAE Border Transfer (to Al Batha, Saudi side)",
+                description: UAE.intro,
+                path,
+                serviceType: "Border Transfer",
+                areaServed: "Eastern Province and Riyadh, Saudi Arabia",
+                dateModified: UAE_REVIEWED,
+              }),
+              "@id": `${pageUrl}#service`,
+            },
+            faqSchema(UAE_FAQS),
+          ]}
+        />
+        <UaeBorderView faqs={UAE_FAQS} crumbs={crumbs} />
+      </>
+    );
+  }
 
   const routes: BorderHubRouteCard[] = (border.popularRoutes ?? [])
     .map((routeSlug): BorderHubRouteCard | null => {
