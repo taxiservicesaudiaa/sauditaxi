@@ -18,7 +18,7 @@ const crumbs = [
 export const metadata: Metadata = buildMetadata({
   title: "Airport Transfers Saudi Arabia | Private Chauffeur Pickup",
   description:
-    "Private airport transfers across Saudi Arabia — a driver waiting after you land, flight-aware pickup timing, and a direct drive to your destination.",
+    "Private airport transfers across Saudi Arabia: a pickup arranged for your flight, quoted before you travel, and a direct drive to your hotel, Makkah, Madinah or another city.",
   path,
   ...(arPath ? { alternateLanguages: { en: path, ar: arPath } } : {}),
 });

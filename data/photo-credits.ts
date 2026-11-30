@@ -19,6 +19,8 @@ import { RYH_PHOTOS } from "./riyadh-city-hub";
 import { MED_PHOTOS } from "./madinah-city-hub";
 import { MKK_PHOTOS } from "./makkah-city-hub";
 import { MAKKAH_EXTRA_PHOTOS } from "./makkah-photos";
+import { JUBAIL_PHOTOS } from "@/data/jubail-city-page";
+import { JED_PHOTOS } from "@/data/jeddah-airport-page";
 import { IMAGE_CREDITS } from "./image-credits";
 
 /**
@@ -79,6 +81,8 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   { page: "Private Transfers in Madinah", href: "/cities/madinah", items: items(MED_PHOTOS) },
   { page: "Private Transfers in Makkah", href: "/cities/makkah", items: items(MKK_PHOTOS) },
   { page: "Makkah transfer pages", href: "/taxi-service/makkah", items: items(MAKKAH_EXTRA_PHOTOS) },
+  { page: "Private Transfers in Jubail", href: "/taxi-service/jubail", items: items(JUBAIL_PHOTOS) },
+  { page: "Jeddah Airport Transfers", href: "/airport-transfer/jeddah-airport", items: items(JED_PHOTOS) },
   { page: "Jubail to Dammam", href: "/routes/jubail-to-dammam", items: items(JUBAIL_DAMMAM_PHOTOS) },
   { page: "Riyadh to Abha", href: "/routes/riyadh-to-abha", items: items(RIYADH_ABHA_PHOTOS) },
   { page: "Private Transfers in Abha", href: "/taxi-service/abha", items: items(CITY_PHOTOS) },

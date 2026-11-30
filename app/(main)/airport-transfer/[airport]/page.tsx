@@ -14,6 +14,8 @@ import { RiyadhAirportView } from "@/components/airport-transfer/RiyadhAirportVi
 import { RUH_PAGE, RUH_PAGE_FAQS, RUH_PAGE_REVIEWED } from "@/data/riyadh-airport-page";
 import { DammamAirportView } from "@/components/airport-transfer/DammamAirportView";
 import { DMM_PAGE, DMM_PAGE_FAQS, DMM_PAGE_REVIEWED } from "@/data/dammam-airport-page";
+import { JED, JED_FAQS, JED_PHOTOS, JED_REVIEWED } from "@/data/jeddah-airport-page";
+import { JeddahAirportView } from "@/components/airport-transfer/JeddahAirportView";
 import { TabukAirportView } from "@/components/airport-transfer/TabukAirportView";
 import { TUU_PAGE, TUU_PAGE_FAQS, TUU_PHOTOS, TUU_REVIEWED } from "@/data/tabuk-airport-page";
 import { absoluteUrl, siteConfig } from "@/lib/site";
@@ -47,6 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       `Private ${airport.city} airport transfer from ${airport.name} (${airport.code}). Meet-and-greet pickup, quoted before you travel.`,
     path,
     ...(airport.slug === "tabuk-airport" ? { image: TUU_PHOTOS.castle.src } : {}),
+    ...(airport.slug === "jeddah-airport" ? { image: JED_PHOTOS.aerial.src } : {}),
     ...(arPath ? { alternateLanguages: { en: path, ar: arPath } } : {}),
   });
 }
@@ -205,6 +208,72 @@ export default async function AirportPage({ params }: { params: Promise<Params> 
           ]}
         />
         <RiyadhAirportView faqs={RUH_PAGE_FAQS} crumbs={crumbs} routeLabels={routeLabels} />
+      </>
+    );
+  }
+
+  // King Abdulaziz International Airport has its own "gateway" layout (data/jeddah-airport-page.ts, report 83).
+  if (airport.slug === "jeddah-airport") {
+    const pageUrl = absoluteUrl(path);
+    const img = JED_PHOTOS.aerial;
+    return (
+      <>
+        <SchemaScript
+          schema={[
+            breadcrumbSchema(crumbs),
+            {
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              "@id": `${pageUrl}#webpage`,
+              url: pageUrl,
+              name: airport.metaTitle,
+              description: airport.metaDescription,
+              inLanguage: "en",
+              isPartOf: { "@id": `${siteConfig.url}/#website` },
+              about: [{ "@id": `${pageUrl}#service` }, { "@id": `${pageUrl}#airport` }],
+              mentions: [
+                { "@type": "City", name: "Jeddah", sameAs: "https://en.wikipedia.org/wiki/Jeddah" },
+                { "@type": "City", name: "Makkah", sameAs: "https://en.wikipedia.org/wiki/Mecca" },
+                { "@type": "City", name: "Madinah", sameAs: "https://en.wikipedia.org/wiki/Medina" },
+                { "@type": "City", name: "Taif", sameAs: "https://en.wikipedia.org/wiki/Taif" },
+                { "@type": "City", name: "Yanbu", sameAs: "https://en.wikipedia.org/wiki/Yanbu" },
+                { "@type": "Thing", name: "Umrah", sameAs: "https://en.wikipedia.org/wiki/Umrah" },
+                { "@type": "Thing", name: "Hajj", sameAs: "https://en.wikipedia.org/wiki/Hajj" },
+              ],
+              dateModified: JED_REVIEWED,
+              primaryImageOfPage: {
+                "@type": "ImageObject",
+                url: absoluteUrl(img.src),
+                caption: img.alt,
+                creditText: img.credit.author,
+                license: img.credit.licenceUrl,
+                acquireLicensePage: img.credit.source,
+              },
+            },
+            {
+              ...serviceSchema({
+                name: "Jeddah Airport Transfers (JED)",
+                description: JED.intro,
+                path,
+                serviceType: "Airport Transfer",
+                areaServed: "Jeddah, Makkah, Madinah and western Saudi Arabia",
+                dateModified: JED_REVIEWED,
+              }),
+              "@id": `${pageUrl}#service`,
+              availableAtOrFrom: {
+                "@type": "Airport",
+                "@id": `${pageUrl}#airport`,
+                name: airport.name,
+                iataCode: airport.code,
+                icaoCode: "OEJN",
+                sameAs: "https://en.wikipedia.org/wiki/King_Abdulaziz_International_Airport",
+                address: { "@type": "PostalAddress", addressLocality: "Jeddah", addressRegion: "Makkah Province", addressCountry: "SA" },
+              },
+            },
+            faqSchema(JED_FAQS),
+          ]}
+        />
+        <JeddahAirportView faqs={JED_FAQS} crumbs={crumbs} />
       </>
     );
   }

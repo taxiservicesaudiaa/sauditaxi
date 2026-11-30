@@ -69,6 +69,29 @@ function ruhArrivalOverrides(city: string, pureDrivingValue?: string): AirportRo
   };
 }
 
+/** JED arrivals (report 84): no flight-tracking, name-board, arrivals-hall or luggage-help
+ * promises (not owner-confirmed for JED). Terminals changed in 2026, so the traveller confirms
+ * the terminal with the airline and the pickup point is confirmed individually. */
+function jedArrivalOverrides(city: string, pureDrivingValue?: string): AirportRouteOverrides {
+  return {
+    pureDrivingValue,
+    arrivalSteps: [
+      { label: "Check your terminal", detail: "Jeddah Airport's terminals changed in 2026. Confirm yours with your airline before you fly." },
+      { label: "Share your details", detail: `Send your airline, flight number, arrival time, your destination in ${city}, and your passenger and luggage numbers.` },
+      { label: "Pickup point confirmed", detail: "The pickup point at King Abdulaziz International Airport is confirmed with you individually before you travel." },
+      { label: "Direct transfer", detail: `You're driven directly to your destination in ${city}, as set out in your confirmed quotation.` },
+    ],
+    bookingSteps: [
+      { label: "Share your journey details", detail: `Flight number, arrival date and time, and your destination in ${city}.` },
+      { label: "Receive your quotation", detail: "With the price and a recommended vehicle." },
+      { label: "Confirm", detail: "Your transfer is booked once you confirm the quotation." },
+      { label: "Travel", detail: "Meet your driver at the pickup point confirmed with you, and travel door to door." },
+    ],
+    ctaText: "Share your flight number and destination — we reply with a quotation for you to confirm before you travel.",
+    formSubheading: "Request a quotation for your airport transfer.",
+  };
+}
+
 /** DMM arrivals (owner-confirmed): flight tracking and free waiting (no stated duration); no name board. */
 function dmmArrivalOverrides(city: string, meeting: string): AirportRouteOverrides {
   return {
@@ -130,36 +153,36 @@ export const airportRouteContent: Record<string, AirportRouteContent> = {
 
   "jeddah-airport-to-jeddah": {
     intro:
-      "Most travellers landing at King Abdulaziz International Airport are either staying in Jeddah itself — along the Corniche, in the business districts, or near Al-Balad — or about to continue on to Makkah the same day. This route covers the first case: getting from the terminal to somewhere in Jeddah, directly and without a shared shuttle.",
+      "Landing at King Abdulaziz International Airport and staying in Jeddah? A private car takes you from the airport to your hotel or address in the city: the Corniche, the business districts around Tahlia Street, or the old town of Al-Balad.",
     arrivalPickup: [
-      "Jeddah's airport has several terminal areas, including the Hajj Terminal used heavily during the pilgrimage season. Tell us your flight number and we track it and match the pickup to the terminal you actually land at.",
-      "Your driver waits in the arrivals area with a name board once you've cleared customs and collected your luggage.",
+      "Confirm your terminal with your airline and include it with your flight number; the pickup point is confirmed with you individually.",
     ],
     roadJourney: [
-      "The drive into Jeddah from the airport is short by Saudi standards — most of it is on the city's main coastal and ring roads. Where the drive gets longer is destination-dependent: the Corniche and northern hotel districts sit further from the airport than the historic Al-Balad area or the business core closer in.",
+      "The airport sits north of the city, so the drive is short by Saudi standards: about 20–24 km to the north Corniche and the Tahlia Street area, and about 25–29 km to Al-Balad. In normal traffic that is 25–40 minutes; the evening rush adds time.",
     ],
     destinationArrival: [
-      "Jeddah's hotels and residential areas are spread along the coast and inland, so we ask for your exact hotel name or address rather than just 'Jeddah' — that's what determines whether the drive is closer to 20 minutes or closer to 45.",
+      "Jeddah's hotels and homes are spread along the coast and inland, so we ask for your exact hotel name or address rather than just 'Jeddah'. That decides whether the drive is nearer 25 minutes or 40.",
     ],
     vehicleLuggage:
-      "A sedan suits most solo and couple bookings. Families or groups arriving with beach luggage, extra bags, or young children usually do better in an SUV or van — mention your numbers when you book.",
+      "A sedan suits most solo travellers and couples. Families or groups with extra bags or young children usually do better in an SUV or van; tell us your numbers when you book.",
     whoSuits: [
-      { title: "Corniche and hotel-district arrivals", description: "Direct drop-off at your specific hotel rather than a general area." },
-      { title: "Travellers staying in Jeddah before Makkah", description: "A same-city transfer now, with the option to book the onward Jeddah to Makkah leg separately when you're ready." },
+      { title: "Corniche and hotel-district arrivals", description: "Straight to your hotel rather than a general area." },
+      { title: "Travellers staying in Jeddah before Makkah", description: "A city transfer now, and the Jeddah to Makkah journey when you are ready." },
     ],
     checklist: [
-      "Flight number and which terminal, if known (including Hajj Terminal during season)",
+      "Airline, flight number and terminal (confirmed with your airline)",
       "Exact hotel or address in Jeddah",
       "Passenger and luggage count",
       "Arrival date and time",
     ],
     faqs: [
-      { question: "How far is Jeddah Airport from the Corniche hotels?", answer: "Around 25 km, typically 25–35 minutes depending on which part of the Corniche and current traffic." },
-      { question: "Do you pick up from the Hajj Terminal?", answer: "Yes, during pilgrimage season we track flights landing at the Hajj Terminal the same way as any other terminal." },
-      { question: "Can this transfer continue on to Makkah later?", answer: "This specific route covers Jeddah city. If you're continuing to Makkah, book that as a separate Jeddah Airport to Makkah transfer — we can arrange both around the same trip." },
-      { question: "What if I don't know my exact hotel yet?", answer: "Share the area you're staying in when booking and confirm the exact address as soon as you have it, ideally before your flight lands." },
-      { question: "Is luggage assistance included?", answer: "Yes, your driver helps load luggage into the vehicle at the airport." },
+      { question: "How far is Jeddah Airport from the city?", answer: "About 20–24 km to the north Corniche and Tahlia Street, and about 25–29 km to Al-Balad. Usually 25–40 minutes in normal traffic." },
+      { question: "Which terminal should I tell you?", answer: "The one your airline shows for your flight. Jeddah Airport's terminals changed in 2026, so check with the airline and include it with your flight number." },
+      { question: "Where will I meet the driver?", answer: "The pickup point is confirmed with you individually before you travel, based on your terminal." },
+      { question: "Can this transfer continue to Makkah later?", answer: "This page covers Jeddah city. For Makkah, book the Jeddah Airport to Makkah transfer, or ask for both journeys in one quotation." },
+      { question: "What if I don't know my exact hotel yet?", answer: "Tell us the area when you book and send the exact address as soon as you have it, ideally before your flight." },
     ],
+    overrides: jedArrivalOverrides("Jeddah"),
   },
 
   "madinah-airport-to-madinah": {
@@ -658,70 +681,72 @@ export const airportRouteContent: Record<string, AirportRouteContent> = {
 
   "jeddah-airport-to-madinah": {
     intro:
-      "Some pilgrims deliberately begin their journey in Madinah rather than Makkah, flying into Jeddah — the Kingdom's busiest pilgrim gateway — and travelling north first, before continuing on to Makkah later in their trip.",
+      "Some pilgrims begin in Madinah rather than Makkah: they fly into Jeddah, the country's main pilgrim gateway, and travel north first, continuing to Makkah later in the trip.",
     arrivalPickup: [
-      "King Abdulaziz International Airport runs the Hajj Terminal during pilgrimage season alongside its regular terminals — we track your flight and match the pickup to whichever terminal you actually land at.",
+      "Confirm your terminal with your airline and include it with your flight number; the pickup point is confirmed with you individually.",
     ],
     roadJourney: [
-      "At about 420 km and 4 hours, this is a genuine long-distance drive north from Jeddah. Rest-stop flexibility is built into the booking rather than assuming a single non-stop run — particularly useful for pilgrims travelling with elderly family members.",
+      "At about 400 km and usually 4–4½ hours of driving, this is a long journey north from the airport. Stops on the way can be discussed when you book, especially if you are travelling with older relatives.",
     ],
     destinationArrival: [
-      "Drop-off is arranged at a hotel near the Prophet's Mosque, confirmed with you before you travel.",
+      "Drop-off is at your hotel near the Prophet's Mosque, or the nearest point open to vehicles that day, confirmed with you before you travel.",
     ],
     vehicleLuggage:
-      "Family vans are common on this route given how many bookings are pilgrim groups travelling with substantial luggage for an extended stay — mention your numbers when booking.",
+      "Many bookings on this route are families and pilgrim groups with luggage for a long stay, so a van is common. Tell us your passenger and bag numbers when you book.",
     whoSuits: [
-      { title: "Pilgrims beginning in Madinah", description: "A direct, comfortable route for those whose Umrah or Hajj itinerary starts at the Prophet's Mosque." },
-      { title: "Families and elderly travellers", description: "Rest-stop flexibility built into the four-hour journey rather than a forced non-stop drive." },
+      { title: "Pilgrims beginning in Madinah", description: "A direct journey for itineraries that start at the Prophet's Mosque." },
+      { title: "Families and older travellers", description: "One vehicle for everyone, chosen for the group and the luggage." },
     ],
     checklist: [
-      "Flight number and which terminal (including Hajj Terminal during season)",
-      "Madinah hotel name or area near the Haram",
+      "Airline, flight number and terminal (confirmed with your airline)",
+      "Madinah hotel name",
       "Passenger and luggage count",
-      "Any elderly or mobility considerations worth flagging",
+      "Any mobility needs, such as a wheelchair",
     ],
     faqs: [
-      { question: "How long does the Jeddah Airport to Madinah drive take?", answer: "Around 4 hours for roughly 420 km." },
-      { question: "Do you pick up from the Hajj Terminal?", answer: "Yes, we track flights landing at the Hajj Terminal the same way as any other terminal during pilgrimage season." },
-      { question: "Can we stop for prayer or rest along the way?", answer: "Yes, mention your preference when booking and the driver plans accordingly." },
-      { question: "Why fly into Jeddah instead of Madinah directly for a Madinah-first itinerary?", answer: "Often it comes down to flight availability and pricing — Jeddah has more international connections, so some pilgrims fly there even when Madinah is their first stop." },
+      { question: "How long does the Jeddah Airport to Madinah drive take?", answer: "Usually 4–4½ hours of driving for about 400 km, plus any stops." },
+      { question: "Which terminal should I tell you?", answer: "The one your airline shows for your flight, including the Hajj and Umrah Terminal if that is where you land. Terminals changed in 2026, so check with the airline." },
+      { question: "Can we stop for prayer or rest on the way?", answer: "Tell us when you book and stops can be discussed and included in your quotation." },
+      { question: "Why fly into Jeddah for a Madinah-first trip?", answer: "Often flight choice and price: Jeddah has more international connections, so some pilgrims fly there even when Madinah is their first stop." },
     ],
+    overrides: jedArrivalOverrides("Madinah"),
   },
 
   "jeddah-airport-to-riyadh": {
     intro:
-      "At 950 km, this is one of the longest domestic transfers we operate, and travellers who book it from the airport itself have usually already weighed it against a short domestic flight and chosen the road anyway — often because they're continuing straight on from an international arrival and would rather avoid a second flight and a second security queue the same day.",
+      "At about 950 km, this is one of the longest domestic transfers we quote. People who book it from the airport have usually weighed it against a domestic flight and chosen the road, often to avoid a second flight straight after an international arrival.",
     arrivalPickup: [
-      "King Abdulaziz International Airport has multiple terminal areas including the Hajj Terminal — your flight is tracked and the pickup is matched to whichever terminal you land at.",
+      "Confirm your terminal with your airline and include it with your flight number; the pickup point is confirmed with you individually.",
     ],
     roadJourney: [
-      "The drive covers the same cross-country distance as the general Jeddah to Riyadh route, but starts from the airport rather than a Jeddah hotel — around 950 km and 9 hours, with rest and fuel stops built into the plan rather than left to chance. Given the length, we're happy to discuss departure timing and pacing that suits you, rather than defaulting to a single rigid schedule.",
+      "The drive crosses the country from the airport to Riyadh: about 950 km and usually 9–10½ hours of driving, before rest and fuel stops. Given the length, we discuss departure timing and pacing with you when you book.",
     ],
     destinationArrival: [
-      "Riyadh's districts are spread widely — Olaya, KAFD, the Diplomatic Quarter, and the outer residential areas are all served, but the exact address matters, so confirm it before you travel.",
+      "Riyadh's districts are spread widely: Olaya, KAFD, the Diplomatic Quarter and the outer residential areas. The exact address matters, so confirm it before you travel.",
     ],
     vehicleLuggage:
-      "For a journey of this length we generally recommend an SUV or van over a sedan, both for comfort and for the additional luggage space most travellers arriving internationally need.",
+      "For a journey this long, an SUV or van is usually more comfortable than a sedan and gives room for international luggage.",
     whoSuits: [
-      { title: "International arrivals continuing to Riyadh", description: "Skips a second flight and security queue the same day as a long-haul arrival." },
-      { title: "Families and groups with luggage", description: "One vehicle for the whole nine-hour journey, at a fixed price regardless of stops." },
+      { title: "International arrivals continuing to Riyadh", description: "Skips a second flight and security queue on the day of a long-haul arrival." },
+      { title: "Families and groups with luggage", description: "One vehicle for the whole journey, quoted before you travel." },
     ],
     comparison: [
-      { mode: "Domestic connecting flight", note: "Faster in the air, but adds a second security process and boarding wait straight after an international arrival." },
-      { mode: "Private road transfer", note: "One vehicle, no second flight, and flexible pacing — the trade-off is roughly nine hours of driving instead of about two hours flying." },
+      { mode: "Domestic connecting flight", note: "Much faster, but adds a second check-in and security process straight after an international arrival." },
+      { mode: "Private road transfer", note: "One vehicle, no second flight and your own pacing; the trade-off is a full day on the road." },
     ],
     checklist: [
-      "Flight number and which JED terminal you land at",
+      "Airline, flight number and terminal (confirmed with your airline)",
       "Exact hotel or address in Riyadh",
-      "Preferred pacing — one long push or planned stops",
+      "Preferred pacing: one long day or planned stops",
       "Passenger and luggage count",
     ],
     faqs: [
-      { question: "How long does the Jeddah Airport to Riyadh transfer take?", answer: "Around 9 hours of driving for 950 km, with rest stops built into the plan." },
-      { question: "Is it better to fly domestically instead?", answer: "A domestic flight is faster in the air, but this route suits travellers who'd rather avoid a second flight and security queue right after landing internationally, or who are travelling with a full vehicle-load of luggage." },
-      { question: "Can the driver wait if my international flight is delayed?", answer: "Yes, we track your flight and adjust the pickup time to your actual landing time." },
-      { question: "What vehicle should I book for this distance?", answer: "We recommend an SUV or van for comfort and luggage space on a journey this long." },
+      { question: "How long does the Jeddah Airport to Riyadh transfer take?", answer: "Usually 9–10½ hours of driving for about 950 km, plus rest and fuel stops." },
+      { question: "Is it better to fly instead?", answer: "A domestic flight is much faster. The road suits travellers who would rather avoid a second flight after landing internationally, or who have a lot of luggage." },
+      { question: "What if my international flight is delayed?", answer: "Let us know on WhatsApp as soon as you can, and we confirm a new pickup time with you." },
+      { question: "What vehicle should I book for this distance?", answer: "An SUV or van is usually best for comfort and luggage on a journey this long." },
     ],
+    overrides: jedArrivalOverrides("Riyadh", "9–10½ hours of driving"),
   },
 
   "riyadh-airport-to-jeddah": {
@@ -1109,30 +1134,32 @@ export const airportRouteContent: Record<string, AirportRouteContent> = {
 
   "jeddah-airport-to-yanbu": {
     intro:
-      "Yanbu combines Red Sea resorts with a major industrial city, and travellers on this route are typically heading to one or the other — a coastal getaway or a corporate assignment — after landing at the Kingdom's busiest international gateway.",
+      "Yanbu combines Red Sea resorts with a major industrial city, and most travellers on this route are heading to one or the other, a few days by the sea or a work assignment, after landing at Jeddah.",
     arrivalPickup: [
-      "Your flight into King Abdulaziz International Airport is tracked across its terminals, and your driver waits once you've cleared customs.",
+      "Confirm your terminal with your airline and include it with your flight number; the pickup point is confirmed with you individually.",
     ],
     roadJourney: [
-      "At 330 km and roughly 3 hours 15 minutes, the drive runs north along the coastal highway from Jeddah toward Yanbu, a manageable distance in one stretch for most travellers.",
+      "At about 325 km and usually 3½–4 hours of driving, the road runs north along the coast from Jeddah to Yanbu, a manageable single stretch for most travellers.",
     ],
     destinationArrival: [
-      "Yanbu's resort areas, the Royal Commission waterfront, and the industrial city are distinct destinations — confirm which one you're headed to so the driver plans accordingly.",
+      "Yanbu's resort areas, the town of Yanbu Al-Bahr and Yanbu Industrial City are separate destinations. Tell us which one, and the exact address, when you book.",
     ],
     vehicleLuggage:
-      "A sedan suits most business travel on this route; families heading to Yanbu's beach resorts with extra gear should consider an SUV.",
+      "A sedan suits most business travel on this route; families heading to the beach with extra bags should consider an SUV.",
     whoSuits: [
-      { title: "Red Sea resort travellers", description: "Direct transfer to a specific Yanbu resort rather than a general drop-off." },
-      { title: "Petrochemical and industrial-sector business travellers", description: "A direct route to Yanbu Industrial City for corporate travel." },
+      { title: "Red Sea resort travellers", description: "Direct to your resort or hotel rather than a general drop-off." },
+      { title: "Industrial-sector business travellers", description: "A direct journey to Yanbu Industrial City for work." },
     ],
     checklist: [
-      "Flight number and JED terminal",
-      "Exact resort, hotel, or business address in Yanbu",
+      "Airline, flight number and terminal (confirmed with your airline)",
+      "Exact resort, hotel or business address in Yanbu",
       "Passenger and luggage count",
     ],
     faqs: [
-      { question: "How long does the Jeddah Airport to Yanbu drive take?", answer: "Around 3 hours 15 minutes for 330 km." },
-      { question: "Is this route used for business or leisure?", answer: "Both — it serves petrochemical-sector business travellers and Red Sea resort visitors alike." },
+      { question: "How long does the Jeddah Airport to Yanbu drive take?", answer: "Usually 3½–4 hours of driving for about 325 km." },
+      { question: "Is this route used for business or leisure?", answer: "Both: industrial-sector business travellers and Red Sea resort visitors alike." },
+      { question: "Where will I meet the driver?", answer: "The pickup point is confirmed with you individually before you travel, based on your terminal." },
     ],
+    overrides: jedArrivalOverrides("Yanbu"),
   },
 };

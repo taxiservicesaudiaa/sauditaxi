@@ -158,7 +158,8 @@ const baseAirports: Airport[] = [
     intro:
       "King Abdulaziz International Airport (JED) is the busiest pilgrim gateway in the Kingdom, with direct private transfers to Makkah, Madinah, and Jeddah hotels.",
     about:
-      "JED is the first stop for most Umrah and Hajj pilgrims. We provide meet-and-greet at the Hajj Terminal, Terminal 1, and the North Terminal, then drive directly to Makkah hotels near the Haram or onward to Madinah and Taif. Drivers assist with luggage and understand pilgrim schedules.",
+      "JED is the first stop for most Umrah and Hajj pilgrims. We arrange private transfers from the airport to Jeddah hotels, Makkah hotels near the Haram, and onward to Madinah, Taif and Yanbu, with the pickup point confirmed for your terminal and flight.",
+    // Shown on the Arabic hotel hubs too; the English /cities/jeddah page uses JED_TERMINALS (data/jeddah-airport-page.ts).
     terminals: ["Terminal 1 (North)", "Hajj Terminal", "Domestic terminal"],
     popularDestinations: ["Makkah", "Madinah", "Jeddah city", "Taif"],
     popularRoutes: [
@@ -170,9 +171,9 @@ const baseAirports: Airport[] = [
       "jeddah-to-kaec",
       "jeddah-airport-to-riyadh",
     ],
-    metaTitle: "Private Jeddah Airport Transfer (JED) | Saudi Private Transfers",
+    metaTitle: "Jeddah Airport Transfers (JED) | Private Car to Makkah, Madinah & Hotels",
     metaDescription:
-      "Private transfer from King Abdulaziz Airport (JED) to Makkah, Madinah, or your Jeddah hotel. Meet-and-greet pickup, flight tracking, fixed price.",
+      "Private transfers from King Abdulaziz International Airport (JED) to your Jeddah hotel, Makkah (90–100 km), Madinah, Taif or Yanbu. Send your flight and destination for a quotation.",
   },
   {
     slug: "madinah-airport",

@@ -4624,61 +4624,27 @@ const baseRoutes: Route[] = [
     from: "Jeddah Airport",
     to: "Madinah",
     category: "airport",
-    distance: "~420 km",
-    duration: "4 hours",
+    // Corrected in report 84 (JED cluster): content in data/airport-route-content.ts.
+    distance: "400 km",
+    duration: "4–4½ hours",
+    lastUpdated: "2026-11-30",
     intro:
-      "A private long-distance transfer from Jeddah Airport directly to Madinah, for pilgrims who begin their journey at the Prophet's Mosque before continuing to Makkah.",
+      "A private transfer from King Abdulaziz International Airport to your hotel in Madinah, arranged by quotation.",
     about:
-      "Some pilgrims fly into Jeddah but travel to Madinah first. Our private Jeddah Airport to Madinah transfer meets you at arrivals and drives you directly to your Madinah hotel near the Haram, with rest-stop flexibility for the long highway journey.",
+      "A private transfer from King Abdulaziz International Airport to your hotel in Madinah, arranged by quotation.",
     notes: [
-      "Meet-and-greet pickup at the Hajj Terminal or Terminal 1",
-      "Rest-stop flexibility on the 420 km journey",
-      "Direct drop-off at Madinah hotels near the Haram",
-      "Comfortable vehicles, fixed price, 24/7 availability",
+      "Pickup at King Abdulaziz International Airport",
+      "Pickup point confirmed with you individually",
+      "Drop-off at your Madinah hotel",
+      "Vehicle chosen for your group and luggage",
     ],
     relatedCitySlugs: ["madinah", "jeddah"],
-    metaTitle: "Jeddah Airport (JED) to Madinah – Private Taxi",
+    metaTitle: "Jeddah Airport to Madinah Private Transfer | About 400 km from JED",
     metaDescription:
-      "Travel from Jeddah Airport to Madinah (~420 km, about 4 hours) in a comfortable private vehicle with a professional driver. No shared rides, fixed price.",
-    sections: [
-      {
-        heading: "Jeddah Airport to Madinah: route overview",
-        paragraphs: [
-          "Some pilgrims choose to visit the Prophet's Mosque in Madinah before beginning Umrah in Makkah, which means the journey from Jeddah Airport is a longer one — around 420 kilometres, taking roughly four hours along the highway north. A private transfer is a comfortable way to cover this distance, with a driver who knows the route and can plan proper rest stops along the way.",
-          "We meet you at arrivals — the Hajj Terminal during pilgrimage season or Terminal 1 the rest of the year — help with your luggage, and set off directly for Madinah. Our <a href='/umrah-taxi-service'>Umrah taxi service</a> covers the wider pilgrim journey between the airport and both Holy Cities, and our <a href='/airport-transfer/jeddah-airport'>Jeddah airport transfers</a> page has more on arrivals at JED.",
-        ],
-      },
-      {
-        heading: "A comfortable long-distance drive",
-        paragraphs: [
-          "Four hours is a meaningful drive after a long flight, so we plan the journey with your comfort in mind — a well-maintained vehicle, air conditioning, and rest stops for prayer and refreshments as needed, particularly useful for families and elderly pilgrims. Because the fare is fixed before you travel, an extra stop or heavier traffic never changes what you pay.",
-          "For pilgrims who prefer to fly the shorter Jeddah to Madinah leg instead, or who arrive at Madinah's own airport, our <a href='/taxi-service/madinah'>Madinah taxi service</a> and <a href='/airport-transfer/madinah-airport'>Madinah airport transfers</a> page cover those alternatives.",
-        ],
-      },
-      {
-        heading: "Arriving at the Prophet's Mosque",
-        paragraphs: [
-          "We drop you directly at your Madinah hotel, with many properties only a short walk from Masjid an-Nabawi itself. From there, our <a href='/ziyarat-taxi-service'>Ziyarat taxi service</a> can arrange visits to Quba Mosque, Mount Uhud, and the other historic sites in and around Madinah once you have settled in.",
-          "When you are ready to continue to Makkah, our <a href='/routes/madinah-to-makkah'>Madinah to Makkah</a> transfer covers the onward journey, including a miqat stop for entering ihram if you have not already done so.",
-        ],
-      },
-      {
-        heading: "Booking your Jeddah Airport to Madinah transfer",
-        paragraphs: [
-          "Booking takes a few minutes: share your flight number, arrival terminal, and Madinah hotel name, and we confirm your vehicle and a fixed, all-in price before you travel. We track your flight and operate 24/7, so late-night and early-morning arrivals are no problem.",
-          "Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form, and we will confirm the details ahead of your trip. Whether you are travelling alone, as a family, or in a larger group, we make the long journey from Jeddah Airport to Madinah as comfortable as possible.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How long does the Jeddah Airport to Madinah transfer take?", answer: "The drive is about 420 kilometres and usually takes around four hours, depending on traffic and rest stops. We plan the journey with your comfort in mind rather than rushing it." },
-      { question: "Will the driver meet me at the Hajj Terminal?", answer: "Yes. During pilgrimage season we meet you at the dedicated Hajj Terminal, and at Terminal 1 the rest of the year, with a name board and flight tracking so timing matches your actual landing." },
-      { question: "Are rest stops included on the way to Madinah?", answer: "Yes. Given the distance, we build in rest-stop flexibility for prayer and refreshments, particularly for families and elderly pilgrims, at no extra cost to the fixed price." },
-      { question: "Can you drop me close to the Prophet's Mosque?", answer: "Yes. We drive you directly to your Madinah hotel, and many of the hotels we serve are within easy walking distance of Masjid an-Nabawi." },
-      { question: "Can I continue to Makkah afterwards?", answer: "Yes. Our separate Madinah to Makkah transfer covers the onward journey, including a stop at the miqat for pilgrims who have not yet entered ihram." },
-      { question: "Is the price fixed for such a long journey?", answer: "Yes. The fare is agreed before you travel with no meter and no surge, so traffic or an extra rest stop never changes what you pay." },
-    ],
-    keywords: ["jeddah airport to madinah taxi", "jeddah airport to madinah transfer", "jed to madinah private car", "jeddah airport madinah umrah taxi", "hajj terminal to madinah taxi"],
+      "A private car from King Abdulaziz International Airport (JED) to your hotel in Madinah, about 400 km and 4–4½ hours. Send your flight, hotel and group size for a quotation.",
+    sections: [],
+    faqs: [],
+    keywords: [],
   },
   {
     slug: "madinah-to-jeddah-airport",
@@ -6702,45 +6668,30 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "jeddah-airport-to-riyadh",
-    metaTitle: "Jeddah Airport to Riyadh Transfer – Private Car",
-    metaDescription: "Reserve a private Jeddah Airport to Riyadh transfer (950 km, about 9 hours) with door-to-door service and 24/7 WhatsApp booking. Reliable and on time.",
     from: "Jeddah Airport",
     to: "Riyadh",
     category: "airport",
+    // Corrected in report 84 (JED cluster): content in data/airport-route-content.ts.
     distance: "950 km",
-    duration: "9 hours",
+    duration: "9–10½ hours",
+    lastUpdated: "2026-11-30",
     intro:
-      "A private transfer from King Abdulaziz International Airport (JED) to any destination in Riyadh, arranged by quotation.",
+      "A private road transfer from King Abdulaziz International Airport to your address in Riyadh, arranged by quotation.",
     about:
-      "Avoid domestic flight connections or layovers by booking a seamless private transfer directly from Jeddah Airport (JED) to Riyadh. Your driver tracks your incoming flight, greets you in the arrival hall with a personalized name sign, assists with luggage, and provides a comfortable overland ride directly to your Riyadh hotel or office.",
+      "A private road transfer from King Abdulaziz International Airport to your address in Riyadh, arranged by quotation.",
     notes: [
-      "Meet and greet inside Terminal 1, North Terminal, or Hajj Terminal",
-      "Live flight tracking, with pickup timed to your actual landing rather than the scheduled time",
-      "Direct highway route to Riyadh without changing vehicles",
-      "Spacious SUVs and vans for international luggage volume",
+      "Pickup at King Abdulaziz International Airport",
+      "Pickup point confirmed with you individually",
+      "Rest and fuel stops planned with you",
+      "Drop-off at your Riyadh address",
     ],
     relatedCitySlugs: ["jeddah", "riyadh"],
-    lastUpdated: "2026-08-16",
-    sections: [
-      {
-        heading: "Airport pickup at King Abdulaziz International Airport (JED)",
-        paragraphs: [
-          "Upon landing at JED, pass through customs to find your professional chauffeur waiting in the arrivals hall. We handle all luggage assistance and guide you straight to your waiting private vehicle in the VIP parking area.",
-        ],
-      },
-      {
-        heading: "Direct long-distance comfort to the capital",
-        paragraphs: [
-          "Enjoy a quiet, private ride equipped with climate control, charging cables, and reclining seats, making the intercity journey an opportunity to rest or work seamlessly between cities.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "What happens if my flight into Jeddah is delayed?", answer: "We monitor your flight in real time and automatically adjust your pickup time with no penalty or extra charge." },
-      { question: "Where does the driver meet me at Jeddah Airport?", answer: "Your chauffeur meets you inside the arrivals hall holding a paging board with your name clearly displayed." },
-      { question: "Can the vehicle accommodate multiple large suitcases?", answer: "Yes, we offer large SUVs and executive vans capable of handling extensive international luggage." },
-    ],
-    keywords: ["jeddah airport to riyadh taxi", "jeddah airport to riyadh transfer", "jed airport to riyadh private car", "king abdulaziz airport to riyadh"],
+    metaTitle: "Jeddah Airport to Riyadh by Road | Private Transfer from JED",
+    metaDescription:
+      "A private car by road from King Abdulaziz International Airport (JED) to Riyadh, about 950 km and 9–10½ hours of driving, an alternative to a connecting flight. Request a quotation.",
+    sections: [],
+    faqs: [],
+    keywords: [],
   },
   {
     slug: "riyadh-airport-to-jeddah",
@@ -7869,37 +7820,30 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "jeddah-airport-to-yanbu",
-    metaTitle: "Private Taxi: Jeddah Airport to Yanbu",
-    metaDescription: "Reserve a private Jeddah Airport to Yanbu transfer (330 km, about 3 hours 15 min) with door-to-door service and 24/7 WhatsApp booking. Reliable and on time.",
     from: "Jeddah Airport",
     to: "Yanbu",
     category: "airport",
-    distance: "330 km",
-    duration: "3 hours 15 min",
+    // Corrected in report 84 (JED cluster): content in data/airport-route-content.ts.
+    distance: "325 km",
+    duration: "3½–4 hours",
+    lastUpdated: "2026-11-30",
     intro:
-      "A private transfer from King Abdulaziz International Airport (JED) directly to Yanbu hotels, resorts and industrial complexes, arranged by quotation.",
+      "A private transfer from King Abdulaziz International Airport to your address in Yanbu, arranged by quotation.",
     about:
-      "Arriving at King Abdulaziz International Airport in Jeddah and proceeding straight to Yanbu? Our private chauffeur tracks your incoming flight, greets you in the arrival hall, and drives you directly north along the coastal highway to your destination in Yanbu without delay.",
+      "A private transfer from King Abdulaziz International Airport to your address in Yanbu, arranged by quotation.",
     notes: [
-      "Meet-and-greet service across all Jeddah Airport terminals (T1, North, Hajj)",
-      "Direct 3.25-hour highway transfer to Yanbu Al Bahr and Royal Commission districts",
-      "Live flight tracking ensures punctual pickup even if flights are delayed",
-      "Fixed rates with no meter surprises or surge charges",
+      "Pickup at King Abdulaziz International Airport",
+      "Pickup point confirmed with you individually",
+      "Drop-off at your Yanbu address",
+      "Quoted before you travel",
     ],
     relatedCitySlugs: ["jeddah", "yanbu"],
-    lastUpdated: "2026-08-16",
-    sections: [
-      {
-        heading: "Seamless arrival at JED and transfer to Yanbu",
-        paragraphs: [
-          "Enjoy a smooth transition from your flight to a private air-conditioned vehicle heading north along the coastal expressway to Yanbu.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "Where will my driver meet me at Jeddah Airport for the Yanbu trip?", answer: "Your driver meets you inside the arrival terminal holding a paging board with your name." },
-    ],
-    keywords: ["jeddah airport to yanbu taxi", "jed airport to yanbu transfer", "king abdulaziz airport to yanbu private car"],
+    metaTitle: "Jeddah Airport to Yanbu Private Transfer | About 325 km from JED",
+    metaDescription:
+      "A private car from King Abdulaziz International Airport (JED) to Yanbu Al-Bahr, the resorts or Yanbu Industrial City, about 325 km and 3½–4 hours. Request a quotation.",
+    sections: [],
+    faqs: [],
+    keywords: [],
   },
   {
     // OSRM 24 Nov 2026 (central Riyadh 24.7136,46.6753 ↔ central Jazan 16.8892,42.5611):
@@ -8114,31 +8058,27 @@ const baseRoutes: Route[] = [
     from: "Jeddah Airport",
     to: "Jeddah",
     category: "airport",
-    distance: "25 km",
-    duration: "25-35 min",
-    lastUpdated: "2026-08-19",
-    intro: "Private transfer from King Abdulaziz International Airport (JED) to hotels and destinations across Jeddah city.",
-    about: "Whether arriving for business, leisure, or transiting on the Red Sea coast, our private transfer from Jeddah Airport (JED) Terminal 1 or North Terminal provides door-to-door comfort to Jeddah Corniche, Al Hamra, Al Rawdah, and Al Andalus hotels.",
+    // Corrected in report 84 (JED cluster): content in data/airport-route-content.ts.
+    distance: "20–30 km",
+    duration: "25–40 min",
+    lastUpdated: "2026-11-30",
+    intro:
+      "A private transfer from King Abdulaziz International Airport to your hotel or address in Jeddah, arranged by quotation.",
+    about:
+      "A private transfer from King Abdulaziz International Airport to your hotel or address in Jeddah, arranged by quotation.",
     notes: [
-      "Meet and greet at JED Terminal 1, North Terminal, and Private Aviation",
-      "Direct transit to Corniche resorts, business hotels, and residential areas",
-      "Flight monitoring and free waiting time included",
-      "Clean air-conditioned sedans, SUVs, and luxury vans"
+      "Pickup at King Abdulaziz International Airport",
+      "Pickup point confirmed with you individually",
+      "Drop-off at your Jeddah hotel or address",
+      "Quoted before you travel",
     ],
     relatedCitySlugs: ["jeddah"],
-    metaTitle: "Book Jeddah Airport to Jeddah – Private Transfer",
-    metaDescription: "Travel from Jeddah Airport to Jeddah (25 km, about 25-35 min) in a comfortable private vehicle with a professional driver. No shared rides, fixed price.",
-    faqs: [
-      {
-            "question": "How will I meet my driver at Jeddah Airport (JED)?",
-            "answer": "Your chauffeur will greet you inside the arrival terminal holding a personalized name board."
-      },
-      {
-            "question": "Do you serve hotels along the Jeddah Corniche?",
-            "answer": "Yes, we provide direct transfers to all Corniche resorts including Jeddah Hilton, Park Hyatt, Shangri-La, Rosewood, and The Ritz-Carlton."
-      }
-    ],
-    keywords: ["jeddah airport to jeddah taxi","king abdulaziz airport to jeddah hotel","jed airport transfer"]
+    metaTitle: "Jeddah Airport to Jeddah Hotels | Private Transfer from JED",
+    metaDescription:
+      "A private car from King Abdulaziz International Airport (JED) to your hotel or address in Jeddah, about 20–30 km and 25–40 minutes. Send your flight and hotel for a quotation.",
+    sections: [],
+    faqs: [],
+    keywords: [],
   },
   {
     slug: "jeddah-to-jeddah-airport",

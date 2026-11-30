@@ -24,6 +24,7 @@ import {
 } from "@/lib/schema";
 import { citiesWithHotels, airportTransferName } from "@/lib/hotel-transfers";
 import { cityAirportFacts } from "@/lib/city-hub-facts";
+import { JED_TERMINALS } from "@/data/jeddah-airport-page";
 import { MadinahCityHubView, type MedGuide } from "@/components/city-hub/MadinahCityHubView";
 import { MED_HUB, MED_HUB_FAQS, MED_HUB_PATH, MED_HUB_REVIEWED, MED_PHOTOS, type MedPhoto } from "@/data/madinah-city-hub";
 import { listPublishedBlogs } from "@/lib/blogs";
@@ -480,7 +481,7 @@ export default async function CityHubPage({
     {
       heading: `Terminals at ${airport.name}`,
       icon: "terminals" as const,
-      lines: airport.terminals,
+      lines: airport.slug === "jeddah-airport" ? JED_TERMINALS : airport.terminals,
     },
     ...(facts?.dropoffConstraint ? [{ heading: "Drop-off", text: facts.dropoffConstraint }] : []),
     ...(facts?.miqat ? [{ heading: "Miqat", text: facts.miqat }] : []),

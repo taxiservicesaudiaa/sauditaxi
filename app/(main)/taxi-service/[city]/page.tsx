@@ -23,6 +23,8 @@ import { TAXI_MKK, TAXI_MKK_FAQS, TAXI_MKK_REVIEWED } from "@/data/makkah-pages/
 import { MP as MAKKAH_P } from "@/data/makkah-photos";
 import { HOFUF, HOFUF_FAQS, HOFUF_PHOTOS, HOFUF_REVIEWED } from "@/data/hofuf-city-page";
 import { KhobarCityView } from "@/components/city-transfer/KhobarCityView";
+import { JubailCityView } from "@/components/city-transfer/JubailCityView";
+import { JUBAIL, JUBAIL_FAQS, JUBAIL_PHOTOS, JUBAIL_REVIEWED } from "@/data/jubail-city-page";
 import { KHOBAR, KHOBAR_FAQS, KHOBAR_PHOTOS, KHOBAR_REVIEWED } from "@/data/khobar-city-page";
 import { RIYADH, RIYADH_FAQS, RIYADH_PHOTOS, RIYADH_REVIEWED } from "@/data/riyadh-city-page";
 import { KHAMIS, KHAMIS_FAQS, KHAMIS_PHOTOS, KHAMIS_REVIEWED } from "@/data/khamis-mushait-city-page";
@@ -59,7 +61,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       city.metaDescription ??
       `Private transportation in ${city.name} — airport pickup, hotel transfers, and intercity rides, priced before you travel.`,
     path,
-    ...(CITY_GEO[city.slug] ? { image: CITY_GEO[city.slug].image } : city.slug === "jeddah" ? { image: JEDDAH_PHOTOS.waterfront.src } : city.slug === "khamis-mushait" ? { image: KHAMIS_PHOTOS.city.src } : city.slug === "riyadh" ? { image: RIYADH_PHOTOS.skyline.src } : city.slug === "hofuf" ? { image: HOFUF_PHOTOS.palace.src } : city.slug === "khobar" ? { image: KHOBAR_PHOTOS.waterTower.src } : city.slug === "makkah" ? { image: MAKKAH_P.plaza.src } : {}),
+    ...(CITY_GEO[city.slug] ? { image: CITY_GEO[city.slug].image } : city.slug === "jeddah" ? { image: JEDDAH_PHOTOS.waterfront.src } : city.slug === "khamis-mushait" ? { image: KHAMIS_PHOTOS.city.src } : city.slug === "riyadh" ? { image: RIYADH_PHOTOS.skyline.src } : city.slug === "hofuf" ? { image: HOFUF_PHOTOS.palace.src } : city.slug === "khobar" ? { image: KHOBAR_PHOTOS.waterTower.src } : city.slug === "makkah" ? { image: MAKKAH_P.plaza.src } : city.slug === "jubail" ? { image: JUBAIL_PHOTOS.marina.src } : {}),
     ...(arPath ? { alternateLanguages: { en: path, ar: arPath } } : {}),
   });
   const g = CITY_GEO[city.slug];
@@ -251,6 +253,65 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
           ]}
         />
         <MakkahTaxiView faqs={TAXI_MKK_FAQS} crumbs={crumbs} />
+      </>
+    );
+  }
+
+  // Jubail has its own "industrial city" layout (data/jubail-city-page.ts, report 82).
+  if (city.slug === "jubail") {
+    const pageUrl = absoluteUrl(path);
+    const img = JUBAIL_PHOTOS.marina;
+    return (
+      <>
+        <SchemaScript
+          schema={[
+            breadcrumbSchema(crumbs),
+            {
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              "@id": `${pageUrl}#webpage`,
+              url: pageUrl,
+              name: city.metaTitle,
+              description: city.metaDescription,
+              inLanguage: "en",
+              isPartOf: { "@id": `${siteConfig.url}/#website` },
+              about: { "@id": `${pageUrl}#service` },
+              mentions: [
+                { "@type": "City", name: "Jubail", sameAs: "https://en.wikipedia.org/wiki/Jubail" },
+                { "@type": "Place", name: "Jubail Industrial City", sameAs: "https://en.wikipedia.org/wiki/Jubail_Industrial_City" },
+                { "@type": "GovernmentOrganization", name: "Royal Commission for Jubail and Yanbu", sameAs: "https://en.wikipedia.org/wiki/Royal_Commission_for_Jubail_and_Yanbu" },
+                { "@type": "Airport", name: "King Fahd International Airport", iataCode: "DMM", sameAs: "https://en.wikipedia.org/wiki/King_Fahd_International_Airport" },
+                { "@type": "City", name: "Dammam", sameAs: "https://en.wikipedia.org/wiki/Dammam" },
+                { "@type": "City", name: "Khobar", sameAs: "https://en.wikipedia.org/wiki/Khobar" },
+              ],
+              dateModified: JUBAIL_REVIEWED,
+              primaryImageOfPage: {
+                "@type": "ImageObject",
+                url: absoluteUrl(img.src),
+                caption: img.alt,
+                creditText: img.credit.author,
+                license: img.credit.licenceUrl,
+                acquireLicensePage: img.credit.source,
+              },
+            },
+            {
+              ...serviceSchema({
+                name: "Private Transfers in Jubail",
+                description: JUBAIL.intro,
+                path,
+                serviceType: "Private Transfer",
+                dateModified: JUBAIL_REVIEWED,
+              }),
+              "@id": `${pageUrl}#service`,
+              areaServed: [
+                { "@type": "City", name: "Jubail", containedInPlace: { "@type": "AdministrativeArea", name: "Eastern Province" } },
+                { "@type": "Place", name: "Jubail Industrial City" },
+              ],
+            },
+            faqSchema(JUBAIL_FAQS),
+          ]}
+        />
+        <JubailCityView faqs={JUBAIL_FAQS} crumbs={crumbs} />
       </>
     );
   }

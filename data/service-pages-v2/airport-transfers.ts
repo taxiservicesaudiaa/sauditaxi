@@ -3,6 +3,9 @@ import type { AirportTransfersHubContent } from "@/components/services/AirportTr
 /**
  * Airport Transfers hub page — 2026 heading-structure update.
  *
+ * Corrected in report 84: no meet-and-greet, name-board, flight-tracking (except where
+ * owner-confirmed: DMM, MED), fixed-price or assigned-driver promises.
+ *
  * Verified facts only: real airport names/codes (data/airports.ts), real
  * route distances (data/routes.ts), real vehicle categories (data/vehicles.ts),
  * and the site's actual booking model (WhatsApp/quote form, pay the driver
@@ -19,7 +22,7 @@ import type { AirportTransfersHubContent } from "@/components/services/AirportTr
 export const airportTransfersContent: AirportTransfersHubContent = {
   eyebrow: "Airport Transfers",
   h1: "Private Airport Transfers Across Saudi Arabia",
-  dek: "Pre-booked private transportation between Saudi Arabia's airports and your actual destination — a hotel, a residence, a business meeting, or straight on to Makkah or Madinah. A specific driver is already waiting when you land, and the price is agreed before you fly, not negotiated in a busy arrivals hall.",
+  dek: "Pre-booked private transportation between Saudi Arabia's airports and your actual destination — a hotel, a residence, a business meeting, or straight on to Makkah or Madinah. The pickup is arranged before you land, and the price is agreed in your quotation before you fly, not negotiated at the airport.",
   heroImage: "/images/heroes/airport.webp",
   heroAlt: "An airport terminal in Saudi Arabia",
   primaryCtaLabel: "Get a Quote",
@@ -28,23 +31,23 @@ export const airportTransfersContent: AirportTransfersHubContent = {
 
   coreServiceHeading: "Private Airport Transfers in Saudi Arabia",
   coreServiceParagraphs: [
-    "We provide private, pre-arranged airport transportation across Saudi Arabia — meet-and-greet pickup when you land, and a direct drop-off at your hotel, residence, or business address. The same service covers the return leg, taking you back to the airport for a departure flight.",
-    "Most journeys fall into a few common patterns: a hotel or business transfer within the arrival city, a longer drive on to Makkah or Madinah for Umrah or Hajj travel, or a connection to another Saudi city entirely. Each trip is a single private vehicle for your group, booked and priced before you travel, with a driver already assigned rather than found on the day.",
+    "We provide private, pre-arranged airport transportation across Saudi Arabia — a pickup arranged for your flight, and a direct drop-off at your hotel, residence, or business address. The same service covers the return leg, taking you back to the airport for a departure flight.",
+    "Most journeys fall into a few common patterns: a hotel or business transfer within the arrival city, a longer drive on to Makkah or Madinah for Umrah or Hajj travel, or a connection to another Saudi city entirely. Each trip is a single private vehicle for your group, quoted and confirmed before you travel rather than found on the day. Pickup arrangements differ from airport to airport and are confirmed with you individually when you book.",
   ],
 
   airportsHeading: "Airports We Cover Across Saudi Arabia",
   airportsIntro:
-    "Private airport transfers are available at the Kingdom's four busiest international gateways, each with its own dedicated coverage page covering local meeting points, terminal detail, and onward routes.",
+    "Private airport transfers are available at the Kingdom's four busiest international gateways, each with its own page covering arrival, terminal and onward-route information.",
   airportCards: [
     {
       title: "King Khalid International Airport (RUH)",
-      body: "Riyadh's airport, serving the capital's hotels and business districts across all five terminals, with corporate travel accounts available for regular bookings and onward transfers across the country.",
+      body: "Riyadh's airport, serving the capital's hotels and business districts, with onward transfers across the country.",
       href: "/airport-transfer/riyadh-airport",
       linkLabel: "Riyadh Airport transfers",
     },
     {
       title: "King Abdulaziz International Airport (JED)",
-      body: "The busiest gateway for Umrah and Hajj arrivals, including the Hajj Terminal and Terminal 1, with direct transfers to Makkah, Corniche hotels, and onward travel to Madinah or Taif.",
+      body: "The busiest gateway for Umrah and Hajj arrivals, with direct transfers to Makkah, Jeddah hotels, and onward travel to Madinah or Taif. Terminals changed in 2026, so confirm yours with your airline.",
       href: "/airport-transfer/jeddah-airport",
       linkLabel: "Jeddah Airport transfers",
     },
@@ -73,13 +76,13 @@ export const airportTransfersContent: AirportTransfersHubContent = {
     type: "routeCards",
     heading: "Popular Airport Transfer Destinations",
     intro:
-      "The distances and times below are the same figures published on each route's own page, so you can check the journey before you book. Airport-to-city transfers that stay within the arrival city itself — hotels, business districts, or residential addresses — are covered by the airport pages above rather than a separate route page.",
+      "Approximate road distances and normal driving times; each route's own page has the detail. Airport-to-city transfers that stay within the arrival city itself — hotels, business districts, or residential addresses — are covered by the airport pages above rather than a separate route page.",
     routes: [
-      { from: "Jeddah Airport", to: "Makkah", distance: "~85 km", duration: "~1h 15m", href: "/routes/jeddah-to-makkah", note: "The most-requested airport transfer in the network — most pilgrims travel this leg the same day they land, often still in ihram." },
-      { from: "Jeddah Airport", to: "Madinah", distance: "~420 km", duration: "~4.5–5 hours", href: "/routes/jeddah-to-madinah", note: "A long transfer for travellers combining both holy cities in one Umrah itinerary, with rest stops along the way." },
-      { from: "Riyadh Airport", to: "Riyadh", distance: "~35 km", duration: "~30-45 min", href: "/routes/riyadh-airport-to-riyadh", note: "Direct drop-off at hotels and business districts across Olaya, KAFD, and the Diplomatic Quarter, with flight tracking on arrival." },
+      { from: "Jeddah Airport", to: "Makkah", distance: "~90–100 km", duration: "~1¼–1½ hours", href: "/makkah/jeddah-airport-to-makkah-umrah", note: "The most-requested airport transfer in the network — most pilgrims travel this leg the same day they land, often still in ihram." },
+      { from: "Jeddah Airport", to: "Madinah", distance: "~400 km", duration: "~4–4½ hours", href: "/routes/jeddah-airport-to-madinah", note: "A long transfer for travellers combining both holy cities in one Umrah itinerary." },
+      { from: "Riyadh Airport", to: "Riyadh", distance: "~35 km", duration: "~30-45 min", href: "/routes/riyadh-airport-to-riyadh", note: "Direct drop-off at hotels and business districts across Olaya, KAFD, and the Diplomatic Quarter." },
       { from: "Dammam Airport", to: "Al Khobar", distance: "~35 km", duration: "~30 min", href: "/routes/dammam-airport-to-khobar", note: "A short, direct run for Eastern Province business travel and Bahrain-bound connections." },
-      { from: "Jeddah Airport", to: "Taif", distance: "~170 km", duration: "~2 hours", href: "/routes/jeddah-to-taif", note: "For travellers continuing to Taif's cooler mountain climate after landing on the coast, a genuinely different pace of trip." },
+      { from: "Jeddah Airport", to: "Taif", distance: "~180–190 km", duration: "~2¼–2½ hours", href: "/routes/jeddah-airport-to-taif", note: "For travellers continuing to Taif's cooler mountain climate after landing on the coast, a genuinely different pace of trip." },
     ],
   },
 
@@ -89,19 +92,19 @@ export const airportTransfersContent: AirportTransfersHubContent = {
   umrahHajjCards: [
     {
       title: "Jeddah Airport Transfers to Makkah",
-      body: "A direct drive from the Hajj Terminal or Terminal 1 to your Makkah hotel near the Haram, for travellers arriving tired after a long flight, sometimes already in ihram.",
-      href: "/routes/jeddah-to-makkah",
-      linkLabel: "Jeddah to Makkah route",
+      body: "A direct drive from King Abdulaziz International Airport to your Makkah hotel near the Haram, for travellers arriving tired after a long flight, sometimes already in ihram.",
+      href: "/makkah/jeddah-airport-to-makkah-umrah",
+      linkLabel: "Jeddah Airport to Makkah",
     },
     {
       title: "Jeddah Airport Transfers to Madinah",
       body: "A longer transfer from Jeddah's airport directly to Madinah, for itineraries that combine both holy cities, with hotel drop-off near the Prophet's Mosque.",
-      href: "/routes/jeddah-to-madinah",
-      linkLabel: "Jeddah to Madinah route",
+      href: "/routes/jeddah-airport-to-madinah",
+      linkLabel: "Jeddah Airport to Madinah",
     },
     {
       title: "Madinah Airport Transfers",
-      body: "Meet-and-greet pickup at Madinah's own airport, with a direct drive to hotels around the Haram and onward private transfers to Makkah when your itinerary continues.",
+      body: "Pickup at Madinah's own airport, where we follow your flight, with a direct drive to hotels around the Haram and onward private transfers to Makkah when your itinerary continues.",
       href: "/airport-transfer/madinah-airport",
       linkLabel: "Madinah Airport transfers",
     },
@@ -113,16 +116,16 @@ export const airportTransfersContent: AirportTransfersHubContent = {
     orientation: "vertical",
     steps: [
       { label: "1. Share Your Flight Details", detail: "Flight number, arrival airport, destination, and passenger count — sent via WhatsApp or the quote form." },
-      { label: "2. Receive Your Transfer Quote", detail: "A fixed, all-in price and a vehicle recommendation, agreed before you travel." },
-      { label: "3. Confirm Your Booking", detail: "Approve the quote and a specific driver is scheduled for your flight, no prepayment required." },
-      { label: "4. Meet Your Driver", detail: "Your driver waits in arrivals with a name board and takes you directly to your destination." },
+      { label: "2. Receive Your Transfer Quote", detail: "A quotation with the price and a vehicle recommendation, before you travel." },
+      { label: "3. Confirm Your Booking", detail: "Your transfer is booked once you confirm the quotation." },
+      { label: "4. Meet Your Driver", detail: "At the pickup point confirmed for your airport and flight, then directly to your destination." },
     ],
-    note: "We track your flight number, so pickup timing is planned around your actual landing rather than the original schedule.",
+    note: "Pickup arrangements differ by airport and are confirmed with you individually. At Dammam and Madinah airports, for example, we follow your flight; elsewhere, tell us if your flight changes.",
   },
 
   bookingInfoHeading: "What Information Do I Need to Book an Airport Transfer?",
   bookingInfoIntro:
-    "Share as much of this as you can when you request a quote. Flight number matters most of all — it's what lets us plan around a delay automatically, rather than you needing to notice and tell us.",
+    "Share as much of this as you can when you request a quote. Flight number matters most of all — it's what the pickup time is planned around.",
   bookingInfoItems: [
     "Arrival airport and flight number",
     "Travel date and approximate arrival time",
@@ -168,7 +171,7 @@ export const airportTransfersContent: AirportTransfersHubContent = {
     },
     {
       title: "Business Travellers",
-      body: "A fixed pickup time matters more than flexibility. We treat your requested time as firm and plan the route to a meeting or hotel accordingly.",
+      body: "Timing matters most. Tell us your meeting or check-in time and the pickup is planned around it.",
     },
     {
       title: "Couples and Solo Travellers",
@@ -181,11 +184,11 @@ export const airportTransfersContent: AirportTransfersHubContent = {
   benefitCards: [
     {
       title: "Door-to-Door Transportation",
-      body: "Collected from the arrivals hall and driven directly to your hotel, residence, or business address — not a shared shuttle with other stops along the way.",
+      body: "Collected at the airport and driven directly to your hotel, residence, or business address — not a shared shuttle with other stops along the way.",
     },
     {
       title: "Pre-Booked Pickup",
-      body: "The price and vehicle are agreed before you fly, so there's no on-the-spot negotiation and no surge pricing in the arrivals hall.",
+      body: "The price and vehicle are agreed in your quotation before you fly, so there's no on-the-spot negotiation at the airport.",
     },
     {
       title: "Private Vehicle for Your Group",
@@ -201,7 +204,7 @@ export const airportTransfersContent: AirportTransfersHubContent = {
     type: "checklist",
     heading: "Planning Your Saudi Airport Transfer",
     intro:
-      "A short checklist to work through before you fly — it's the fastest, most reliable way to a smooth pickup once you land, rather than sorting details out in the arrivals hall.",
+      "A short checklist to work through before you fly — it's the fastest, most reliable way to a smooth pickup once you land, rather than sorting details out at the airport.",
     items: [
       "Confirm the correct arrival airport",
       "Share accurate flight information",
@@ -218,7 +221,7 @@ export const airportTransfersContent: AirportTransfersHubContent = {
     {
       question: "How do I book a private airport transfer in Saudi Arabia?",
       answer:
-        "Share your flight number, arrival airport, destination, and passenger count through WhatsApp or our quote form. We reply with a fixed price and vehicle recommendation — no prepayment required.",
+        "Share your flight number, arrival airport, destination, and passenger count through WhatsApp or our quote form. We reply with a quotation and a vehicle recommendation, and the booking is made when you confirm.",
     },
     {
       question: "Which airports in Saudi Arabia do you cover?",
@@ -228,12 +231,12 @@ export const airportTransfersContent: AirportTransfersHubContent = {
     {
       question: "Can I book a transfer from Jeddah Airport to Makkah?",
       answer:
-        "Yes — this is our most-requested route. We meet you at the Hajj Terminal or Terminal 1 and drive directly to your Makkah hotel near the Haram.",
+        "Yes — this is our most-requested route, about 90–100 km to the Haram. Send your flight and hotel; the pickup point is confirmed with you individually, and we drive you directly to your Makkah hotel.",
     },
     {
       question: "Can I book an airport transfer to Madinah?",
       answer:
-        "Yes. From Jeddah Airport it's a longer transfer of around 420 km; from Madinah's own airport it's a short, direct drive to hotels near the Prophet's Mosque.",
+        "Yes. From Jeddah Airport it's a longer transfer of about 400 km; from Madinah's own airport it's a short, direct drive to hotels near the Prophet's Mosque.",
     },
     {
       question: "Can I arrange an airport transfer for Umrah?",
@@ -243,7 +246,7 @@ export const airportTransfersContent: AirportTransfersHubContent = {
     {
       question: "What flight information do I need to provide?",
       answer:
-        "Your flight number and arrival airport matter most — they let us track your actual landing time and adjust pickup automatically if your flight is early or delayed.",
+        "Your flight number and arrival airport matter most — the pickup is planned around them. Add your terminal if you know it.",
     },
     {
       question: "Can I choose a vehicle based on passenger and luggage requirements?",
@@ -253,11 +256,11 @@ export const airportTransfersContent: AirportTransfersHubContent = {
     {
       question: "What happens if my flight schedule changes?",
       answer:
-        "Message us on WhatsApp as soon as you know. Pickup is planned around your actual arrival rather than the original schedule, so a delay doesn't mean a missed transfer.",
+        "Message us on WhatsApp as soon as you know, and we confirm the new pickup time with you.",
     },
   ],
 
   finalCtaHeading: "Arrange Your Private Airport Transfer",
   finalCtaText:
-    "Share your arrival airport, flight number, travel date, destination, and passenger and luggage count, and we'll confirm a specific driver and a fixed price before you fly — whether you're headed to a hotel, a business meeting, or straight on to Makkah or Madinah.",
+    "Share your arrival airport, flight number, travel date, destination, and passenger and luggage count, and we'll reply with a quotation before you fly — whether you're headed to a hotel, a business meeting, or straight on to Makkah or Madinah.",
 };

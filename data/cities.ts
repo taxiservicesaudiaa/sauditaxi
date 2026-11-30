@@ -287,9 +287,9 @@ const baseCities: City[] = [
       "riyadh-to-jubail",
     ],
     nearestAirportSlug: "dammam-airport",
-    metaTitle: "Jubail Taxi Service – Private Corporate & Airport Transfers",
+    metaTitle: "Jubail Taxi & Private Transfers | Industrial City, DMM Airport & Business Travel",
     metaDescription:
-      "Private taxi service in Jubail for project-site pickups, corporate accounts, and airport transfers from Dammam. On-time drivers for shift schedules.",
+      "Private transfers in Jubail: Jubail Industrial City sites and gates, Dammam Airport (DMM) to Jubail, local journeys and rides to Dammam, Khobar and Riyadh. Send your pickup for a quotation.",
   },
   {
     slug: "taif",
