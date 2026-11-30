@@ -15,6 +15,8 @@ import { BATHA, BATHA_FAQS, BATHA_PATH, BATHA_PHOTOS, BATHA_POINTS, BATHA_REVIEW
 import { JEDDAH_TO_MAKKAH, JEDDAH_TO_MAKKAH_FAQS, MAKKAH_TO_JEDDAH, MAKKAH_TO_JEDDAH_FAQS, MAKKAH_TO_JED, MAKKAH_TO_JED_FAQS, JM_REVIEWED, MJ_REVIEWED } from "@/data/makkah-pages/jeddah-makkah-routes";
 import { MP as MAKKAH_P } from "@/data/makkah-photos";
 import { RUH_JED, RUH_JED_FAQS, RUH_JED_PATH, RUH_JED_REVIEWED } from "@/data/riyadh-airport-to-jeddah-route";
+import { RM, RM_FAQS, RM_PATH, RM_REVIEWED } from "@/data/riyadh-to-madinah-route";
+import { MED_PHOTOS } from "@/data/madinah-city-hub";
 import { MAKKAH_TO_MADINAH, MAKKAH_TO_MADINAH_FAQS, MADINAH_TO_MAKKAH, MADINAH_TO_MAKKAH_FAQS, MM_REVIEWED } from "@/data/makkah-pages/makkah-madinah-routes";
 import { MAKKAH_TO_TAIF, MAKKAH_TO_TAIF_FAQS, TAIF_TO_MAKKAH, TAIF_TO_MAKKAH_FAQS, TIF_TO_MAKKAH, TIF_TO_MAKKAH_FAQS, RIYADH_TO_MAKKAH, RIYADH_TO_MAKKAH_FAQS, RUH_TO_MAKKAH, RUH_TO_MAKKAH_FAQS, MAKKAH_TO_RIYADH, MAKKAH_TO_RIYADH_FAQS, TR_REVIEWED } from "@/data/makkah-pages/taif-riyadh-routes";
 import { MAKKAH_TO_ABHA, MAKKAH_TO_ABHA_FAQS, MAKKAH_TO_ALULA, MAKKAH_TO_ALULA_FAQS, MAKKAH_TO_KAEC, MAKKAH_TO_KAEC_FAQS, MAKKAH_TO_YANBU, MAKKAH_TO_YANBU_FAQS, PORT_TO_MAKKAH, PORT_TO_MAKKAH_FAQS, MAKKAH_TO_PORT, MAKKAH_TO_PORT_FAQS, LR_REVIEWED, MAKKAH_TO_DAMMAM, MAKKAH_TO_DAMMAM_FAQS } from "@/data/makkah-pages/makkah-long-routes";
@@ -46,7 +48,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -66,6 +68,29 @@ export interface LongRoutePage {
 }
 
 export const longRoutePages: Record<string, LongRoutePage> = {
+  // Rebuilt in report 91: components/routes/RiyadhMadinahRouteView.tsx (data/riyadh-to-madinah-route.ts).
+  "riyadh-to-madinah": {
+    path: RM_PATH,
+    reviewed: RM_REVIEWED,
+    h1: RM.h1,
+    summary: RM.summary,
+    faqs: RM_FAQS,
+    serviceName: "Riyadh to Madinah Private Transfer",
+    areaServed: ["Riyadh", "Madinah"],
+    view: "riyadh-madinah",
+    image: { src: MED_PHOTOS.plaza.src, alt: MED_PHOTOS.plaza.alt, credit: MED_PHOTOS.plaza.credit },
+    places: [{ name: "Riyadh", lat: 24.7136, lon: 46.6753, region: "Riyadh Province" }, { name: "Madinah", lat: 24.4672, lon: 39.6112, region: "Madinah Province" }],
+    mentions: [
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "City", name: "Madinah", sameAs: "https://en.wikipedia.org/wiki/Medina" },
+      { "@type": "Mosque", name: "Al-Masjid an-Nabawi", sameAs: "https://en.wikipedia.org/wiki/Al-Masjid_an-Nabawi" },
+      { "@type": "Mosque", name: "Quba Mosque", sameAs: "https://en.wikipedia.org/wiki/Quba_Mosque" },
+      { "@type": "Mountain", name: "Mount Uhud", sameAs: "https://en.wikipedia.org/wiki/Mount_Uhud" },
+      { "@type": "City", name: "Makkah", sameAs: "https://en.wikipedia.org/wiki/Mecca" },
+      { "@type": "Place", name: "Al-Qassim Province", sameAs: "https://en.wikipedia.org/wiki/Al-Qassim_Province" },
+    ],
+    ogImage: MED_PHOTOS.plaza.src,
+  },
   // Rebuilt in report 85: components/routes/RuhJeddahRouteView.tsx (data/riyadh-airport-to-jeddah-route.ts).
   "riyadh-airport-to-jeddah": {
     path: RUH_JED_PATH,

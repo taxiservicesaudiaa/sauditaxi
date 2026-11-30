@@ -5619,105 +5619,26 @@ const baseRoutes: Route[] = [
     from: "Riyadh",
     to: "Madinah",
     category: "religious",
-    distance: "~850 km",
-    duration: "About 8 hours 30 min",
+    // Rendered by components/routes/RiyadhMadinahRouteView.tsx (data/riyadh-to-madinah-route.ts, report 91).
+    distance: "825–830 km",
+    duration: "7½–8½ hours",
     intro:
-      "The Riyadh to Madinah taxi is a private long-distance transfer to the Prophet's Mosque, popular with pilgrims beginning their journey from the capital and families visiting Islam's second holiest city.",
+      "A private transfer from your Riyadh address to your hotel or destination in Madinah, arranged by quotation.",
     about:
-      "Our private Riyadh to Madinah transfer covers the full cross-country distance in comfortable vehicles with proper rest-stop planning, delivering you door to door to your hotel near the Haram or elsewhere in Madinah — a fixed price agreed before you travel.",
+      "A private transfer from your Riyadh address to your hotel or destination in Madinah, arranged by quotation.",
     notes: [
-      "Door-to-door pickup anywhere in Riyadh",
-      "Direct drop-off at Madinah hotels near the Prophet's Mosque",
-      "Comfortable vehicles with rest-stop flexibility for prayer",
-      "Onward connections to Makkah for Umrah available",
+      "Pickup at your agreed Riyadh location",
+      "Drop-off at your Madinah hotel or address",
+      "Stops when you ask",
+      "Continuing to Makkah? See Madinah to Makkah",
     ],
     relatedCitySlugs: ["riyadh", "madinah"],
-    metaTitle: "Riyadh to Madinah Private Transfer – Long-Distance Taxi",
+    lastUpdated: "2026-11-30",
+    metaTitle: "Riyadh to Madinah Private Transfer | Distance, Time & Quote",
     metaDescription:
-      "Book a private car from Riyadh to Madinah (about 850 km, roughly 8.5 hours) with rest stops along the way. Comfortable vehicles, fixed price.",
-    sections: [
-      {
-        heading: "Riyadh to Madinah: route overview and distance",
-        paragraphs: [
-          "The drive from Riyadh to Madinah covers approximately 850 kilometres across the width of the Kingdom, taking around eight and a half hours in free-flowing traffic. It's one of the longer domestic transfers we offer, and many travellers making this journey are pilgrims heading to the Prophet's Mosque, either as their first stop before continuing to Makkah or as a dedicated visit in its own right.",
-          "A private transfer covers the entire distance door to door, delivering you to a hotel near the Haram or elsewhere in Madinah, with rest-stop flexibility built in for prayer and refreshment along the way.",
-        ],
-      },
-      {
-        heading: "The fastest route across the Kingdom",
-        paragraphs: [
-          "The route runs west from Riyadh across a genuinely long stretch of central Arabian desert before reaching Madinah, and it's the most direct practical highway option for this journey. Given the distance, our drivers who cover this route regularly plan the trip with proper structure — planned prayer and rest stops rather than an unbroken single push.",
-        ],
-      },
-      {
-        heading: "Scenic and spiritual highlights along the way",
-        paragraphs: [
-          "The drive crosses wide stretches of open Najd desert, with the landscape shifting gradually as you approach Madinah's oasis surroundings — noticeably greener than the desert crossing that precedes it. Madinah itself is home to Al-Masjid an-Nabawi, the Prophet's Mosque, along with Quba Mosque, recognised as the first mosque built in Islam, Mount Uhud, and the Qiblatain Mosque, each significant sites for visiting pilgrims.",
-        ],
-      },
-      {
-        heading: "Road conditions and driving comfort",
-        paragraphs: [
-          "The highway is well-maintained for the length of the journey, and given the near-nine-hour duration, driver fatigue management and planned prayer stops are genuinely important parts of how we structure this specific transfer, rather than an afterthought.",
-        ],
-      },
-      {
-        heading: "Tolls and highway fees",
-        paragraphs: [
-          "There are no toll roads on this route or anywhere in Saudi Arabia. Your fixed price covers the complete journey.",
-        ],
-      },
-      {
-        heading: "Best time to travel this route",
-        paragraphs: [
-          "An early-morning departure generally works best for a journey of this length, and we plan stops around the five daily prayers as standard for pilgrim travellers. Outside of pilgrimage-season peaks, the route itself is comfortable at any time of year, though summer daytime heat makes rest stops in air-conditioned facilities rather than roadside pauses the more comfortable choice.",
-        ],
-      },
-      {
-        heading: "Vehicle options for pilgrims and families",
-        paragraphs: [
-          "Given the distance, a comfort SUV is generally preferred over a standard sedan, and families or small pilgrim groups travelling with luggage — including items collected along the way — often choose a minivan for the extra room across a near-nine-hour journey.",
-        ],
-      },
-      {
-        heading: "A note for Umrah and Hajj pilgrims",
-        paragraphs: [
-          "Many pilgrims travelling from Riyadh visit Madinah first before continuing to Makkah to perform Umrah, or visit after completing their pilgrimage. Either way, our drivers understand the rhythm pilgrim travel requires — prayer-time flexibility, patience with luggage that may include Zamzam water or gifts, and a calm pace after a long journey. See our <a href='/umrah-taxi-service'>Umrah transport service</a> for the wider journey between the holy cities.",
-        ],
-      },
-      {
-        heading: "Popular stops and onward connections",
-        paragraphs: [
-          "Within Madinah, hotels near the Haram are the most requested drop-off points, and the Prophet's Mosque, Quba Mosque, and Mount Uhud are the key sites most visitors want to reach. Pilgrims continuing to Makkah can arrange the onward leg directly — see our <a href='/routes/madinah-to-makkah'>Madinah to Makkah transfer</a> for that continuation.",
-        ],
-      },
-      {
-        heading: "Safety on a long cross-country transfer",
-        paragraphs: [
-          "At close to nine hours, this is one of the longer routes we cover, and proper rest and prayer stop planning is a genuine safety consideration, not just a comfort one. Our drivers pace the journey accordingly and keep every trip tracked.",
-        ],
-      },
-      {
-        heading: "Booking your Riyadh to Madinah transfer",
-        paragraphs: [
-          "Share your Riyadh pickup point, your Madinah hotel or destination, your preferred departure time, and your group size and luggage. We confirm a suitable vehicle and fixed, all-in price before you travel, operate 24/7, and require no deposit to see a quote. Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How far is Madinah from Riyadh, and how long does the drive take?", answer: "The distance is approximately 850 kilometres, and the drive takes about eight and a half hours — one of the longer routes we cover from the capital." },
-      { question: "Is the price fixed for such a long journey?", answer: "Yes, the fare is agreed before you travel and covers the complete door-to-door trip, including rest and prayer stops, with no meter, no surge, and no toll charges." },
-      { question: "Do you plan stops around prayer times?", answer: "Yes, this is standard for pilgrim travellers on this route — we build the journey around the five daily prayers as a matter of course." },
-      { question: "Can you drop me directly at a hotel near the Haram?", answer: "Yes, hotels near the Prophet's Mosque are the most common drop-off point, and we take you there directly — just share your hotel name when booking." },
-      { question: "Can I continue on to Makkah afterward?", answer: "Yes, this is a common onward journey — see our <a href='/routes/madinah-to-makkah'>Madinah to Makkah transfer</a> to arrange that leg." },
-      { question: "Which vehicle suits this long journey best?", answer: "A comfort SUV is generally preferred over a standard sedan for a drive of this length, and families or pilgrim groups often choose a minivan for extra room." },
-      { question: "Is there a return Madinah to Riyadh transfer?", answer: "Yes, see our <a href='/routes/madinah-to-riyadh'>Madinah to Riyadh</a> page to book the return leg." },
-      { question: "What information do you need when booking?", answer: "Your Riyadh pickup point, your Madinah hotel or destination, preferred date and time, passenger count, and luggage amount." },
-      { question: "Is this drive suitable for elderly pilgrims?", answer: "With planned rest stops and a measured pace, it's manageable for most elderly travellers, though very frail pilgrims may prefer to break the journey or fly this specific leg." },
-      { question: "Do you serve group Umrah travel on this route?", answer: "Yes, we regularly arrange transfers for pilgrim groups and families travelling together between Riyadh and Madinah." },
-      { question: "Is night travel on this route routine?", answer: "Given the drive's length we generally recommend a daytime departure with proper rest stops, though night travel is handled routinely when needed." },
-      { question: "Can you help with luggage including Zamzam water or gifts?", answer: "Yes, our drivers are experienced with pilgrim luggage and allow room and time for items collected during your visit." },
-    ],
+      "Private car from Riyadh to your Madinah hotel near the Prophet's Mosque: about 825–830 km, 7½–8½ hours of driving via Al-Qassim. Request a quotation.",
+    sections: [],
+    faqs: [],
     keywords: ["riyadh to madinah taxi", "riyadh to madinah transfer", "riyadh madinah private car", "riyadh to madinah distance", "riyadh to prophet's mosque taxi"],
   },
   {
