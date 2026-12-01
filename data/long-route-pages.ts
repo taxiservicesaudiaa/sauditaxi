@@ -16,6 +16,7 @@ import { JEDDAH_TO_MAKKAH, JEDDAH_TO_MAKKAH_FAQS, MAKKAH_TO_JEDDAH, MAKKAH_TO_JE
 import { MP as MAKKAH_P } from "@/data/makkah-photos";
 import { RUH_JED, RUH_JED_FAQS, RUH_JED_PATH, RUH_JED_REVIEWED } from "@/data/riyadh-airport-to-jeddah-route";
 import { RM, RM_FAQS, RM_PATH, RM_REVIEWED } from "@/data/riyadh-to-madinah-route";
+import { JMD, JMD_FAQS, JMD_PATH, JMD_REVIEWED } from "@/data/jeddah-to-madinah-route";
 import { MED_PHOTOS } from "@/data/madinah-city-hub";
 import { MAKKAH_TO_MADINAH, MAKKAH_TO_MADINAH_FAQS, MADINAH_TO_MAKKAH, MADINAH_TO_MAKKAH_FAQS, MM_REVIEWED } from "@/data/makkah-pages/makkah-madinah-routes";
 import { MAKKAH_TO_TAIF, MAKKAH_TO_TAIF_FAQS, TAIF_TO_MAKKAH, TAIF_TO_MAKKAH_FAQS, TIF_TO_MAKKAH, TIF_TO_MAKKAH_FAQS, RIYADH_TO_MAKKAH, RIYADH_TO_MAKKAH_FAQS, RUH_TO_MAKKAH, RUH_TO_MAKKAH_FAQS, MAKKAH_TO_RIYADH, MAKKAH_TO_RIYADH_FAQS, TR_REVIEWED } from "@/data/makkah-pages/taif-riyadh-routes";
@@ -48,7 +49,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -68,6 +69,33 @@ export interface LongRoutePage {
 }
 
 export const longRoutePages: Record<string, LongRoutePage> = {
+  // Rebuilt in report 92: components/routes/JeddahMadinahRouteView.tsx (data/jeddah-to-madinah-route.ts).
+  "jeddah-to-madinah": {
+    path: JMD_PATH,
+    reviewed: JMD_REVIEWED,
+    h1: JMD.h1,
+    summary: JMD.summary,
+    faqs: JMD_FAQS,
+    serviceName: "Jeddah to Madinah Private Transfer",
+    areaServed: ["Jeddah", "Madinah"],
+    view: "jeddah-madinah",
+    image: { src: MAKKAH_P.nabawiGate.src, alt: MAKKAH_P.nabawiGate.alt, credit: MAKKAH_P.nabawiGate.credit },
+    places: [
+      { name: "Jeddah", lat: 21.5527, lon: 39.1628, region: "Makkah Province" },
+      { name: "Madinah", lat: 24.4672, lon: 39.6112, region: "Madinah Province" },
+    ],
+    mentions: [
+      { "@type": "City", name: "Jeddah", sameAs: "https://en.wikipedia.org/wiki/Jeddah" },
+      { "@type": "Airport", name: "King Abdulaziz International Airport", iataCode: "JED", sameAs: "https://en.wikipedia.org/wiki/King_Abdulaziz_International_Airport" },
+      { "@type": "City", name: "Madinah", sameAs: "https://en.wikipedia.org/wiki/Medina" },
+      { "@type": "Mosque", name: "Al-Masjid an-Nabawi", sameAs: "https://en.wikipedia.org/wiki/Al-Masjid_an-Nabawi" },
+      { "@type": "Mosque", name: "Quba Mosque", sameAs: "https://en.wikipedia.org/wiki/Quba_Mosque" },
+      { "@type": "Mountain", name: "Mount Uhud", sameAs: "https://en.wikipedia.org/wiki/Mount_Uhud" },
+      { "@type": "City", name: "Makkah", sameAs: "https://en.wikipedia.org/wiki/Mecca" },
+      { "@type": "Thing", name: "Haramain High Speed Railway", sameAs: "https://en.wikipedia.org/wiki/Haramain_High_Speed_Railway" },
+    ],
+    ogImage: MAKKAH_P.nabawiGate.src,
+  },
   // Rebuilt in report 91: components/routes/RiyadhMadinahRouteView.tsx (data/riyadh-to-madinah-route.ts).
   "riyadh-to-madinah": {
     path: RM_PATH,

@@ -236,91 +236,28 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "jeddah-to-madinah",
-    metaTitle: "Jeddah to Madinah Transfer – Private Airport Taxi",
-    metaDescription: "Book a private transfer from Jeddah Airport to Madinah (420 km, about 4.5–5 hours). Comfortable vehicle, professional driver, door-to-door to your hotel.",
+    // Rendered by components/routes/JeddahMadinahRouteView.tsx (data/jeddah-to-madinah-route.ts, report 92).
+    metaTitle: "Jeddah to Madinah Private Transfer | City & Airport to Your Hotel",
+    metaDescription: "Private car from Jeddah or Jeddah Airport to your Madinah hotel near the Prophet's Mosque: about 400 km, 4–4½ hours of driving. Request a quotation.",
     from: "Jeddah",
     to: "Madinah",
     category: "religious",
-    distance: "420 km",
-    duration: "4.5–5 hours",
+    distance: "≈400 km",
+    duration: "4–4½ hours",
     intro:
-      "Some pilgrims deliberately plan their trip to visit Madinah before Makkah, landing in Jeddah and heading straight north rather than south. It's the longer, less-travelled option of the two Jeddah pilgrim corridors — which means less competition for vehicles at the airport, but also a longer stretch of driving right after a long-haul flight, so comfort and flight-delay tolerance matter more here than on the shorter Jeddah-to-Makkah run.",
+      "A private transfer from Jeddah or Jeddah Airport to your hotel or destination in Madinah, arranged by quotation.",
     about:
-      "Some pilgrims fly into Jeddah but begin their pilgrimage in Madinah rather than Makkah. Our private Jeddah to Madinah transfer provides a direct, comfortable ride from the airport or city, with luggage help and flexible timing for evening or early-morning flights — a drive of four and a half to five hours is a lot to ask straight off a long-haul flight, so we build in rest-stop flexibility as standard, not as an extra.",
+      "A private transfer from Jeddah or Jeddah Airport to your hotel or destination in Madinah, arranged by quotation.",
     notes: [
-      "Pickup from Jeddah airport (any terminal) or city hotels",
-      "Direct drop-off at Madinah hotels near the Prophet's Mosque",
-      "Comfortable vehicles for the 420 km journey after a long flight",
-      "Late-night and early-morning arrivals can be booked — the pickup follows your actual landing time",
+      "Pickup in Jeddah city or at the airport, confirmed individually",
+      "Drop-off at your Madinah hotel or address",
+      "Stops when you ask",
+      "Continuing to Makkah? See Madinah to Makkah",
     ],
-    whoSuits: [
-      { title: "Pilgrims visiting Madinah first", description: "Land at JED and go straight north to the Prophet's Mosque, leaving Umrah in Makkah for later in the trip." },
-      { title: "Families after a long-haul flight", description: "A rest stop planned in from the start, and one vehicle for the group's luggage, instead of a station transfer at both ends of the train." },
-      { title: "Visitors who aren't entering ihram", description: "Heading north means no miqat stop on this leg — ihram only becomes relevant when you later travel from Madinah to Makkah." },
-    ],
-    richLayout: {
-      journeyFlow: [
-        { label: "Arrival at JED or Jeddah pickup", detail: "Driver waits at your terminal, or collects you from your Jeddah hotel." },
-        { label: "North out of Jeddah", detail: "Onto the inland expressway towards Madinah — about 420 km, no tolls." },
-        { label: "Halfway rest stop", detail: "Recommended after a long-haul flight; timing agreed with you." },
-        { label: "Madinah hotel drop-off", detail: "Direct to your hotel, including the central area around the Prophet's Mosque." },
-      ],
-      journeyFacts: [
-        { label: "Airport", value: "King Abdulaziz International (JED)", emphasis: true },
-        { label: "Miqat on this leg", value: "None — you're travelling away from Makkah" },
-        { label: "Rail alternative", value: "Haramain train from JED's airport station to Madinah" },
-        { label: "Next leg, if continuing", value: "Madinah to Makkah, with the Dhul Hulaifah miqat stop" },
-      ],
-      mapOrigin: "King Abdulaziz International Airport, Jeddah",
-      mapDestination: "Al-Masjid an-Nabawi, Madinah",
-      mapNote: "Shown from the airport, which sits on the north side of Jeddah and so already saves part of the drive compared with central Jeddah.",
-      pickupPoints: [
-        "JED arrivals — Terminal 1, North Terminal or Hajj Terminal",
-        "Jeddah hotels and residential addresses",
-        "Haramain station, Jeddah (Al Sulaymaniyah)",
-      ],
-      dropoffPoints: [
-        "Hotels in Madinah's central area around the Prophet's Mosque",
-        "Hotels and apartments elsewhere in Madinah",
-        "Private addresses anywhere in Madinah",
-      ],
-    },
     relatedCitySlugs: ["jeddah", "madinah"],
-    lastUpdated: "2026-08-05",
-    sections: [
-      {
-        heading: "Jeddah to Madinah: route overview and distance",
-        paragraphs: [
-          "The drive from Jeddah to Madinah covers about 420 kilometres and typically takes around 4.5–5 hours of driving under normal highway conditions. Travellers who fly into Jeddah but begin their pilgrimage in Madinah, or who are visiting the Prophet's Mosque as a standalone trip before continuing on to Makkah later, use this route throughout the year — it's a different itinerary choice from the shorter Jeddah-to-Makkah run, and one many first-time Umrah travellers aren't aware they can make. For a closer look at how that distance and travel time breaks down, see our <a href='/distance/jeddah-to-madinah-distance'>Jeddah to Madinah distance and travel time guide</a>.",
-          "There are no tolls on this or any Saudi highway, so the fixed price you agree before travelling covers the complete journey. Because this is a longer drive than the Jeddah-to-Makkah corridor, and often follows a long-haul international flight, fatigue is the bigger factor here than traffic — we plan the trip with that in mind rather than rushing straight through.",
-        ],
-      },
-      {
-        heading: "Landing in Jeddah and heading straight to Madinah",
-        paragraphs: [
-          "Because flight schedules vary widely and long-haul routings often land at odd hours, we track your flight and adjust pickup timing automatically for both early-morning and late-night arrivals — there's no need to call ahead if your landing time shifts. Your driver meets you at whichever Jeddah terminal matches your flight, helps with luggage, and gets you on the road north with minimal delay.",
-          "If your itinerary has you visiting Madinah first and Makkah afterward, our <a href='/routes/madinah-to-makkah'>Madinah to Makkah route</a> covers the next leg once you're ready to continue, including the miqat stop if you haven't yet entered ihram. Travellers wanting local transport once settled in Madinah can also use our <a href='/taxi-service/madinah'>Madinah taxi service</a>. If you're booking straight from the arrivals hall, our <a href='/routes/jeddah-airport-to-madinah'>Jeddah Airport to Madinah</a> page covers the airport pickup itself in more detail.",
-        ],
-      },
-      {
-        heading: "Vehicle options and pilgrim travel advice",
-        paragraphs: [
-          "A standard sedan suits solo travellers and couples, while families and small groups usually prefer a larger SUV or van, particularly with the extra luggage many travellers carry for an extended stay in Madinah. Mention your group size and luggage volume when requesting a quote so we assign the right vehicle.",
-          "Given the length of the drive after what's often a long international flight, we recommend building in a short rest stop roughly halfway rather than pushing straight through — mention this preference when booking and your driver will plan accordingly.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "Should I visit Madinah or Makkah first after landing in Jeddah?", answer: "Both are common — some pilgrims prefer to visit the Prophet's Mosque first and begin Umrah in Makkah afterward, which is exactly what this route is for; others go straight to Makkah. Either itinerary is fine, it's simply your choice." },
-      { question: "How long does the Jeddah to Madinah taxi take?", answer: "The drive covers about 420 kilometres and typically takes around 4.5–5 hours of driving under normal traffic conditions, longer with a rest stop after a long-haul flight." },
-      { question: "Is pickup available for early-morning or late-night flights into Jeddah?", answer: "Yes — give your flight number and arrival time when you request a quote. The pickup follows your actual landing, so a delay doesn't leave you without a driver." },
-      { question: "Is the Haramain train a better option from Jeddah Airport?", answer: "The train runs from a station at JED to Madinah and is quicker on the track, but Madinah's station is outside the central area, so you'll still need a taxi to your hotel and must handle luggage through both stations. A private car takes longer but goes from the arrivals hall straight to your hotel." },
-      { question: "Is a rest stop included given how long the drive is after a flight?", answer: "Yes, we build in rest-stop flexibility as standard on this route rather than rushing straight through — mention your preference when booking." },
-      { question: "Is the price fixed for the full 420 km journey?", answer: "Yes, we agree a fixed price before you travel that covers the complete highway journey, with no toll charges." },
-      { question: "Do you offer larger vehicles for families with extra luggage?", answer: "Yes, SUVs and vans are available for families and groups carrying more luggage than a standard sedan comfortably fits." },
-      { question: "Is this a direct hotel-to-hotel transfer?", answer: "Yes, your driver collects you from Jeddah airport or your city hotel and drops you directly at your Madinah hotel." },
-      { question: "Can I book a return Madinah to Jeddah transfer?", answer: "Yes, see our Madinah to Jeddah route page for the reverse leg, or ask us to arrange both directions in one booking." },
-    ],
+    lastUpdated: "2026-12-01",
+    sections: [],
+    faqs: [],
     keywords: ["jeddah to madinah taxi", "jeddah airport to madinah transfer", "jeddah madinah private car", "jed to madinah taxi", "umrah jeddah madinah transfer"],
   },
   {
