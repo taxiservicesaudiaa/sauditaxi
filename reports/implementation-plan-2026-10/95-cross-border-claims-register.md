@@ -94,3 +94,25 @@ The rebuilt UAE, Qatar and Jordan border pages say the transfer **ends on the Sa
 | UAE | Al Batha / Al Ghuwaifat | ? | ? | ? | ? |
 | Kuwait | Al Khafji / Nuwaiseeb, Al Raqaei | ? | ? | ? | ? |
 | Jordan | Al Haditha, Al Durra, Halat Ammar | ? | ? | ? | ? |
+
+## 4. Owner answers: Bahrain (1 December 2026, after report 99)
+
+"Yes to all" to these questions:
+
+| Question | Answer |
+|---|---|
+| Do Eastern Province → Bahrain trips (Khobar, Dammam, Dhahran, Jubail, Hofuf) use the same car all the way to the Bahrain destination? | Yes |
+| Can you pick up inside Bahrain, and is Bahrain → Saudi the same service? | Yes |
+| How should the causeway toll, Bahrain insurance and permits be described? | "Yes": wording still to be fixed (see below) |
+| Should 24/7 go on the cross-border pages? | Yes |
+
+Earlier answers on record (report 09, rev. 2):
+
+- "tolls and border fees vary by route or quote; the confirmed quotation controls";
+- "passengers and drivers confirm applicable requirements".
+
+Until the toll wording is settled, rebuilt Bahrain pages use the quotation-based wording.
+
+Still not confirmed for Bahrain International Airport: flight tracking, name boards, free waiting, luggage help. No fixed price.
+
+**Toll wording, chosen by the owner the same day:** "The causeway toll and the vehicle's Bahrain insurance and permits are included in your quotation." This replaces the quotation-based fallback above.

@@ -57,13 +57,13 @@ export const NEOM = {
   glance: {
     heading: "Riyadh to NEOM at a glance",
     answer:
-      "A Riyadh to NEOM transfer is a private, long-distance road journey from Saudi Arabia's capital to the NEOM development region in Tabuk Province, in the country's north-west. By road it is roughly 1,450–1,550 km, with about 15–16 hours of driving before any stops, so most people treat it as a two-day trip. The exact figures depend on where in NEOM you are going.",
+      "A Riyadh to NEOM transfer is a private, long-distance road journey from Saudi Arabia's capital to the NEOM development region in Tabuk Province, in the country's north-west. By road it is roughly 1,450–1,550 km, with about 15–16 hours of driving before any stops, so it is a very long day on the road. The exact figures depend on where in NEOM you are going.",
     rows: [
       { k: "Origin", v: "Riyadh, Saudi Arabia" },
       { k: "Destination", v: "NEOM region, Tabuk Province, north-west Saudi Arabia" },
       { k: "Journey type", v: "Long-distance private transfer" },
       { k: "Road distance", v: "About 1,450–1,550 km, depending on your NEOM destination" },
-      { k: "Driving time", v: "About 15–16 hours, before stops and any overnight break" },
+      { k: "Driving time", v: "About 15–16 hours, before stops" },
       { k: "Gateway city", v: "Tabuk, about 1,300–1,350 km from Riyadh" },
     ],
     note: "Figures are OpenStreetMap-based routing estimates from central Riyadh to the NEOM Bay Airport area on the Gulf of Aqaba coast, checked 23 November 2026. Other NEOM locations will differ.",
@@ -72,7 +72,7 @@ export const NEOM = {
   riyadh: {
     heading: "The journey begins in Riyadh",
     paragraphs: [
-      "Most Riyadh to NEOM trips start early, from a hotel in Olaya, an office near the King Abdullah Financial District or a family home on the edge of the city. Before the car moves, the important decisions have usually been made: how many people are going, how much is coming with them, and whether the journey will be done in one long push or split over two days.",
+      "Most Riyadh to NEOM trips start early, from a hotel in Olaya, an office near the King Abdullah Financial District or a family home on the edge of the city. Before the car moves, the important decisions have usually been made: how many people are going, how much is coming with them, and which breaks the group would like on the way.",
       "Within an hour the capital is behind you and the road heads north. If the trip is for a project assignment, the boot is often full of equipment as well as suitcases, and that is one of the main reasons people choose to drive rather than fly. For local trips around the capital before you set off, see our [Riyadh taxi service](/taxi-service/riyadh).",
     ],
     image: { src: "/images/journey/riyadh-skyline.jpg", alt: "Towers of the King Abdullah Financial District in Riyadh beneath low cloud", caption: "Riyadh, King Abdullah Financial District" },
@@ -85,8 +85,8 @@ export const NEOM = {
     stops: [
       { place: "Riyadh", km: 0, note: "Departure" },
       { place: "Buraidah (Qassim)", km: 345, note: "A natural first break" },
-      { place: "Hail", km: 615, note: "A common place to break the journey" },
-      { place: "Tabuk", km: 1290, note: "Gateway city · another common break" },
+      { place: "Hail", km: 615, note: "Roughly halfway, a common break" },
+      { place: "Tabuk", km: 1290, note: "Gateway city · about 2 hours from the coast" },
       { place: "NEOM coast (NEOM Bay Airport area)", km: 1460, note: "One reference point; your destination may differ" },
     ],
     paragraphs: [
@@ -94,12 +94,12 @@ export const NEOM = {
       "If you only need to reach Tabuk, our [Riyadh to Tabuk transfer](/routes/riyadh-to-tabuk) covers that shorter journey. For the final stretch from the gateway city, see [Tabuk to NEOM](/routes/tabuk-to-neom).",
     ],
     splits: {
-      title: "Two common ways to split the journey",
+      title: "Where breaks usually fall",
       options: [
-        { title: "Overnight in Hail", text: "About 615 km (roughly 6 hours) on day one, then about 840 km (roughly 10 hours) on day two. Our [Riyadh to Hail transfer](/routes/riyadh-to-hail) page describes the first leg." },
-        { title: "Overnight in Tabuk", text: "A long first day of about 1,300 km (roughly 14 hours), then a short final leg of around 175 km (about 2 hours) to the coast." },
+        { title: "Around Hail", text: "About 615 km (roughly 6 hours of driving) from Riyadh, roughly the halfway point. Our [Riyadh to Hail transfer](/routes/riyadh-to-hail) page describes this first part of the road." },
+        { title: "In Tabuk", text: "About 1,290 km from Riyadh, with around 175 km (about 2 hours of driving) left to the coast." },
       ],
-      note: "Accommodation isn't included in a transfer. If you want an overnight stop, ask for it in your request; how it works and what it costs is confirmed in your quotation.",
+      note: "This is one continuous journey on the day, and accommodation isn't part of the transfer. Tell us the breaks you'd like when you request a quotation; the driver can also stop when you ask.",
     },
   },
 
@@ -129,11 +129,11 @@ export const NEOM = {
       "For many individual travellers, flying is the more practical choice. Check current flights to Tabuk and the NEOM area directly with the airlines, as schedules change. The road makes more sense in the situations below.",
     columns: ["", "Private road transfer", "Flying, plus a local transfer"],
     rows: [
-      ["Travel time", "Usually a two-day trip, or around 15–16 hours of driving in one go", "Much shorter in the air; add airport time and the drive from the airport"],
+      ["Travel time", "A very long day: around 15–16 hours of driving before breaks", "Much shorter in the air; add airport time and the drive from the airport"],
       ["Door to door", "Yes, from your Riyadh address to your NEOM drop-off point", "Needs a separate transfer from the airport"],
       ["Luggage and equipment", "Limited by vehicle space rather than airline allowances", "Airline baggage rules apply"],
       ["Groups", "Everyone in one vehicle, one booking", "A seat and ticket for each traveller"],
-      ["Flexibility", "Your departure time and breaks; ask about an overnight stop", "Fixed flight times"],
+      ["Flexibility", "Your departure time and the breaks you choose", "Fixed flight times"],
       ["Destination access", "Ends at a road-accessible point you confirm", "Same; airport transfers also end at road-accessible points"],
     ],
     links: "Flying instead? For the drive onward from the airport, see our [NEOM Bay Airport](/airport-transfer/neom-bay-airport) and [Tabuk Regional Airport](/airport-transfer/tabuk-airport) transfer pages.",
@@ -144,16 +144,16 @@ export const NEOM = {
     cards: [
       { icon: "sunrise", title: "Departure time", text: "An early start makes the most of daylight, especially if you plan to cover the whole distance in one day. Your departure time is agreed in your quotation." },
       { icon: "coffee", title: "Breaks", text: "Ask for the breaks your group needs: prayer, meals, fuel and stretching. On a journey this long they add up, so build them into your plan." },
-      { icon: "users", title: "Passenger comfort", text: "More space matters over two days. Tell us about children, older passengers or anyone who needs extra rest." },
+      { icon: "users", title: "Passenger comfort", text: "More space matters on a day this long. Tell us about children, older passengers or anyone who needs extra rest." },
       { icon: "luggage", title: "Luggage and equipment", text: "Count every bag and describe any equipment with rough dimensions so the vehicle can be confirmed." },
       { icon: "cloud", title: "Weather and roads", text: "Heat, dust, rain and roadworks can all slow the journey. Times on this page are estimates, not promises." },
-      { icon: "moon", title: "Overnight stops", text: "Overnight accommodation isn't included automatically. Ask about it, and it will be discussed and confirmed in your quotation." },
+      { icon: "moon", title: "Arriving late", text: "With breaks, the whole journey usually runs well into the evening. Accommodation isn't part of the transfer." },
     ],
   },
 
   vehicles: {
     heading: "Choosing your vehicle",
-    intro: "On a two-day journey, comfort and luggage space count for more than on a city ride. These are the vehicle classes you can request; the vehicle is confirmed in your quotation.",
+    intro: "On a journey this long, comfort and luggage space count for more than on a city ride. These are the vehicle classes you can request; the vehicle is confirmed in your quotation.",
     fit: {
       economy: "Not ideal for this distance, but possible for one person travelling light.",
       comfort: "A comfortable minimum for up to three people.",
@@ -176,7 +176,7 @@ export const NEOM = {
       "Number and size of bags",
       "Work equipment, with rough dimensions",
       "Site access or permission requirements",
-      "Overnight-stop preference, if any",
+      "The breaks you'd like on the way",
       "Special needs: child seats, mobility, health",
     ],
   },
@@ -193,7 +193,7 @@ export const NEOM = {
     ],
     formHeading: "Request your Riyadh to NEOM quotation",
     formText: "Nothing is booked until you confirm the quotation, and asking costs nothing.",
-    messagePlaceholder: "Exact NEOM destination or project, overnight-stop preference, equipment, access requirements or special needs.",
+    messagePlaceholder: "Exact NEOM destination or project, breaks you'd like, equipment, access requirements or special needs.",
   },
 
   related: {
@@ -211,7 +211,7 @@ export const NEOM = {
 
   method: {
     heading: "How we checked this page",
-    text: "Distances and driving times come from OpenStreetMap-based routing between central Riyadh, Hail, Tabuk and the NEOM Bay Airport area. Descriptions of NEOM are kept to publicly documented facts. Prices, vehicles, access and overnight arrangements are confirmed in your quotation, not promised here.",
+    text: "Distances and driving times come from OpenStreetMap-based routing between central Riyadh, Hail, Tabuk and the NEOM Bay Airport area. Descriptions of NEOM are kept to publicly documented facts. Prices, vehicles and access are confirmed in your quotation, not promised here.",
   },
 
   finalCta: {
@@ -222,14 +222,14 @@ export const NEOM = {
 
 export const NEOM_FAQS: Faq[] = [
   { question: "How far is NEOM from Riyadh?", answer: "By road, roughly 1,450–1,550 km, depending on where in NEOM you are going. The gateway city of Tabuk is about 1,300–1,350 km from Riyadh." },
-  { question: "How long does a private road transfer from Riyadh to NEOM take?", answer: "About 15–16 hours of driving before stops. With breaks, most travellers plan it as a two-day journey with an overnight stop." },
+  { question: "How long does a private road transfer from Riyadh to NEOM take?", answer: "About 15–16 hours of driving before stops. With breaks for fuel, food and prayer it is a very long day, so an early start helps." },
   { question: "Does the distance depend on my NEOM destination?", answer: "Yes. NEOM is a large region, not one address, so your exact drop-off point changes both the distance and the driving time. Your quotation is based on that point." },
   { question: "Is driving better than flying to NEOM?", answer: "For many individual travellers, flying is more practical. Driving suits groups, people with a lot of luggage or equipment, and anyone who prefers one vehicle door to door." },
   { question: "Can a private transfer reach a project site?", answer: "You can ask for one. Send the project name, the meeting point the site has given you and a contact on site; whether that point can be served is confirmed in your quotation, and access is never guaranteed." },
   { question: "Are restricted facilities accessible?", answer: "Access to restricted or controlled sites needs your own permission, arranged with the site. We never guarantee access, and locations that can't be reached by road, such as islands, need separate arrangements." },
-  { question: "Can I arrange an overnight stop?", answer: "You can ask for one, commonly in Hail or Tabuk. Accommodation isn't included automatically; how the overnight stop works and what it costs is confirmed in your quotation." },
+  { question: "Can the journey be split over two days?", answer: "This is one continuous journey on the day, and accommodation isn't part of the transfer. Tell us the breaks you'd like when you request a quotation." },
   { question: "What vehicle should I choose for Riyadh to NEOM?", answer: "Families and small teams usually choose an SUV, groups of up to nine a van, and 10 to 18 people a minibus. For one to three people, a comfort or business sedan is the minimum we'd suggest for this distance." },
   { question: "Can I travel with work equipment?", answer: "Describe the equipment and its rough dimensions in your request. Whether it fits, and in which vehicle, is confirmed in your quotation." },
-  { question: "What information is needed for a quotation?", answer: "Your Riyadh pickup address, exact NEOM destination, travel date and time, passengers, luggage, any equipment, access requirements and whether you want an overnight stop." },
+  { question: "What information is needed for a quotation?", answer: "Your Riyadh pickup address, exact NEOM destination, travel date and time, passengers, luggage, any equipment, access requirements and the breaks you'd like." },
   { question: "Is a return transfer from NEOM to Riyadh available?", answer: "Yes. Request it on our NEOM to Riyadh page, or include your return date in the same request and both journeys will be quoted." },
 ];

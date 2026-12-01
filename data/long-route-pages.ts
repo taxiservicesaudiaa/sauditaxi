@@ -19,6 +19,8 @@ import { RM, RM_FAQS, RM_PATH, RM_REVIEWED } from "@/data/riyadh-to-madinah-rout
 import { JMD, JMD_FAQS, JMD_PATH, JMD_REVIEWED } from "@/data/jeddah-to-madinah-route";
 import { BAH, BAH_FAQS, BAH_PATH, BAH_PHOTOS, BAH_REVIEWED } from "@/data/bahrain-airport-to-dammam-route";
 import { RB, RB_FAQS, RB_PATH, RB_PHOTOS, RB_REVIEWED } from "@/data/riyadh-to-bahrain-route";
+import { KB, KB_FAQS, KB_PATH, KB_PHOTOS, KB_REVIEWED } from "@/data/khobar-to-bahrain-route";
+import { RT, RT_FAQS, RT_PATH, RT_PHOTOS, RT_REVIEWED } from "@/data/riyadh-to-tabuk-route";
 import { MED_PHOTOS } from "@/data/madinah-city-hub";
 import { MAKKAH_TO_MADINAH, MAKKAH_TO_MADINAH_FAQS, MADINAH_TO_MAKKAH, MADINAH_TO_MAKKAH_FAQS, MM_REVIEWED } from "@/data/makkah-pages/makkah-madinah-routes";
 import { MAKKAH_TO_TAIF, MAKKAH_TO_TAIF_FAQS, TAIF_TO_MAKKAH, TAIF_TO_MAKKAH_FAQS, TIF_TO_MAKKAH, TIF_TO_MAKKAH_FAQS, RIYADH_TO_MAKKAH, RIYADH_TO_MAKKAH_FAQS, RUH_TO_MAKKAH, RUH_TO_MAKKAH_FAQS, MAKKAH_TO_RIYADH, MAKKAH_TO_RIYADH_FAQS, TR_REVIEWED } from "@/data/makkah-pages/taif-riyadh-routes";
@@ -51,7 +53,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -71,6 +73,60 @@ export interface LongRoutePage {
 }
 
 export const longRoutePages: Record<string, LongRoutePage> = {
+  // Rebuilt in report 101: components/routes/RiyadhTabukRouteView.tsx (data/riyadh-to-tabuk-route.ts).
+  "riyadh-to-tabuk": {
+    path: RT_PATH,
+    reviewed: RT_REVIEWED,
+    h1: RT.h1,
+    summary: RT.summary,
+    faqs: RT_FAQS,
+    serviceName: "Riyadh to Tabuk Private Transfer",
+    areaServed: ["Riyadh", "Tabuk"],
+    view: "riyadh-tabuk",
+    image: { src: RT_PHOTOS.hero.src, alt: RT_PHOTOS.hero.alt, credit: RT_PHOTOS.hero.credit },
+    places: [
+      { name: "Riyadh", lat: 24.7136, lon: 46.6753, region: "Riyadh Province" },
+      { name: "Tabuk", lat: 28.3835, lon: 36.5662, region: "Tabuk Province" },
+    ],
+    mentions: [
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "City", name: "Buraidah", sameAs: "https://en.wikipedia.org/wiki/Buraidah" },
+      { "@type": "City", name: "Hail", sameAs: "https://en.wikipedia.org/wiki/Ha%27il" },
+      { "@type": "City", name: "Dumat al-Jandal", sameAs: "https://en.wikipedia.org/wiki/Dumat_al-Jandal" },
+      { "@type": "City", name: "Tayma", sameAs: "https://en.wikipedia.org/wiki/Tayma" },
+      { "@type": "City", name: "Tabuk", sameAs: "https://en.wikipedia.org/wiki/Tabuk,_Saudi_Arabia" },
+      { "@type": "Airport", name: "Prince Sultan bin Abdulaziz Airport (Tabuk)", iataCode: "TUU", sameAs: "https://en.wikipedia.org/wiki/Prince_Sultan_bin_Abdulaziz_Airport" },
+    ],
+    ogImage: RT_PHOTOS.hero.src,
+  },
+  // Rebuilt in report 100: components/routes/KhobarBahrainRouteView.tsx (data/khobar-to-bahrain-route.ts).
+  "khobar-to-bahrain": {
+    path: KB_PATH,
+    reviewed: KB_REVIEWED,
+    h1: KB.h1,
+    summary: KB.summary,
+    faqs: KB_FAQS,
+    serviceName: "Khobar to Bahrain Private Transfer",
+    serviceType: "Cross-border Transfer",
+    areaServed: ["Al Khobar", "Bahrain"],
+    view: "khobar-bahrain",
+    image: { src: KB_PHOTOS.hero.src, alt: KB_PHOTOS.hero.alt, credit: KB_PHOTOS.hero.credit },
+    places: [
+      { name: "Al Khobar", lat: 26.2794, lon: 50.2083, region: "Eastern Province" },
+      { name: "Manama", lat: 26.234, lon: 50.5755, region: "Capital Governorate, Bahrain" },
+    ],
+    mentions: [
+      { "@type": "City", name: "Al Khobar", sameAs: "https://en.wikipedia.org/wiki/Khobar" },
+      { "@type": "Place", name: "King Fahd Causeway", sameAs: "https://en.wikipedia.org/wiki/King_Fahd_Causeway" },
+      { "@type": "Place", name: "Umm an Nasan", sameAs: "https://en.wikipedia.org/wiki/Umm_an_Nasan" },
+      { "@type": "City", name: "Manama", sameAs: "https://en.wikipedia.org/wiki/Manama" },
+      { "@type": "Place", name: "Seef", sameAs: "https://en.wikipedia.org/wiki/Seef" },
+      { "@type": "Place", name: "Juffair", sameAs: "https://en.wikipedia.org/wiki/Juffair" },
+      { "@type": "Airport", name: "Bahrain International Airport", iataCode: "BAH", sameAs: "https://en.wikipedia.org/wiki/Bahrain_International_Airport" },
+      { "@type": "Country", name: "Bahrain", sameAs: "https://en.wikipedia.org/wiki/Bahrain" },
+    ],
+    ogImage: KB_PHOTOS.hero.src,
+  },
   // Rebuilt in report 97: components/routes/RiyadhBahrainRouteView.tsx (data/riyadh-to-bahrain-route.ts).
   "riyadh-to-bahrain": {
     path: RB_PATH,

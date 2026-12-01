@@ -672,51 +672,28 @@ const baseRoutes: Route[] = [
 
   {
     slug: "khobar-to-bahrain",
-    metaTitle: "Khobar to Bahrain Private Transfer – Book Your Taxi",
-    metaDescription: "Book a private cross-border transfer from Khobar to Bahrain (55 km, 1 hour). Door-to-door service into Bahrain, fixed fare.",
+    // Rendered by components/routes/KhobarBahrainRouteView.tsx (data/khobar-to-bahrain-route.ts, report 100).
+    metaTitle: "Khobar to Bahrain Private Transfer | One Car Across the Causeway",
+    metaDescription: "Private car from Al Khobar to your address in Bahrain, same driver across the King Fahd Causeway: about 49 km to Manama, 40 min plus border. 24/7.",
     from: "Khobar",
     to: "Bahrain",
     category: "border",
-    distance: "55 km",
-    duration: "1 hour (plus border)",
+    distance: "≈49 km",
+    duration: "about 40 min + border",
     intro:
-      "Khobar sits closer to the King Fahd Causeway than any other Eastern Province city, which makes this the route Bahrain-bound weekend travellers and Khobar-based business commuters use most — a short domestic-feeling hop that happens to end in another country, popular enough that many locals treat a Manama evening as a routine outing rather than a trip.",
+      "A private car from Al Khobar across the King Fahd Causeway to your address in Bahrain, with the same driver the whole way, arranged by quotation.",
     about:
-      "Our private Khobar to Bahrain transfer takes you across the King Fahd Causeway directly to your Manama hotel or destination. We advise on documentation and border procedures, and pricing reflects the causeway toll and crossing time — a mix of Khobar business travellers with a Manama meeting and families or friend groups making the well-worn weekend trip across.",
+      "A private car from Al Khobar across the King Fahd Causeway to your address in Bahrain, with the same driver the whole way, arranged by quotation.",
     notes: [
-      "Shortest Causeway approach of any Eastern Province city",
-      "Allow extra time for border formalities at Passport Island",
-      "Valid travel documents required",
-      "Door-to-door to Manama or anywhere in Bahrain",
+      "Pickup anywhere in Al Khobar",
+      "The same driver and car cross the King Fahd Causeway",
+      "Drop-off at your address in Bahrain",
+      "Time at the border varies",
     ],
     relatedCitySlugs: ["khobar", "dammam"],
-    lastUpdated: "2026-08-05",
-    sections: [
-      {
-        heading: "The King Fahd Causeway journey from Khobar",
-        paragraphs: [
-          "The drive from Khobar to the King Fahd Causeway covers about 55 kilometres and takes around an hour before border formalities, since Khobar sits closer to the Causeway than any other major Eastern Province city. Immigration and customs for both countries are handled at the halfway point on Passport Island, so allow extra time beyond the driving time itself.",
-          "There's a causeway toll and cross-border vehicles need valid insurance and documentation, both of which we handle as part of the transfer. For full detail on passports, visas, and customs allowances, see our <a href='/border-transfers/bahrain-causeway'>Bahrain Causeway border transfer guide</a>.",
-        ],
-      },
-      {
-        heading: "Arriving in Manama, and border timing for business or weekend trips",
-        paragraphs: [
-          "Because this route is used so heavily for short, planned trips — a Khobar business traveller with a Manama meeting, or a weekend visit to Bahrain's restaurants and waterfront — border timing matters more here than the driving distance itself. Weekend evenings and public holidays see the longest queues at Passport Island, so a Thursday-evening departure often takes noticeably longer than the same trip on a weekday morning.",
-          "Your driver takes you door-to-door from anywhere in Khobar directly into Manama or elsewhere in Bahrain, with no need to change vehicles at the border — useful for business travellers going straight to an office or hotel, and for families who'd rather not manage luggage through two separate transfers.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How long does the border crossing usually add to the trip?", answer: "It varies with immigration queues at Passport Island — weekday mornings are typically quickest, while weekend evenings and public holidays can add significantly more time than the roughly one-hour drive itself." },
-      { question: "Can the transfer go directly to Manama?", answer: "Yes, the transfer is door-to-door — we collect you in Khobar and drive across the Causeway directly to Manama or anywhere else in Bahrain." },
-      { question: "What happens if border queues are longer than expected?", answer: "Your driver waits with you through the crossing; the fixed price agreed before you travel doesn't change regardless of how long immigration and customs take." },
-      { question: "What documents do I need for this crossing?", answer: "A valid passport and, for most non-GCC travellers, a Bahrain visa. See our Bahrain Causeway border guide for full current requirements before you travel." },
-      { question: "Is there a toll on the Causeway?", answer: "Yes, there's a causeway toll and cross-border vehicles need valid insurance and documentation, both of which we handle as part of the transfer." },
-      { question: "Is this route commonly used for business day trips?", answer: "Yes — Khobar's proximity to the Causeway makes a same-day Manama meeting genuinely practical, which is part of why this is one of our more frequently booked border routes." },
-      { question: "What vehicle suits a family crossing to Bahrain?", answer: "An SUV or van suits families or groups with more luggage; a standard sedan is comfortable for solo or paired travellers." },
-      { question: "Can I book a return Bahrain to Khobar transfer?", answer: "Yes, we can arrange your return pickup from Bahrain back into Khobar — let us know your return date when booking." },
-    ],
+    lastUpdated: "2026-12-01",
+    sections: [],
+    faqs: [],
     keywords: ["khobar to bahrain taxi", "khobar causeway transfer", "khobar to manama taxi", "king fahd causeway taxi khobar", "khobar bahrain private car"],
   },
   {
@@ -5923,186 +5900,108 @@ const baseRoutes: Route[] = [
   },
 
   {
-    // OSRM 23 Nov 2026, central Riyadh → central Tabuk: fastest road ≈1,349 km /
-    // ≈13.8 h (Highway 65 via Qassim and Hail, Highway 80 west, Route 15);
-    // via Hail and Tayma ≈1,287 km / ≈13.9 h. King Khalid Airport → Tabuk ≈1,357 km.
+    // Rendered by components/routes/RiyadhTabukRouteView.tsx (data/riyadh-to-tabuk-route.ts, report 101).
+    // OSRM / Valhalla 1 Dec 2026: fastest ≈1,349–1,357 km (12.5–13.8 h); via Hail and Tayma ≈1,283–1,289 km (13.2–13.9 h).
     slug: "riyadh-to-tabuk",
     from: "Riyadh",
     to: "Tabuk",
     category: "intercity",
-    distance: "1,290–1,350 km",
-    duration: "approx. 14 hours",
-    lastUpdated: "2026-11-23",
+    distance: "≈1,285–1,355 km",
+    duration: "about 12½–14 hours of driving",
+    lastUpdated: "2026-12-01",
     h1: "Private Transfer from Riyadh to Tabuk",
     intro:
-      "A private long-distance transfer from Riyadh to the city of Tabuk in the Kingdom's north-west, about 1,290–1,350 km by road through Qassim and the Hail region.",
+      "A private car from Riyadh to Tabuk, about 1,285–1,355 km north-west through Qassim and the Hail region, with roughly 12½–14 hours of driving before breaks. Priced by quotation.",
     about:
-      "Riyadh to Tabuk is a full day on the road: roughly 14 hours of driving before stops. The journey starts at your Riyadh address and ends at the Tabuk address you confirm, and the price, vehicle and timing are set out in a quotation before you travel.",
+      "A private car from Riyadh to Tabuk, about 1,285–1,355 km north-west through Qassim and the Hail region, with roughly 12½–14 hours of driving before breaks. Priced by quotation.",
     notes: [
-      "About 1,290–1,350 km, roughly 14 hours of driving before stops",
+      "About 1,285–1,355 km, roughly 12½–14 hours of driving before breaks",
       "From your Riyadh address to the Tabuk address you confirm",
-      "Breaks, and any overnight stop, are discussed when you request a quote",
+      "Tell us the breaks you'd like when you request a quotation",
       "Quotation-based pricing, confirmed by you before booking",
     ],
     relatedCitySlugs: ["riyadh", "tabuk"],
-    metaTitle: "Riyadh to Tabuk Taxi | Private Road Transfer",
+    metaTitle: "Riyadh to Tabuk Private Transfer | 1,285–1,355 km by Road",
     metaDescription:
-      "Request a private road transfer from Riyadh to Tabuk, about 1,290–1,350 km. Share your Tabuk address, travel date, passengers and luggage to receive a quotation.",
-    sections: [
-      {
-        heading: "How far is Tabuk from Riyadh by road?",
-        paragraphs: [
-          "Measured from central Riyadh to central Tabuk, the drive is about 1,290–1,350 km, with roughly 14 hours of driving before any stops. The figure depends on the road your driver takes north of Hail and on your exact pickup and drop-off points; a pickup at King Khalid International Airport adds a little.",
-          "These numbers come from OpenStreetMap-based routing in clear traffic. Traffic, weather, roadworks and the breaks you take all add time, so treat them as a planning guide rather than a promise.",
-        ],
-      },
-      {
-        heading: "The road north-west",
-        paragraphs: [
-          "The journey leaves Riyadh on Highway 65 and runs north through Qassim, past Buraidah, to the Hail region. From there one road continues north before turning west on Highway 80 and dropping south-west into Tabuk; another heads west through Tayma. Both are long, open desert highways with few towns between them, which is why fuel, food and prayer breaks are planned around the larger stops.",
-          "If you'd like to break the trip, Hail sits roughly halfway. Our <a href='/routes/riyadh-to-hail'>Riyadh to Hail transfer</a> page describes that first leg. Accommodation isn't part of a transfer; if you want an overnight stop, ask in your request and how it would work is set out in your quotation.",
-        ],
-      },
-      {
-        heading: "Arriving in Tabuk",
-        paragraphs: [
-          "Tabuk is the main city of the north-west and the provincial capital. Visitors come for its history: Tabuk Castle and the restored station on the old Hijaz Railway are both in the city. It is also the usual base for onward travel to the Red Sea and Gulf of Aqaba coasts. For getting around once you arrive, see our <a href='/taxi-service/tabuk'>Tabuk taxi service</a>.",
-          "Give us the exact address, hotel or map pin in Tabuk so the distance and timing in your quotation are accurate.",
-        ],
-      },
-      {
-        heading: "Driving or flying?",
-        paragraphs: [
-          "Tabuk has its own airport, and for one or two people travelling light a flight is often quicker. A road transfer makes more sense when you're travelling as a family or group, carrying more luggage than an airline allows, or simply prefer one vehicle from door to door. If you do fly, our <a href='/airport-transfer/tabuk-airport'>Tabuk Airport transfer</a> page covers the drive from the terminal.",
-        ],
-      },
-      {
-        heading: "Going further: NEOM and the coast",
-        paragraphs: [
-          "Tabuk is a destination in its own right, but many travellers continue to the NEOM region. If NEOM is your final stop, our <a href='/routes/riyadh-to-neom'>Riyadh to NEOM transfer</a> page covers the whole journey, and <a href='/routes/tabuk-to-neom'>Tabuk to NEOM</a> covers the final stretch on its own.",
-        ],
-      },
-      {
-        heading: "Requesting your Riyadh to Tabuk quotation",
-        paragraphs: [
-          "Send your Riyadh pickup address, your Tabuk destination, the date and preferred departure time, the number of passengers and how much luggage you have, plus any wish for an overnight stop. We reply with a quotation covering the vehicle, timing and price; nothing is booked until you confirm it. Use the <a href='/get-quote'>quote form</a> or WhatsApp.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How far is Riyadh from Tabuk by road?", answer: "About 1,290–1,350 km from central Riyadh to central Tabuk, depending on the road taken north of Hail and on your exact pickup and drop-off points." },
-      { question: "How long does the drive from Riyadh to Tabuk take?", answer: "Roughly 14 hours of driving before stops. With fuel, meal and prayer breaks it is a long full day, so many travellers start early." },
-      { question: "Which road does the drive to Tabuk follow?", answer: "Highway 65 north through Qassim to the Hail region, then either north and west via Highway 80 or west through Tayma into Tabuk." },
-      { question: "Can I break the journey overnight?", answer: "You can ask for an overnight stop, commonly around Hail. Accommodation isn't included in a transfer; how a stop would work and what it costs is set out in your quotation." },
-      { question: "How is the price worked out?", answer: "Pricing is quotation-based. Share your pickup, destination, date, passengers and luggage and we send a quotation; nothing is booked until you confirm it." },
-      { question: "Is there a return transfer from Tabuk to Riyadh?", answer: "Yes. See our <a href='/routes/tabuk-to-riyadh'>Tabuk to Riyadh</a> page for the return direction." },
-    ],
+      "Private car from Riyadh to Tabuk: about 1,285–1,355 km via Qassim and Hail, roughly 12½–14 hours of driving before breaks. Door to door, priced by quotation.",
+    sections: [],
+    faqs: [],
     keywords: ["riyadh to tabuk taxi", "riyadh to tabuk transfer", "riyadh to tabuk distance", "riyadh to tabuk by road", "private car riyadh to tabuk"],
   },
 
   {
+    // Corrected 1 Dec 2026 (report 101 follow-up). OSRM / Valhalla, central Tabuk → central Riyadh:
+    // 1,350.9 / 1,357.8 km, 13.8 / 12.6 h; → King Khalid Intl Airport 1,358.4 / 1,361.8 km. Via Tayma ≈1,283–1,289 km.
     slug: "tabuk-to-riyadh",
     from: "Tabuk",
     to: "Riyadh",
     category: "intercity",
-    distance: "~1,050 km",
-    duration: "About 10 hours 30 min",
+    distance: "≈1,285–1,355 km",
+    duration: "12½–14 hours",
+    lastUpdated: "2026-12-01",
     intro:
-      "The Tabuk to Riyadh taxi is a private long-distance transfer from the Kingdom's north-west gateway city back to the capital, popular with residents, heritage travellers heading home, and business travellers connecting to Riyadh's airport.",
+      "A private car from Tabuk to Riyadh, about 1,285–1,355 km south-east through the Hail region and Qassim, with roughly 12½–14 hours of driving before breaks. Priced by quotation.",
     about:
-      "Our private Tabuk to Riyadh transfer collects you from your home or hotel in Tabuk and drives one of our longest routes south-east to your exact destination in Riyadh — one vehicle, one fixed price, with structured rest-stop planning throughout.",
+      "Our private Tabuk to Riyadh transfer collects you from your home or hotel in Tabuk and takes you to your address in Riyadh, or to King Khalid International Airport, in one vehicle. The price, vehicle and plan for the day are set out in a quotation you confirm before you travel.",
     notes: [
-      "Door-to-door pickup anywhere in Tabuk",
-      "Direct drop-off anywhere in Riyadh, including the airport",
-      "Comfortable vehicles with structured rest-stop planning for the long drive",
-      "Timed pickups available for onward Riyadh flight connections",
+      "About 1,285–1,355 km, roughly 12½–14 hours of driving before breaks",
+      "Pickup at your address in Tabuk",
+      "Drop-off at your Riyadh address or King Khalid International Airport",
+      "Tell us the breaks you'd like when you request a quotation",
     ],
     relatedCitySlugs: ["tabuk", "riyadh"],
-    metaTitle: "Private Car from Tabuk to Riyadh – Book Your Ride",
+    metaTitle: "Tabuk to Riyadh Private Transfer | 1,285–1,355 km by Road",
     metaDescription:
-      "Get a private Tabuk to Riyadh transfer (~1,050 km, about 10 hours 30 min) with rest-stop flexibility and 24/7 booking. Reliable, on-time, fixed price.",
+      "Private car from Tabuk to Riyadh: about 1,285–1,355 km via Hail and Qassim, roughly 12½–14 hours of driving before breaks. Door to door, priced by quotation.",
     sections: [
       {
-        heading: "Tabuk to Riyadh: route overview and distance",
+        heading: "How far is Riyadh from Tabuk by road?",
         paragraphs: [
-          "The drive from Tabuk to Riyadh covers approximately 1,050 kilometres heading south-east, taking around ten and a half hours in free-flowing traffic. This is one of the longest routes we cover, and travellers making this leg are often heading home, connecting to a Riyadh flight, or completing a longer north-west itinerary.",
-          "A private transfer collects you from your exact address in Tabuk and delivers you precisely where you need to be in Riyadh, including a direct run to King Khalid International Airport.",
+          "From central Tabuk to central Riyadh the drive is about 1,285–1,355 km, with roughly 12½–14 hours of driving before breaks. King Khalid International Airport is a little further, at about 1,360 km. With stops for fuel, food and prayer, plus traffic and road conditions, the whole journey takes longer, so plan for a full day.",
+          "These figures come from two OpenStreetMap-based route planners in normal traffic. They are a planning guide, not a promised journey time.",
         ],
       },
       {
-        heading: "The fastest route south-east",
+        heading: "The road south-east",
         paragraphs: [
-          "This route runs the same corridor as the outbound leg, in reverse, and remains the single sensible route for this journey. Given its length, we plan it carefully around rest and prayer stops.",
+          "Leaving Tabuk there are two ways to the Hail region. One heads south-east through the oasis of Tayma; the other runs east on Highway 80 and south past Dumat al-Jandal. Both join Highway 65, which continues south-east past Buraidah in Qassim to Riyadh, and both take a similar driving time.",
+          "Our <a href='/routes/riyadh-to-tabuk'>Riyadh to Tabuk</a> page shows both roads on a map.",
         ],
       },
       {
-        heading: "Scenic and historical highlights along the way",
+        heading: "Breaks on a long day",
         paragraphs: [
-          "Leaving Tabuk, with its Hijaz Railway heritage and Ottoman-era fort, the drive crosses a genuinely long stretch of northern and central Arabian landscape before reaching Riyadh — a substantial cross-country journey in either direction.",
+          "Most of the drive is on long desert highways, with the larger towns well apart. Tell us which breaks you'd like, for prayer, a meal or a rest, when you request a quotation, and the driver can also stop when you ask on the way. This is one continuous journey on the day; accommodation isn't part of the transfer.",
         ],
       },
       {
-        heading: "Road conditions and driving comfort",
+        heading: "Connecting to a flight in Riyadh",
         paragraphs: [
-          "The highway is well-maintained throughout, and given the sheer distance, fatigue management remains a genuine priority for how we structure this transfer.",
+          "If you're flying out of King Khalid International Airport, send your flight time with your request so the departure from Tabuk leaves plenty of margin for a journey of this length. Tabuk Airport also has direct flights to Riyadh, which is quicker for one or two people travelling light; see our <a href='/airport-transfer/tabuk-airport'>Tabuk Airport transfers</a>.",
         ],
       },
       {
-        heading: "Tolls and highway fees",
+        heading: "Choosing a vehicle",
         paragraphs: [
-          "No toll roads apply on this route or anywhere in Saudi Arabia. Your fixed price is fully inclusive.",
+          "Choose by passengers and luggage. An SUV gives more room for up to five people, a van suits families and groups of up to nine, and a minibus suits larger groups. Child seats can be requested. Please tell us how many you need and the children's ages so availability can be confirmed.",
         ],
       },
       {
-        heading: "Best time to travel this route",
+        heading: "Requesting your Tabuk to Riyadh quotation",
         paragraphs: [
-          "If your trip connects to a Riyadh flight, we build in a generous buffer for the drive plus airport processing. Given the distance, an early-morning departure remains strongly advisable, and an overnight stop partway is worth considering for some travellers.",
-        ],
-      },
-      {
-        heading: "Vehicle options for the return journey",
-        paragraphs: [
-          "A comfort SUV remains strongly preferred for a drive of this length, and families or groups typically choose a minivan for the extra room needed across a ten-plus-hour journey.",
-        ],
-      },
-      {
-        heading: "A note for business and airport-connection travel",
-        paragraphs: [
-          "Business travellers connected to Tabuk's development projects, along with those connecting onward by air from Riyadh, benefit from flight tracking and a generous scheduling buffer given this route's length.",
-        ],
-      },
-      {
-        heading: "Popular stops and onward connections",
-        paragraphs: [
-          "Most transfers from Tabuk begin at a home or hotel and end at a Riyadh airport terminal or city address. Travellers whose journey started further north-west toward NEOM or the Red Sea coast can extend the same trip — mention this when booking.",
-        ],
-      },
-      {
-        heading: "Safety on a very long-distance transfer",
-        paragraphs: [
-          "As one of the longest routes we cover, structured rest and prayer stops are a genuine safety priority, and every trip is tracked so any delay is communicated clearly.",
-        ],
-      },
-      {
-        heading: "Booking your Tabuk to Riyadh transfer",
-        paragraphs: [
-          "Share your pickup point in Tabuk, your Riyadh destination or flight details, preferred time, and group size and luggage. We confirm a suitable vehicle and fixed price before you travel, operate 24/7, and require no deposit to see a quote. Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form.",
+          "Send your pickup address in Tabuk, your Riyadh destination or flight time, the date and preferred departure time, the number of passengers, your luggage and the breaks you'd like. We reply with a quotation; nothing is booked until you confirm it, and the confirmed quotation sets the price and explains what the service covers.",
         ],
       },
     ],
     faqs: [
-      { question: "How far is Riyadh from Tabuk, and how long does the drive take?", answer: "The distance is approximately 1,050 kilometres, and the drive takes about ten and a half hours — one of the longest routes we cover." },
-      { question: "Can you drop me directly at Riyadh airport?", answer: "Yes, and if you share your flight details we track your departure and adjust the pickup time automatically if it changes." },
-      { question: "Is the fare fixed for such a long journey?", answer: "Yes, the price is agreed before you travel and covers the complete trip, including rest stops, with no meter, no surge, and no toll charges." },
-      { question: "Should I consider an overnight stop for this drive?", answer: "It's worth considering, particularly for families or elderly travellers — an overnight stop partway can make the overall trip more comfortable." },
-      { question: "Which vehicle suits this journey best?", answer: "A comfort SUV is strongly preferred given the distance, and families or groups typically choose a minivan for extra room." },
-      { question: "Are rest stops included?", answer: "Yes, given the length of this journey, we build in structured rest and prayer stops as standard." },
-      { question: "Is there a return Riyadh to Tabuk transfer?", answer: "Yes, see our <a href='/routes/riyadh-to-tabuk'>Riyadh to Tabuk</a> page to book that direction." },
-      { question: "What information do you need when booking?", answer: "Your pickup point in Tabuk, your Riyadh destination or flight details, preferred date and time, passenger count, and luggage amount." },
-      { question: "Can this trip connect from NEOM or the Red Sea coast?", answer: "Yes, mention your full itinerary when booking and we can plan the most sensible route from your actual starting point." },
-      { question: "Is this drive suitable for elderly travellers given its length?", answer: "Given the distance, we generally recommend an overnight stop partway for elderly or frail travellers, or exploring flight options for this specific leg." },
-      { question: "Do you serve business travel from Tabuk equally?", answer: "Yes, business and heritage travellers alike benefit from the same fixed-price, tracked service." },
-      { question: "Is night travel on this route routine?", answer: "Given the drive's significant length, we strongly recommend a daytime departure with proper planning." },
+      { question: "How far is Riyadh from Tabuk by road?", answer: "About 1,285–1,355 km from central Tabuk to central Riyadh, depending on the road and your exact pickup and drop-off points. King Khalid International Airport is about 1,360 km." },
+      { question: "How long does the drive from Tabuk to Riyadh take?", answer: "About 12½–14 hours of driving before breaks. With stops, traffic and road conditions the whole journey takes longer, so plan for a full day." },
+      { question: "Can you drop me at Riyadh airport?", answer: "Yes. Send your flight time when you request a quotation so the departure from Tabuk leaves plenty of margin." },
+      { question: "Can we stop on the way?", answer: "Yes. Tell us the breaks you'd like when you request a quotation, and the driver can also stop when you ask during the journey." },
+      { question: "Can the journey be split over two days?", answer: "This is one continuous journey on the day, and accommodation isn't part of the transfer. If you have special requirements, mention them in your request." },
+      { question: "How is the price set?", answer: "Send your journey details and we reply with a quotation. The confirmed quotation sets the price and explains what the service covers." },
+      { question: "Which vehicle suits this journey?", answer: "Choose by passengers and luggage: an SUV for up to five people, a van for up to nine, or a minibus for larger groups." },
+      { question: "Is there a transfer from Riyadh to Tabuk?", answer: "Yes. See our <a href='/routes/riyadh-to-tabuk'>Riyadh to Tabuk</a> page for the journey north-west." },
     ],
     keywords: ["tabuk to riyadh taxi", "tabuk to riyadh transfer", "tabuk riyadh private car", "tabuk to riyadh airport taxi", "tabuk long distance taxi"],
   },
@@ -6269,12 +6168,12 @@ const baseRoutes: Route[] = [
     lastUpdated: "2026-11-23",
     h1: "Private Transfer from Riyadh to NEOM",
     intro:
-      "A long-distance private transfer from Riyadh to the NEOM region in Tabuk Province, about 1,450–1,550 km by road via Qassim, Hail and Tabuk, usually planned as a two-day journey.",
+      "A long-distance private transfer from Riyadh to the NEOM region in Tabuk Province, about 1,450–1,550 km by road via Qassim, Hail and Tabuk, with about 15–16 hours of driving before breaks.",
     about:
       "Riyadh to NEOM is roughly 1,450–1,550 km by road, depending on the NEOM destination, with about 15–16 hours of driving before stops. Drop-offs are at road-accessible points you confirm; restricted-site access is never guaranteed.",
     notes: [
       "About 1,450–1,550 km, roughly 15–16 hours of driving",
-      "Often planned over two days; ask about an overnight stop",
+      "One continuous journey; tell us the breaks you'd like",
       "Drop-off at a road-accessible NEOM point you confirm",
       "Return NEOM to Riyadh transfers available",
     ],
@@ -6299,7 +6198,7 @@ const baseRoutes: Route[] = [
     lastUpdated: "2026-11-23",
     h1: "Private Transfer from NEOM to Riyadh",
     intro:
-      "A private road transfer from a road-accessible pickup point in the NEOM region back to Riyadh, about 1,450–1,550 km via Tabuk, Hail and Qassim, often planned over two days.",
+      "A private road transfer from a road-accessible pickup point in the NEOM region back to Riyadh, about 1,450–1,550 km via Tabuk, Hail and Qassim, with about 15–16 hours of driving before breaks.",
     about:
       "Leaving NEOM by road starts with one question: where exactly are you being collected? NEOM is a region, not a single address, so the pickup point you confirm sets the distance, the timing and the start of the drive. The journey ends at your Riyadh address, hotel or King Khalid International Airport.",
     notes: [
@@ -6328,10 +6227,10 @@ const baseRoutes: Route[] = [
         ],
       },
       {
-        heading: "Planning a two-day return",
+        heading: "Breaks on a very long day",
         paragraphs: [
-          "Few people drive this in a single day. The two natural places to break it are Tabuk, only about two hours from the coast, and Hail, roughly halfway to Riyadh. Accommodation isn't part of a transfer; if you'd like an overnight stop, ask in your request and how it would work is set out in your quotation.",
-          "If you only need to reach Tabuk, or want to plan the trip as two separate legs, see <a href='/routes/tabuk-to-riyadh'>Tabuk to Riyadh</a>.",
+          "This is a very long day on the road. Breaks usually fall around Tabuk, about two hours from the coast, and around Hail, roughly halfway to Riyadh. Tell us the breaks you'd like when you request a quotation, and the driver can also stop when you ask. This is one continuous journey; accommodation isn't part of the transfer.",
+          "If you're starting in Tabuk itself, see <a href='/routes/tabuk-to-riyadh'>Tabuk to Riyadh</a>.",
         ],
       },
       {
@@ -6349,13 +6248,13 @@ const baseRoutes: Route[] = [
       {
         heading: "Requesting your NEOM to Riyadh quotation",
         paragraphs: [
-          "Send your exact NEOM pickup point (and a site contact if it's a project location), your Riyadh destination or flight time, the date, passengers, luggage and any equipment with rough dimensions, plus whether you'd like an overnight stop. Vehicle, timing and price come back in a quotation, and nothing is booked until you confirm it. Use the <a href='/get-quote'>quote form</a> or WhatsApp.",
+          "Send your exact NEOM pickup point (and a site contact if it's a project location), your Riyadh destination or flight time, the date, passengers, luggage and any equipment with rough dimensions, plus the breaks you'd like. Vehicle, timing and price come back in a quotation, and nothing is booked until you confirm it. Use the <a href='/get-quote'>quote form</a> or WhatsApp.",
         ],
       },
     ],
     faqs: [
       { question: "How far is NEOM from Riyadh by road?", answer: "About 1,450–1,550 km, depending on where in NEOM you're collected. From the NEOM Bay Airport area near Sharma it is about 1,520 km to central Riyadh." },
-      { question: "How long is the drive from NEOM to Riyadh?", answer: "Roughly 15–16 hours of driving before stops, so most travellers plan it over two days." },
+      { question: "How long is the drive from NEOM to Riyadh?", answer: "Roughly 15–16 hours of driving before stops. With breaks it is a very long day, so plan an early start." },
       { question: "Where in NEOM can I be picked up?", answer: "At a road-accessible point you confirm, such as a hotel, an address or a meeting point agreed with a project site. Access to restricted sites needs your own permission and is never guaranteed." },
       { question: "Can I be collected from Sindalah?", answer: "Not by road. Sindalah is an island, so the transfer starts at the mainland point where you arrive." },
       { question: "Can the transfer take me to Riyadh airport for a flight?", answer: "Yes, King Khalid International Airport can be your drop-off. Share your flight time when you request a quote, and message us if it changes; changes aren't tracked automatically." },
