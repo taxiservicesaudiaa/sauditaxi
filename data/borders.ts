@@ -49,13 +49,13 @@ const baseBorders: Border[] = [
     intro:
       "Private taxi transfers across the King Fahd Causeway between Saudi Arabia's Eastern Province and Bahrain.",
     about:
-      "The King Fahd Causeway links Khobar and Dammam directly to Manama. Our private Bahrain Causeway transfer collects you from any Eastern Province location and drives door-to-door into Bahrain, with guidance on the border process and the causeway toll.",
+      "The King Fahd Causeway is the 25 km road link between Al Khobar and Bahrain, with border checks on Passport Island. On our Riyadh to Bahrain and Bahrain Airport to Dammam transfers the same driver and car go the whole way; other journeys are confirmed in your quotation.",
     pickupCities: ["Khobar", "Dammam", "Jubail", "Hofuf"],
     notes: [
       "Crosses the 25 km King Fahd Causeway",
       "Valid passport and visa required",
       "Allow extra time for immigration at both sides",
-      "Door-to-door to Manama or anywhere in Bahrain",
+      "Same driver and car on our confirmed causeway transfers",
     ],
     relatedCitySlugs: ["khobar", "dammam", "jubail", "hofuf"],
     popularRoutes: [
@@ -63,9 +63,9 @@ const baseBorders: Border[] = [
       "khobar-to-bahrain",
       "dammam-airport-to-bahrain",
     ],
-    metaTitle: "Bahrain Causeway Transfer – Private Cross-Border Taxi",
+    metaTitle: "King Fahd Causeway Transfer | Saudi Arabia to Bahrain, One Car",
     metaDescription:
-      "Private taxi over the King Fahd Causeway from Khobar and Dammam to Bahrain. Door-to-door cross-border transfers with WhatsApp booking.",
+      "Private transfers across the King Fahd Causeway with the same driver and car: Riyadh to Bahrain and Bahrain Airport to Dammam. Passport Island explained.",
   },
   {
     slug: "qatar-border",

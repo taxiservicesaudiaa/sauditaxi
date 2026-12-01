@@ -18,6 +18,8 @@ import { QatarBorderView } from "@/components/border-hub/QatarBorderView";
 import { QATAR, QATAR_FAQS, QATAR_PHOTOS, QATAR_REVIEWED } from "@/data/qatar-border-page";
 import { JordanBorderView } from "@/components/border-hub/JordanBorderView";
 import { JORDAN, JORDAN_FAQS, JORDAN_PHOTOS, JORDAN_REVIEWED } from "@/data/jordan-border-page";
+import { BahrainCausewayView } from "@/components/border-hub/BahrainCausewayView";
+import { KFC, KFC_FAQS, KFC_PHOTOS, KFC_REVIEWED } from "@/data/bahrain-causeway-page";
 
 // Border Hub redesign — "crossing logistics" editorial identity (see
 // components/border-hub/BorderHubView.tsx), the most specialized of the
@@ -51,6 +53,7 @@ export async function generateMetadata({
       border.metaDescription ??
       `Private taxi transfer from Saudi Arabia to the ${border.country} border via ${border.crossing}. Door-to-door cross-border rides with WhatsApp booking.`,
     path,
+    ...(border.slug === "bahrain-causeway" ? { image: KFC_PHOTOS.satellite.src } : {}),
     ...(arPath ? { alternateLanguages: { en: path, ar: arPath } } : {}),
   });
 }
@@ -92,6 +95,64 @@ export default async function BorderPage({
     { name: "Border Transfers", path: "/border-transfers" },
     { name: border.country, path },
   ];
+
+  // The King Fahd Causeway has its own "from above" layout (data/bahrain-causeway-page.ts, report 99).
+  if (border.slug === "bahrain-causeway") {
+    const pageUrl = absoluteUrl(path);
+    const hero = KFC_PHOTOS.satellite;
+    return (
+      <>
+        <SchemaScript
+          schema={[
+            breadcrumbSchema(crumbs),
+            {
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              "@id": `${pageUrl}#webpage`,
+              url: pageUrl,
+              name: border.metaTitle,
+              description: border.metaDescription,
+              inLanguage: "en",
+              isPartOf: { "@id": `${siteConfig.url}/#website` },
+              about: { "@id": `${pageUrl}#service` },
+              mentions: [
+                { "@type": "Place", name: "King Fahd Causeway", sameAs: "https://en.wikipedia.org/wiki/King_Fahd_Causeway" },
+                { "@type": "Place", name: "Passport Island (Middle Island)" },
+                { "@type": "Country", name: "Bahrain", sameAs: "https://en.wikipedia.org/wiki/Bahrain" },
+                { "@type": "City", name: "Manama", sameAs: "https://en.wikipedia.org/wiki/Manama" },
+                { "@type": "City", name: "Al Khobar", sameAs: "https://en.wikipedia.org/wiki/Khobar" },
+                { "@type": "City", name: "Dammam", sameAs: "https://en.wikipedia.org/wiki/Dammam" },
+                { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+                { "@type": "Airport", name: "Bahrain International Airport", iataCode: "BAH", sameAs: "https://en.wikipedia.org/wiki/Bahrain_International_Airport" },
+              ],
+              dateModified: KFC_REVIEWED,
+              primaryImageOfPage: {
+                "@type": "ImageObject",
+                url: absoluteUrl(hero.src),
+                caption: hero.alt,
+                creditText: hero.credit.author,
+                license: "https://creativecommons.org/publicdomain/mark/1.0/",
+                acquireLicensePage: hero.credit.source,
+              },
+            },
+            {
+              ...serviceSchema({
+                name: "King Fahd Causeway Transfer (Saudi Arabia and Bahrain)",
+                description: KFC.intro,
+                path,
+                serviceType: "Cross-border Transfer",
+                areaServed: "Saudi Arabia and Bahrain",
+                dateModified: KFC_REVIEWED,
+              }),
+              "@id": `${pageUrl}#service`,
+            },
+            faqSchema(KFC_FAQS),
+          ]}
+        />
+        <BahrainCausewayView faqs={KFC_FAQS} crumbs={crumbs} />
+      </>
+    );
+  }
 
   // The Jordan border has its own "two crossings" layout (data/jordan-border-page.ts, report 89).
   if (border.slug === "jordan-border") {
