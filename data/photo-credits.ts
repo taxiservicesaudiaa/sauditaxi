@@ -26,6 +26,8 @@ import { UAE_PHOTO } from "@/data/uae-border-page";
 import { QATAR_PHOTOS } from "@/data/qatar-border-page";
 import { JORDAN_PHOTOS } from "@/data/jordan-border-page";
 import { MJ_PHOTOS } from "@/data/makkah-pages/jeddah-makkah-routes";
+import { BAH_PHOTOS } from "@/data/bahrain-airport-to-dammam-route";
+import { RB_PHOTOS } from "@/data/riyadh-to-bahrain-route";
 import { IMAGE_CREDITS } from "./image-credits";
 
 /**
@@ -93,6 +95,8 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   { page: "Saudi Arabia to Qatar Border Transfer", href: "/border-transfers/qatar-border", items: items(QATAR_PHOTOS) },
   { page: "Saudi Arabia to Jordan Border Transfers", href: "/border-transfers/jordan-border", items: items(JORDAN_PHOTOS) },
   { page: "Makkah to Jeddah Private Transfer", href: "/routes/makkah-to-jeddah", items: items(MJ_PHOTOS) },
+  { page: "Bahrain Airport to Dammam Private Transfer", href: "/routes/bahrain-airport-to-dammam", items: items(BAH_PHOTOS) },
+  { page: "Riyadh to Bahrain Private Transfer", href: "/routes/riyadh-to-bahrain", items: items(RB_PHOTOS) },
   { page: "Jubail to Dammam", href: "/routes/jubail-to-dammam", items: items(JUBAIL_DAMMAM_PHOTOS) },
   { page: "Riyadh to Abha", href: "/routes/riyadh-to-abha", items: items(RIYADH_ABHA_PHOTOS) },
   { page: "Private Transfers in Abha", href: "/taxi-service/abha", items: items(CITY_PHOTOS) },

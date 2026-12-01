@@ -1303,66 +1303,26 @@ const baseRoutes: Route[] = [
     from: "Bahrain Airport",
     to: "Dammam",
     category: "border",
-    distance: "~100 km",
-    duration: "1 hr 45 min + border",
+    // Rendered by components/routes/BahrainAirportDammamView.tsx (data/bahrain-airport-to-dammam-route.ts, report 96).
+    distance: "≈77–81 km",
+    duration: "1–1¼ hours + border",
     intro:
-      "Landing at Bahrain International Airport and heading into Saudi Arabia's Eastern Province? Our private Bahrain Airport to Dammam transfer meets you at Muharraq arrivals and drives you across the King Fahd Causeway to your Dammam address or onward to King Fahd Airport, door to door.",
+      "A private transfer from Bahrain International Airport across the King Fahd Causeway to your destination in Dammam, in one vehicle, arranged by quotation.",
     about:
-      "Bahrain International Airport sits on Muharraq Island, on the opposite side of the causeway from where most Eastern Province journeys start, and a private car turns that arrival into a single onward trip rather than a taxi to a hotel followed by a separate cross-border booking later. We meet you inside the terminal, help with your luggage, and drive the whole way to Dammam — the city itself, or King Fahd Airport if you're connecting to a flight — at a fixed price agreed before you travel.",
+      "A private transfer from Bahrain International Airport across the King Fahd Causeway to your destination in Dammam, in one vehicle, arranged by quotation.",
     notes: [
-      "Meet-and-greet inside Bahrain International Airport (Muharraq) arrivals",
-      "Flight tracked so pickup adjusts to your actual landing time",
-      "One continuous journey across the King Fahd Causeway, no vehicle change",
-      "Drop-off at a Dammam address or King Fahd Airport — tell us which",
+      "Pickup at Bahrain International Airport, arranged individually",
+      "The same vehicle crosses the King Fahd Causeway",
+      "Drop-off at your Dammam address or King Fahd International Airport",
+      "Time at the border varies",
     ],
     relatedCitySlugs: ["dammam", "khobar"],
-    metaTitle: "Bahrain International Airport to Dammam Private Transfer",
+    lastUpdated: "2026-12-01",
+    metaTitle: "Bahrain Airport to Dammam Private Transfer | One Car via the Causeway",
     metaDescription:
-      "Private taxi transfer from Bahrain International Airport to Dammam across the King Fahd Causeway. Request a quote — your confirmed quotation sets the price.",
-    sections: [
-      {
-        heading: "Starting from Muharraq, not from Manama",
-        paragraphs: [
-          "Bahrain International Airport is on Muharraq Island, connected to central Manama by its own bridges rather than sitting inside the capital, so a transfer that begins at the airport is a genuinely different starting point from one that begins at a Manama hotel. Your driver waits inside the arrivals hall itself, and the route from there heads toward the King Fahd Causeway without first routing through the city.",
-          "Because this is an international arrival, expect the usual sequence of immigration and baggage claim before you reach the exit — normal for any airport, and one more reason a driver who's tracking your flight and waiting inside, rather than circling outside, makes the start of the journey easier.",
-        ],
-      },
-      {
-        heading: "Crossing the King Fahd Causeway into Saudi Arabia",
-        paragraphs: [
-          "The King Fahd Causeway covers 25 kilometres between Al Jasra on the Bahraini side and Al Khobar on the Saudi side, with the border facility on Passport Island roughly midway across. Since 2017 the crossing has run as a one-stop process, combining Bahraini exit formalities, Saudi entry formalities, vehicle clearance and customs at a single stop on the island rather than two separate checkpoints.",
-          "You'll need a valid passport and any Saudi visa or entry permit that applies to your nationality — requirements vary considerably depending on where you're travelling from, so it's worth checking the current rules for your specific passport before you fly. Crossing volume tends to build at weekends and around public holidays; we can't promise an exact processing time on any given day, but your driver handles the crossing itself, so there's nothing you need to manage on your own.",
-        ],
-      },
-      {
-        heading: "Dammam city or King Fahd Airport — two different destinations",
-        paragraphs: [
-          "Where your journey actually ends matters here. A Dammam city address — a hotel, an office, a residential district — is a different final leg from King Fahd International Airport, which sits outside the city on its own large site and is the more relevant drop-off if you're connecting onward to a domestic or international flight rather than staying in Dammam itself.",
-          "Tell us which applies when you book. Both are covered by the same fixed-price service from Muharraq, but naming the correct destination upfront means your driver plans the right route from the causeway onward, rather than defaulting to one or the other.",
-        ],
-      },
-      {
-        heading: "Luggage and vehicle options after an international flight",
-        paragraphs: [
-          "Arrivals from an international flight typically come with more baggage than a short regional hop, so we match the vehicle to what you're actually carrying rather than assuming a standard load. A sedan suits one or two passengers with normal luggage, an SUV gives families and heavier packers more room, and a van covers larger groups travelling together with all their bags in one vehicle.",
-          "Travelling as a single group through the border also keeps the crossing itself simpler, since everyone's documents move through Passport Island together rather than being processed across separate cars.",
-        ],
-      },
-      {
-        heading: "Booking your Bahrain Airport to Dammam transfer",
-        paragraphs: [
-          "Share your flight number, arrival date and whether you're headed to a Dammam address or King Fahd Airport, and we confirm the vehicle and a fixed, all-in price before you travel. We operate 24/7, since Muharraq arrivals land at every hour, and no deposit is required just to see a quote.",
-          "Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form. For the outbound direction, see our <a href='/routes/dammam-airport-to-bahrain'>Dammam Airport to Bahrain</a> transfer, and for more on the crossing itself, our <a href='/border-transfers/bahrain-causeway'>Bahrain Causeway</a> guide is a useful read before you travel.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "Where does the driver meet me at Bahrain airport?", answer: "Inside the arrivals hall at Bahrain International Airport on Muharraq Island, with your name clearly displayed. We track your flight so your driver is in position when you actually land, not at a fixed scheduled time." },
-      { question: "Can you take me to King Fahd Airport instead of Dammam city?", answer: "Yes. Both are on the same route across the causeway, so tell us which applies — a Dammam city address or King Fahd International Airport for an onward flight — and the fixed price is set accordingly." },
-      { question: "What documents do I need to enter Saudi Arabia at the causeway?", answer: "A valid passport and any Saudi visa or entry permit for your nationality. Requirements vary considerably by nationality, so check the current rules for your passport before you travel rather than assuming they match a neighbouring country's." },
-      { question: "Is Muharraq the same as central Manama?", answer: "No. Bahrain International Airport sits on Muharraq Island, a separate area connected to Manama by its own bridges, so a transfer starting at the airport begins from a different point than one starting at a Manama hotel." },
-      { question: "How is the border crossing handled?", answer: "Since 2017, the King Fahd Causeway has operated as a one-stop crossing at Passport Island, combining Bahraini exit and Saudi entry formalities, vehicle clearance and customs in a single stop. Crossing time varies with how busy the border is when you travel." },
-    ],
+      "Private car from Bahrain International Airport to Dammam in the same vehicle across the King Fahd Causeway: about 77–81 km plus border time. Request a quotation.",
+    sections: [],
+    faqs: [],
     keywords: ["bahrain airport to dammam taxi", "muharraq airport to dammam transfer", "bahrain international airport to saudi arabia", "bahrain airport causeway crossing", "bahrain airport to king fahd airport"],
   },
   {
@@ -1504,66 +1464,26 @@ const baseRoutes: Route[] = [
     from: "Riyadh",
     to: "Bahrain",
     category: "border",
-    distance: "~450 km",
-    duration: "4.5-5 hours + border",
+    // Rendered by components/routes/RiyadhBahrainRouteView.tsx (data/riyadh-to-bahrain-route.ts, report 97).
+    distance: "≈468–471 km",
+    duration: "4½–5 hours + border",
     intro:
-      "A long, comfortable private drive from the Saudi capital across the Eastern Province to Bahrain. We collect you in Riyadh and drive the whole way to Manama via the King Fahd Causeway, with rest stops built in, door to door.",
+      "A private transfer from Riyadh across the King Fahd Causeway to your destination in Bahrain, with the same driver and vehicle the whole way, arranged by quotation.",
     about:
-      "Riyadh to Bahrain is a genuine cross-country drive — first east across the desert to the Eastern Province, then the King Fahd Causeway as the final stage into Bahrain — and a private car turns that distance into a single relaxed journey rather than a flight plus a separate airport transfer. We collect you from your Riyadh hotel, home or office and drive the whole way to your Manama address, with sensible rest stops and a fixed price agreed before you travel.",
+      "A private transfer from Riyadh across the King Fahd Causeway to your destination in Bahrain, with the same driver and vehicle the whole way, arranged by quotation.",
     notes: [
-      "Door-to-door pickup anywhere in Riyadh",
-      "Long desert highway drive east to the Eastern Province first",
-      "King Fahd Causeway as the final stage into Bahrain",
-      "Rest-stop flexibility built into the journey, fixed price regardless",
+      "Pickup at your Riyadh address",
+      "The same driver and vehicle cross the King Fahd Causeway",
+      "Drop-off at your destination in Bahrain",
+      "Time at the border varies",
     ],
     relatedCitySlugs: ["riyadh", "dammam"],
-    metaTitle: "Riyadh to Bahrain Private Transfer – Book Your Taxi",
+    lastUpdated: "2026-12-01",
+    metaTitle: "Riyadh to Bahrain Private Transfer | One Car via King Fahd Causeway",
     metaDescription:
-      "Reserve a private Riyadh to Bahrain taxi (~450 km, 4.5-5 hours). Comfortable vehicle for the long-distance drive toward Bahrain, fixed price.",
-    sections: [
-      {
-        heading: "Two stages: the highway east, then the Causeway",
-        paragraphs: [
-          "The drive from Riyadh to Bahrain has two genuinely different halves. The first is the long highway run east from the capital across the Eastern Province — the same corridor used for a Riyadh-to-Dammam trip — and the second is the King Fahd Causeway itself, the 25-kilometre crossing that forms the final stage into Bahrain. Most of the distance and most of the driving time belongs to the first stage; the causeway crossing, while shorter in kilometres, is where the border formalities happen.",
-          "Because the Eastern Province leg alone already covers several hundred kilometres before the causeway is even reached, this is a meaningfully longer undertaking than any of the Eastern-Province-to-Bahrain routes we also run — plan for a genuine half-day journey rather than a quick hop.",
-        ],
-      },
-      {
-        heading: "Rest stops on the desert highway",
-        paragraphs: [
-          "A drive of this length is only comfortable with the right pacing, so we build in rest stops for refreshments and a stretch as the journey needs them, rather than pushing straight through. This matters particularly for families with young children, elderly travellers, and anyone who'd simply rather arrive relaxed than road-weary. Because the fare is fixed and agreed before you travel, a longer break never adds to what you pay.",
-          "Our drivers know the highway well and time the stops sensibly, aiming to reach the causeway with enough of the day left that the border crossing doesn't feel rushed on top of an already long drive.",
-        ],
-      },
-      {
-        heading: "The King Fahd Causeway: the final stage",
-        paragraphs: [
-          "After the highway leg, the route reaches the King Fahd Causeway, crossing 25 kilometres from Al Khobar on the Saudi side to Al Jasra on the Bahraini side, with the border facility on Passport Island roughly midway across — a combined, one-stop crossing for Saudi exit and Bahraini entry formalities since 2017. You'll need a valid passport and any visa or entry permit that applies to your nationality, which varies considerably depending on where you're travelling from.",
-          "Crossing volume tends to build at weekends and around public holidays. We can't promise an exact border processing time, and after several hours of driving already, we recommend simply building a comfortable buffer into your overall schedule rather than planning to the minute.",
-        ],
-      },
-      {
-        heading: "A comfortable alternative to flying",
-        paragraphs: [
-          "Many travellers weigh this drive against a short flight, and a private car offers something a flight doesn't: true door-to-door service, no baggage limits, no airport check-in or security queues, and the freedom to stop when you actually need to rather than when a schedule allows. For families travelling with children, groups who'd rather stay together in one vehicle, or anyone carrying more than standard luggage, the car is often the more practical choice despite the longer travel time.",
-          "We use clean, air-conditioned vehicles matched to your group size for the distance involved, from a sedan for one or two passengers to a van for a larger party.",
-        ],
-      },
-      {
-        heading: "Booking your Riyadh to Bahrain transfer",
-        paragraphs: [
-          "Share your Riyadh pickup point, your Bahrain destination, your preferred travel time and your group size, and we confirm a suitable long-distance vehicle and a fixed, all-in price before you travel. We operate around the clock, and no deposit is needed simply to see a fare.",
-          "Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form. For the Eastern Province portion of this same corridor on its own, our <a href='/routes/riyadh-to-dammam'>Riyadh to Dammam</a> transfer covers that leg, and our <a href='/border-transfers/bahrain-causeway'>Bahrain Causeway</a> guide explains the crossing at the end of the drive.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How long is the drive from Riyadh to Bahrain?", answer: "It's a genuine cross-country journey — a long highway run east to the Eastern Province first, then the King Fahd Causeway as the final stage. Between driving time, rest stops and the border crossing, plan for the better part of a day rather than a quick trip." },
-      { question: "Is the Causeway crossing included in the journey?", answer: "Yes. The causeway is the final stage of the trip, after the highway drive from Riyadh, and your driver handles the crossing itself — you don't need to arrange anything separately at the border." },
-      { question: "Can a private transfer stop during the long drive?", answer: "Yes. We build rest stops into journeys of this length as needed, for refreshments and a stretch, and the fixed price doesn't change based on how many stops you take." },
-      { question: "Is it better to drive or fly from Riyadh to Bahrain?", answer: "It depends on your priorities. Flying is faster overall, but a private car is genuinely door-to-door with no baggage limits or airport queues, which suits families, groups, and anyone with a lot of luggage." },
-      { question: "What documents do I need at the border?", answer: "A valid passport and any visa or entry permit that applies to your nationality. Requirements vary considerably by nationality, so check the current rules for your passport before you travel." },
-    ],
+      "Private car from Riyadh to your destination in Bahrain with the same driver across the King Fahd Causeway: about 468–471 km plus border time. Request a quotation.",
+    sections: [],
+    faqs: [],
     keywords: ["riyadh to bahrain taxi", "riyadh to manama by car", "riyadh to bahrain private transfer", "riyadh bahrain king fahd causeway", "riyadh to bahrain long distance taxi"],
   },
   {
