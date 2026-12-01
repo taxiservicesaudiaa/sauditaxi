@@ -164,3 +164,102 @@ No Arabic pages changed.
 - The template's duplicated "of driving" was fixed by setting `duration` to "12½–14 hours".
 
 **Lint:** 10 problems, the same as the baseline. **tsc:** clean.
+
+## 9. Competitive rebuild (1 December 2026, after the SERP and AI overview review)
+
+**Brief from the owner:**
+
+- Compete with the top-10 results and AI overviews for "riyadh to tabuk taxi", "private transfer", "car with driver" and "private driver".
+- No kilometres in the title; use a call to action instead.
+- Write from the traveller's point of view ("you"), covering the details they want.
+- All vehicle types are available.
+- Take prices from taxiserviceksa.com.
+
+### Prices
+
+taxiserviceksa.com publishes **no Riyadh ⇄ Tabuk price**. Pages checked on 1 December:
+
+- the homepage;
+- `/routes/`;
+- `/routes/tabuk-riyadh/`: "Contact us on WhatsApp … for a fixed quote";
+- `/calculator/`: Jeddah, Makkah, Madinah and Taif only, and no amounts in the HTML.
+
+So the page stays quotation-based, and no price or `offers` was added to the structured data.
+
+### Competitor weaknesses addressed
+
+| Weakness in the SERP and AI overviews | What this page now does |
+|---|---|
+| Conflicting figures (1,200 km; 1,300–1,400 km; 11–14 h; "Route 400"; flight time ~1 h, 1.5–2 h or 2 h 10) | Verified ≈1,285–1,355 km and 12½–14 h of driving, from two engines and both roads, with highway numbers (65, 70, 15, 80). No flight time is published because none is sourced. |
+| Most results are generic Tabuk or Riyadh chauffeur pages ("Missing: riyadh") | A route-specific page with stages, a map of both roads, where breaks fall, and arriving in Tabuk |
+| AI overviews ask what to confirm (price basis, inclusions, vehicle, child seats) | A new "What you send us, and what you get back" section listing exactly what the traveller sends and what the quotation shows; vehicle-by-group picker; the child-seat sentence |
+| Searches use "taxi", "car with driver" and "private driver" | Title "Riyadh to Tabuk Taxi & Private Driver \| Get a Free Quote"; H1 "Riyadh to Tabuk by Private Car with Driver"; kicker "Riyadh to Tabuk taxi · private driver · door to door"; FAQs "Can I hire a private driver…?" and "Is there a taxi…?" |
+| People also ask: "How far is Tabuk from Riyadh by car?" | A "Your questions, answered first" block (6 short answers an AI overview can quote) after the hero, and the matching FAQ |
+| Several overviews suggest an overnight stop in Hail | One continuous journey on the day, as the owner requires; the page doesn't offer overnight stays |
+
+### Changes
+
+- **Copy rewritten in the second person:** hero, quick answers, stages, day on the road, "Is this transfer right for you?", the exchange section, arrival, drive or fly, vehicles, return, booking.
+- **FAQs:** 12, up from 10.
+- **Meta description (152 characters):** "Travelling from Riyadh to Tabuk? Private car with driver, door to door: about 1,285–1,355 km, 12½–14 hours of driving. Sedan to minibus. Get your quote." "Free quote" is supported by the site's existing "no payment to request a quotation" wording.
+- **Service name:** "Riyadh to Tabuk Taxi and Private Car with Driver".
+- **Mentions added:** Highway 65 (Saudi Arabia), Al-Qassim Province, Ha'il Province, Tabuk Province (all Wikipedia 200).
+- **Internal links:** an "All intercity transfers" chip.
+- **Vehicles:** "If you need a different vehicle, ask", per the owner ("we provide all types of vehicles").
+
+### Files
+
+- `data/riyadh-to-tabuk-route.ts`: `RT` and `RT_FAQS`.
+- `components/routes/RiyadhTabukRouteView.tsx`: new sections, plus the quick-answers block replacing "at a glance".
+- `data/routes.ts`: this record's meta only.
+- `data/long-route-pages.ts`: this entry's service name and mentions only.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| tsc | Clean. |
+| Lint | 10 problems, the baseline. |
+| Build | 906/906 pages. **Diff: 1 page changed** (this page only). |
+| H1 and H2s | One H1, 13 H2s. |
+| FAQ parity | 12 in the schema and 12 on the page, exact. |
+| Internal links | 12, none missing. |
+| Claims scan | Clean; "guide" 0. |
+| Page weight | HTML 223 KB. |
+| Screenshots | 390 px and 1440 px: no overflow, no broken images. |
+| Form | Prefilled Riyadh → Tabuk; empty POST to `/api/leads` returns 400. |
+
+### Still for the owner
+
+- Prices per vehicle, if you want them shown.
+- What the price includes (fuel, driver costs).
+- Whether drivers are TGA-licensed, and which languages they speak.
+- 24/7.
+- Pickup at Riyadh Airport (RUH).
+
+All are unanswered, so none is claimed.
+
+## 10. Owner answers applied (1 December 2026)
+
+| Answer | Applied |
+|---|---|
+| **Drivers speak Urdu and Arabic** | Intro ("our drivers speak Arabic and Urdu"), quick answer "Which languages do the drivers speak?", and an FAQ. English is not claimed. |
+| **24/7: yes** | Hero fact "Hours 24/7" (replacing "Price: By quotation", which stays in the quick answers, booking note and FAQ), intro, booking step, FAQ "Are you available 24/7?", meta description |
+| **Pickup at Riyadh Airport (RUH): yes** | Summary, intro, first stage, quick answer and FAQ "Can I be picked up at Riyadh Airport?" (RUH → Tabuk about 1,360 km; OSRM / Valhalla 1,358–1,362 km in reverse). "Send us" list includes the flight number. King Khalid International Airport added to `mentions`. The quote form's flight field shows for airport pickups. |
+| **TGA licensing** | Not answered, so not claimed |
+| **Prices and inclusions** | Not given, so the page stays quotation-based |
+
+**Meta description (153 characters):** "Travelling from Riyadh to Tabuk? Private car with driver, 24/7, from your door or Riyadh Airport: about 1,285–1,355 km. Sedan to minibus. Get your quote." The title is unchanged.
+
+**Checks**
+
+| Check | Result |
+|---|---|
+| tsc | Clean. |
+| Lint | Baseline (10). |
+| Build | 906/906 pages. **Diff:** this page only. |
+| FAQ parity | 15 in the schema and 15 on the page. |
+| Internal links | 12, none missing. |
+| Claims scan | Only "24/7" (owner-confirmed). |
+| Screenshots | 390 px and 1440 px: no overflow, no broken images. |
+| Lead endpoint | Empty POST returns 400. |

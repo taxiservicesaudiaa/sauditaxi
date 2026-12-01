@@ -102,14 +102,14 @@ export function RiyadhTabukRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cr
         </div>
       </section>
 
-      <section aria-labelledby="glance-h" className="bg-sand py-12">
+      <section aria-labelledby="ans-h" className="bg-sand py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 id="glance-h" className="text-xs font-bold uppercase tracking-[0.18em] text-brass">Journey at a glance</h2>
-          <dl className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {c.glance.map((g) => (
-              <div key={g.k} className="rounded-2xl bg-white p-5 ring-1 ring-hairline">
-                <dt className="text-xs uppercase tracking-wider text-ink-muted">{g.k}</dt>
-                <dd className="mt-1 font-semibold text-ink">{g.v}</dd>
+          <Head id="ans-h" kicker="Quick answers" title={c.answers.heading} />
+          <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {c.answers.items.map((g) => (
+              <div key={g.q} className="rounded-2xl bg-white p-5 ring-1 ring-hairline">
+                <dt className="font-bold text-ink">{g.q}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-ink-soft">{g.a}</dd>
               </div>
             ))}
           </dl>
@@ -194,6 +194,38 @@ export function RiyadhTabukRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cr
         </div>
       </section>
 
+      <section aria-labelledby="ex-h" className="py-16 text-white" style={{ background: MID }}>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <Head id="ex-h" kicker="Your quotation" title={c.exchange.heading} light />
+          <div className="mt-8 grid gap-6 md:grid-cols-[1.2fr_1fr]">
+            <div className="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
+              <h3 className="text-lg font-bold text-brass">{c.exchange.send.title}</h3>
+              <ul className="mt-4 space-y-2.5">
+                {c.exchange.send.items.map((i) => (
+                  <li key={i} className="flex gap-3 text-white/85">
+                    <Check className="mt-1 size-4 shrink-0 text-brass" aria-hidden="true" /> {i}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-3xl bg-white p-6 text-ink sm:p-8">
+              <h3 className="text-lg font-bold">{c.exchange.get.title}</h3>
+              <ul className="mt-4 space-y-2.5">
+                {c.exchange.get.items.map((i) => (
+                  <li key={i} className="flex gap-3 text-ink-soft">
+                    <ArrowRight className="mt-1 size-4 shrink-0 text-brass" aria-hidden="true" /> {i}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm font-semibold text-midnight">{c.exchange.get.note}</p>
+              <a href="#quote" className="mt-5 inline-flex items-center gap-2 rounded-full bg-brass px-5 py-2.5 text-sm font-bold text-midnight hover:bg-midnight hover:text-white">
+                <Send className="size-4" aria-hidden="true" /> Request your quotation
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="arr-h" className="bg-offwhite py-16">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:px-8">
           <Pic p={TUU_PHOTOS.castle} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 45vw, 100vw" caption />
@@ -236,7 +268,15 @@ export function RiyadhTabukRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cr
 
       <section aria-labelledby="veh-h" className="bg-offwhite py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <Head id="veh-h" kicker="Vehicles" title="Vehicles for a long journey" intro="On a journey this long, extra room matters. Choose by passengers and bags; models are examples." />
+          <Head id="veh-h" kicker="Vehicles" title={c.vehicles.heading} intro={c.vehicles.intro} />
+          <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {c.vehicles.byGroup.map((g) => (
+              <li key={g.who} className="rounded-2xl p-4 text-white" style={{ background: MID }}>
+                <p className="text-sm text-white/70">{g.who}</p>
+                <p className="mt-1 font-bold text-brass">{g.pick}</p>
+              </li>
+            ))}
+          </ul>
           <ul className="mt-8 grid gap-3 sm:hidden">
             {vehicles.map((v) => (
               <li key={v.id} className="rounded-2xl bg-white p-4 ring-1 ring-hairline">
@@ -279,7 +319,7 @@ export function RiyadhTabukRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cr
           <div className="mb-10 flex flex-col gap-3 rounded-2xl bg-sand p-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="flex items-center gap-2 text-ink">
               <RotateCcw className="size-4 shrink-0 text-brass" aria-hidden="true" />
-              <span><strong>{c.ret.heading}.</strong> {c.ret.text}</span>
+              <span><strong>{c.ret.heading}</strong> {c.ret.text}</span>
             </p>
             <Link href={c.ret.href} className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-midnight hover:text-brass">
               {c.ret.label} <ArrowRight className="size-4" aria-hidden="true" />
@@ -317,7 +357,8 @@ export function RiyadhTabukRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cr
               route: "Riyadh to Tabuk",
               pickup: "Riyadh",
               dropoff: "Tabuk",
-              messagePlaceholder: "Your Riyadh address, Tabuk destination, preferred departure time, breaks you'd like, bags, child seats",
+              messagePlaceholder: "Your Riyadh address or flight, Tabuk destination, preferred departure time, breaks you'd like, bags, child seats",
+              flight: "airport",
             }}
           />
         </div>

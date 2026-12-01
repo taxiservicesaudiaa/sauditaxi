@@ -5921,9 +5921,9 @@ const baseRoutes: Route[] = [
       "Quotation-based pricing, confirmed by you before booking",
     ],
     relatedCitySlugs: ["riyadh", "tabuk"],
-    metaTitle: "Riyadh to Tabuk Private Transfer | 1,285–1,355 km by Road",
+    metaTitle: "Riyadh to Tabuk Taxi & Private Driver | Get a Free Quote",
     metaDescription:
-      "Private car from Riyadh to Tabuk: about 1,285–1,355 km via Qassim and Hail, roughly 12½–14 hours of driving before breaks. Door to door, priced by quotation.",
+      "Travelling from Riyadh to Tabuk? Private car with driver, 24/7, from your door or Riyadh Airport: about 1,285–1,355 km. Sedan to minibus. Get your quote.",
     sections: [],
     faqs: [],
     keywords: ["riyadh to tabuk taxi", "riyadh to tabuk transfer", "riyadh to tabuk distance", "riyadh to tabuk by road", "private car riyadh to tabuk"],
