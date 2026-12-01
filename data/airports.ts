@@ -185,7 +185,7 @@ const baseAirports: Airport[] = [
     intro:
       "Prince Mohammad bin Abdulaziz International Airport (MED) serves pilgrims visiting the Prophet's Mosque, with private transfers to hotels and onward to Makkah and AlUla.",
     about:
-      "Our MED airport service offers meet-and-greet arrivals, direct transfers to hotels around the Haram, and private long-distance rides to Makkah, Yanbu, and AlUla. Drivers are familiar with prayer-time routing and pilgrim luggage needs.",
+      "Private transfers from MED to hotels around the Prophet's Mosque (about 18–19 km) and onward to Makkah, Jeddah, Yanbu and AlUla. We track your flight, free waiting is included if you land late, and the meeting point is confirmed with you before you travel.",
     terminals: ["International terminal", "Domestic terminal"],
     popularDestinations: ["Madinah city", "Makkah", "AlUla", "Yanbu"],
     popularRoutes: [
@@ -194,9 +194,9 @@ const baseAirports: Airport[] = [
       "madinah-to-alula",
       "madinah-airport-to-riyadh",
     ],
-    metaTitle: "Private Madinah Airport Transfer (MED) | Saudi Private Transfers",
+    metaTitle: "Madinah Airport Transfer (MED) | Private Car to Hotels & Makkah",
     metaDescription:
-      "Private transfer from Madinah Airport (MED) to hotels near the Haram, plus onward transfers to Makkah, Ziyarat sites, and AlUla. Fixed price, meet-and-greet.",
+      "Private car from Madinah Airport (MED) to hotels near the Prophet's Mosque (≈18 km), Makkah or AlUla. Flight tracking, free waiting if you land late, 24/7.",
   },
   {
     slug: "dammam-airport",

@@ -18,6 +18,8 @@ import { JED, JED_FAQS, JED_PHOTOS, JED_REVIEWED } from "@/data/jeddah-airport-p
 import { JeddahAirportView } from "@/components/airport-transfer/JeddahAirportView";
 import { TIF, TIF_FAQS, TIF_PHOTOS, TIF_REVIEWED } from "@/data/taif-airport-page";
 import { TaifAirportView } from "@/components/airport-transfer/TaifAirportView";
+import { MED, MED_FAQS, MED_AIRPORT_PHOTOS, MED_REVIEWED } from "@/data/madinah-airport-page";
+import { MadinahAirportView } from "@/components/airport-transfer/MadinahAirportView";
 import { TabukAirportView } from "@/components/airport-transfer/TabukAirportView";
 import { TUU_PAGE, TUU_PAGE_FAQS, TUU_PHOTOS, TUU_REVIEWED } from "@/data/tabuk-airport-page";
 import { absoluteUrl, siteConfig } from "@/lib/site";
@@ -53,6 +55,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     ...(airport.slug === "tabuk-airport" ? { image: TUU_PHOTOS.castle.src } : {}),
     ...(airport.slug === "jeddah-airport" ? { image: JED_PHOTOS.aerial.src } : {}),
     ...(airport.slug === "taif-airport" ? { image: TIF_PHOTOS.city.src } : {}),
+    ...(airport.slug === "madinah-airport" ? { image: MED_AIRPORT_PHOTOS.terminal.src } : {}),
     ...(arPath ? { alternateLanguages: { en: path, ar: arPath } } : {}),
   });
 }
@@ -211,6 +214,74 @@ export default async function AirportPage({ params }: { params: Promise<Params> 
           ]}
         />
         <RiyadhAirportView faqs={RUH_PAGE_FAQS} crumbs={crumbs} routeLabels={routeLabels} />
+      </>
+    );
+  }
+
+  // Prince Mohammad bin Abdulaziz International Airport has its own "distance ladder" layout (data/madinah-airport-page.ts, report 98).
+  if (airport.slug === "madinah-airport") {
+    const pageUrl = absoluteUrl(path);
+    const img = MED_AIRPORT_PHOTOS.terminal;
+    return (
+      <>
+        <SchemaScript
+          schema={[
+            breadcrumbSchema(crumbs),
+            {
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              "@id": `${pageUrl}#webpage`,
+              url: pageUrl,
+              name: airport.metaTitle,
+              description: airport.metaDescription,
+              inLanguage: "en",
+              isPartOf: { "@id": `${siteConfig.url}/#website` },
+              about: [{ "@id": `${pageUrl}#service` }, { "@id": `${pageUrl}#airport` }],
+              mentions: [
+                { "@type": "City", name: "Madinah", sameAs: "https://en.wikipedia.org/wiki/Medina" },
+                { "@type": "PlaceOfWorship", name: "Al-Masjid an-Nabawi (the Prophet's Mosque)", sameAs: "https://en.wikipedia.org/wiki/Al-Masjid_an-Nabawi" },
+                { "@type": "PlaceOfWorship", name: "Quba Mosque", sameAs: "https://en.wikipedia.org/wiki/Quba_Mosque" },
+                { "@type": "Place", name: "Dhul Hulaifah (Abyar Ali) miqat" },
+                { "@type": "City", name: "Makkah", sameAs: "https://en.wikipedia.org/wiki/Mecca" },
+                { "@type": "City", name: "AlUla", sameAs: "https://en.wikipedia.org/wiki/AlUla" },
+                { "@type": "City", name: "Yanbu", sameAs: "https://en.wikipedia.org/wiki/Yanbu" },
+              ],
+              dateModified: MED_REVIEWED,
+              primaryImageOfPage: {
+                "@type": "ImageObject",
+                url: absoluteUrl(img.src),
+                caption: img.alt,
+                creditText: img.credit.author,
+                license: img.credit.licenceUrl,
+                acquireLicensePage: img.credit.source,
+              },
+            },
+            {
+              ...serviceSchema({
+                name: "Madinah Airport Transfers (MED)",
+                description: MED.intro,
+                path,
+                serviceType: "Airport Transfer",
+                areaServed: "Madinah, Makkah, Jeddah, Yanbu and AlUla",
+                dateModified: MED_REVIEWED,
+              }),
+              "@id": `${pageUrl}#service`,
+              availableAtOrFrom: {
+                "@type": "Airport",
+                "@id": `${pageUrl}#airport`,
+                name: "Prince Mohammad bin Abdulaziz International Airport",
+                alternateName: "Madinah Airport",
+                iataCode: "MED",
+                icaoCode: "OEMA",
+                sameAs: "https://en.wikipedia.org/wiki/Prince_Mohammad_bin_Abdulaziz_International_Airport",
+                geo: { "@type": "GeoCoordinates", latitude: 24.5534, longitude: 39.705 },
+                address: { "@type": "PostalAddress", addressLocality: "Madinah", addressRegion: "Madinah Province", addressCountry: "SA" },
+              },
+            },
+            faqSchema(MED_FAQS),
+          ]}
+        />
+        <MadinahAirportView faqs={MED_FAQS} crumbs={crumbs} />
       </>
     );
   }

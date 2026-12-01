@@ -22,6 +22,7 @@ import { MAKKAH_EXTRA_PHOTOS } from "./makkah-photos";
 import { JUBAIL_PHOTOS } from "@/data/jubail-city-page";
 import { JED_PHOTOS } from "@/data/jeddah-airport-page";
 import { TIF_PHOTOS } from "@/data/taif-airport-page";
+import { MED_AIRPORT_PHOTOS } from "@/data/madinah-airport-page";
 import { UAE_PHOTO } from "@/data/uae-border-page";
 import { QATAR_PHOTOS } from "@/data/qatar-border-page";
 import { JORDAN_PHOTOS } from "@/data/jordan-border-page";
@@ -91,6 +92,7 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   { page: "Private Transfers in Jubail", href: "/taxi-service/jubail", items: items(JUBAIL_PHOTOS) },
   { page: "Jeddah Airport Transfers", href: "/airport-transfer/jeddah-airport", items: items(JED_PHOTOS) },
   { page: "Taif Airport Transfers", href: "/airport-transfer/taif-airport", items: items(TIF_PHOTOS) },
+  { page: "Madinah Airport Transfers", href: "/airport-transfer/madinah-airport", items: items(MED_AIRPORT_PHOTOS) },
   { page: "Saudi Arabia to UAE Border Transfer", href: "/border-transfers/uae-border", items: items({ hero: UAE_PHOTO }) },
   { page: "Saudi Arabia to Qatar Border Transfer", href: "/border-transfers/qatar-border", items: items(QATAR_PHOTOS) },
   { page: "Saudi Arabia to Jordan Border Transfers", href: "/border-transfers/jordan-border", items: items(JORDAN_PHOTOS) },
