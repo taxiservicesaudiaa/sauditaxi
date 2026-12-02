@@ -6545,24 +6545,21 @@ const baseRoutes: Route[] = [
     from: "Riyadh Airport",
     to: "Makkah",
     category: "airport",
-    // Rendered by components/makkah/TaifRiyadhRouteViews.tsx (data/makkah-pages/taif-riyadh-routes.ts).
-    distance: "900 km",
-    duration: "9½–10½ hours",
-    intro:
-      "A private transfer by road from King Khalid International Airport to your Makkah hotel, with the miqat stop, arranged by quotation.",
-    about:
-      "A private transfer by road from King Khalid International Airport to your Makkah hotel, with the miqat stop, arranged by quotation.",
+    // Rendered by components/routes/riyadh-makkah/RuhMakkahArrivalView.tsx (data/riyadh-makkah/, report 104).
+    distance: "≈900 km",
+    duration: "10½–12 hours with stops",
+    intro: "A private car by road from King Khalid International Airport (RUH) to your Makkah hotel, with the Qarn al-Manazil miqat on the way, arranged by quotation.",
+    about: "A private car by road from King Khalid International Airport (RUH) to your Makkah hotel, with the Qarn al-Manazil miqat on the way, arranged by quotation.",
     notes: [
-      "Pickup at King Khalid International Airport",
-      "Rest stops on the way",
-      "Qarn al-Manazil miqat stop",
+      "Pickup at King Khalid International Airport (RUH), meeting point confirmed before you fly",
+      "By road all the way, with no second flight",
+      "Stop at the Qarn al-Manazil miqat to enter ihram",
       "Drop-off at your Makkah hotel",
     ],
     relatedCitySlugs: ["riyadh", "makkah"],
-    lastUpdated: "2026-11-29",
-    metaTitle: "Riyadh Airport to Makkah by Road | Private Transfer from RUH",
-    metaDescription:
-      "Landed at King Khalid International Airport? Go to Makkah by road instead of another flight: about 900 km, with rest stops and the Qarn al-Manazil miqat. Request a quotation.",
+    lastUpdated: "2026-12-02",
+    metaTitle: "Riyadh Airport (RUH) to Makkah Private Transfer | Free Quote",
+    metaDescription: "Landed at King Khalid International Airport? Go on to Makkah by private car, about 900 km with the miqat on the way. Compare it with flying and get a quote.",
     sections: [],
     faqs: [],
     keywords: [],

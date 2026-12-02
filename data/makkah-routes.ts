@@ -17,24 +17,21 @@ export const makkahRoutes: Route[] = [
     from: "Makkah",
     to: "Riyadh",
     category: "intercity",
-    // Rendered by components/makkah/TaifRiyadhRouteViews.tsx (data/makkah-pages/taif-riyadh-routes.ts).
-    distance: "870 km",
-    duration: "9–10 hours",
-    intro:
-      "A private transfer from your Makkah hotel to your address in Riyadh, arranged by quotation.",
-    about:
-      "A private transfer from your Makkah hotel to your address in Riyadh, arranged by quotation.",
+    // Rendered by components/routes/riyadh-makkah/MakkahRiyadhHomeView.tsx (data/riyadh-makkah/, report 104).
+    distance: "≈870 km",
+    duration: "9½–11 hours with stops",
+    intro: "A private car from your Makkah hotel to your door in Riyadh after Umrah, with room for your bags and Zamzam, arranged by quotation.",
+    about: "A private car from your Makkah hotel to your door in Riyadh after Umrah, with room for your bags and Zamzam, arranged by quotation.",
     notes: [
-      "Pickup from your Makkah hotel",
-      "Rest stops when you want them",
-      "Room for luggage and Zamzam",
-      "Drop-off at your Riyadh address",
+      "Pickup at your Makkah hotel or the nearest point open to vehicles",
+      "Room for bags and Zamzam, agreed in your quotation",
+      "Stops for prayer, food and rest wherever you ask",
+      "Drop-off at your door in Riyadh",
     ],
     relatedCitySlugs: ["makkah", "riyadh"],
-    lastUpdated: "2026-11-29",
-    metaTitle: "Makkah to Riyadh Private Transfer | Home After Umrah, About 870 km",
-    metaDescription:
-      "From your Makkah hotel to your door in Riyadh: about 870 km, 9–10 hours with rest stops, with room for luggage and Zamzam. Request a quotation.",
+    lastUpdated: "2026-12-02",
+    metaTitle: "Makkah to Riyadh Private Transfer After Umrah | Free Quote",
+    metaDescription: "Going home after Umrah? A private car from your Makkah hotel to your door in Riyadh, with room for bags and Zamzam and stops when you need. Get a quote.",
     sections: [],
     faqs: [],
     keywords: [],
@@ -44,24 +41,21 @@ export const makkahRoutes: Route[] = [
     from: "Riyadh",
     to: "Makkah",
     category: "intercity",
-    // Rendered by components/makkah/TaifRiyadhRouteViews.tsx (data/makkah-pages/taif-riyadh-routes.ts).
-    distance: "870 km",
-    duration: "9–10 hours",
-    intro:
-      "A private transfer from your Riyadh address to your Makkah hotel, with the Qarn al-Manazil miqat stop, arranged by quotation.",
-    about:
-      "A private transfer from your Riyadh address to your Makkah hotel, with the Qarn al-Manazil miqat stop, arranged by quotation.",
+    // Rendered by components/routes/riyadh-makkah/RiyadhMakkahRoadView.tsx (data/riyadh-makkah/, report 104).
+    distance: "≈870 km",
+    duration: "10–11 hours with stops",
+    intro: "A private car from your Riyadh address to your Makkah hotel, about 870 km on Route 40 with prayer, meal and miqat stops, arranged by quotation.",
+    about: "A private car from your Riyadh address to your Makkah hotel, about 870 km on Route 40 with prayer, meal and miqat stops, arranged by quotation.",
     notes: [
-      "Pickup from your Riyadh address",
-      "Rest stops on the way",
-      "Qarn al-Manazil miqat stop",
-      "Drop-off at your Makkah hotel",
+      "Pickup at your home, hotel or office in Riyadh",
+      "Prayer, meal and rest stops wherever you ask",
+      "Stop at the Qarn al-Manazil miqat to enter ihram",
+      "Drop-off at your Makkah hotel or the nearest point open to vehicles",
     ],
     relatedCitySlugs: ["riyadh", "makkah"],
-    lastUpdated: "2026-11-29",
-    metaTitle: "Riyadh to Makkah Private Transfer | About 870 km with the Miqat Stop",
-    metaDescription:
-      "Riyadh to Makkah by private car: about 870 km, 9–10 hours with rest stops and the Qarn al-Manazil miqat. Home to hotel for families and groups. Request a quotation.",
+    lastUpdated: "2026-12-02",
+    metaTitle: "Riyadh to Makkah Private Transfer by Road | Get a Free Quote",
+    metaDescription: "Private car from your Riyadh door to your Makkah hotel: about 870 km on Route 40, with prayer and meal breaks and the Qarn al-Manazil miqat stop. Get a quote.",
     sections: [],
     faqs: [],
     keywords: [],

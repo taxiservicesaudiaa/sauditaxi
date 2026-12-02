@@ -33,6 +33,7 @@ import { RB_PHOTOS } from "@/data/riyadh-to-bahrain-route";
 import { KB_PHOTOS } from "@/data/khobar-to-bahrain-route";
 import { RT_PHOTOS } from "@/data/riyadh-to-tabuk-route";
 import { RAR_PHOTOS } from "@/data/riyadh-airport-to-riyadh-route";
+import { RMC_NEW_PHOTOS, RMC_PHOTOS } from "@/data/riyadh-makkah/shared";
 import { IMAGE_CREDITS } from "./image-credits";
 
 /**
@@ -107,6 +108,9 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   { page: "Khobar to Bahrain Private Transfer", href: "/routes/khobar-to-bahrain", items: items(KB_PHOTOS) },
   { page: "Riyadh to Tabuk Private Transfer", href: "/routes/riyadh-to-tabuk", items: items(RT_PHOTOS) },
   { page: "Riyadh Airport to Riyadh Private Transfer", href: "/routes/riyadh-airport-to-riyadh", items: items(RAR_PHOTOS) },
+  { page: "Riyadh to Makkah Private Transfer", href: "/routes/riyadh-to-makkah", items: items({ muwayh: RMC_NEW_PHOTOS.muwayh }) },
+  { page: "Riyadh Airport to Makkah Private Transfer", href: "/routes/riyadh-airport-to-makkah", items: items({ ruh: RMC_PHOTOS.ruh, pilgrims: RMC_NEW_PHOTOS.pilgrims }) },
+  { page: "Makkah to Riyadh Private Transfer", href: "/routes/makkah-to-riyadh", items: items({ makkahAerial: RMC_NEW_PHOTOS.makkahAerial }) },
   { page: "Jubail to Dammam", href: "/routes/jubail-to-dammam", items: items(JUBAIL_DAMMAM_PHOTOS) },
   { page: "Riyadh to Abha", href: "/routes/riyadh-to-abha", items: items(RIYADH_ABHA_PHOTOS) },
   { page: "Private Transfers in Abha", href: "/taxi-service/abha", items: items(CITY_PHOTOS) },
