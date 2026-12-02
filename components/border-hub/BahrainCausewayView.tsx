@@ -96,7 +96,7 @@ export function BahrainCausewayView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cru
       <section aria-labelledby="svc-h" className="bg-white py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Head id="svc-h" kicker="Same driver, same car" title={c.services.heading} intro={c.services.intro} />
-          <ul className="mt-10 grid gap-6 md:grid-cols-2">
+          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {c.services.items.map((s) => (
               <li key={s.title} className="flex min-w-0 flex-col rounded-3xl bg-offwhite p-6 ring-1 ring-hairline sm:p-8">
                 <h3 className="text-2xl font-bold tracking-tight text-ink">{s.title}</h3>

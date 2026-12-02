@@ -21,6 +21,7 @@ import { BAH, BAH_FAQS, BAH_PATH, BAH_PHOTOS, BAH_REVIEWED } from "@/data/bahrai
 import { RB, RB_FAQS, RB_PATH, RB_PHOTOS, RB_REVIEWED } from "@/data/riyadh-to-bahrain-route";
 import { KB, KB_FAQS, KB_PATH, KB_PHOTOS, KB_REVIEWED } from "@/data/khobar-to-bahrain-route";
 import { RT, RT_FAQS, RT_PATH, RT_PHOTOS, RT_REVIEWED } from "@/data/riyadh-to-tabuk-route";
+import { RAR, RAR_FAQS, RAR_PATH, RAR_PHOTOS, RAR_REVIEWED } from "@/data/riyadh-airport-to-riyadh-route";
 import { MED_PHOTOS } from "@/data/madinah-city-hub";
 import { MAKKAH_TO_MADINAH, MAKKAH_TO_MADINAH_FAQS, MADINAH_TO_MAKKAH, MADINAH_TO_MAKKAH_FAQS, MM_REVIEWED } from "@/data/makkah-pages/makkah-madinah-routes";
 import { MAKKAH_TO_TAIF, MAKKAH_TO_TAIF_FAQS, TAIF_TO_MAKKAH, TAIF_TO_MAKKAH_FAQS, TIF_TO_MAKKAH, TIF_TO_MAKKAH_FAQS, RIYADH_TO_MAKKAH, RIYADH_TO_MAKKAH_FAQS, RUH_TO_MAKKAH, RUH_TO_MAKKAH_FAQS, MAKKAH_TO_RIYADH, MAKKAH_TO_RIYADH_FAQS, TR_REVIEWED } from "@/data/makkah-pages/taif-riyadh-routes";
@@ -53,7 +54,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -73,6 +74,37 @@ export interface LongRoutePage {
 }
 
 export const longRoutePages: Record<string, LongRoutePage> = {
+  // Rebuilt in report 103: components/routes/RiyadhAirportCityView.tsx (data/riyadh-airport-to-riyadh-route.ts).
+  "riyadh-airport-to-riyadh": {
+    path: RAR_PATH,
+    reviewed: RAR_REVIEWED,
+    h1: RAR.h1,
+    summary: RAR.summary,
+    faqs: RAR_FAQS,
+    serviceName: "Riyadh Airport to Riyadh Private Transfer",
+    serviceType: "Airport Transfer",
+    areaServed: ["Riyadh"],
+    view: "ruh-riyadh",
+    image: { src: RAR_PHOTOS.hall.src, alt: RAR_PHOTOS.hall.alt, credit: RAR_PHOTOS.hall.credit },
+    places: [
+      { name: "King Khalid International Airport", lat: 24.9576, lon: 46.6988, region: "Riyadh Province" },
+      { name: "Riyadh", lat: 24.7136, lon: 46.6753, region: "Riyadh Province" },
+    ],
+    mentions: [
+      { "@type": "Airport", name: "King Khalid International Airport", iataCode: "RUH", sameAs: "https://en.wikipedia.org/wiki/King_Khalid_International_Airport" },
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "Place", name: "King Abdullah Financial District (KAFD)", sameAs: "https://en.wikipedia.org/wiki/King_Abdullah_Financial_District" },
+      { "@type": "Place", name: "Kingdom Centre", sameAs: "https://en.wikipedia.org/wiki/Kingdom_Centre" },
+      { "@type": "Place", name: "Roshn Front (formerly Riyadh Front)", sameAs: "https://en.wikipedia.org/wiki/Roshn_Front" },
+      { "@type": "Place", name: "Boulevard City", sameAs: "https://en.wikipedia.org/wiki/Boulevard_City" },
+      { "@type": "Place", name: "Al Malaz", sameAs: "https://en.wikipedia.org/wiki/Al_Malaz" },
+      { "@type": "Place", name: "At-Turaif, Diriyah", sameAs: "https://en.wikipedia.org/wiki/At-Turaif_District" },
+      { "@type": "Place", name: "Masmak Fortress", sameAs: "https://en.wikipedia.org/wiki/Masmak_fort" },
+      { "@type": "Place", name: "Diplomatic Quarter, Riyadh" },
+      { "@type": "Place", name: "Riyadh Metro Line 4 (Yellow Line)", sameAs: "https://en.wikipedia.org/wiki/Line_4_(Riyadh_Metro)" },
+    ],
+    ogImage: RAR_PHOTOS.hall.src,
+  },
   // Rebuilt in report 101: components/routes/RiyadhTabukRouteView.tsx (data/riyadh-to-tabuk-route.ts).
   "riyadh-to-tabuk": {
     path: RT_PATH,

@@ -16,6 +16,10 @@ import type { Faq } from "@/data/faqs";
  *
  * Owner-confirmed (1 Dec 2026): Riyadh → Bahrain is one continuous transfer (same driver and vehicle to the
  * confirmed destination in Bahrain); Bahrain Airport → Dammam keeps the same vehicle across the causeway.
+ * Later the same day ("yes to all", after report 99): Eastern Province → Bahrain uses the same car to the Bahrain
+ * destination; pickups inside Bahrain and Bahrain → Saudi are the same one-car service; 24/7; toll sentence
+ * "The causeway toll and the vehicle's Bahrain insurance and permits are included in your quotation."
+ * Applied 2 Dec 2026 (Riyadh cluster quick fixes). The "NOT stated" list below is superseded for toll and 24/7.
  * Stops wherever the client asks; no overnight stays; child-seat wording verbatim; the confirmed quotation
  * sets the price. NOT stated (unconfirmed): toll / insurance / vehicle paperwork handled or included, fixed
  * price, crossing times, the causeway's opening hours, 24/7, flight tracking / name boards / free waiting
@@ -58,7 +62,7 @@ export const KFC = {
   h1: "King Fahd Causeway Transfers Between Saudi Arabia and Bahrain",
   kicker: "Bahrain border · King Fahd Causeway",
   intro:
-    "The King Fahd Causeway is the only road between Saudi Arabia and Bahrain: 25 km of bridges and embankments from Al Khobar to Al Jasra. On our causeway transfers the same driver and car take you the whole way, with no change of vehicle at the border. The price comes from a quotation you confirm before you travel.",
+    "The King Fahd Causeway is the only road between Saudi Arabia and Bahrain: 25 km of bridges and embankments from Al Khobar to Al Jasra. On our causeway transfers the same driver and car take you the whole way, in either direction, with no change of vehicle at the border. We work 24/7, and the price comes from a quotation you confirm before you travel.",
   facts: [
     { k: "Length", v: "25 km" },
     { k: "Opened", v: "1986" },
@@ -74,8 +78,16 @@ export const KFC = {
   },
   services: {
     heading: "One car across the border",
-    intro: "Two transfers we run with the same driver and vehicle from start to finish.",
+    intro: "Every causeway transfer runs with the same driver and vehicle from start to finish, in either direction. Three of the most requested:",
     items: [
+      {
+        title: "Khobar to Bahrain",
+        route: "Al Khobar → King Fahd Causeway → your address in Bahrain",
+        figures: "≈49 km to central Manama · about 40 min of driving + border",
+        text: "Al Khobar is the closest Saudi city to the causeway. Pickup anywhere in Khobar, drop-off at your hotel, home or office in Bahrain.",
+        href: "/routes/khobar-to-bahrain",
+        label: "Khobar to Bahrain transfer",
+      },
       {
         title: "Riyadh to Bahrain",
         route: "Riyadh → King Fahd Causeway → your destination in Bahrain",
@@ -94,7 +106,7 @@ export const KFC = {
       },
     ],
     other:
-      "Starting or ending somewhere else, such as Al Khobar, Dhahran, Jubail or a hotel in Manama? Send us the details. Your quotation confirms the route and how the journey works.",
+      "Starting elsewhere in the Eastern Province, such as Dammam, Dhahran, Jubail or Hofuf, or travelling from a hotel or home in Bahrain into Saudi Arabia? It's the same one-car service. The causeway toll and the vehicle's Bahrain insurance and permits are included in your quotation.",
   },
   distances: {
     heading: "How far is Manama?",
@@ -142,7 +154,7 @@ export const KFC = {
       { title: "Confirm", text: "Check the quotation and the pickup arrangement, then confirm." },
       { title: "Travel", text: "One driver and one car to your destination. The driver stops whenever you ask." },
     ],
-    note: "The confirmed quotation sets the price and explains what the service covers.",
+    note: "The confirmed quotation sets the price and explains what the service covers. The causeway toll and the vehicle's Bahrain insurance and permits are included in your quotation.",
     childSeats: "Child seats can be requested. Please tell us how many you need and the children's ages so availability can be confirmed.",
   },
   cta: {
@@ -152,14 +164,17 @@ export const KFC = {
 };
 
 export const KFC_FAQS: Faq[] = [
-  { question: "Does your car cross the King Fahd Causeway into Bahrain?", answer: "On our Riyadh to Bahrain and Bahrain Airport to Dammam transfers, yes: the same driver and car go the whole way, with no change of vehicle at the border. For other pickup or drop-off points, your quotation confirms how the journey works." },
+  { question: "Does your car cross the King Fahd Causeway into Bahrain?", answer: "Yes. On every causeway transfer the same driver and car go the whole way, in either direction, with no change of vehicle at the border." },
+  { question: "Are the causeway toll and insurance included?", answer: "Yes. The causeway toll and the vehicle's Bahrain insurance and permits are included in your quotation." },
+  { question: "Can you pick me up in Bahrain?", answer: "Yes. We collect from hotels, homes and offices in Bahrain and drive you across the causeway to your destination in Saudi Arabia." },
+  { question: "Do you operate at night?", answer: "Yes. We work 24/7, so you can cross at the time that suits you." },
   { question: "How long is the King Fahd Causeway?", answer: "About 25 km, from Al Khobar in Saudi Arabia to Al Jasra in Bahrain, on five bridges and seven embankments." },
   { question: "Where are the border checks on the causeway?", answer: "On Passport Island (Middle Island), roughly halfway across. Both Saudi and Bahraini passport control and customs are there." },
   { question: "How long does the border crossing take?", answer: "It varies with traffic and is decided by the border authorities, so we can't promise a time. The King Fahd Causeway Authority website shows current average crossing times." },
   { question: "What documents do I need to cross to Bahrain?", answer: "Valid travel documents (a passport for most visitors), plus whatever Bahrain requires for your nationality; many visitors can use Bahrain's eVisa. Saudi residents should carry their Iqama and a valid exit and re-entry permission. Check official sources before you travel." },
   { question: "How far is Al Khobar from Manama?", answer: "About 49 km by road from the Khobar Corniche to central Manama, roughly 40 minutes of driving plus time at the border." },
   { question: "How far is Riyadh from Bahrain?", answer: "About 468–471 km to central Manama, 4½–5 hours of driving plus time at the border." },
-  { question: "Can you collect me at Bahrain International Airport?", answer: "Yes, for our Bahrain Airport to Dammam transfer. The meeting arrangement at the airport is confirmed with you individually before you travel." },
+  { question: "Can you collect me at Bahrain International Airport?", answer: "Yes. The meeting arrangement at the airport is confirmed with you individually before you travel." },
   { question: "Can we stop on the way?", answer: "Yes. The driver stops wherever you need, for prayer, food or rest. We don't provide overnight stays." },
   { question: "How is the price set?", answer: "Send your journey details and we reply with a quotation. The confirmed quotation sets the price and explains what the service covers." },
   { question: "Can I request a child seat?", answer: "Child seats can be requested. Please tell us how many you need and the children's ages so availability can be confirmed." },

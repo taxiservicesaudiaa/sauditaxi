@@ -7,7 +7,9 @@ import type { Faq } from "@/data/faqs";
  * King Fahd Causeway and continue into Bahrain to the customer's confirmed destination. Not a Saudi-side drop-off.
  * NOT published (unconfirmed): fixed / all-inclusive price, causeway toll included, rest stops "at no extra cost",
  * border processing times or entry approval, vehicle-documentation procedures, flight tracking, name boards,
- * luggage help. 24/7 is owner-confirmed elsewhere but omitted here at the owner's request for this brief.
+ * luggage help. 24/7 was omitted at first; added 2 Dec 2026 after the owner confirmed it for cross-border pages.
+ * Owner, 1 Dec 2026 (after report 99): toll sentence "The causeway toll and the vehicle's Bahrain insurance and permits
+ * are included in your quotation."; Bahrain → Saudi is the same one-car service.
  * Stops on request are owner-confirmed (30 Nov 2026).
  *
  * Routing (OSRM / Valhalla, 1 Dec 2026) from central Riyadh (24.7136, 46.6753):
@@ -58,7 +60,7 @@ export const RB = {
   h1: "Private Transfer from Riyadh to Bahrain",
   kicker: "Cross-border private transfer · Riyadh → Bahrain",
   intro:
-    "From your door in Riyadh to your destination in Bahrain, with one driver and one car the whole way. The journey runs east across the Kingdom on Highway 40, through the Eastern Province and over the King Fahd Causeway, and finishes at the hotel, home or office in Bahrain that you confirm with us.",
+    "From your door in Riyadh to your destination in Bahrain, with one driver and one car the whole way. The journey runs east across the Kingdom on Highway 40, through the Eastern Province and over the King Fahd Causeway, and finishes at the hotel, home or office in Bahrain that you confirm with us. We work 24/7.",
   summary:
     "Riyadh to Bahrain is about 468–471 km by road from central Riyadh to central Manama: Highway 40 east to the Eastern Province, then the King Fahd Causeway. It is roughly 4½–5 hours of driving, plus time at the border. The same driver and vehicle take you from your Riyadh pickup to your destination in Bahrain; the price is set by quotation.",
   facts: [
@@ -181,5 +183,7 @@ export const RB_FAQS: Faq[] = [
   { question: "Which vehicle suits a family?", answer: "It depends on how many people and bags there are. Families with luggage often choose an SUV or a van; larger groups can request a minibus." },
   { question: "Can I request child seats?", answer: "Child seats can be requested. Please tell us how many you need and the children's ages so availability can be confirmed." },
   { question: "How do I get a quotation?", answer: "Send your Riyadh pickup, Bahrain destination, date, passengers and luggage through the form or WhatsApp, and we reply with a quotation for the whole journey." },
-  { question: "Can I book the return journey from Bahrain to Riyadh?", answer: "Ask about the return journey when you request your quotation, and we'll confirm the arrangements for your dates." },
+  { question: "Are the causeway toll and insurance included?", answer: "Yes. The causeway toll and the vehicle's Bahrain insurance and permits are included in your quotation." },
+  { question: "Can I travel at night or early in the morning?", answer: "Yes. We work 24/7, so you can choose the departure time that suits you." },
+  { question: "Can I book the return journey from Bahrain to Riyadh?", answer: "Yes. Bahrain to Riyadh is the same one-car service: we collect you in Bahrain and drive you across the causeway to your address in Riyadh." },
 ];

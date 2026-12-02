@@ -426,7 +426,7 @@ const baseRoutes: Route[] = [
       },
     ],
     faqs: [
-      { question: "Do you offer pickup directly from King Fahd International Airport?", answer: "Yes. We track your flight, your driver meets you at the meeting point confirmed in your booking, and free waiting time is included if your flight lands late." },
+      { question: "Do you offer pickup directly from King Fahd International Airport?", answer: "Yes. We track your flight, and your driver meets you at the meeting point confirmed in your booking." },
       { question: "Can I book this transfer from the Bahrain Causeway directly?", answer: "Yes, we can collect you on the Saudi side of the Causeway once you clear the crossing and drive directly on to Riyadh in the same booking." },
       { question: "How long does the Dammam to Riyadh taxi take?", answer: "The drive covers about 400 kilometres via the Riyadh–Dammam expressway (Highway 40) and takes roughly three hours forty-five minutes under normal traffic conditions." },
       { question: "Can you time the drop-off for a same-day Riyadh flight connection?", answer: "Yes, you can request it — share your onward flight number, terminal and departure time when you request a quote. Each drop-off at King Khalid International Airport is confirmed in your quotation; check your flight status with your airline before you travel." },
@@ -6834,8 +6834,8 @@ const baseRoutes: Route[] = [
     notes: [
       "Pickup at King Fahd Airport (DMM) at the meeting point confirmed in your booking",
       "Direct highway transfer of about 400 km to all Riyadh districts and corporate parks",
-      "Live flight tracking with complimentary wait time included",
-      "Spacious vehicles with generous luggage room for international arrivals",
+      "We track your flight from the moment you book",
+      "Sedans, SUVs, vans and minibuses, chosen by passengers and luggage",
     ],
     relatedCitySlugs: ["dammam", "riyadh"],
     lastUpdated: "2026-10-22",
@@ -7619,42 +7619,26 @@ const baseRoutes: Route[] = [
 
   // ── Phase 1 Expansion Routes ─────────────────────────────────────────────
   {
+    // Rendered by components/routes/RiyadhAirportCityView.tsx (data/riyadh-airport-to-riyadh-route.ts, report 103).
     slug: "riyadh-airport-to-riyadh",
     from: "Riyadh Airport",
     to: "Riyadh",
     category: "airport",
-    distance: "35 km",
-    duration: "30-45 min",
-    lastUpdated: "2026-08-19",
-    intro: "The Riyadh Airport to Riyadh city private transfer provides direct door-to-door transportation from King Khalid International Airport (RUH) to hotels, residential districts, and the King Abdullah Financial District (KAFD).",
-    about: "Arriving at King Khalid International Airport (RUH) after a long flight requires seamless onward transport. Our private Riyadh airport taxi service meets you inside the arrival terminal (Terminals 1, 2, 3, 4, or 5), assists with your baggage, and drives you directly to your hotel or residence in Olaya, Al Nakheel, KAFD, or Diplomatic Quarter with zero waiting and a pre-agreed fixed price.",
+    distance: "≈30–47 km",
+    duration: "25–45 min",
+    lastUpdated: "2026-12-02",
+    intro: "A private, pre-arranged car from King Khalid International Airport (RUH) to your hotel, home or office in Riyadh. The airport is about 35 km north of the city; most central districts are 30–47 km away by road. The meeting point and price are confirmed in your quotation.",
+    about: "A private, pre-arranged car from King Khalid International Airport (RUH) to your hotel, home or office in Riyadh. The airport is about 35 km north of the city; most central districts are 30–47 km away by road. The meeting point and price are confirmed in your quotation.",
     notes: [
-      "Meet and greet inside RUH Terminals 1, 2, 3, 4, and 5 with flight tracking",
-      "Fixed transparent pricing with no surge rates during peak Riyadh traffic",
-      "Direct drop-off at hotels across Olaya, KAFD, Sulaimaniyah, and Al Malqa",
-      "Spacious sedans, GMC Yukon XL SUVs, and Mercedes V-Class vans available"
+      "Pickup at King Khalid International Airport (RUH), meeting point confirmed in your quotation",
+      "Drop-off at your hotel, home or office anywhere in Riyadh",
+      "Sedans, SUVs, vans and minibuses, chosen by passengers and luggage",
+      "Price set by a quotation you confirm before booking",
     ],
     relatedCitySlugs: ["riyadh"],
-    metaTitle: "Private Taxi: Riyadh Airport to Riyadh",
-    metaDescription: "Private transfer from Riyadh Airport (RUH) into Riyadh. Airport pickups can be requested; each is confirmed in your quotation.",
-    faqs: [
-      {
-            "question": "Where will my driver meet me at King Khalid International Airport?",
-            "answer": "Your private chauffeur waits directly in the arrivals hall of your landing terminal (Terminal 1-5) holding a customized name board, ready to assist with your luggage."
-      },
-      {
-            "question": "What happens if my flight to Riyadh is delayed?",
-            "answer": "We track your flight number in real time, so the pickup timing adjusts automatically to your actual landing time rather than the scheduled one."
-      },
-      {
-            "question": "How long is the transfer from RUH Airport to central Riyadh?",
-            "answer": "The journey covers approximately 35 km and typically takes 30 to 45 minutes depending on traffic and your specific drop-off district."
-      },
-      {
-            "question": "Can I book a large vehicle for family and extra luggage?",
-            "answer": "Yes, we provide luxury 7-seater SUVs (GMC Yukon/Chevy Suburban), 7-seater Mercedes V-Class, and 12-to-15 seater HiAce vans for groups."
-      }
-    ],
+    metaTitle: "Riyadh Airport to Riyadh Private Transfer | RUH to Your Hotel",
+    metaDescription: "Arriving at King Khalid International Airport (RUH)? Private car to your hotel or address in Riyadh: KAFD, Olaya, Diplomatic Quarter and more. Get a quote.",
+    faqs: [],
     keywords: ["riyadh airport to riyadh taxi","king khalid airport transfer","ruh to riyadh private car","riyadh airport hotel transfer"]
   },
   {

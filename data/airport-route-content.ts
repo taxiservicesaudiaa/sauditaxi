@@ -112,20 +112,21 @@ function tifArrivalOverrides(city: string): AirportRouteOverrides {
   };
 }
 
-/** DMM arrivals (owner-confirmed): flight tracking and free waiting (no stated duration); no name board. */
+/** DMM arrivals (owner, 21 Nov 2026, supersedes Oct): flight tracking yes; meeting point confirmed individually;
+ * no free-waiting allowance or luggage-assistance promise; no name board. */
 function dmmArrivalOverrides(city: string, meeting: string): AirportRouteOverrides {
   return {
     notice: DMM_STATUS_NOTICE,
     arrivalSteps: [
       { label: "Flight tracking begins", detail: "We track your flight from the moment you book, so the pickup is planned around your actual landing time." },
       { label: "Your driver meets you", detail: meeting },
-      { label: "Direct transfer begins", detail: `Your driver helps with luggage and you're driven directly toward ${city}, at the price in your confirmed quotation.` },
+      { label: "Direct transfer begins", detail: `You're driven directly toward ${city}, at the price in your confirmed quotation.` },
     ],
     bookingSteps: [
       { label: "Share your journey details", detail: `Flight number, arrival date and time, and your destination in ${city}.` },
       { label: "Receive your quotation", detail: "The confirmed quotation sets the price and shows what it covers." },
-      { label: "Meet your driver on arrival", detail: "We track your flight, and your driver meets you at the confirmed meeting point. Free waiting time is included." },
-      { label: "Travel directly to your destination", detail: "Door-to-door, with luggage assistance along the way." },
+      { label: "Meet your driver on arrival", detail: "We track your flight, and your driver meets you at the meeting point confirmed in your booking." },
+      { label: "Travel directly to your destination", detail: "Door to door, to the address confirmed in your quotation." },
     ],
     ctaText: "Share your flight number and destination — we reply with a quotation, and the confirmed quotation sets the price.",
     formSubheading: "Your confirmed quotation sets the price.",
@@ -871,11 +872,11 @@ export const airportRouteContent: Record<string, AirportRouteContent> = {
   },
 
   "dammam-airport-to-riyadh": {
-    overrides: dmmArrivalOverrides("Riyadh", "King Fahd International Airport has a single main passenger terminal. Share your flight number — we track your flight, and your driver meets you at the meeting point confirmed in your booking. Free waiting time is included if your flight lands late."),
+    overrides: dmmArrivalOverrides("Riyadh", "King Fahd International Airport has a single main passenger terminal. Share your flight number — we track your flight, and your driver meets you at the meeting point confirmed in your booking."),
     intro:
       "This is one of the more frequently booked long-distance airport routes, linking the Eastern Province's main airport with the capital — used heavily by energy-sector business travellers moving between Dammam's industrial base and Riyadh's corporate headquarters.",
     arrivalPickup: [
-      "King Fahd International Airport has a single main passenger terminal. Share your flight number — we track your flight, and your driver meets you at the meeting point confirmed in your booking. Free waiting time is included if your flight lands late.",
+      "King Fahd International Airport has a single main passenger terminal. Share your flight number — we track your flight, and your driver meets you at the meeting point confirmed in your booking.",
     ],
     roadJourney: [
       "At about 400 km by road, this is a substantial but manageable drive west across the peninsula toward Riyadh — roughly four hours of driving without stops, before traffic in Riyadh and any rest stops you agree.",

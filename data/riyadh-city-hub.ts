@@ -80,16 +80,16 @@ export const RYH_PHOTOS = {
 
 export const RYH = {
   meta: {
-    title: "Riyadh City Guide | Districts, Landmarks, Hotels & Private Transfers",
+    title: "Getting Around Riyadh | Districts, Landmarks, Hotels & Transfers",
     description:
-      "A practical guide to Riyadh: its districts, landmarks, hotel areas and airport, with private transfers across the city and on to Jeddah, Dammam, AlUla and beyond. Request a quotation.",
+      "Where things are in Riyadh: its districts, landmarks, hotel areas and airport, with private transfers across the city and on to Jeddah, Dammam, AlUla and beyond. Request a quotation.",
   },
-  breadcrumbName: "Riyadh City Guide",
+  breadcrumbName: "Riyadh",
   hero: {
     kicker: "Capital of Saudi Arabia · Riyadh Region",
-    h1: "Riyadh City Guide: Districts, Landmarks and Private Transfers",
+    h1: "Getting Around Riyadh: Districts, Landmarks and Private Transfers",
     intro:
-      "Riyadh is Saudi Arabia's capital: a city of business districts and embassies, heritage sites and museums, malls and seasonal entertainment. Use this guide to understand where things are, then request a private transfer around the city or on to destinations across the Kingdom.",
+      "Riyadh is Saudi Arabia's capital: a city of business districts and embassies, heritage sites and museums, malls and seasonal entertainment. Here's where things are, so you can plan your days and request a private transfer around the city or on to destinations across the Kingdom.",
   },
   facts: [
     { k: "Status", v: "Capital of Saudi Arabia" },

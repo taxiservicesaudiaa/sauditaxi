@@ -144,8 +144,8 @@ export const RIYADH_HAIL: LongRouteContent = {
       },
       {
         icon: "moon",
-        title: "Night travel and splitting the trip",
-        text: "Overnight departures can be requested and are confirmed in your quotation. If you'd rather not do the whole drive in one day, ask about stopping overnight in Qassim; you arrange the hotel.",
+        title: "Night travel",
+        text: "Evening and night departures can be requested and are confirmed in your quotation. The transfer is one continuous journey; accommodation isn't part of it.",
       },
       {
         icon: "user",
@@ -279,9 +279,9 @@ export const RIYADH_HAIL_FAQS: Faq[] = [
       "Yes. Ask for the breaks you need when you request a quote. The Qassim area, roughly halfway, is a natural point for a longer break.",
   },
   {
-    question: "Is overnight travel available?",
+    question: "Can I travel at night?",
     answer:
-      "You can request an evening or overnight departure, and the timing is confirmed in your quotation. Some travellers prefer an early-morning start so they arrive in Hail in daylight.",
+      "Yes. You can request an evening or night departure, and the timing is confirmed in your quotation. Some travellers prefer an early-morning start so they arrive in Hail in daylight.",
   },
   {
     question: "What is Hail known for?",
