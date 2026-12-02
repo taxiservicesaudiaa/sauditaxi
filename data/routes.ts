@@ -7639,34 +7639,26 @@ const baseRoutes: Route[] = [
     keywords: ["riyadh airport to riyadh taxi","king khalid airport transfer","ruh to riyadh private car","riyadh airport hotel transfer"]
   },
   {
+    // Rendered by components/routes/RiyadhCityAirportView.tsx (data/riyadh-to-riyadh-airport-route.ts, report 105).
     slug: "riyadh-to-riyadh-airport",
     from: "Riyadh",
     to: "Riyadh Airport",
     category: "airport",
-    distance: "35 km",
-    duration: "30-45 min",
-    lastUpdated: "2026-08-19",
-    intro: "Private transfer from Riyadh hotels and offices to King Khalid International Airport (RUH); each airport drop-off is confirmed in your quotation.",
-    about: "Our private Riyadh to RUH Airport transfer collects you from your hotel, home, or office across Riyadh, handles your luggage, and drives you directly to Terminals 1, 2, 3, 4, or 5 at a fixed price agreed before you travel.",
+    distance: "≈16–51 km",
+    duration: "15–50 min",
+    lastUpdated: "2026-12-02",
+    intro: "A private, pre-arranged car from your hotel, home or office in Riyadh to King Khalid International Airport (RUH), with the pickup time planned around your flight and confirmed in your quotation.",
+    about: "A private, pre-arranged car from your hotel, home or office in Riyadh to King Khalid International Airport (RUH), with the pickup time planned around your flight and confirmed in your quotation.",
     notes: [
-      "Punctual pickup from all Riyadh hotels, compounds, and business towers",
-      "Drop-off directly at your specific departure terminal at King Khalid Airport",
-      "Fixed fares regardless of traffic congestion on Airport Road / Northern Ring",
-      "Available 24/7 for early morning and late night international departures"
+      "Pickup at your hotel, home or office anywhere in Riyadh",
+      "Pickup time planned around your flight and confirmed in your quotation",
+      "Drop-off at King Khalid International Airport, confirmed individually",
+      "Price set by a quotation you confirm before booking",
     ],
     relatedCitySlugs: ["riyadh"],
-    metaTitle: "Private Taxi: Riyadh to Riyadh Airport (RUH)",
-    metaDescription: "Private transfer from Riyadh to King Khalid Airport (RUH). Drop-offs can be requested; each is confirmed in your quotation.",
-    faqs: [
-      {
-            "question": "How far in advance should I arrange pickup before my flight?",
-            "answer": "We recommend scheduling pickup 3 hours before international departures and 2 to 2.5 hours before domestic flights to ensure comfortable check-in."
-      },
-      {
-            "question": "Do you pick up from any district in Riyadh?",
-            "answer": "Yes, we serve all areas including KAFD, Olaya, Al Malqa, Diplomatic Quarter, Al Yasmin, and eastern/southern Riyadh."
-      }
-    ],
+    metaTitle: "Riyadh to Riyadh Airport (RUH) Private Transfer | Get a Free Quote",
+    metaDescription: "Flying from King Khalid International Airport? A private car from your Riyadh hotel, home or office to RUH, with pickup planned around your flight. Get a quote.",
+    faqs: [],
     keywords: ["riyadh to riyadh airport taxi","taxi to king khalid airport","ruh airport departure transfer"]
   },
   {
