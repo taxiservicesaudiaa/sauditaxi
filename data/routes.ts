@@ -262,7 +262,7 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "riyadh-to-dammam",
-    metaTitle: "Riyadh to Dammam Taxi & Private Transfer | Sedan 1,000 SAR",
+    metaTitle: "Riyadh to Dammam Taxi & Private Transfer | Book Now",
     metaDescription: "Private car from your Riyadh door to Dammam: sedan 1,000 SAR, SUV 1,500 SAR one way for the whole car. About 4 hours on Highway 40. Book 24/7 on WhatsApp.",
     from: "Riyadh",
     to: "Dammam",
@@ -351,13 +351,13 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "dammam-to-riyadh",
-    metaTitle: "Dammam to Riyadh Private Transfer & Taxi",
-    metaDescription: "Reserve a private car from Dammam to Riyadh (400 km, about 3 hours 45 min). Comfortable vehicles for solo travellers, families and small groups.",
+    metaTitle: "Dammam to Riyadh Private Transfer & Taxi | Get a Quote",
+    metaDescription: "Private car from Dammam, Al Khobar, Dhahran or King Fahd Airport to your door in Riyadh. About 413 km and 4 hours on Highway 40. Ask for a quote 24/7.",
     from: "Dammam",
     to: "Riyadh",
     category: "intercity",
-    distance: "400 km",
-    duration: "3 hours 45 min",
+    distance: "≈413 km",
+    duration: "About 4 hours",
     intro:
       "Most travellers on this leg are arriving, not departing — off a flight into King Fahd International Airport, across the border from Bahrain via the Causeway, or wrapping up business in Khobar or Dhahran before heading to the capital. That changes what matters most: a pickup planned around your arrival at an agreed meeting point, not a fixed departure time from a hotel.",
     about:
@@ -401,7 +401,7 @@ const baseRoutes: Route[] = [
       ],
     },
     relatedCitySlugs: ["dammam", "riyadh"],
-    lastUpdated: "2026-10-24",
+    lastUpdated: "2026-12-03",
     sections: [
       {
         heading: "Dammam to Riyadh: route overview and distance",
@@ -1482,7 +1482,7 @@ const baseRoutes: Route[] = [
       "Private SUV: 2,000 SAR one way",
     ],
     relatedCitySlugs: ["riyadh", "dammam"],
-    metaTitle: "Bahrain to Riyadh Private Transfer by Road | SUV 2,000 SAR",
+    metaTitle: "Bahrain to Riyadh Private Transfer by Road | Book Now",
     metaDescription: "Private SUV from anywhere in Bahrain to your Riyadh address: 2,000 SAR one way for the car, causeway toll included. Same driver all the way. Book now.",
     sections: [],
     faqs: [],
