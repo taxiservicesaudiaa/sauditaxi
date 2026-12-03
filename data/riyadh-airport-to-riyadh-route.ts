@@ -29,7 +29,7 @@ import type { Faq } from "@/data/faqs";
  */
 
 export const RAR_PATH = "/routes/riyadh-airport-to-riyadh";
-export const RAR_REVIEWED = "2026-12-02";
+export const RAR_REVIEWED = "2026-12-03";
 
 const commons = (f: string) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, "_"))}`;
 

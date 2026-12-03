@@ -12,7 +12,7 @@ import { QuoteForm } from "@/components/QuoteForm";
 import { SchemaScript } from "@/components/seo/SchemaScript";
 import { breadcrumbSchema, serviceSchema, faqSchema, articleSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 import { getDictionary } from "@/lib/i18n";
 import { getArPages, getArPage, arPath, getArPathForEnPath, pointTransferCityNameAr, type ArPage } from "@/data/translations/ar";
 import { pageHeroes } from "@/lib/hero";
@@ -177,6 +177,14 @@ interface ArGccToSaudiPageOverride {
   vehicleText: string;
   ctaText: string;
   formSubheading: string;
+  /** Richer JSON-LD for this page: areaServed places with coordinates, the published fare, and WebPage mentions. */
+  schema: {
+    places: { name: string; lat: number; lon: number; region: string }[];
+    offer: { price: string; priceCurrency: string; description: string };
+    mentions: Record<string, unknown>[];
+    image: string;
+    dateModified: string;
+  };
 }
 
 const arGccToSaudiPageOverrides: Record<string, ArGccToSaudiPageOverride> = {
@@ -203,6 +211,26 @@ const arGccToSaudiPageOverrides: Record<string, ArGccToSaudiPageOverride> = {
     vehicleText: "سيارة SUV خاصة (جي إم سي يوكن أو تويوتا لاندكروزر أو ما يماثلها) بسعر 2,000 ريال سعودي للاتجاه الواحد، للسيارة كاملة. للسيدان أو الفان أو الحافلة الصغيرة أخبرنا بعدد الركاب والأمتعة ونرسل لك السعر.",
     ctaText: "شاركنا نقطة الاستلام في البحرين والوجهة في الرياض وتاريخ السفر. سعر سيارة SUV الخاصة 2,000 ريال للاتجاه الواحد، ونؤكد كل شيء معك قبل السفر.",
     formSubheading: "سيارة SUV خاصة بسعر 2,000 ريال للاتجاه الواحد.",
+    schema: {
+      places: [
+        { name: "المنامة", lat: 26.234, lon: 50.5755, region: "محافظة العاصمة، البحرين" },
+        { name: "الرياض", lat: 24.7136, lon: 46.6753, region: "منطقة الرياض" },
+      ],
+      offer: { price: "2000", priceCurrency: "SAR", description: "سيارة SUV خاصة من البحرين إلى الرياض، اتجاه واحد، للسيارة كاملة" },
+      mentions: [
+        { "@type": "Country", name: "البحرين", sameAs: "https://ar.wikipedia.org/wiki/البحرين" },
+        { "@type": "City", name: "المنامة", sameAs: "https://ar.wikipedia.org/wiki/المنامة" },
+        { "@type": "Airport", name: "مطار البحرين الدولي", iataCode: "BAH", sameAs: "https://ar.wikipedia.org/wiki/مطار_البحرين_الدولي" },
+        { "@type": "Place", name: "جسر الملك فهد", sameAs: "https://ar.wikipedia.org/wiki/جسر_الملك_فهد" },
+        { "@type": "City", name: "الخبر", sameAs: "https://ar.wikipedia.org/wiki/الخبر" },
+        { "@type": "Place", name: "المنطقة الشرقية", sameAs: "https://ar.wikipedia.org/wiki/المنطقة_الشرقية_(السعودية)" },
+        { "@type": "Country", name: "السعودية", sameAs: "https://ar.wikipedia.org/wiki/السعودية" },
+        { "@type": "City", name: "الرياض", sameAs: "https://ar.wikipedia.org/wiki/الرياض" },
+        { "@type": "Airport", name: "مطار الملك خالد الدولي", iataCode: "RUH", sameAs: "https://ar.wikipedia.org/wiki/مطار_الملك_خالد_الدولي" },
+      ],
+      image: "/images/riyadh/riyadh-skyline-faisaliah-kingdom-dusk.webp",
+      dateModified: "2026-12-03",
+    },
   },
 };
 
@@ -1518,13 +1546,54 @@ export default async function ArabicPage({
           <SchemaScript
             schema={[
               breadcrumbSchema(page.breadcrumbs),
-              serviceSchema({
-                name: page.h1,
-                description: page.intro,
-                path: arPath(page),
-                serviceType: "Border Transfer",
-                areaServed: "المملكة العربية السعودية",
-              }),
+              pageOverride
+                ? {
+                    ...serviceSchema({
+                      name: page.h1,
+                      description: page.intro,
+                      path: arPath(page),
+                      serviceType: "Border Transfer",
+                      dateModified: pageOverride.schema.dateModified,
+                    }),
+                    "@id": `${absoluteUrl(arPath(page))}#service`,
+                    areaServed: pageOverride.schema.places.map((pl) => ({
+                      "@type": "City",
+                      name: pl.name,
+                      containedInPlace: { "@type": "AdministrativeArea", name: pl.region },
+                      geo: { "@type": "GeoCoordinates", latitude: pl.lat, longitude: pl.lon },
+                    })),
+                    offers: {
+                      "@type": "Offer",
+                      ...pageOverride.schema.offer,
+                      url: absoluteUrl(arPath(page)),
+                      seller: { "@id": `${siteConfig.url}/#organization` },
+                    },
+                  }
+                : serviceSchema({
+                    name: page.h1,
+                    description: page.intro,
+                    path: arPath(page),
+                    serviceType: "Border Transfer",
+                    areaServed: "المملكة العربية السعودية",
+                  }),
+              ...(pageOverride
+                ? [
+                    {
+                      "@context": "https://schema.org",
+                      "@type": "WebPage",
+                      "@id": `${absoluteUrl(arPath(page))}#webpage`,
+                      url: absoluteUrl(arPath(page)),
+                      name: page.metaTitle,
+                      description: page.metaDescription,
+                      inLanguage: "ar",
+                      isPartOf: { "@id": `${siteConfig.url}/#website` },
+                      about: { "@id": `${absoluteUrl(arPath(page))}#service` },
+                      dateModified: pageOverride.schema.dateModified,
+                      primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(pageOverride.schema.image) },
+                      mentions: pageOverride.schema.mentions,
+                    },
+                  ]
+                : []),
               faqSchema(page.faqs),
             ]}
           />

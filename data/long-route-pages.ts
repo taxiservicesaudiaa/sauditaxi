@@ -71,6 +71,8 @@ export interface LongRoutePage {
   places?: { name: string; lat: number; lon: number; region?: string }[];
   /** Destination geo meta tags (geo.region / geo.placename / geo.position / ICBM). */
   geo?: { region: string; placename: string; lat: number; lon: number };
+  /** Owner-confirmed fixed fares, emitted as Service.offers (Offer nodes). Only for pages with a published price. */
+  offers?: { price: string; priceCurrency: string; description: string }[];
   /** Open Graph image override for this page only. */
   ogImage?: string;
   /** Related route cards for views without shared-template content. */
@@ -213,6 +215,7 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     serviceType: "Cross-border Transfer",
     areaServed: ["Bahrain", "Riyadh"],
     view: "bahrain-riyadh",
+    offers: [{ price: "2000", priceCurrency: "SAR", description: "Private SUV, Bahrain to Riyadh, one way, for the whole vehicle" }],
     image: { src: B2R_PHOTOS.hero.src, alt: B2R_PHOTOS.hero.alt, credit: B2R_PHOTOS.hero.credit },
     places: [
       { name: "Manama", lat: 26.234, lon: 50.5755, region: "Capital Governorate, Bahrain" },
@@ -247,6 +250,7 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     serviceType: "Cross-border Transfer",
     areaServed: ["Riyadh", "Bahrain"],
     view: "riyadh-bahrain",
+    offers: [{ price: "2000", priceCurrency: "SAR", description: "Private SUV, Riyadh to Bahrain, one way, for the whole vehicle" }],
     image: { src: RB_PHOTOS.hero.src, alt: RB_PHOTOS.hero.alt, credit: RB_PHOTOS.hero.credit },
     places: [
       { name: "Riyadh", lat: 24.7136, lon: 46.6753, region: "Riyadh Province" },
@@ -711,7 +715,8 @@ export const longRoutePages: Record<string, LongRoutePage> = {
   },
   "riyadh-airport-to-makkah": {
     path: RAM_PATH,
-    reviewed: RMC_REVIEWED,
+    // Own date: the terminal list was replaced with the dated RUH status notice on 3 Dec 2026 (report 106).
+    reviewed: "2026-12-03",
     h1: RAM.h1,
     summary: RAM.summary,
     faqs: RAM_FAQS,

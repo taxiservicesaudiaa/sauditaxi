@@ -329,6 +329,18 @@ export default async function RoutePage({
                     geo: { "@type": "GeoCoordinates", latitude: pl.lat, longitude: pl.lon },
                   }))
                 : longPage.areaServed.map((name) => ({ "@type": "City", name })),
+              ...(longPage.offers
+                ? {
+                    offers: longPage.offers.map((o) => ({
+                      "@type": "Offer",
+                      price: o.price,
+                      priceCurrency: o.priceCurrency,
+                      description: o.description,
+                      url: pageUrl,
+                      seller: { "@id": `${siteConfig.url}/#organization` },
+                    })),
+                  }
+                : {}),
             },
             faqSchema(longPage.faqs),
           ]}

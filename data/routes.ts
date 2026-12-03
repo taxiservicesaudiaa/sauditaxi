@@ -6515,7 +6515,7 @@ const baseRoutes: Route[] = [
       "Drop-off at your Makkah hotel",
     ],
     relatedCitySlugs: ["riyadh", "makkah"],
-    lastUpdated: "2026-12-02",
+    lastUpdated: "2026-12-03",
     metaTitle: "Riyadh Airport (RUH) to Makkah Private Transfer | Free Quote",
     metaDescription: "Landed at King Khalid International Airport? Go on to Makkah by private car, about 900 km with the miqat on the way. Compare it with flying and get a quote.",
     sections: [],
@@ -7581,7 +7581,7 @@ const baseRoutes: Route[] = [
     category: "airport",
     distance: "≈30–47 km",
     duration: "25–45 min",
-    lastUpdated: "2026-12-02",
+    lastUpdated: "2026-12-03",
     intro: "A private, pre-arranged car from King Khalid International Airport (RUH) to your hotel, home or office in Riyadh. The airport is about 35 km north of the city; most central districts are 30–47 km away by road. The meeting point and price are confirmed in your quotation.",
     about: "A private, pre-arranged car from King Khalid International Airport (RUH) to your hotel, home or office in Riyadh. The airport is about 35 km north of the city; most central districts are 30–47 km away by road. The meeting point and price are confirmed in your quotation.",
     notes: [
