@@ -11,14 +11,13 @@ export const siteConfig = {
   // Live canonical domain (no trailing slash). Used for canonicals, sitemap,
   // robots, OG tags, and JSON-LD — must match the host serving the site.
   url: "https://saudiprivatetransfers.com",
-  // Business WhatsApp number, international format (digits only). Kept here for
-  // backend use and structured data only — it is intentionally NOT displayed
-  // anywhere on the public site.
-  whatsappNumber: "923148932631",
-  // Same number in human/tel form. Used only by JSON-LD structured data
-  // (not rendered visibly anywhere on the site).
-  phoneDisplay: "+92 314 8932631",
-  phoneHref: "+923148932631",
+  // Business number (owner, Dec 2026): a Saudi mobile that takes both calls and
+  // WhatsApp. International format, digits only, for wa.me links.
+  whatsappNumber: "966539013457",
+  // Same number for display (header contact strip, footer, Contact page) and
+  // JSON-LD `telephone`, and in tel: form for call links.
+  phoneDisplay: "+966 53 901 3457",
+  phoneHref: "+966539013457",
   // Public email addresses (owner, Nov 2026). booking@ handles quote requests,
   // bookings, quotations and invoices; info@ handles Contact-page enquiries and
   // general questions. `email` is the general address used in schema and legal text.
@@ -38,9 +37,8 @@ export const siteConfig = {
   // No street address here. There used to be one ("King Fahd Road, Riyadh,
   // Riyadh Province, 11564, SA") asserted unconditionally in LocalBusiness
   // schema on every page, but it was never a real, verifiable office
-  // location — the Contact page deliberately shows no address, and the
-  // only phone/WhatsApp number carries a Pakistani (+92) country code, not
-  // a Saudi one. Confirmed with the business owner (2026-10) that it should
+  // location — the Contact page deliberately shows no address. Confirmed
+  // with the business owner (2026-10) that it should
   // be removed rather than kept or replaced. Do not reintroduce an address
   // field unless it's a real, verifiable business location.
 } as const;

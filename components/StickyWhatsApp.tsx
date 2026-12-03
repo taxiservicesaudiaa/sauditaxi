@@ -8,7 +8,7 @@ import { getDictionary, localeFromPathname } from "@/lib/i18n";
 /**
  * Floating, always-visible WhatsApp button. Rendered once in the root layout so
  * every page has the sticky chat CTA. Opens a WhatsApp chat with the business
- * number — the number itself is never displayed (it only lives in the wa.me link).
+ * number (lib/site.ts), which also takes calls and is shown in the header strip and footer.
  *
  * A client component so it can detect /ar/* client-side without forcing the
  * whole app into dynamic rendering (see app/layout.tsx).

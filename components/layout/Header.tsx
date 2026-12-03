@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, Mail } from "lucide-react";
+import { Menu, X, ChevronDown, Mail, Phone, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { siteConfig } from "@/lib/site";
+import { siteConfig, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { services } from "@/data/services";
 import { airports } from "@/data/airports";
@@ -123,6 +123,9 @@ export function Header() {
     { label: "Information", email: siteConfig.infoEmail },
   ];
 
+  // Prefilled WhatsApp greeting for the header links (same number takes calls).
+  const waHello = locale === "ar" ? "مرحباً! أود الاستفسار عن نقل خاص في السعودية." : "Hello! I would like to ask about a private transfer in Saudi Arabia.";
+
   // Solid bar once scrolled, or while the mobile menu is open.
   const solid = scrolled || open;
 
@@ -153,6 +156,22 @@ export function Header() {
       >
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-4 px-4 text-xs sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-5 lg:gap-7">
+            <span className="inline-flex items-center gap-2 whitespace-nowrap font-medium text-white/85">
+              <a href={`tel:${siteConfig.phoneHref}`} className="inline-flex items-center gap-1.5 transition-colors hover:text-brass">
+                <Phone className="size-3.5 shrink-0 text-brass" aria-hidden="true" />
+                {locale === "en" && <span className="hidden text-white/55 xl:inline">Call or WhatsApp:</span>}
+                <span dir="ltr">{siteConfig.phoneDisplay}</span>
+              </a>
+              <a
+                href={whatsappLink(waHello)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`WhatsApp ${siteConfig.phoneDisplay}`}
+                className="hidden items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[11px] lg:inline-flex text-white/85 transition-colors hover:bg-brass hover:text-midnight"
+              >
+                <MessageCircle className="size-3 shrink-0" aria-hidden="true" /> WhatsApp
+              </a>
+            </span>
             {contactEmails.map((c) => (
               <a
                 key={c.email}
@@ -160,7 +179,7 @@ export function Header() {
                 className="inline-flex items-center gap-1.5 whitespace-nowrap font-medium text-white/85 transition-colors hover:text-brass"
               >
                 <Mail className="size-3.5 shrink-0 text-brass" aria-hidden="true" />
-                {locale === "en" && <span className="text-white/55">{c.label}:</span>}
+                {locale === "en" && <span className="hidden text-white/55 lg:inline">{c.label}:</span>}
                 <span dir="ltr">{c.email}</span>
               </a>
             ))}
@@ -172,14 +191,22 @@ export function Header() {
       {/* Contact strip (phones / small tablets): both emails, no language
           switcher (that lives in the top bar below md). Two aligned lines on
           phones, one centred line from sm. Collapses on scroll like the desktop
-          strip; SiteShell's <main> carries the matching pt-12 sm:pt-9. */}
+          strip; SiteShell's <main> carries the matching pt-[4.25rem] sm:pt-14. */}
       <div
         className={cn(
           "overflow-hidden border-b border-white/10 bg-midnight transition-[max-height,opacity] duration-300 md:hidden",
-          scrolled ? "max-h-0 border-transparent opacity-0" : "max-h-12 opacity-100 sm:max-h-9"
+          scrolled ? "max-h-0 border-transparent opacity-0" : "max-h-[4.25rem] opacity-100 sm:max-h-14"
         )}
       >
-        <div className="mx-auto flex h-12 w-fit max-w-full flex-col items-start justify-center gap-1.5 px-4 text-[11px] leading-none sm:h-9 sm:flex-row sm:items-center sm:gap-6 sm:text-xs">
+        <div className="mx-auto flex h-[4.25rem] w-fit max-w-full flex-col items-start justify-center gap-1.5 px-4 text-[11px] leading-none sm:h-14 sm:flex-row sm:flex-wrap sm:content-center sm:items-center sm:justify-center sm:gap-x-6 sm:gap-y-2 sm:text-xs">
+          <a
+            href={`tel:${siteConfig.phoneHref}`}
+            className="inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap font-medium text-white/90 transition-colors hover:text-brass"
+          >
+            <Phone className="size-3.5 shrink-0 text-brass" aria-hidden="true" />
+            {locale === "en" && <span className="text-white/55">Call or WhatsApp:</span>}
+            <span dir="ltr">{siteConfig.phoneDisplay}</span>
+          </a>
           {contactEmails.map((c) => (
             <a
               key={c.email}
@@ -374,6 +401,16 @@ export function Header() {
             </Button>
           </div>
           <div className="mt-3 space-y-2 border-t border-white/10 px-3 pt-3 text-sm">
+            <a href={`tel:${siteConfig.phoneHref}`} onClick={closeAll} className="flex items-center gap-2 text-white/80 hover:text-brass">
+              <Phone className="size-4 shrink-0 text-brass" aria-hidden="true" />
+              {locale === "en" && <span className="text-white/55">Call:</span>}
+              <span dir="ltr">{siteConfig.phoneDisplay}</span>
+            </a>
+            <a href={whatsappLink(waHello)} target="_blank" rel="noopener noreferrer" onClick={closeAll} className="flex items-center gap-2 text-white/80 hover:text-brass">
+              <MessageCircle className="size-4 shrink-0 text-brass" aria-hidden="true" />
+              {locale === "en" && <span className="text-white/55">WhatsApp:</span>}
+              <span dir="ltr">{siteConfig.phoneDisplay}</span>
+            </a>
             {contactEmails.map((c) => (
               <a
                 key={c.email}

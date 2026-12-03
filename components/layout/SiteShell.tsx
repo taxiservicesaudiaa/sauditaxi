@@ -35,8 +35,8 @@ export function SiteShell({
     <>
       {schema}
       {header}
-      {/* pt-12 (phones) / sm:pt-9 = height of the header's contact strip (components/layout/Header.tsx). */}
-      <main className="flex-1 pt-12 sm:pt-9">{children}</main>
+      {/* pt-[4.25rem] (phones) / sm:pt-14 (small tablets) / md:pt-9 = height of the header's contact strip (components/layout/Header.tsx). */}
+      <main className="flex-1 pt-[4.25rem] sm:pt-14 md:pt-9">{children}</main>
       {footer}
       {whatsapp}
     </>

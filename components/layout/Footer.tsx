@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Car, Mail, MapPin } from "lucide-react";
+import { Car, Mail, MapPin, Phone } from "lucide-react";
 import { FacebookIcon, InstagramIcon, PinterestIcon, RedditIcon } from "@/components/icons/SocialIcons";
 import { siteConfig } from "@/lib/site";
 import { cities } from "@/data/cities";
@@ -49,6 +49,11 @@ export function Footer() {
             </Link>
             <p className="mt-4 text-sm leading-relaxed">{dict.footer.description}</p>
             <div className="mt-5 space-y-2 text-sm">
+              <a href={`tel:${siteConfig.phoneHref}`} className="flex items-center gap-2 hover:text-brass">
+                <Phone className="size-4 text-brass" />
+                <span dir="ltr">{siteConfig.phoneDisplay}</span>
+                {!isAr && <span className="text-white/50">(call or WhatsApp)</span>}
+              </a>
               {[siteConfig.bookingEmail, siteConfig.infoEmail].map((address) => (
                 <a
                   key={address}
