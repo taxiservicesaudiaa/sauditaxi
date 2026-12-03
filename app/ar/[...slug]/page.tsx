@@ -165,6 +165,47 @@ const arGccToSaudiCountryFacts: Record<GccCountry, ArGccToSaudiCountryFacts> = {
   },
 };
 
+/**
+ * Per-page overrides for the GCC→Saudi template, for Arabic pages whose English counterpart has been rebuilt with
+ * owner-confirmed facts (report 106). Only the listed page changes; the other GCC→Saudi pages keep the defaults.
+ */
+interface ArGccToSaudiPageOverride {
+  companyControls: string[];
+  extraFacts: { label: string; value: string }[];
+  timeline: { label: string; detail: string }[];
+  bookingSteps: { label: string; detail: string }[];
+  vehicleText: string;
+  ctaText: string;
+  formSubheading: string;
+}
+
+const arGccToSaudiPageOverrides: Record<string, ArGccToSaudiPageOverride> = {
+  "bahrain-to-riyadh": {
+    companyControls: [
+      "استلامك من عنوانك في البحرين والسيارة نفسها حتى الرياض",
+      "رسوم عبور الجسر وتأمين المركبة وتصاريحها في البحرين ضمن عرض السعر",
+      "التوقف في الطريق متى طلبت للصلاة أو الطعام أو الراحة",
+      "سعر واضح لسيارة SUV الخاصة: 2,000 ريال للاتجاه الواحد",
+    ],
+    extraFacts: [{ label: "سيارة SUV خاصة (اتجاه واحد)", value: "2,000 ريال" }],
+    timeline: [
+      { label: "الاستلام في البحرين", detail: "من فندقك أو منزلك أو مكتبك أو مطار البحرين الدولي." },
+      { label: "جسر الملك فهد", detail: "إجراءات الخروج والدخول على جزيرة الجوازات." },
+      { label: "الطريق 95 ثم الطريق 40", detail: "نحو 380 كم غربًا عبر المنطقة الشرقية." },
+      { label: "الوصول إلى الرياض", detail: "إلى عنوانك أو فندقك أو المطار." },
+    ],
+    bookingSteps: [
+      { label: "شارك موقع الاستلام والوجهة والتاريخ", detail: "نقطة استلامك في البحرين، ووجهتك في الرياض، وعدد الركاب والأمتعة." },
+      { label: "تأكيد السيارة والسعر", detail: "نؤكد لك المركبة والسعر كتابيًا: 2,000 ريال لسيارة SUV الخاصة." },
+      { label: "يستلمك السائق", detail: "في الموعد المتفق عليه، ويتوقف في الطريق متى طلبت." },
+      { label: "عبور الجسر والوصول", detail: "تُنهي إجراءات الحدود على جزيرة الجوازات، ثم يواصل السائق إلى الرياض." },
+    ],
+    vehicleText: "سيارة SUV خاصة (جي إم سي يوكن أو تويوتا لاندكروزر أو ما يماثلها) بسعر 2,000 ريال سعودي للاتجاه الواحد، للسيارة كاملة. للسيدان أو الفان أو الحافلة الصغيرة أخبرنا بعدد الركاب والأمتعة ونرسل لك السعر.",
+    ctaText: "شاركنا نقطة الاستلام في البحرين والوجهة في الرياض وتاريخ السفر. سعر سيارة SUV الخاصة 2,000 ريال للاتجاه الواحد، ونؤكد كل شيء معك قبل السفر.",
+    formSubheading: "سيارة SUV خاصة بسعر 2,000 ريال للاتجاه الواحد.",
+  },
+};
+
 interface ArCityToBorderCrossingFacts {
   crossingName: string;
   companyControls: string[];
@@ -1412,6 +1453,7 @@ export default async function ArabicPage({
     const gccOriginCountry = enRoute ? gccCountryForOrigin(enRoute) : null;
     if (enRoute && gccOriginCountry && isGccToSaudiRoute(enRoute)) {
       const originCountryFacts = arGccToSaudiCountryFacts[gccOriginCountry];
+      const pageOverride = arGccToSaudiPageOverrides[enRoute.slug];
       const parsed = parseArabicFromTo(page.h1);
       const arFrom = parsed?.from ?? enRoute.from;
       const arTo = parsed?.to ?? enRoute.to;
@@ -1460,9 +1502,11 @@ export default async function ArabicPage({
       const borderHeading = page.sections[1]?.heading ?? "عبور الحدود";
       const borderParagraphs = page.sections[1]?.paragraphs ?? [];
       const saudiJourneyHeading = page.sections[2]?.heading ?? "الطريق داخل السعودية";
-      const saudiJourneyParagraphs = page.sections[2]?.paragraphs ?? [];
+      const allSaudiJourneyParagraphs = page.sections[2]?.paragraphs ?? [];
+      // Overridden pages write the last paragraph for the arrival block, so it is not repeated in the road section.
+      const saudiJourneyParagraphs = pageOverride && allSaudiJourneyParagraphs.length > 1 ? allSaudiJourneyParagraphs.slice(0, -1) : allSaudiJourneyParagraphs;
 
-      const bookingSteps = [
+      const bookingSteps = pageOverride?.bookingSteps ?? [
         { label: "شارك موقع الاستلام والوجهة والتاريخ", detail: `نقطة استلامك في ${arFrom} ووجهتك في ${arTo}.` },
         { label: "استلم سعرًا ثابتًا", detail: "يُؤكَّد السعر قبل السفر — دون عداد ودون رسوم مفاجئة." },
         { label: "يستقبلك السائق", detail: "في موعدك المتفق عليه، مع تخطيط مسبق لمحطات الراحة." },
@@ -1496,9 +1540,10 @@ export default async function ArabicPage({
               { label: "المسافة", value: distance, emphasis: true },
               { label: "مدة القيادة الصافية", value: arPureDrivingTime(duration), emphasis: true },
               { label: "المنفذ الحدودي", value: originCountryFacts.crossingName },
+              ...(pageOverride?.extraFacts ?? []),
             ]}
             timelineHeading="كيف تسير الرحلة"
-            timeline={[
+            timeline={pageOverride?.timeline ?? [
               { label: `الاستلام من ${arFrom}`, detail: "من عنوانك المحدد." },
               { label: "عبور الحدود", detail: `إجراءات ${originCountryFacts.crossingName}.` },
               { label: "الطريق داخل السعودية", detail: "القيادة نحو وجهتك." },
@@ -1515,7 +1560,7 @@ export default async function ArabicPage({
             responsibilityHeading="ما نتولاه مقابل ما تتحكم به سلطات الحدود"
             responsibilityIntro="تنطوي أي رحلة عابرة للحدود على نوعين مختلفين من المسؤولية — من المفيد توضيح الفرق بينهما."
             companyControlsLabel="ما نتولاه"
-            companyControls={originCountryFacts.companyControls}
+            companyControls={pageOverride?.companyControls ?? originCountryFacts.companyControls}
             authorityControlsLabel="ما تتحكم به سلطات الحدود"
             authorityControls={originCountryFacts.authorityControls}
             documentsHeading="المستندات المطلوب تجهيزها"
@@ -1525,9 +1570,9 @@ export default async function ArabicPage({
             saudiJourneyHeading={saudiJourneyHeading}
             saudiJourneyParagraphs={saudiJourneyParagraphs}
             destinationHeading={`الوصول إلى ${arTo}`}
-            destinationParagraphs={saudiJourneyParagraphs.length > 0 ? [saudiJourneyParagraphs[saudiJourneyParagraphs.length - 1]] : []}
+            destinationParagraphs={allSaudiJourneyParagraphs.length > 0 ? [allSaudiJourneyParagraphs[allSaudiJourneyParagraphs.length - 1]] : []}
             vehicleHeading="المركبة والأمتعة"
-            vehicleText="نحدد حجم المركبة — صالون أو SUV أو فان — حسب عدد ركابك وأمتعتك. أخبرنا بالتفاصيل عند طلب عرض السعر."
+            vehicleText={pageOverride?.vehicleText ?? "نحدد حجم المركبة — صالون أو SUV أو فان — حسب عدد ركابك وأمتعتك. أخبرنا بالتفاصيل عند طلب عرض السعر."}
             whoSuitsHeading="لمن تناسب هذه الرحلة"
             whoSuits={[
               { title: "المسافرون لعمل", description: "رحلة واحدة متابَعة بدلًا من تنسيق مرحلتين منفصلتين." },
@@ -1562,11 +1607,11 @@ export default async function ArabicPage({
             faqsHeading="الأسئلة الشائعة"
             faqs={page.faqs}
             ctaHeading="جاهز لحجز هذا النقل؟"
-            ctaText="شاركنا نقطة الاستلام والوجهة وتاريخ السفر، ونرد بسعر ثابت قبل السفر."
+            ctaText={pageOverride?.ctaText ?? "شاركنا نقطة الاستلام والوجهة وتاريخ السفر، ونرد بسعر ثابت قبل السفر."}
             ctaLabel="اطلب عرض سعر"
             ctaHref="/ar/اطلب-عرض-سعر"
             formHeading={`${arFrom} ← ${arTo}`}
-            formSubheading="سعر ثابت لرحلتك الدولية."
+            formSubheading={pageOverride?.formSubheading ?? "سعر ثابت لرحلتك الدولية."}
             formSlot={
               <QuoteForm
                 serviceType={`نقل ${arFrom} إلى ${arTo}`}
