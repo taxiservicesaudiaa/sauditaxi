@@ -8,11 +8,10 @@ import type { Faq } from "@/data/faqs";
  *
  * VERIFIED
  *  - Wikipedia "King Khalid International Airport" (2 Dec 2026): IATA RUH / ICAO OERK, about 35 km north of
- *    Riyadh; opened 1983; five passenger terminals (T5 opened 2016). Published use: T1 international flynas
- *    and flyadeal; T2 international Saudia and Riyadh Air; T3 domestic flynas, flyadeal, Riyadh Air; T4 domestic
- *    Saudia; T5 international foreign carriers. (Airline allocations change — the traveller's booking rules.)
- *    The article also reports strikes on the airport in Oct 2026 and a suspension 10–25 Oct; NOT published here,
- *    the page only tells travellers to confirm flight and terminal with their airline.
+ *    Riyadh; opened 1983; five passenger terminals (T5 opened 2016).
+ *  - Terminal status: the page renders the shared, dated RUH_STATUS_NOTICE (data/airport-status.ts) — T1 domestic
+ *    and T2 national-carrier international since 25 Oct 2026, no date for the other terminals. The pre-suspension
+ *    T1–T5 airline allocation was removed on 3 Dec 2026 (owner approval) because it no longer applies.
  *  - Wikipedia "Line 4 (Riyadh Metro)": the Yellow Line runs from KKIA to KAFD, 29.6 km; "Riyadh Metro": network
  *    opened 1 Dec 2024; KAFD station connects Lines 1, 4 and 6. OpenStreetMap (Overpass, 2 Dec 2026) maps metro
  *    stations "Airport T1-2", "Airport T3-4" and "Airport T5".
@@ -78,16 +77,8 @@ export const RAR = {
     heading: "Your arrival at King Khalid International Airport",
     paragraphs: [
       "King Khalid International Airport opened in 1983 and is Riyadh's main airport, about 35 km north of the city. It has five passenger terminals. Terminals 1 to 4 sit side by side in one long complex; Terminal 5, opened in 2016, stands a little to the south.",
-      "Which terminal you arrive at depends on your airline and whether the flight is international or domestic. Schedules and terminal allocations at RUH do change, so check your flight and terminal with your airline before you travel, and include them in your transfer request.",
+      "Which terminal you arrive at depends on your airline and your flight, and terminal use at RUH has changed since the airport reopened in October 2026. Check your flight and terminal with your airline before you travel, and include them in your transfer request.",
     ],
-    terminals: [
-      { t: "T1", use: "International flights of flynas and flyadeal" },
-      { t: "T2", use: "International flights of Saudia and Riyadh Air" },
-      { t: "T3", use: "Domestic flights of flynas, flyadeal and Riyadh Air" },
-      { t: "T4", use: "Domestic flights of Saudia" },
-      { t: "T5", use: "International flights of foreign airlines" },
-    ],
-    terminalsNote: "Published terminal use, December 2026. Your booking confirmation is the authority.",
   },
   options: {
     heading: "Four ways from the airport into the city",
@@ -221,7 +212,7 @@ export const RAR_FAQS: Faq[] = [
   { question: "What is the best way to get from Riyadh Airport to Riyadh?", answer: "It depends on your trip. A taxi or ride-hailing app suits someone travelling light; the metro suits a hotel near a Yellow Line, Line 1 or Line 6 station; a pre-arranged private transfer suits families, groups, late arrivals and travellers with a lot of luggage." },
   { question: "How much does a taxi from Riyadh Airport to Riyadh cost?", answer: "Airport taxi and app fares depend on the time of day, demand and your destination, so check the meter or the app. A private transfer is priced in a quotation that you confirm before you book." },
   { question: "Is there a metro from Riyadh Airport?", answer: "Yes. The Riyadh Metro Yellow Line (Line 4) runs from the airport to King Abdullah Financial District, with stations for Terminals 1–2, Terminals 3–4 and Terminal 5. At KAFD you can change to Lines 1 and 6. Check current fares and hours with Riyadh Metro." },
-  { question: "Which terminal will I arrive at?", answer: "It depends on your airline and whether your flight is domestic or international; for example, foreign airlines use Terminal 5 for international flights. Allocations change, so check your booking and include the terminal in your request." },
+  { question: "Which terminal will I arrive at?", answer: "It depends on your airline and your flight. Since 25 October 2026 the airport has announced Terminal 1 for domestic flights and Terminal 2 for international flights of Saudi national carriers, and it has not said when the other terminals will reopen. Check your flight and terminal with your airline, and include the terminal in your request." },
   { question: "Can I book a private transfer from King Khalid International Airport?", answer: "Yes. Send your flight, your destination in Riyadh and your group size, and we reply with a quotation. The pickup is booked once you confirm it." },
   { question: "Where will I meet my driver?", answer: "At the meeting point set out in your quotation. It is confirmed individually for each booking, so follow those instructions rather than assuming a particular spot." },
   { question: "What details do I need to book an airport transfer?", answer: "Your airline and flight number, arrival date and time, terminal if known, destination address or hotel, number of passengers and bags, a phone number and any special requirements." },

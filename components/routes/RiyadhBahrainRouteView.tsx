@@ -13,7 +13,7 @@ import { Chip, FaqList, Head, Pic, QuotePanel } from "@/components/makkah/kit";
  * /routes/riyadh-to-bahrain (report 97). "To scale" layout in the brand palette: Manama hero with a large-number
  * fact strip, a proportional journey bar (Highway 40 → Eastern Province → causeway → Bahrain) under one
  * "same driver, same vehicle" ribbon, a two-part story (the long drive east, the causeway crossing), border
- * tiles, arrival in Bahrain, a documents grid with official sources, a checklist, vehicles, booking steps,
+ * tiles, a price panel (SUV 2,000 SAR one way, owner 3 Dec 2026), arrival in Bahrain, a documents grid with official sources, a checklist, vehicles, booking steps,
  * related links, the quote panel and FAQs. No map or heavy media: one hero image plus three in-content photos.
  */
 
@@ -109,6 +109,34 @@ export function RiyadhBahrainRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: 
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Head id="jb-h" kicker="Riyadh → Bahrain" title={c.bar.heading} intro={c.bar.intro} />
           <JourneyBar />
+        </div>
+      </section>
+
+      {/* Price */}
+      <section aria-labelledby="pr-h" className="bg-white py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <Head id="pr-h" kicker="Price" title={c.price.heading} intro={c.price.intro} />
+          <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+            <div className="flex flex-col justify-between rounded-3xl p-7 text-white sm:p-8" style={{ background: MID }}>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-brass">{c.price.vehicle}</p>
+                <p className="mt-3 text-5xl font-bold tracking-tight sm:text-6xl">{c.price.amount}</p>
+                <p className="mt-2 text-white/80">{c.price.per}</p>
+                <p className="mt-4 text-sm text-white/60">{c.price.examples}</p>
+              </div>
+              <a href="#quote" className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-brass px-6 py-3 text-sm font-bold text-midnight transition hover:bg-white">
+                <Send className="size-4" aria-hidden="true" /> Book the SUV for 2,000 SAR
+              </a>
+            </div>
+            <div className="rounded-3xl bg-offwhite p-7 ring-1 ring-hairline sm:p-8">
+              <h3 className="font-bold text-ink">What the price covers</h3>
+              <ul className="mt-4 space-y-3">
+                {c.price.covers.map((it) => <li key={it} className="flex gap-3 text-ink-soft"><Check className="mt-0.5 size-5 shrink-0 text-brass" aria-hidden="true" /> {it}</li>)}
+              </ul>
+              <p className="mt-5 border-t border-hairline pt-4 text-sm text-ink-soft"><span className="font-semibold text-ink">Not included: </span>{c.price.notCovered}</p>
+              <p className="mt-3 text-sm text-ink-soft">{c.price.others}</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -219,13 +247,14 @@ export function RiyadhBahrainRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: 
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Head id="veh-h" kicker="Vehicles" title={c.vehicles.heading} intro={c.vehicles.intro} />
           <div className="mt-8 overflow-x-auto rounded-2xl ring-1 ring-hairline">
-            <table className="w-full min-w-[34rem] text-left text-sm">
+            <table className="w-full min-w-[40rem] text-left text-sm">
               <thead>
                 <tr className="bg-sand text-xs font-semibold uppercase tracking-wide text-ink">
                   <th scope="col" className="px-4 py-3">Vehicle</th>
                   <th scope="col" className="px-4 py-3"><Users className="inline size-4" aria-hidden="true" /> Passengers</th>
                   <th scope="col" className="px-4 py-3"><Luggage className="inline size-4" aria-hidden="true" /> Luggage</th>
                   <th scope="col" className="px-4 py-3">For example</th>
+                  <th scope="col" className="px-4 py-3">One way</th>
                 </tr>
               </thead>
               <tbody>
@@ -235,6 +264,7 @@ export function RiyadhBahrainRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: 
                     <td className="px-4 py-3 text-ink">{v.passengers}</td>
                     <td className="px-4 py-3 text-ink-soft">{v.luggage}</td>
                     <td className="px-4 py-3 text-ink-soft">{v.examples}</td>
+                    <td className={v.id === "suv" ? "px-4 py-3 font-bold text-ink" : "px-4 py-3 text-ink-soft"}>{v.id === "suv" ? c.price.amount : "On request"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -260,6 +290,7 @@ export function RiyadhBahrainRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: 
           </ol>
           <div className="mt-8 flex flex-wrap items-center gap-2 text-sm">
             <span className="mr-1 font-semibold text-ink">Related:</span>
+            <Chip href="/routes/bahrain-to-riyadh" label="Bahrain to Riyadh (return trip)" />
             <Chip href="/routes/bahrain-airport-to-dammam" label="Bahrain Airport to Dammam" />
             <Chip href="/distance/riyadh-to-bahrain-distance" label="Riyadh to Bahrain distance" />
             <Chip href="/taxi-service/riyadh" label="Transfers in Riyadh" />

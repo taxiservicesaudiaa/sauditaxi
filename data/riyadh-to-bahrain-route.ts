@@ -5,7 +5,9 @@ import type { Faq } from "@/data/faqs";
  *
  * OWNER-CONFIRMED (1 Dec 2026): one continuous transfer. Pickup in Riyadh; the same driver and vehicle cross the
  * King Fahd Causeway and continue into Bahrain to the customer's confirmed destination. Not a Saudi-side drop-off.
- * NOT published (unconfirmed): fixed / all-inclusive price, causeway toll included, rest stops "at no extra cost",
+ * PRICE (owner, 3 Dec 2026): private SUV 2,000 SAR one way, for the vehicle (not per person); other vehicles quoted on
+ * request. Toll, Bahrain insurance and permits included (owner sentence below).
+ * NOT published (unconfirmed): fuel or other inclusions beyond the toll sentence, rest stops "at no extra cost",
  * border processing times or entry approval, vehicle-documentation procedures, flight tracking, name boards,
  * luggage help. 24/7 was omitted at first; added 2 Dec 2026 after the owner confirmed it for cross-border pages.
  * Owner, 1 Dec 2026 (after report 99): toll sentence "The causeway toll and the vehicle's Bahrain insurance and permits
@@ -25,7 +27,7 @@ import type { Faq } from "@/data/faqs";
  */
 
 export const RB_PATH = "/routes/riyadh-to-bahrain";
-export const RB_REVIEWED = "2026-12-01";
+export const RB_REVIEWED = "2026-12-03";
 
 const commons = (f: string) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, "_"))}`;
 
@@ -62,12 +64,12 @@ export const RB = {
   intro:
     "From your door in Riyadh to your destination in Bahrain, with one driver and one car the whole way. The journey runs east across the Kingdom on Highway 40, through the Eastern Province and over the King Fahd Causeway, and finishes at the hotel, home or office in Bahrain that you confirm with us. We work 24/7.",
   summary:
-    "Riyadh to Bahrain is about 468–471 km by road from central Riyadh to central Manama: Highway 40 east to the Eastern Province, then the King Fahd Causeway. It is roughly 4½–5 hours of driving, plus time at the border. The same driver and vehicle take you from your Riyadh pickup to your destination in Bahrain; the price is set by quotation.",
+    "Riyadh to Bahrain is about 468–471 km by road from central Riyadh to central Manama: Highway 40 east to the Eastern Province, then the King Fahd Causeway. It is roughly 4½–5 hours of driving, plus time at the border. The same driver and vehicle take you from your Riyadh pickup to your destination in Bahrain. A private SUV costs 2,000 SAR one way for the whole vehicle, with the causeway toll included; other vehicles are priced on request.",
   facts: [
     { k: "To central Manama", v: "≈468–471 km" },
     { k: "Driving time", v: "About 4½–5 hours" },
     { k: "Border", v: "King Fahd Causeway" },
-    { k: "Vehicle", v: "One car, Riyadh to Bahrain" },
+    { k: "Private SUV, one way", v: "2,000 SAR" },
   ],
   factsNote: "Approximate road distance and driving time from central Riyadh in normal traffic. Time at the border is extra and varies.",
   bar: {
@@ -151,9 +153,24 @@ export const RB = {
       "Extra time allowed if you have a flight or appointment in Bahrain.",
     ],
   },
+  price: {
+    heading: "Riyadh to Bahrain price",
+    intro: "One price for the car, not for each passenger, whether you are one traveller or a family.",
+    vehicle: "Private SUV",
+    amount: "2,000 SAR",
+    per: "one way, for the whole vehicle",
+    examples: "GMC Yukon, Toyota Land Cruiser or similar",
+    covers: [
+      "Pickup at your Riyadh address",
+      "The same driver and SUV all the way to your Bahrain destination",
+      "The causeway toll, and the vehicle's Bahrain insurance and permits",
+    ],
+    notCovered: "Visas and any entry fees for passengers.",
+    others: "Need a different vehicle? A sedan, van or minibus is priced on request: send your passengers and bags and we'll reply with the price.",
+  },
   vehicles: {
     heading: "Choosing your vehicle",
-    intro: "Five hours or more on the road is easier with room to stretch. Choose by the number of passengers and the suitcases and cabin bags you carry; families with luggage often pick an SUV or van. Your quotation confirms the vehicle category; models are examples, not guarantees.",
+    intro: "Five hours or more on the road is easier with room to stretch. Choose by the number of passengers and the suitcases and cabin bags you carry; families with luggage often pick an SUV or van. The SUV is 2,000 SAR one way; other vehicles are priced on request. Models are examples, not guarantees.",
   },
   booking: {
     heading: "How booking works",
@@ -161,17 +178,19 @@ export const RB = {
       { title: "Pickup", text: "Your Riyadh address." },
       { title: "Destination", text: "Your hotel, address or the airport in Bahrain." },
       { title: "Date and details", text: "Travel date, preferred time, passengers and luggage." },
-      { title: "Quotation", text: "We reply with a quotation that sets the price and explains what it covers." },
+      { title: "Price", text: "We confirm the vehicle and the price: 2,000 SAR one way for a private SUV." },
       { title: "Confirm", text: "Review it and confirm your transfer." },
     ],
   },
   cta: {
     heading: "Book Your Riyadh to Bahrain Transfer",
-    text: "Share your Riyadh pickup, your Bahrain destination, the date and how many passengers and bags there are. We'll reply with a quotation for the whole journey.",
+    text: "Share your Riyadh pickup, your Bahrain destination, the date and how many passengers and bags there are. A private SUV is 2,000 SAR one way; we confirm the booking and the price before you travel.",
   },
 };
 
 export const RB_FAQS: Faq[] = [
+  { question: "How much is a private transfer from Riyadh to Bahrain?", answer: "A private SUV from Riyadh to Bahrain is 2,000 SAR one way. A sedan, van or minibus is priced on request." },
+  { question: "Is the 2,000 SAR price per person?", answer: "No. It is the price for the whole SUV, so it stays the same however many passengers travel, as long as everyone and their bags fit in the vehicle." },
   { question: "Do you drive all the way from Riyadh into Bahrain?", answer: "Yes. Your driver collects you in Riyadh and drives the same vehicle across the King Fahd Causeway to your confirmed destination in Bahrain." },
   { question: "Do I change vehicles at the causeway?", answer: "No. The same driver and vehicle stay with you through the crossing and continue into Bahrain." },
   { question: "How far is Bahrain from Riyadh?", answer: "About 468–471 km by road from central Riyadh to central Manama, mostly on Highway 40 and then over the King Fahd Causeway." },
@@ -182,7 +201,7 @@ export const RB_FAQS: Faq[] = [
   { question: "Can we stop on the way?", answer: "Yes. The driver can stop when you ask, for prayer, food or rest. Mention any stops you'd like when you request your quotation." },
   { question: "Which vehicle suits a family?", answer: "It depends on how many people and bags there are. Families with luggage often choose an SUV or a van; larger groups can request a minibus." },
   { question: "Can I request child seats?", answer: "Child seats can be requested. Please tell us how many you need and the children's ages so availability can be confirmed." },
-  { question: "How do I get a quotation?", answer: "Send your Riyadh pickup, Bahrain destination, date, passengers and luggage through the form or WhatsApp, and we reply with a quotation for the whole journey." },
+  { question: "How do I book?", answer: "Send your Riyadh pickup, Bahrain destination, date, passengers and luggage through the form or WhatsApp. We confirm the vehicle and the price (2,000 SAR one way for a private SUV) before you travel." },
   { question: "Are the causeway toll and insurance included?", answer: "Yes. The causeway toll and the vehicle's Bahrain insurance and permits are included in your quotation." },
   { question: "Can I travel at night or early in the morning?", answer: "Yes. We work 24/7, so you can choose the departure time that suits you." },
   { question: "Can I book the return journey from Bahrain to Riyadh?", answer: "Yes. Bahrain to Riyadh is the same one-car service: we collect you in Bahrain and drive you across the causeway to your address in Riyadh." },

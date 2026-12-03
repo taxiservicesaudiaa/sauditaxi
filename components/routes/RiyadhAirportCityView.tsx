@@ -12,10 +12,11 @@ import { RAR as c, RAR_PHOTOS as P } from "@/data/riyadh-airport-to-riyadh-route
 import { RIYADH_PHOTOS } from "@/data/riyadh-city-page";
 import { LIGHT_HERO_PAD, lightHeroBg } from "@/components/makkah/kit";
 import { whatsappLink } from "@/lib/site";
+import { RUH_STATUS_NOTICE } from "@/data/airport-status";
 
 /**
  * /routes/riyadh-airport-to-riyadh (report 103). "Arrivals board" editorial layout in the brand palette:
- * a serif headline beside a flight-information-style board of drive times, terminal tags, a four-way
+ * a serif headline beside a flight-information-style board of drive times, the shared dated airport-status notice, a four-way
  * comparison of ways into the city, a distance ruler of Riyadh districts, a boarding-pass checklist of what
  * to send, a late-flight notice, traveller profiles, fleet, an arrival tick-list, a booking timeline with the
  * quote form, return and onward links, and a two-column FAQ built from <details> (answers in the HTML).
@@ -118,15 +119,17 @@ export function RiyadhAirportCityView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
             {c.arrival.paragraphs.map((p) => (
               <p key={p.slice(0, 24)} className="mt-5 leading-relaxed text-ink-soft">{p}</p>
             ))}
-            <ul className="mt-8 space-y-2.5" aria-label="Published terminal use at King Khalid International Airport">
-              {c.arrival.terminals.map((t) => (
-                <li key={t.t} className="flex items-center gap-4 rounded-lg border border-hairline px-4 py-3">
-                  <span className="flex h-9 w-12 shrink-0 items-center justify-center rounded font-mono text-sm font-bold text-midnight" style={{ background: BRASS }}>{t.t}</span>
-                  <span className="text-sm text-ink">{t.use}</span>
-                </li>
+            <div className="mt-8 rounded-lg border-l-4 bg-sand p-5 sm:p-6" style={{ borderColor: BRASS }}>
+              <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink">{RUH_STATUS_NOTICE.heading}</h3>
+              {RUH_STATUS_NOTICE.paragraphs.map((p) => (
+                <p key={p.slice(0, 30)} className="mt-3 text-sm leading-relaxed text-ink-soft">{p}</p>
               ))}
-            </ul>
-            <p className="mt-3 text-xs text-ink-muted">{c.arrival.terminalsNote}</p>
+              <ul className="mt-3 space-y-1.5 text-sm">
+                {RUH_STATUS_NOTICE.links.map((l) => (
+                  <li key={l.href}><Link href={l.href} className="font-semibold text-ink underline decoration-brass underline-offset-4">{l.label}</Link></li>
+                ))}
+              </ul>
+            </div>
           </div>
           <figure className="m-0 min-w-0 self-center">
             <div className="relative aspect-[4/3] overflow-hidden rounded-sm">

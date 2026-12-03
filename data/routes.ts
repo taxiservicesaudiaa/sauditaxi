@@ -1445,89 +1445,47 @@ const baseRoutes: Route[] = [
     distance: "≈468–471 km",
     duration: "4½–5 hours + border",
     intro:
-      "A private transfer from Riyadh across the King Fahd Causeway to your destination in Bahrain, with the same driver and vehicle the whole way, arranged by quotation.",
+      "A private transfer from Riyadh across the King Fahd Causeway to your destination in Bahrain, with the same driver and vehicle the whole way. A private SUV is 2,000 SAR one way.",
     about:
-      "A private transfer from Riyadh across the King Fahd Causeway to your destination in Bahrain, with the same driver and vehicle the whole way, arranged by quotation.",
+      "A private transfer from Riyadh across the King Fahd Causeway to your destination in Bahrain, with the same driver and vehicle the whole way. A private SUV is 2,000 SAR one way.",
     notes: [
       "Pickup at your Riyadh address",
       "The same driver and vehicle cross the King Fahd Causeway",
       "Drop-off at your destination in Bahrain",
       "Time at the border varies",
+      "Private SUV: 2,000 SAR one way",
     ],
     relatedCitySlugs: ["riyadh", "dammam"],
-    lastUpdated: "2026-12-01",
+    lastUpdated: "2026-12-03",
     metaTitle: "Riyadh to Bahrain Private Transfer | One Car via King Fahd Causeway",
     metaDescription:
-      "Private car from Riyadh to your destination in Bahrain with the same driver across the King Fahd Causeway: about 468–471 km plus border time. Request a quotation.",
+      "Private SUV from Riyadh to Bahrain: 2,000 SAR one way for the whole car, causeway toll included. One driver across the King Fahd Causeway. Book now.",
     sections: [],
     faqs: [],
     keywords: ["riyadh to bahrain taxi", "riyadh to manama by car", "riyadh to bahrain private transfer", "riyadh bahrain king fahd causeway", "riyadh to bahrain long distance taxi"],
   },
   {
+    // Rendered by components/routes/BahrainRiyadhRouteView.tsx (data/bahrain-to-riyadh-route.ts, report 106).
     slug: "bahrain-to-riyadh",
     from: "Bahrain",
     to: "Riyadh",
     category: "border",
-    distance: "~450 km",
-    duration: "4.5-5 hours + border",
-    intro:
-      "Leaving Bahrain for a long private drive to the Saudi capital? We collect you in Manama, cross the King Fahd Causeway first, then continue the whole way to Riyadh — hotel, office or airport — door to door.",
-    about:
-      "Unlike the Riyadh-to-Bahrain direction, this journey starts with the border crossing rather than ending with it: the King Fahd Causeway comes first, right after leaving Bahrain, and the long highway drive through the Eastern Province to Riyadh follows. We collect you from your Manama hotel or address, manage the crossing, and drive the whole way to your Riyadh destination at a fixed price agreed in advance.",
+    distance: "≈458–482 km",
+    duration: "4½–5 hours + border",
+    lastUpdated: "2026-12-03",
+    intro: "A private transfer from anywhere in Bahrain across the King Fahd Causeway to your destination in Riyadh, with the same driver and vehicle the whole way. A private SUV is 2,000 SAR one way.",
+    about: "A private transfer from anywhere in Bahrain across the King Fahd Causeway to your destination in Riyadh, with the same driver and vehicle the whole way. A private SUV is 2,000 SAR one way.",
     notes: [
-      "Door-to-door pickup from Manama or anywhere in Bahrain",
-      "King Fahd Causeway crossed early in the journey, not at the end",
-      "Long highway drive through the Eastern Province to Riyadh",
-      "Timed for onward flights from Riyadh if that's your final leg",
+      "Pickup anywhere in Bahrain, including Bahrain International Airport",
+      "The same driver and vehicle cross the King Fahd Causeway",
+      "Drop-off at your destination in Riyadh",
+      "Private SUV: 2,000 SAR one way",
     ],
     relatedCitySlugs: ["riyadh", "dammam"],
-    metaTitle: "Bahrain to Riyadh Taxi – Private Cross-Border Transfer",
-    metaDescription:
-      "Private long-distance taxi transfer from Bahrain to Riyadh across the King Fahd Causeway. Request a quote — your confirmed quotation sets the price.",
-    sections: [
-      {
-        heading: "This journey starts with the border, not ends with it",
-        paragraphs: [
-          "Where the Riyadh-to-Bahrain direction covers the long Eastern Province highway first and reaches the causeway as its final stage, this journey runs the other way round: you cross into Saudi Arabia almost immediately after leaving Bahrain, and the long inland drive to Riyadh is what follows. That changes the shape of the day — the border crossing happens while you're still fresh from your Manama pickup, rather than after several hours of driving.",
-          "We collect you from your hotel, office or any address in Bahrain, so tell us your exact pickup point when booking rather than assuming a fixed Manama meeting spot.",
-        ],
-      },
-      {
-        heading: "Crossing into Saudi Arabia early",
-        paragraphs: [
-          "The King Fahd Causeway runs 25 kilometres from Al Jasra on the Bahraini side to Al Khobar on the Saudi side, with the border facility on Passport Island roughly midway — a combined, one-stop crossing for Bahraini exit and Saudi entry formalities since 2017. You'll need a valid passport and any Saudi visa or entry permit for your nationality, which varies considerably depending on where you're travelling from.",
-          "Because this crossing happens near the start of the trip rather than the end, a longer wait here has more effect on your overall arrival time in Riyadh than it would on the reverse direction. We can't promise an exact processing time, but your driver manages the crossing and the fixed price you've agreed covers however long it takes.",
-        ],
-      },
-      {
-        heading: "The long haul across the Eastern Province",
-        paragraphs: [
-          "Once across the causeway, the route continues west along the same highway corridor used for an Eastern-Province-to-Riyadh trip — a genuine multi-hour drive across open desert terrain. We build in rest stops for refreshments and a stretch as the journey needs them, which matters more here than on shorter routes given how much driving remains after the border.",
-          "Our drivers pace the whole day sensibly, factoring in both the crossing and the long highway stretch so nothing feels rushed at either end.",
-        ],
-      },
-      {
-        heading: "Riyadh hotel, office, or the airport",
-        paragraphs: [
-          "Riyadh is a large, spread-out capital, and your specific destination — a hotel, a business address, a residential district, or King Khalid International Airport for an onward flight — determines the final part of the drive. If your journey ends at the airport, tell us your flight details when booking so we can time the whole trip, including the border crossing and the long drive, around your actual departure rather than a rough estimate.",
-          "Business travellers with a fixed meeting time, families arriving at a specific hotel, and anyone connecting onward by air all use this route — the same fixed-price service covers each, once we know exactly where you're headed.",
-        ],
-      },
-      {
-        heading: "Booking your Bahrain to Riyadh transfer",
-        paragraphs: [
-          "Share your Bahrain pickup point, your Riyadh destination or flight details, your preferred time and your group size, and we confirm a suitable long-distance vehicle and a fixed, all-in price before you travel. We operate around the clock, and no deposit is needed simply to see a fare.",
-          "Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form. For the outbound direction, see our <a href='/routes/riyadh-to-bahrain'>Riyadh to Bahrain</a> transfer, and our <a href='/airport-transfer/riyadh-airport'>Riyadh airport transfer</a> service can handle a separate arrival or departure at the capital's airport.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "Do you cross the border first or at the end of this journey?", answer: "First. Unlike the Riyadh-to-Bahrain direction, this route crosses the King Fahd Causeway shortly after leaving Bahrain, with the long highway drive to Riyadh following the border crossing rather than preceding it." },
-      { question: "Can you time the trip for my flight from Riyadh?", answer: "Yes. If your journey ends at the airport, share your flight details when booking and we plan the whole trip — the crossing and the long drive — around your actual departure time." },
-      { question: "How long does the whole journey take?", answer: "Between the border crossing near the start, the long highway drive across the Eastern Province, and any rest stops, plan for the better part of a day. We can't promise an exact total given how much depends on the crossing itself." },
-      { question: "Do you make rest stops on the way to Riyadh?", answer: "Yes. Given how much driving remains after the border crossing, we build in rest stops for refreshments and a stretch as needed, at no extra cost since the fare is fixed." },
-      { question: "What documents do I need to enter Saudi Arabia?", answer: "A valid passport and any Saudi visa or entry permit for your nationality. Requirements vary considerably depending on where you're travelling from, so check the current rules before you travel." },
-    ],
+    metaTitle: "Bahrain to Riyadh Private Transfer by Road | SUV 2,000 SAR",
+    metaDescription: "Private SUV from anywhere in Bahrain to your Riyadh address: 2,000 SAR one way for the car, causeway toll included. Same driver all the way. Book now.",
+    sections: [],
+    faqs: [],
     keywords: ["bahrain to riyadh taxi", "manama to riyadh by car", "bahrain to riyadh private transfer", "bahrain riyadh king fahd causeway", "bahrain to riyadh long distance taxi"],
   },
 

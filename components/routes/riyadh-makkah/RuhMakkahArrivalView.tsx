@@ -8,11 +8,12 @@ import { RAM as c } from "@/data/riyadh-makkah/riyadh-airport-to-makkah";
 import { RMC_PHOTOS as P, RMC_VEHICLES } from "@/data/riyadh-makkah/shared";
 import { LIGHT_HERO_PAD, lightHeroBg } from "@/components/makkah/kit";
 import { whatsappLink } from "@/lib/site";
+import { RUH_STATUS_NOTICE } from "@/data/airport-status";
 
 /**
  * /routes/riyadh-airport-to-makkah (report 104). "From arrivals to the holy city": a light split hero with the
  * terminal photo and a floating trip card, three side-by-side ways on from RUH (road highlighted), a day-band
- * showing how the landing time shapes the plan, terminal tags with the send-list and pickup steps, a dark ihram
+ * showing how the landing time shapes the plan, the dated airport-status notice with the send-list and pickup steps, a dark ihram
  * panel with a four-step strip, a short road summary linking to the full Riyadh to Makkah page, a yes/no
  * suitability split, vehicles, booking with the quote form (flight field always shown), cluster links and a
  * numbered FAQ. Brand palette only.
@@ -156,15 +157,14 @@ export function RuhMakkahArrivalView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cr
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Title id="meet-h" kicker="Pickup" title={c.meet.heading} intro={c.meet.intro} />
           <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1fr]">
-            <ul className="space-y-2.5">
-              {c.meet.terminals.map((t) => (
-                <li key={t.t} className="flex items-center gap-4 rounded-xl bg-offwhite p-3 ring-1 ring-hairline">
-                  <span className="flex h-10 w-12 shrink-0 items-center justify-center rounded-lg text-sm font-bold text-white" style={{ background: MID }}>{t.t}</span>
-                  <span className="text-[15px] text-ink">{t.use}</span>
-                </li>
+            <div className="self-start rounded-3xl bg-offwhite p-6 ring-1 ring-hairline sm:p-7">
+              <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-ink">{RUH_STATUS_NOTICE.heading}</h3>
+              {/* The notice's third paragraph and links cover flights moved away from Riyadh; they lead to Riyadh,
+                  not Makkah, so only the status and pickup paragraphs are shown here. */}
+              {RUH_STATUS_NOTICE.paragraphs.slice(0, 2).map((p) => (
+                <p key={p.slice(0, 30)} className="mt-3 text-[15px] leading-relaxed text-ink-soft">{p}</p>
               ))}
-              <li className="px-1 pt-1 text-xs text-ink-muted">Published terminal use, December 2026. Your booking confirmation is the authority.</li>
-            </ul>
+            </div>
             <div>
               <div className="rounded-3xl p-6 ring-2 ring-brass sm:p-7">
                 <h3 className="text-lg font-bold text-ink">Send us</h3>

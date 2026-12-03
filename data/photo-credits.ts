@@ -30,6 +30,7 @@ import { JORDAN_PHOTOS } from "@/data/jordan-border-page";
 import { MJ_PHOTOS } from "@/data/makkah-pages/jeddah-makkah-routes";
 import { BAH_PHOTOS } from "@/data/bahrain-airport-to-dammam-route";
 import { RB_PHOTOS } from "@/data/riyadh-to-bahrain-route";
+import { B2R_PHOTOS } from "@/data/bahrain-to-riyadh-route";
 import { KB_PHOTOS } from "@/data/khobar-to-bahrain-route";
 import { RT_PHOTOS } from "@/data/riyadh-to-tabuk-route";
 import { RAR_PHOTOS } from "@/data/riyadh-airport-to-riyadh-route";
@@ -106,6 +107,7 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   { page: "Makkah to Jeddah Private Transfer", href: "/routes/makkah-to-jeddah", items: items(MJ_PHOTOS) },
   { page: "Bahrain Airport to Dammam Private Transfer", href: "/routes/bahrain-airport-to-dammam", items: items(BAH_PHOTOS) },
   { page: "Riyadh to Bahrain Private Transfer", href: "/routes/riyadh-to-bahrain", items: items(RB_PHOTOS) },
+  { page: "Bahrain to Riyadh Private Transfer", href: "/routes/bahrain-to-riyadh", items: items({ hero: B2R_PHOTOS.hero, bay: B2R_PHOTOS.bay, roads: B2R_PHOTOS.roads }) },
   { page: "Khobar to Bahrain Private Transfer", href: "/routes/khobar-to-bahrain", items: items(KB_PHOTOS) },
   { page: "Riyadh to Tabuk Private Transfer", href: "/routes/riyadh-to-tabuk", items: items(RT_PHOTOS) },
   { page: "Riyadh Airport to Riyadh Private Transfer", href: "/routes/riyadh-airport-to-riyadh", items: items(RAR_PHOTOS) },

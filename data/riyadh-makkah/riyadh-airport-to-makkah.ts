@@ -6,7 +6,8 @@ import { CHILD_SEATS } from "@/data/riyadh-makkah/shared";
  * Intent: "I have landed at Riyadh Airport. How do I get to Makkah?" Primary keyword "Riyadh Airport to Makkah
  * private transfer". The road journey itself is told in full on /routes/riyadh-to-makkah; this page is about the
  * decision after landing, the airport pickup, timing, fatigue and ihram after a flight.
- * Terminal use from data/riyadh-airport-to-riyadh-route.ts (Wikipedia, Dec 2026). Facts: data/riyadh-makkah/shared.ts.
+ * Terminal status: shared, dated RUH_STATUS_NOTICE (data/airport-status.ts); the old T1–T5 allocation was removed on
+ * 3 Dec 2026 (owner approval) because it no longer applies. Facts: data/riyadh-makkah/shared.ts.
  * RUH owner rules: meeting point confirmed individually; no flight tracking, name board, arrivals-hall promise or free waiting.
  */
 
@@ -64,14 +65,7 @@ export const RAM = {
   },
   meet: {
     heading: "Meeting at King Khalid International Airport",
-    intro: "RUH has five passenger terminals. Your booking confirmation tells you which one you land at.",
-    terminals: [
-      { t: "T1", use: "International flights of flynas and flyadeal" },
-      { t: "T2", use: "International flights of Saudia and Riyadh Air" },
-      { t: "T3", use: "Domestic flights of flynas, flyadeal and Riyadh Air" },
-      { t: "T4", use: "Domestic flights of Saudia" },
-      { t: "T5", use: "International flights of foreign airlines" },
-    ],
+    intro: "Terminal use at RUH has changed since the airport reopened in October 2026. Check your flight and terminal with your airline before you fly, and tell us the terminal when you have it.",
     send: ["Flight number and landing time", "Terminal, if you know it", "Name and WhatsApp number of the lead passenger", "Passengers, bags and any child seats", "Your hotel in Makkah"],
     howItWorks: [
       "We confirm the meeting point with you on WhatsApp before you fly.",
