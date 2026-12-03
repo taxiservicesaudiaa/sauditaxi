@@ -7,6 +7,7 @@ import { StickyWhatsApp } from "@/components/StickyWhatsApp";
 import { StickyMobileQuote } from "@/components/StickyMobileQuote";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { SchemaScript } from "@/components/seo/SchemaScript";
+import { MicrosoftClarity } from "@/components/analytics/MicrosoftClarity";
 import {
   organizationSchema,
   websiteSchema,
@@ -102,6 +103,7 @@ export default function RootLayout({
         >
           {children}
         </SiteShell>
+        <MicrosoftClarity />
       </body>
     </html>
   );
