@@ -20,6 +20,7 @@ import { JMD, JMD_FAQS, JMD_PATH, JMD_REVIEWED } from "@/data/jeddah-to-madinah-
 import { BAH, BAH_FAQS, BAH_PATH, BAH_PHOTOS, BAH_REVIEWED } from "@/data/bahrain-airport-to-dammam-route";
 import { RB, RB_FAQS, RB_PATH, RB_PHOTOS, RB_REVIEWED } from "@/data/riyadh-to-bahrain-route";
 import { B2R, B2R_FAQS, B2R_PATH, B2R_PHOTOS, B2R_REVIEWED } from "@/data/bahrain-to-riyadh-route";
+import { R2D, R2D_FAQS, R2D_PATH, R2D_PHOTOS, R2D_REVIEWED } from "@/data/riyadh-to-dammam-route";
 import { KB, KB_FAQS, KB_PATH, KB_PHOTOS, KB_REVIEWED } from "@/data/khobar-to-bahrain-route";
 import { RT, RT_FAQS, RT_PATH, RT_PHOTOS, RT_REVIEWED } from "@/data/riyadh-to-tabuk-route";
 import { RAR, RAR_FAQS, RAR_PATH, RAR_PHOTOS, RAR_REVIEWED } from "@/data/riyadh-airport-to-riyadh-route";
@@ -60,7 +61,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -238,6 +239,42 @@ export const longRoutePages: Record<string, LongRoutePage> = {
       { "@type": "Airport", name: "King Khalid International Airport", iataCode: "RUH", sameAs: "https://en.wikipedia.org/wiki/King_Khalid_International_Airport" },
     ],
     ogImage: B2R_PHOTOS.hero.src,
+  },
+  // Rebuilt in report 107: components/routes/RiyadhDammamRouteView.tsx (data/riyadh-to-dammam-route.ts).
+  "riyadh-to-dammam": {
+    path: R2D_PATH,
+    reviewed: R2D_REVIEWED,
+    h1: R2D.h1,
+    summary: R2D.summary,
+    faqs: R2D_FAQS,
+    serviceName: "Riyadh to Dammam Private Transfer",
+    serviceType: "Intercity Transfer",
+    areaServed: ["Riyadh", "Dammam"],
+    view: "riyadh-dammam",
+    offers: [
+      { price: "1000", priceCurrency: "SAR", description: "Private sedan, Riyadh to Dammam, one way, for the whole car" },
+      { price: "1500", priceCurrency: "SAR", description: "Private SUV, Riyadh to Dammam, one way, for the whole car" },
+    ],
+    image: { src: R2D_PHOTOS.hero.src, alt: R2D_PHOTOS.hero.alt, credit: R2D_PHOTOS.hero.credit },
+    places: [
+      { name: "Riyadh", lat: 24.7136, lon: 46.6753, region: "Riyadh Province" },
+      { name: "Dammam", lat: 26.4344, lon: 50.1033, region: "Eastern Province" },
+    ],
+    mentions: [
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "City", name: "Dammam", sameAs: "https://en.wikipedia.org/wiki/Dammam" },
+      { "@type": "Place", name: "Highway 40 (Saudi Arabia)", sameAs: "https://en.wikipedia.org/wiki/Highway_40_(Saudi_Arabia)" },
+      { "@type": "Place", name: "Ad-Dahna desert", sameAs: "https://en.wikipedia.org/wiki/Ad-Dahna_desert" },
+      { "@type": "Place", name: "Eastern Province", sameAs: "https://en.wikipedia.org/wiki/Eastern_Province,_Saudi_Arabia" },
+      { "@type": "City", name: "Al Khobar", sameAs: "https://en.wikipedia.org/wiki/Khobar" },
+      { "@type": "City", name: "Dhahran", sameAs: "https://en.wikipedia.org/wiki/Dhahran" },
+      { "@type": "Airport", name: "King Fahd International Airport", iataCode: "DMM", sameAs: "https://en.wikipedia.org/wiki/King_Fahd_International_Airport" },
+      { "@type": "Airport", name: "King Khalid International Airport", iataCode: "RUH", sameAs: "https://en.wikipedia.org/wiki/King_Khalid_International_Airport" },
+      { "@type": "Place", name: "King Abdullah Financial District (KAFD)", sameAs: "https://en.wikipedia.org/wiki/King_Abdullah_Financial_District" },
+      { "@type": "Organization", name: "Saudi Arabia Railways", sameAs: "https://en.wikipedia.org/wiki/Saudi_Arabia_Railways" },
+      { "@type": "Place", name: "Dammam–Riyadh line", sameAs: "https://en.wikipedia.org/wiki/Dammam%E2%80%93Riyadh_line" },
+    ],
+    ogImage: R2D_PHOTOS.hero.src,
   },
   // Rebuilt in report 97: components/routes/RiyadhBahrainRouteView.tsx (data/riyadh-to-bahrain-route.ts).
   "riyadh-to-bahrain": {

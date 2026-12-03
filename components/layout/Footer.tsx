@@ -67,6 +67,12 @@ export function Footer() {
                 <MapPin className="size-4 text-brass" /> {dict.footer.servingAllOfSaudi}
               </p>
             </div>
+            {/* Owner statement (3 Dec 2026): shown on every page through the shared footer. */}
+            <p className="mt-4 rounded-lg border border-brass/30 bg-white/5 px-3 py-2 text-sm leading-relaxed text-white/90">
+              {isAr
+                ? "تواصل معنا عبر واتساب على مدار الساعة، واتصل بنا في أي وقت، وراسلنا بالبريد الإلكتروني لأي استفسار."
+                : "Chat with us on WhatsApp 24/7, call us any time, and email us about anything."}
+            </p>
             <div className="mt-5 flex items-center gap-3">
               <a
                 href={siteConfig.social.facebook}

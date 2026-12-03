@@ -262,13 +262,13 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "riyadh-to-dammam",
-    metaTitle: "Riyadh to Dammam Transfer – Private Chauffeur Service",
-    metaDescription: "Travel from Riyadh to Dammam (400 km, about 3 hours 45 min) in a comfortable private car with an English-speaking driver. No shared rides, fixed price.",
+    metaTitle: "Riyadh to Dammam Taxi & Private Transfer | Sedan 1,000 SAR",
+    metaDescription: "Private car from your Riyadh door to Dammam: sedan 1,000 SAR, SUV 1,500 SAR one way for the whole car. About 4 hours on Highway 40. Book 24/7 on WhatsApp.",
     from: "Riyadh",
     to: "Dammam",
     category: "intercity",
-    distance: "400 km",
-    duration: "3 hours 45 min",
+    distance: "≈414 km",
+    duration: "About 4 hours",
     intro:
       "This is the route corporate travellers use to reach Saudi Arabia's energy sector without flying — a same-day round trip to a Dhahran meeting is realistic by road in a way it isn't between Riyadh and Jeddah. It's also how families based in the capital reach the Eastern Province coast, and how travellers connecting onward to Bahrain start their journey, since the Causeway crossing sits just past Dammam itself.",
     about:
@@ -313,7 +313,7 @@ const baseRoutes: Route[] = [
       ],
     },
     relatedCitySlugs: ["riyadh", "dammam"],
-    lastUpdated: "2026-08-05",
+    lastUpdated: "2026-12-03",
     sections: [
       {
         heading: "Riyadh to Dammam: route overview and distance",
