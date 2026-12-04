@@ -86,6 +86,10 @@ import { RiyadhBahrainRouteView } from "@/components/routes/RiyadhBahrainRouteVi
 import { BahrainRiyadhRouteView } from "@/components/routes/BahrainRiyadhRouteView";
 import { RiyadhDammamRouteView } from "@/components/routes/RiyadhDammamRouteView";
 import { DammamRiyadhRouteView } from "@/components/routes/DammamRiyadhRouteView";
+import { RiyadhDubaiRouteView } from "@/components/routes/RiyadhDubaiRouteView";
+import { DubaiRiyadhRouteView } from "@/components/routes/DubaiRiyadhRouteView";
+import { RiyadhKuwaitRouteView } from "@/components/routes/RiyadhKuwaitRouteView";
+import { KuwaitRiyadhRouteView } from "@/components/routes/KuwaitRiyadhRouteView";
 import { KhobarBahrainRouteView } from "@/components/routes/KhobarBahrainRouteView";
 import { RiyadhTabukRouteView } from "@/components/routes/RiyadhTabukRouteView";
 import { RiyadhAirportCityView } from "@/components/routes/RiyadhAirportCityView";
@@ -361,6 +365,14 @@ export default async function RoutePage({
           <RiyadhDammamRouteView faqs={longPage.faqs} crumbs={crumbs} />
         ) : longPage.view === "dammam-riyadh" ? (
           <DammamRiyadhRouteView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "riyadh-dubai" ? (
+          <RiyadhDubaiRouteView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "dubai-riyadh" ? (
+          <DubaiRiyadhRouteView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "riyadh-kuwait" ? (
+          <RiyadhKuwaitRouteView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "kuwait-riyadh" ? (
+          <KuwaitRiyadhRouteView faqs={longPage.faqs} crumbs={crumbs} />
         ) : longPage.view === "riyadh-bahrain" ? (
           <RiyadhBahrainRouteView faqs={longPage.faqs} crumbs={crumbs} />
         ) : longPage.view === "bah-dammam" ? (

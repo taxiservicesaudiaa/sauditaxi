@@ -31,6 +31,9 @@ import { MJ_PHOTOS } from "@/data/makkah-pages/jeddah-makkah-routes";
 import { BAH_PHOTOS } from "@/data/bahrain-airport-to-dammam-route";
 import { RB_PHOTOS } from "@/data/riyadh-to-bahrain-route";
 import { B2R_PHOTOS } from "@/data/bahrain-to-riyadh-route";
+import { DUBAI_PHOTOS } from "@/data/riyadh-to-dubai-route";
+import { X2R_PHOTOS } from "@/data/dubai-to-riyadh-route";
+import { KUWAIT_PHOTOS } from "@/data/riyadh-to-kuwait-route";
 import { KB_PHOTOS } from "@/data/khobar-to-bahrain-route";
 import { RT_PHOTOS } from "@/data/riyadh-to-tabuk-route";
 import { RAR_PHOTOS } from "@/data/riyadh-airport-to-riyadh-route";
@@ -108,6 +111,10 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   { page: "Bahrain Airport to Dammam Private Transfer", href: "/routes/bahrain-airport-to-dammam", items: items(BAH_PHOTOS) },
   { page: "Riyadh to Bahrain Private Transfer", href: "/routes/riyadh-to-bahrain", items: items(RB_PHOTOS) },
   { page: "Bahrain to Riyadh Private Transfer", href: "/routes/bahrain-to-riyadh", items: items({ hero: B2R_PHOTOS.hero, bay: B2R_PHOTOS.bay, roads: B2R_PHOTOS.roads }) },
+  { page: "Riyadh to Dubai Private Transfer", href: "/routes/riyadh-to-dubai", items: items({ downtownAerial: DUBAI_PHOTOS.downtownAerial, marina: DUBAI_PHOTOS.marina, businessBay: DUBAI_PHOTOS.businessBay, dxb: DUBAI_PHOTOS.dxb, jumeirah: DUBAI_PHOTOS.jumeirah }) },
+  { page: "Dubai to Riyadh Private Transfer", href: "/routes/dubai-to-riyadh", items: items({ sunrise: DUBAI_PHOTOS.sunrise, creek: DUBAI_PHOTOS.creek, road: DUBAI_PHOTOS.road, mosque: DUBAI_PHOTOS.mosque, night: X2R_PHOTOS.night }) },
+  { page: "Riyadh to Kuwait Private Transfer", href: "/routes/riyadh-to-kuwait-city", items: items({ towers: KUWAIT_PHOTOS.towers, skyline: KUWAIT_PHOTOS.skyline, dasman: KUWAIT_PHOTOS.dasman, gulfRoad: KUWAIT_PHOTOS.gulfRoad, marina: KUWAIT_PHOTOS.marina, salmiya: KUWAIT_PHOTOS.salmiya, seif: KUWAIT_PHOTOS.seif, hamra: KUWAIT_PHOTOS.hamra, towersNight: KUWAIT_PHOTOS.towersNight }) },
+  { page: "Kuwait to Riyadh Private Transfer", href: "/routes/kuwait-city-to-riyadh", items: items({ liberation: KUWAIT_PHOTOS.liberation, mubarakiya: KUWAIT_PHOTOS.mubarakiya, mosque: KUWAIT_PHOTOS.mosque }) },
   { page: "Khobar to Bahrain Private Transfer", href: "/routes/khobar-to-bahrain", items: items(KB_PHOTOS) },
   { page: "Riyadh to Tabuk Private Transfer", href: "/routes/riyadh-to-tabuk", items: items(RT_PHOTOS) },
   { page: "Riyadh Airport to Riyadh Private Transfer", href: "/routes/riyadh-airport-to-riyadh", items: items(RAR_PHOTOS) },

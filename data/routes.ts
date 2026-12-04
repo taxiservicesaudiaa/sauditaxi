@@ -1629,8 +1629,9 @@ const baseRoutes: Route[] = [
     from: "Riyadh",
     to: "Kuwait City",
     category: "border",
-    distance: "~650 km",
-    duration: "6.5-7 hours + border",
+    distance: "≈680–715 km",
+    duration: "About 7½ h driving + border",
+    lastUpdated: "2026-12-04",
     intro:
       "The longest of our GCC cross-border routes. We drive you from Riyadh, up through the Eastern Province on Highway 40 and Highway 95, and across the Khafji border into Kuwait City, door to door.",
     about:
@@ -1642,9 +1643,9 @@ const baseRoutes: Route[] = [
       "A standard land border crossing — no causeway or island involved",
     ],
     relatedCitySlugs: ["riyadh", "dammam"],
-    metaTitle: "Riyadh to Kuwait City Private Transfer – Book Your Taxi",
+    metaTitle: "Riyadh to Kuwait City Taxi & Private Transfer | Book Now",
     metaDescription:
-      "Reserve a private Riyadh to Kuwait City taxi (~650 km, 6.5-7 hours). Comfortable vehicle for the long-distance drive toward Kuwait, fixed price.",
+      "Private GMC from your Riyadh door to Kuwait, about 715 km via Al Khafji: 300 KD for up to 7, fuel, tolls and insurance included, pay the driver in KD or SAR.",
     sections: [
       {
         heading: "The longest cross-border route we operate",
@@ -1696,8 +1697,9 @@ const baseRoutes: Route[] = [
     from: "Kuwait City",
     to: "Riyadh",
     category: "border",
-    distance: "~500 km",
-    duration: "5 hours + border",
+    distance: "≈680–715 km",
+    duration: "About 7½ h driving + border",
+    lastUpdated: "2026-12-04",
     intro:
       "A long-distance private transfer from Kuwait City to the Saudi capital. We collect you in Kuwait, cross the Khafji border, and drive you door to door to Riyadh.",
     about:
@@ -1709,9 +1711,9 @@ const baseRoutes: Route[] = [
       "Fixed price, timed for onward flights from Riyadh if needed",
     ],
     relatedCitySlugs: ["riyadh", "dammam"],
-    metaTitle: "Kuwait City to Riyadh Private Transfer – Book Your Taxi",
+    metaTitle: "Kuwait to Riyadh Taxi & Private Car by Road | Book Today",
     metaDescription:
-      "Reserve a private Kuwait City to Riyadh taxi (~500 km, 5 hours). Comfortable vehicle for the long-distance drive toward Kuwait, fixed price.",
+      "Collected anywhere in Kuwait and driven to your Riyadh door, about 714 km: one GMC Yukon for up to 7 at 300 KD, free border waiting, pay on arrival in KD or SAR.",
     sections: [
       {
         heading: "Kuwait City to Riyadh: route overview",
@@ -2503,9 +2505,9 @@ const baseRoutes: Route[] = [
     from: "Riyadh",
     to: "Dubai",
     category: "border",
-    distance: "~950-1,000 km",
-    duration: "~9-10 hours driving + border",
-    lastUpdated: "2026-08-28",
+    distance: "≈980–1,010 km",
+    duration: "About 10 h driving + border",
+    lastUpdated: "2026-12-04",
     intro:
       "A genuine long-haul road journey from the Saudi capital to Dubai — a full day on the road, honestly planned as one rather than rushed as a quick regional trip.",
     about:
@@ -2517,9 +2519,9 @@ const baseRoutes: Route[] = [
       "Valid passport and correct vehicle documentation needed at the border",
     ],
     relatedCitySlugs: ["riyadh", "dammam"],
-    metaTitle: "Riyadh to Dubai Road Transfer – Private Long-Haul Taxi",
+    metaTitle: "Riyadh to Dubai Taxi & Private Car by Road | Book Now",
     metaDescription:
-      "Private car from Riyadh to Dubai (~950-1,000 km, ~9-10 hours driving via Al Batha). Long-haul comfort, fixed price, 24/7 booking.",
+      "Private car from your door in Riyadh to Dubai, about 995 km via Al Batha: sedan 3,500 SAR, Fortuner 3,800, GMC Yukon 4,500 for the car, fuel and tolls included.",
     richLayout: {
       journeyFlow: [
         { label: "Riyadh Departure", detail: "Pickup from your address" },
@@ -2587,9 +2589,9 @@ const baseRoutes: Route[] = [
     from: "Dubai",
     to: "Riyadh",
     category: "border",
-    distance: "~950-1,000 km",
-    duration: "~9-10 hours driving + border",
-    lastUpdated: "2026-08-28",
+    distance: "≈1,000–1,060 km",
+    duration: "About 10–10½ h driving + border",
+    lastUpdated: "2026-12-04",
     intro:
       "Leaving the UAE for the Saudi capital — a long westward drive where the border crossing comes well before the final push into Riyadh, not at the end of the journey.",
     about:
@@ -2601,9 +2603,9 @@ const baseRoutes: Route[] = [
       "Fixed price, timed for onward flights from Riyadh if needed",
     ],
     relatedCitySlugs: ["riyadh", "dammam"],
-    metaTitle: "Dubai to Riyadh Transfer – Private Cross-Border Road Journey",
+    metaTitle: "Dubai to Riyadh Taxi & Private Transfer by Road | Book Today",
     metaDescription:
-      "Private car from Dubai to Riyadh (~950-1,000 km, ~9-10 hours driving via Al Batha). Fixed price, long-haul comfort, WhatsApp booking.",
+      "Collected anywhere in Dubai or at DXB and driven to your Riyadh door in one car: sedan 3,500 SAR, Fortuner 3,800, GMC Yukon 4,500, fuel and tolls included.",
     richLayout: {
       journeyFlow: [
         { label: "Dubai Departure", detail: "Pickup from your address" },

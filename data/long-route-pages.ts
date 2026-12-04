@@ -22,6 +22,10 @@ import { RB, RB_FAQS, RB_PATH, RB_PHOTOS, RB_REVIEWED } from "@/data/riyadh-to-b
 import { B2R, B2R_FAQS, B2R_PATH, B2R_PHOTOS, B2R_REVIEWED } from "@/data/bahrain-to-riyadh-route";
 import { R2D, R2D_FAQS, R2D_PATH, R2D_PHOTOS, R2D_REVIEWED } from "@/data/riyadh-to-dammam-route";
 import { D2R, D2R_FAQS, D2R_PATH, D2R_PHOTOS, D2R_REVIEWED } from "@/data/dammam-to-riyadh-route";
+import { R2X, R2X_FAQS, R2X_PATH, R2X_REVIEWED, DUBAI_PHOTOS, DUBAI_FARES } from "@/data/riyadh-to-dubai-route";
+import { X2R, X2R_FAQS, X2R_PATH, X2R_REVIEWED, X2R_PHOTOS } from "@/data/dubai-to-riyadh-route";
+import { R2K, R2K_FAQS, R2K_PATH, R2K_REVIEWED, KUWAIT_PHOTOS, KUWAIT_FARE } from "@/data/riyadh-to-kuwait-route";
+import { K2R, K2R_FAQS, K2R_PATH, K2R_REVIEWED, K2R_PHOTOS } from "@/data/kuwait-to-riyadh-route";
 import { KB, KB_FAQS, KB_PATH, KB_PHOTOS, KB_REVIEWED } from "@/data/khobar-to-bahrain-route";
 import { RT, RT_FAQS, RT_PATH, RT_PHOTOS, RT_REVIEWED } from "@/data/riyadh-to-tabuk-route";
 import { RAR, RAR_FAQS, RAR_PATH, RAR_PHOTOS, RAR_REVIEWED } from "@/data/riyadh-airport-to-riyadh-route";
@@ -62,7 +66,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -309,6 +313,147 @@ export const longRoutePages: Record<string, LongRoutePage> = {
       { "@type": "Airport", name: "King Khalid International Airport", iataCode: "RUH", sameAs: "https://en.wikipedia.org/wiki/King_Khalid_International_Airport" },
     ],
     ogImage: D2R_PHOTOS.hero.src,
+  },
+  // Rebuilt in report 109: components/routes/RiyadhDubaiRouteView.tsx (data/riyadh-to-dubai-route.ts).
+  "riyadh-to-dubai": {
+    path: R2X_PATH,
+    reviewed: R2X_REVIEWED,
+    h1: R2X.h1,
+    summary: R2X.summary,
+    faqs: R2X_FAQS,
+    serviceName: "Riyadh to Dubai Private Transfer",
+    serviceType: "Cross-border Transfer",
+    areaServed: ["Riyadh", "Dubai"],
+    view: "riyadh-dubai",
+    offers: DUBAI_FARES.map((f) => ({ price: f.amount, priceCurrency: "SAR", description: `${f.name}, Riyadh to Dubai, one way, for the whole vehicle` })),
+    image: { src: DUBAI_PHOTOS.downtownAerial.src, alt: DUBAI_PHOTOS.downtownAerial.alt, credit: DUBAI_PHOTOS.downtownAerial.credit },
+    places: [
+      { name: "Riyadh", lat: 24.7136, lon: 46.6753, region: "Riyadh Province" },
+      { name: "Dubai", lat: 25.1972, lon: 55.2744, region: "Emirate of Dubai, United Arab Emirates" },
+    ],
+    mentions: [
+      { "@type": "City", name: "Al Kharj", sameAs: "https://en.wikipedia.org/wiki/Al-Kharj" },
+      { "@type": "Place", name: "Downtown Dubai", sameAs: "https://en.wikipedia.org/wiki/Downtown_Dubai" },
+      { "@type": "Place", name: "Dubai Marina", sameAs: "https://en.wikipedia.org/wiki/Dubai_Marina" },
+      { "@type": "Place", name: "Ghuwaifat", sameAs: "https://en.wikipedia.org/wiki/Ghuwaifat" },
+      { "@type": "Place", name: "Highway 10 (Saudi Arabia)", sameAs: "https://en.wikipedia.org/wiki/Highway_10_(Saudi_Arabia)" },
+      { "@type": "Place", name: "E11 road", sameAs: "https://en.wikipedia.org/wiki/E_11_road_(United_Arab_Emirates)" },
+      { "@type": "City", name: "Haradh", sameAs: "https://en.wikipedia.org/wiki/Haradh" },
+      { "@type": "AdministrativeArea", name: "Emirate of Abu Dhabi", sameAs: "https://en.wikipedia.org/wiki/Emirate_of_Abu_Dhabi" },
+      { "@type": "Country", name: "Saudi Arabia", sameAs: "https://en.wikipedia.org/wiki/Saudi_Arabia" },
+      { "@type": "Country", name: "United Arab Emirates", sameAs: "https://en.wikipedia.org/wiki/United_Arab_Emirates" },
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "City", name: "Dubai", sameAs: "https://en.wikipedia.org/wiki/Dubai" },
+      { "@type": "Airport", name: "King Khalid International Airport", iataCode: "RUH", sameAs: "https://en.wikipedia.org/wiki/King_Khalid_International_Airport" },
+      { "@type": "Airport", name: "Dubai International Airport", iataCode: "DXB", sameAs: "https://en.wikipedia.org/wiki/Dubai_International_Airport" },
+    ],
+    ogImage: DUBAI_PHOTOS.downtownAerial.src,
+  },
+  // Rebuilt in report 109: components/routes/DubaiRiyadhRouteView.tsx (data/dubai-to-riyadh-route.ts).
+  "dubai-to-riyadh": {
+    path: X2R_PATH,
+    reviewed: X2R_REVIEWED,
+    h1: X2R.h1,
+    summary: X2R.summary,
+    faqs: X2R_FAQS,
+    serviceName: "Dubai to Riyadh Private Transfer",
+    serviceType: "Cross-border Transfer",
+    areaServed: ["Dubai", "Riyadh"],
+    view: "dubai-riyadh",
+    offers: DUBAI_FARES.map((f) => ({ price: f.amount, priceCurrency: "SAR", description: `${f.name}, Dubai to Riyadh, one way, for the whole vehicle` })),
+    image: { src: X2R_PHOTOS.hero.src, alt: X2R_PHOTOS.hero.alt, credit: X2R_PHOTOS.hero.credit },
+    places: [
+      { name: "Dubai", lat: 25.1972, lon: 55.2744, region: "Emirate of Dubai, United Arab Emirates" },
+      { name: "Riyadh", lat: 24.7136, lon: 46.6753, region: "Riyadh Province" },
+    ],
+    mentions: [
+      { "@type": "Place", name: "Dubai Creek", sameAs: "https://en.wikipedia.org/wiki/Dubai_Creek" },
+      { "@type": "Place", name: "Sheikh Zayed Grand Mosque", sameAs: "https://en.wikipedia.org/wiki/Sheikh_Zayed_Grand_Mosque" },
+      { "@type": "Place", name: "Al-Ahsa Oasis", sameAs: "https://en.wikipedia.org/wiki/Al-Ahsa_Oasis" },
+      { "@type": "Place", name: "Ghuwaifat", sameAs: "https://en.wikipedia.org/wiki/Ghuwaifat" },
+      { "@type": "Place", name: "Highway 10 (Saudi Arabia)", sameAs: "https://en.wikipedia.org/wiki/Highway_10_(Saudi_Arabia)" },
+      { "@type": "Place", name: "E11 road", sameAs: "https://en.wikipedia.org/wiki/E_11_road_(United_Arab_Emirates)" },
+      { "@type": "City", name: "Haradh", sameAs: "https://en.wikipedia.org/wiki/Haradh" },
+      { "@type": "AdministrativeArea", name: "Emirate of Abu Dhabi", sameAs: "https://en.wikipedia.org/wiki/Emirate_of_Abu_Dhabi" },
+      { "@type": "Country", name: "Saudi Arabia", sameAs: "https://en.wikipedia.org/wiki/Saudi_Arabia" },
+      { "@type": "Country", name: "United Arab Emirates", sameAs: "https://en.wikipedia.org/wiki/United_Arab_Emirates" },
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "City", name: "Dubai", sameAs: "https://en.wikipedia.org/wiki/Dubai" },
+      { "@type": "Airport", name: "King Khalid International Airport", iataCode: "RUH", sameAs: "https://en.wikipedia.org/wiki/King_Khalid_International_Airport" },
+      { "@type": "Airport", name: "Dubai International Airport", iataCode: "DXB", sameAs: "https://en.wikipedia.org/wiki/Dubai_International_Airport" },
+    ],
+    ogImage: X2R_PHOTOS.hero.src,
+  },
+  // Rebuilt in report 110: components/routes/RiyadhKuwaitRouteView.tsx (data/riyadh-to-kuwait-route.ts).
+  "riyadh-to-kuwait-city": {
+    path: R2K_PATH,
+    reviewed: R2K_REVIEWED,
+    h1: R2K.h1,
+    summary: R2K.summary,
+    faqs: R2K_FAQS,
+    serviceName: "Riyadh to Kuwait Private Transfer",
+    serviceType: "Cross-border Transfer",
+    areaServed: ["Riyadh", "Kuwait City"],
+    view: "riyadh-kuwait",
+    offers: [
+      { price: KUWAIT_FARE.amount, priceCurrency: "KWD", description: `${KUWAIT_FARE.car}, Riyadh to Kuwait, one way, for the whole vehicle (up to 7 passengers)` },
+    ],
+    image: { src: KUWAIT_PHOTOS.towers.src, alt: KUWAIT_PHOTOS.towers.alt, credit: KUWAIT_PHOTOS.towers.credit },
+    places: [
+      { name: "Riyadh", lat: 24.7136, lon: 46.6753, region: "Riyadh Province" },
+      { name: "Kuwait City", lat: 29.3759, lon: 47.9774, region: "Capital Governorate, Kuwait" },
+    ],
+    mentions: [
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "City", name: "Kuwait City", sameAs: "https://en.wikipedia.org/wiki/Kuwait_City" },
+      { "@type": "Country", name: "Saudi Arabia", sameAs: "https://en.wikipedia.org/wiki/Saudi_Arabia" },
+      { "@type": "Country", name: "Kuwait", sameAs: "https://en.wikipedia.org/wiki/Kuwait" },
+      { "@type": "City", name: "Khafji", sameAs: "https://en.wikipedia.org/wiki/Khafji" },
+      { "@type": "City", name: "Al Nairyah", sameAs: "https://en.wikipedia.org/wiki/Al_Nairyah" },
+      { "@type": "Place", name: "Highway 40 (Saudi Arabia)", sameAs: "https://en.wikipedia.org/wiki/Highway_40_(Saudi_Arabia)" },
+      { "@type": "Place", name: "Highway 95 (Saudi Arabia)", sameAs: "https://en.wikipedia.org/wiki/Highway_95_(Saudi_Arabia)" },
+      { "@type": "Place", name: "Kuwait Towers", sameAs: "https://en.wikipedia.org/wiki/Kuwait_Towers" },
+      { "@type": "City", name: "Salmiya", sameAs: "https://en.wikipedia.org/wiki/Salmiya" },
+      { "@type": "City", name: "Fahaheel", sameAs: "https://en.wikipedia.org/wiki/Fahaheel" },
+      { "@type": "Airport", name: "Kuwait International Airport", iataCode: "KWI", sameAs: "https://en.wikipedia.org/wiki/Kuwait_International_Airport" },
+    ],
+    ogImage: KUWAIT_PHOTOS.skyline.src,
+  },
+  // Rebuilt in report 110: components/routes/KuwaitRiyadhRouteView.tsx (data/kuwait-to-riyadh-route.ts).
+  "kuwait-city-to-riyadh": {
+    path: K2R_PATH,
+    reviewed: K2R_REVIEWED,
+    h1: K2R.h1,
+    summary: K2R.summary,
+    faqs: K2R_FAQS,
+    serviceName: "Kuwait to Riyadh Private Transfer",
+    serviceType: "Cross-border Transfer",
+    areaServed: ["Kuwait City", "Riyadh"],
+    view: "kuwait-riyadh",
+    offers: [
+      { price: KUWAIT_FARE.amount, priceCurrency: "KWD", description: `${KUWAIT_FARE.car}, Kuwait to Riyadh, one way, for the whole vehicle (up to 7 passengers)` },
+    ],
+    image: { src: K2R_PHOTOS.hero.src, alt: K2R_PHOTOS.hero.alt, credit: K2R_PHOTOS.hero.credit },
+    places: [
+      { name: "Kuwait City", lat: 29.3759, lon: 47.9774, region: "Capital Governorate, Kuwait" },
+      { name: "Riyadh", lat: 24.7136, lon: 46.6753, region: "Riyadh Province" },
+    ],
+    mentions: [
+      { "@type": "City", name: "Kuwait City", sameAs: "https://en.wikipedia.org/wiki/Kuwait_City" },
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "Country", name: "Kuwait", sameAs: "https://en.wikipedia.org/wiki/Kuwait" },
+      { "@type": "Country", name: "Saudi Arabia", sameAs: "https://en.wikipedia.org/wiki/Saudi_Arabia" },
+      { "@type": "City", name: "Khafji", sameAs: "https://en.wikipedia.org/wiki/Khafji" },
+      { "@type": "Place", name: "Highway 40 (Saudi Arabia)", sameAs: "https://en.wikipedia.org/wiki/Highway_40_(Saudi_Arabia)" },
+      { "@type": "Place", name: "Liberation Tower (Kuwait)", sameAs: "https://en.wikipedia.org/wiki/Liberation_Tower_(Kuwait)" },
+      { "@type": "City", name: "Salmiya", sameAs: "https://en.wikipedia.org/wiki/Salmiya" },
+      { "@type": "City", name: "Jahra", sameAs: "https://en.wikipedia.org/wiki/Jahra" },
+      { "@type": "Place", name: "Souq Sharq", sameAs: "https://en.wikipedia.org/wiki/Souq_Sharq" },
+      { "@type": "Airport", name: "Kuwait International Airport", iataCode: "KWI", sameAs: "https://en.wikipedia.org/wiki/Kuwait_International_Airport" },
+      { "@type": "Airport", name: "King Khalid International Airport", iataCode: "RUH", sameAs: "https://en.wikipedia.org/wiki/King_Khalid_International_Airport" },
+      { "@type": "Place", name: "King Abdullah Financial District (KAFD)", sameAs: "https://en.wikipedia.org/wiki/King_Abdullah_Financial_District" },
+    ],
+    ogImage: K2R_PHOTOS.hero.src,
   },
   // Rebuilt in report 97: components/routes/RiyadhBahrainRouteView.tsx (data/riyadh-to-bahrain-route.ts).
   "riyadh-to-bahrain": {
