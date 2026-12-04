@@ -1,7 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { MessageCircle, Star } from "lucide-react";
+import { Star } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/SocialIcons";
 import { whatsappLink } from "@/lib/site";
 import { getDictionary, localeFromPathname } from "@/lib/i18n";
 
@@ -76,7 +77,7 @@ export function StickyWhatsApp() {
         onClick={handleClick}
         className="group flex items-center gap-2 rounded-full bg-[#25D366] py-3 ps-3 pe-4 text-white shadow-lg shadow-[#25D366]/40 transition-transform hover:scale-105"
       >
-        <MessageCircle className="size-6" />
+        <WhatsAppIcon className="size-6" />
         <span className="hidden text-sm font-semibold sm:inline">{dict.stickyWhatsapp.label}</span>
       </a>
     </div>

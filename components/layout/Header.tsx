@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, Mail, Phone, MessageCircle } from "lucide-react";
+import { Menu, X, ChevronDown, Mail, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/icons/SocialIcons";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { siteConfig, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -169,7 +170,7 @@ export function Header() {
                 aria-label={`WhatsApp ${siteConfig.phoneDisplay}`}
                 className="hidden items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[11px] lg:inline-flex text-white/85 transition-colors hover:bg-brass hover:text-midnight"
               >
-                <MessageCircle className="size-3 shrink-0" aria-hidden="true" /> WhatsApp
+                <WhatsAppIcon className="size-3 shrink-0" /> WhatsApp
               </a>
             </span>
             {contactEmails.map((c) => (
@@ -235,12 +236,21 @@ export function Header() {
               width={256}
               height={256}
               priority
-              className="h-14 w-auto sm:h-16"
+              className="h-11 w-auto min-[420px]:h-14 sm:h-16"
             />
           </Link>
 
           <div className="flex items-center gap-2 sm:gap-4">
             <LanguageSwitcher className="md:hidden" />
+            <a
+              href={whatsappLink(waHello)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={locale === "ar" ? "تواصل معنا عبر واتساب" : "Chat with us on WhatsApp"}
+              className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#25D366] sm:size-10 text-white shadow-md shadow-[#25D366]/25 transition hover:scale-105"
+            >
+              <WhatsAppIcon className="size-5" />
+            </a>
             <Button
               asChild
               variant="gold"
@@ -407,7 +417,7 @@ export function Header() {
               <span dir="ltr">{siteConfig.phoneDisplay}</span>
             </a>
             <a href={whatsappLink(waHello)} target="_blank" rel="noopener noreferrer" onClick={closeAll} className="flex items-center gap-2 text-white/80 hover:text-brass">
-              <MessageCircle className="size-4 shrink-0 text-brass" aria-hidden="true" />
+              <WhatsAppIcon className="size-4 shrink-0 text-brass" />
               {locale === "en" && <span className="text-white/55">WhatsApp:</span>}
               <span dir="ltr">{siteConfig.phoneDisplay}</span>
             </a>

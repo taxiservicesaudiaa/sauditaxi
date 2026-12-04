@@ -65,7 +65,7 @@ export function RiyadhKuwaitRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
               </div>
             </div>
             <div className="absolute -bottom-6 left-1/2 flex size-32 -translate-x-1/2 rotate-[-8deg] flex-col items-center justify-center rounded-full border-4 border-white text-center text-midnight shadow-xl sm:size-36" style={{ background: BRASS }}>
-              <span className="text-[10px] font-bold uppercase tracking-widest">Per car</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest">From · per car</span>
               <span className="text-3xl font-black leading-none">{F.price}</span>
               <span className="mt-1 text-[10px] font-semibold">{F.sar}</span>
             </div>
@@ -130,7 +130,8 @@ export function RiyadhKuwaitRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
             <div className="p-7 text-white sm:p-9" style={{ background: MID }}>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-brass">{F.kind}</p>
               <h3 className="mt-2 text-2xl font-bold">{F.car}</h3>
-              <p className="mt-6 text-5xl font-black tracking-tight text-brass">{F.price}</p>
+              <p className="mt-6 text-sm font-bold uppercase tracking-widest text-white/70">From</p>
+              <p className="text-5xl font-black tracking-tight text-brass">{F.price}</p>
               <p className="mt-1 text-white/80">{F.sar} · one way, for the whole car</p>
               <p className="mt-6 flex items-center gap-2 text-sm"><Users className="size-4 text-brass" aria-hidden="true" /> {F.pax}</p>
               <p className="mt-2 flex items-start gap-2 text-sm"><Banknote className="mt-0.5 size-4 shrink-0 text-brass" aria-hidden="true" /> {F.pay}</p>

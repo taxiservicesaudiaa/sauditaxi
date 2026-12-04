@@ -35,14 +35,14 @@ export const K2R = {
   h1: "Kuwait to Riyadh Private Taxi",
   kicker: "Kuwait → Saudi Arabia · door to door",
   intro:
-    "Collected from your home, hotel or office anywhere in Kuwait and driven to your door in Riyadh, in one SUV with one driver. About 700–715 km, one border, and 300 KD for the whole car, paid at the end.",
+    "Collected from your home, hotel or office anywhere in Kuwait and driven to your door in Riyadh, in one SUV with one driver. About 700–715 km, one border, and from 300 KD for the whole car, paid at the end.",
   answers: [
     { q: "How far?", a: "About 714 km", d: "Kuwait City to central Riyadh. From Fahaheel or Mangaf it's about 680 km." },
     { q: "How long?", a: "About 7½ h driving", d: "Add the border and your stops: plan for 9–10 hours door to door." },
-    { q: "How much?", a: "300 KD per car", d: "About 3,650 SAR, for up to 7 passengers, fuel, tolls and insurance included." },
+    { q: "How much?", a: "From 300 KD", d: "About 3,650 SAR for the whole car, up to 7 passengers, fuel, tolls and insurance included." },
   ],
   summary:
-    "Kuwait to Riyadh is about 714 km by road from Kuwait City, and roughly 7½ hours of driving plus the border. You leave Kuwait at Nuwaiseeb and enter Saudi Arabia at Al Khafji, about 105 km into the trip, then drive south through the Eastern Province desert and west on Highway 40 into Riyadh. A private GMC Yukon or Chevrolet Tahoe for up to 7 passengers costs 300 KD (about 3,650 SAR) one way, and you pay the driver in KD or riyals when you arrive.",
+    "Kuwait to Riyadh is about 714 km by road from Kuwait City, and roughly 7½ hours of driving plus the border. You leave Kuwait at Nuwaiseeb and enter Saudi Arabia at Al Khafji, about 105 km into the trip, then drive south through the Eastern Province desert and west on Highway 40 into Riyadh. A private GMC Yukon or Chevrolet Tahoe for up to 7 passengers costs from 300 KD (about 3,650 SAR) one way, and you pay the driver in KD or riyals when you arrive.",
   pickups: {
     heading: "Collected anywhere in Kuwait",
     intro: "Tell us the address and we collect you there. These are the measured road distances to central Riyadh.",
@@ -85,8 +85,8 @@ export const K2R = {
     ],
   },
   fare: {
-    heading: "One price, paid when you arrive",
-    intro: "No deposit is needed to see the fare. You pay the driver at the end of the trip.",
+    heading: "Fares from 300 KD, paid when you arrive",
+    intro: "No deposit is needed to see the fare. We confirm the exact fare for your trip before you travel, and you pay the driver at the end.",
   },
   dropoffs: {
     heading: "Where in Riyadh?",
@@ -120,7 +120,7 @@ export const K2R = {
 };
 
 export const K2R_FAQS: Faq[] = [
-  { question: "How much is a private car from Kuwait to Riyadh?", answer: "300 KD (about 3,650 SAR) one way for a GMC Yukon or Chevrolet Tahoe, for up to 7 passengers. Fuel, tolls and the car's cross-border insurance are included." },
+  { question: "How much is a private car from Kuwait to Riyadh?", answer: "From 300 KD (about 3,650 SAR) one way for a GMC Yukon or Chevrolet Tahoe, for up to 7 passengers. Fuel, tolls and the car's cross-border insurance are included, and we confirm the exact fare before you travel." },
   { question: "Do you pick up from Salmiya, Fahaheel or Jahra?", answer: "Yes. We collect you from your address anywhere in Kuwait, including Kuwait City, Salmiya, Jabriya, Salwa, Fahaheel, Mangaf, Jahra and Kuwait International Airport." },
   { question: "How long is the drive from Kuwait to Riyadh?", answer: "About 7½ hours of driving from Kuwait City, a little less from Fahaheel or Mangaf. With the border and stops, most people should plan for 9 to 10 hours door to door." },
   { question: "Where do we cross into Saudi Arabia?", answer: "You leave Kuwait at Nuwaiseeb and enter Saudi Arabia at Al Khafji, about 105 km south of Kuwait City." },

@@ -125,7 +125,7 @@ export function RiyadhBahrainRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: 
                 <p className="mt-4 text-sm text-white/60">{c.price.examples}</p>
               </div>
               <a href="#quote" className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-brass px-6 py-3 text-sm font-bold text-midnight transition hover:bg-white">
-                <Send className="size-4" aria-hidden="true" /> Book the SUV for 2,000 SAR
+                <Send className="size-4" aria-hidden="true" /> Book the SUV, from 2,000 SAR
               </a>
             </div>
             <div className="rounded-3xl bg-offwhite p-7 ring-1 ring-hairline sm:p-8">

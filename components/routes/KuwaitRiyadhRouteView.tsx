@@ -50,7 +50,7 @@ export function KuwaitRiyadhRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
               <a href={whatsappLink(WA)} className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold transition hover:border-brass hover:text-brass">
                 <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp 24/7
               </a>
-              <span className="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold"><span className="text-brass">{F.price}</span> per car · pay on arrival</span>
+              <span className="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold">From <span className="text-brass">{F.price}</span> per car · pay on arrival</span>
             </div>
           </div>
           <figure className="m-0 mx-auto w-full max-w-sm">
@@ -183,7 +183,8 @@ export function KuwaitRiyadhRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-midnight/70">Price</p>
             <h2 id="fr-h" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{c.fare.heading}</h2>
             <p className="mt-3 text-midnight/85">{c.fare.intro}</p>
-            <p className="mt-8 text-6xl font-black tracking-tight">{F.price}</p>
+            <p className="mt-8 text-sm font-bold uppercase tracking-widest text-midnight/70">From</p>
+            <p className="text-6xl font-black tracking-tight">{F.price}</p>
             <p className="mt-1 font-semibold">{F.sar} · {F.car}</p>
             <p className="mt-4 flex items-center gap-2 text-sm"><Users className="size-4" aria-hidden="true" /> {F.pax}</p>
             <p className="mt-2 flex items-start gap-2 text-sm"><Banknote className="mt-0.5 size-4 shrink-0" aria-hidden="true" /> {F.pay}</p>

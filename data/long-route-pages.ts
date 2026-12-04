@@ -221,7 +221,7 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     serviceType: "Cross-border Transfer",
     areaServed: ["Bahrain", "Riyadh"],
     view: "bahrain-riyadh",
-    offers: [{ price: "2000", priceCurrency: "SAR", description: "Private SUV, Bahrain to Riyadh, one way, for the whole vehicle" }],
+    offers: [{ price: "2000", priceCurrency: "SAR", description: "Starting price: Private SUV, Bahrain to Riyadh, one way, for the whole vehicle" }],
     image: { src: B2R_PHOTOS.hero.src, alt: B2R_PHOTOS.hero.alt, credit: B2R_PHOTOS.hero.credit },
     places: [
       { name: "Manama", lat: 26.234, lon: 50.5755, region: "Capital Governorate, Bahrain" },
@@ -257,8 +257,8 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     areaServed: ["Riyadh", "Dammam"],
     view: "riyadh-dammam",
     offers: [
-      { price: "1000", priceCurrency: "SAR", description: "Private sedan, Riyadh to Dammam, one way, for the whole car" },
-      { price: "1500", priceCurrency: "SAR", description: "Private SUV, Riyadh to Dammam, one way, for the whole car" },
+      { price: "1000", priceCurrency: "SAR", description: "Starting price: Private sedan, Riyadh to Dammam, one way, for the whole car" },
+      { price: "1500", priceCurrency: "SAR", description: "Starting price: Private SUV, Riyadh to Dammam, one way, for the whole car" },
     ],
     image: { src: R2D_PHOTOS.hero.src, alt: R2D_PHOTOS.hero.alt, credit: R2D_PHOTOS.hero.credit },
     places: [
@@ -325,7 +325,7 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     serviceType: "Cross-border Transfer",
     areaServed: ["Riyadh", "Dubai"],
     view: "riyadh-dubai",
-    offers: DUBAI_FARES.map((f) => ({ price: f.amount, priceCurrency: "SAR", description: `${f.name}, Riyadh to Dubai, one way, for the whole vehicle` })),
+    offers: DUBAI_FARES.map((f) => ({ price: f.amount, priceCurrency: "SAR", description: `Starting price: ${f.name}, Riyadh to Dubai, one way, for the whole vehicle` })),
     image: { src: DUBAI_PHOTOS.downtownAerial.src, alt: DUBAI_PHOTOS.downtownAerial.alt, credit: DUBAI_PHOTOS.downtownAerial.credit },
     places: [
       { name: "Riyadh", lat: 24.7136, lon: 46.6753, region: "Riyadh Province" },
@@ -360,7 +360,7 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     serviceType: "Cross-border Transfer",
     areaServed: ["Dubai", "Riyadh"],
     view: "dubai-riyadh",
-    offers: DUBAI_FARES.map((f) => ({ price: f.amount, priceCurrency: "SAR", description: `${f.name}, Dubai to Riyadh, one way, for the whole vehicle` })),
+    offers: DUBAI_FARES.map((f) => ({ price: f.amount, priceCurrency: "SAR", description: `Starting price: ${f.name}, Dubai to Riyadh, one way, for the whole vehicle` })),
     image: { src: X2R_PHOTOS.hero.src, alt: X2R_PHOTOS.hero.alt, credit: X2R_PHOTOS.hero.credit },
     places: [
       { name: "Dubai", lat: 25.1972, lon: 55.2744, region: "Emirate of Dubai, United Arab Emirates" },
@@ -396,7 +396,7 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     areaServed: ["Riyadh", "Kuwait City"],
     view: "riyadh-kuwait",
     offers: [
-      { price: KUWAIT_FARE.amount, priceCurrency: "KWD", description: `${KUWAIT_FARE.car}, Riyadh to Kuwait, one way, for the whole vehicle (up to 7 passengers)` },
+      { price: KUWAIT_FARE.amount, priceCurrency: "KWD", description: `Starting price: ${KUWAIT_FARE.car}, Riyadh to Kuwait, one way, for the whole vehicle (up to 7 passengers)` },
     ],
     image: { src: KUWAIT_PHOTOS.towers.src, alt: KUWAIT_PHOTOS.towers.alt, credit: KUWAIT_PHOTOS.towers.credit },
     places: [
@@ -431,7 +431,7 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     areaServed: ["Kuwait City", "Riyadh"],
     view: "kuwait-riyadh",
     offers: [
-      { price: KUWAIT_FARE.amount, priceCurrency: "KWD", description: `${KUWAIT_FARE.car}, Kuwait to Riyadh, one way, for the whole vehicle (up to 7 passengers)` },
+      { price: KUWAIT_FARE.amount, priceCurrency: "KWD", description: `Starting price: ${KUWAIT_FARE.car}, Kuwait to Riyadh, one way, for the whole vehicle (up to 7 passengers)` },
     ],
     image: { src: K2R_PHOTOS.hero.src, alt: K2R_PHOTOS.hero.alt, credit: K2R_PHOTOS.hero.credit },
     places: [
@@ -466,7 +466,7 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     serviceType: "Cross-border Transfer",
     areaServed: ["Riyadh", "Bahrain"],
     view: "riyadh-bahrain",
-    offers: [{ price: "2000", priceCurrency: "SAR", description: "Private SUV, Riyadh to Bahrain, one way, for the whole vehicle" }],
+    offers: [{ price: "2000", priceCurrency: "SAR", description: "Starting price: Private SUV, Riyadh to Bahrain, one way, for the whole vehicle" }],
     image: { src: RB_PHOTOS.hero.src, alt: RB_PHOTOS.hero.alt, credit: RB_PHOTOS.hero.credit },
     places: [
       { name: "Riyadh", lat: 24.7136, lon: 46.6753, region: "Riyadh Province" },

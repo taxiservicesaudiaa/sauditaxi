@@ -341,6 +341,8 @@ export default async function RoutePage({
                       "@type": "Offer",
                       price: o.price,
                       priceCurrency: o.priceCurrency,
+                      // Owner fares are starting prices ("from"), not fixed prices (owner, 5 Dec 2026).
+                      priceSpecification: { "@type": "PriceSpecification", minPrice: o.price, priceCurrency: o.priceCurrency },
                       description: o.description,
                       url: pageUrl,
                       seller: { "@id": `${siteConfig.url}/#organization` },

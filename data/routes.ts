@@ -263,7 +263,7 @@ const baseRoutes: Route[] = [
   {
     slug: "riyadh-to-dammam",
     metaTitle: "Riyadh to Dammam Taxi & Private Transfer | Book Now",
-    metaDescription: "Private car from your Riyadh door to Dammam: sedan 1,000 SAR, SUV 1,500 SAR one way for the whole car. About 4 hours on Highway 40. Book 24/7 on WhatsApp.",
+    metaDescription: "Private car from your Riyadh door to Dammam: sedan from 1,000 SAR, SUV from 1,500 SAR one way for the whole car. About 4 hours on Highway 40. Book 24/7 on WhatsApp.",
     from: "Riyadh",
     to: "Dammam",
     category: "intercity",
@@ -1445,21 +1445,21 @@ const baseRoutes: Route[] = [
     distance: "≈468–471 km",
     duration: "4½–5 hours + border",
     intro:
-      "A private transfer from Riyadh across the King Fahd Causeway to your destination in Bahrain, with the same driver and vehicle the whole way. A private SUV is 2,000 SAR one way.",
+      "A private transfer from Riyadh across the King Fahd Causeway to your destination in Bahrain, with the same driver and vehicle the whole way. A private SUV starts from 2,000 SAR one way.",
     about:
-      "A private transfer from Riyadh across the King Fahd Causeway to your destination in Bahrain, with the same driver and vehicle the whole way. A private SUV is 2,000 SAR one way.",
+      "A private transfer from Riyadh across the King Fahd Causeway to your destination in Bahrain, with the same driver and vehicle the whole way. A private SUV starts from 2,000 SAR one way.",
     notes: [
       "Pickup at your Riyadh address",
       "The same driver and vehicle cross the King Fahd Causeway",
       "Drop-off at your destination in Bahrain",
       "Time at the border varies",
-      "Private SUV: 2,000 SAR one way",
+      "Private SUV: from 2,000 SAR one way",
     ],
     relatedCitySlugs: ["riyadh", "dammam"],
     lastUpdated: "2026-12-03",
     metaTitle: "Riyadh to Bahrain Private Transfer | One Car via King Fahd Causeway",
     metaDescription:
-      "Private SUV from Riyadh to Bahrain: 2,000 SAR one way for the whole car, causeway toll included. One driver across the King Fahd Causeway. Book now.",
+      "Private SUV from Riyadh to Bahrain from 2,000 SAR one way for the whole car, causeway toll included. One driver across the King Fahd Causeway. Book now.",
     sections: [],
     faqs: [],
     keywords: ["riyadh to bahrain taxi", "riyadh to manama by car", "riyadh to bahrain private transfer", "riyadh bahrain king fahd causeway", "riyadh to bahrain long distance taxi"],
@@ -1473,17 +1473,17 @@ const baseRoutes: Route[] = [
     distance: "≈458–482 km",
     duration: "4½–5 hours + border",
     lastUpdated: "2026-12-03",
-    intro: "A private transfer from anywhere in Bahrain across the King Fahd Causeway to your destination in Riyadh, with the same driver and vehicle the whole way. A private SUV is 2,000 SAR one way.",
-    about: "A private transfer from anywhere in Bahrain across the King Fahd Causeway to your destination in Riyadh, with the same driver and vehicle the whole way. A private SUV is 2,000 SAR one way.",
+    intro: "A private transfer from anywhere in Bahrain across the King Fahd Causeway to your destination in Riyadh, with the same driver and vehicle the whole way. A private SUV starts from 2,000 SAR one way.",
+    about: "A private transfer from anywhere in Bahrain across the King Fahd Causeway to your destination in Riyadh, with the same driver and vehicle the whole way. A private SUV starts from 2,000 SAR one way.",
     notes: [
       "Pickup anywhere in Bahrain, including Bahrain International Airport",
       "The same driver and vehicle cross the King Fahd Causeway",
       "Drop-off at your destination in Riyadh",
-      "Private SUV: 2,000 SAR one way",
+      "Private SUV: from 2,000 SAR one way",
     ],
     relatedCitySlugs: ["riyadh", "dammam"],
     metaTitle: "Bahrain to Riyadh Private Transfer by Road | Book Now",
-    metaDescription: "Private SUV from anywhere in Bahrain to your Riyadh address: 2,000 SAR one way for the car, causeway toll included. Same driver all the way. Book now.",
+    metaDescription: "Private SUV from anywhere in Bahrain to your Riyadh address from 2,000 SAR one way for the car, causeway toll included. Same driver all the way. Book now.",
     sections: [],
     faqs: [],
     keywords: ["bahrain to riyadh taxi", "manama to riyadh by car", "bahrain to riyadh private transfer", "bahrain riyadh king fahd causeway", "bahrain to riyadh long distance taxi"],
@@ -1645,7 +1645,7 @@ const baseRoutes: Route[] = [
     relatedCitySlugs: ["riyadh", "dammam"],
     metaTitle: "Riyadh to Kuwait City Taxi & Private Transfer | Book Now",
     metaDescription:
-      "Private GMC from your Riyadh door to Kuwait, about 715 km via Al Khafji: 300 KD for up to 7, fuel, tolls and insurance included, pay the driver in KD or SAR.",
+      "Private GMC from your Riyadh door to Kuwait, about 715 km via Al Khafji: from 300 KD for up to 7, fuel, tolls and insurance included, pay the driver in KD or SAR.",
     sections: [
       {
         heading: "The longest cross-border route we operate",
@@ -1713,7 +1713,7 @@ const baseRoutes: Route[] = [
     relatedCitySlugs: ["riyadh", "dammam"],
     metaTitle: "Kuwait to Riyadh Taxi & Private Car by Road | Book Today",
     metaDescription:
-      "Collected anywhere in Kuwait and driven to your Riyadh door, about 714 km: one GMC Yukon for up to 7 at 300 KD, free border waiting, pay on arrival in KD or SAR.",
+      "Collected anywhere in Kuwait and driven to your Riyadh door, about 714 km: one GMC Yukon for up to 7 from 300 KD, free border waiting, pay on arrival in KD or SAR.",
     sections: [
       {
         heading: "Kuwait City to Riyadh: route overview",
@@ -2521,7 +2521,7 @@ const baseRoutes: Route[] = [
     relatedCitySlugs: ["riyadh", "dammam"],
     metaTitle: "Riyadh to Dubai Taxi & Private Car by Road | Book Now",
     metaDescription:
-      "Private car from your door in Riyadh to Dubai, about 995 km via Al Batha: sedan 3,500 SAR, Fortuner 3,800, GMC Yukon 4,500 for the car, fuel and tolls included.",
+      "Private car from your door in Riyadh to Dubai, about 995 km via Al Batha: sedan from 3,500 SAR, Fortuner 3,800, GMC Yukon 4,500 for the car, fuel and tolls included.",
     richLayout: {
       journeyFlow: [
         { label: "Riyadh Departure", detail: "Pickup from your address" },
@@ -2605,7 +2605,7 @@ const baseRoutes: Route[] = [
     relatedCitySlugs: ["riyadh", "dammam"],
     metaTitle: "Dubai to Riyadh Taxi & Private Transfer by Road | Book Today",
     metaDescription:
-      "Collected anywhere in Dubai or at DXB and driven to your Riyadh door in one car: sedan 3,500 SAR, Fortuner 3,800, GMC Yukon 4,500, fuel and tolls included.",
+      "Collected anywhere in Dubai or at DXB and driven to your Riyadh door in one car: sedan from 3,500 SAR, Fortuner 3,800, GMC Yukon 4,500, fuel and tolls included.",
     richLayout: {
       journeyFlow: [
         { label: "Dubai Departure", detail: "Pickup from your address" },

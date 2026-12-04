@@ -106,11 +106,11 @@ export const DUBAI_PHOTOS = {
   desert: UAE_PHOTO,
 };
 
-/** Owner-confirmed fares (4 Dec 2026): per vehicle, one way, the same in both directions. */
+/** Owner-confirmed starting fares (4 Dec 2026): per vehicle, one way, the same in both directions. Always shown as "from" (owner, 5 Dec 2026). */
 export const DUBAI_FARES = [
-  { id: "sedan", name: "Sedan", eg: "Toyota Camry or similar", price: "3,500 SAR", amount: "3500", pax: "3–4 passengers", bags: "2 large suitcases", note: "For a couple or a small family travelling light." },
-  { id: "fortuner", name: "Toyota Fortuner", eg: "Mid-size SUV", price: "3,800 SAR", amount: "3800", pax: "5–6 passengers", bags: "3–4 suitcases", note: "Room for a family and more luggage than a sedan." },
-  { id: "gmc", name: "GMC Yukon / Chevrolet Tahoe", eg: "Full-size SUV", price: "4,500 SAR", amount: "4500", pax: "6–7 passengers", bags: "4–5 suitcases", note: "The most space for a long day: the usual family choice." },
+  { id: "sedan", name: "Sedan", eg: "Toyota Camry or similar", price: "From 3,500 SAR", amount: "3500", pax: "3–4 passengers", bags: "2 large suitcases", note: "For a couple or a small family travelling light." },
+  { id: "fortuner", name: "Toyota Fortuner", eg: "Mid-size SUV", price: "From 3,800 SAR", amount: "3800", pax: "5–6 passengers", bags: "3–4 suitcases", note: "Room for a family and more luggage than a sedan." },
+  { id: "gmc", name: "GMC Yukon / Chevrolet Tahoe", eg: "Full-size SUV", price: "From 4,500 SAR", amount: "4500", pax: "6–7 passengers", bags: "4–5 suitcases", note: "The most space for a long day: the usual family choice." },
 ];
 export const DUBAI_ON_REQUEST = [
   { name: "Cadillac Escalade", pax: "Up to 7 passengers", bags: "Up to 4 suitcases" },
@@ -139,7 +139,7 @@ export const R2X = {
   intro:
     "A private car and driver from your door in Riyadh to your address in Dubai, about 1,000 km in one long day. The same car crosses the Saudi–UAE border at Al Batha and Al Ghuwaifat with you, so there is no change of vehicle, no airport and no second taxi at the end.",
   summary:
-    "Riyadh to Dubai is about 995 km by road from central Riyadh to Downtown Dubai, roughly 980–1,010 km depending on where you are collected and dropped. Driving takes about 10 hours; time at the border is extra, so most people should plan on 12–14 hours door to door. The road runs south-east from Riyadh past Al Kharj and Haradh to the Al Batha border, then along the E11 through Abu Dhabi emirate to Dubai. A private sedan costs 3,500 SAR, a Toyota Fortuner 3,800 SAR and a GMC Yukon 4,500 SAR, one way for the whole car, with fuel, tolls and the car's UAE insurance included.",
+    "Riyadh to Dubai is about 995 km by road from central Riyadh to Downtown Dubai, roughly 980–1,010 km depending on where you are collected and dropped. Driving takes about 10 hours; time at the border is extra, so most people should plan on 12–14 hours door to door. The road runs south-east from Riyadh past Al Kharj and Haradh to the Al Batha border, then along the E11 through Abu Dhabi emirate to Dubai. A private sedan costs from 3,500 SAR, a Toyota Fortuner from 3,800 SAR and a GMC Yukon from 4,500 SAR, one way for the whole car, with fuel, tolls and the car's UAE insurance included.",
   stats: [
     { k: "By road", v: "≈995 km", s: "central Riyadh to Downtown Dubai" },
     { k: "Driving", v: "About 10 h", s: "plus time at the border" },
@@ -264,12 +264,12 @@ export const R2X = {
   },
   cta: {
     heading: "Book Your Riyadh to Dubai Car",
-    text: "Send your Riyadh pickup, Dubai address, travel day, the number of passengers and suitcases, and the car you'd like. Sedan 3,500 SAR, Fortuner 3,800 SAR, GMC Yukon 4,500 SAR, one way for the car.",
+    text: "Send your Riyadh pickup, Dubai address, travel day, the number of passengers and suitcases, and the car you'd like. Sedan from 3,500 SAR, Fortuner from 3,800 SAR, GMC Yukon from 4,500 SAR, one way for the car; we confirm the exact fare before you travel.",
   },
 };
 
 export const R2X_FAQS: Faq[] = [
-  { question: "How much is a taxi from Riyadh to Dubai?", answer: "A private sedan from Riyadh to Dubai is 3,500 SAR, a Toyota Fortuner 3,800 SAR and a GMC Yukon or Chevrolet Tahoe 4,500 SAR, one way for the whole car. The Cadillac Escalade, Hyundai Staria VIP, Mercedes S-Class and Mercedes Sprinter are quoted on request." },
+  { question: "How much is a taxi from Riyadh to Dubai?", answer: "A private sedan from Riyadh to Dubai starts from 3,500 SAR, a Toyota Fortuner from 3,800 SAR and a GMC Yukon or Chevrolet Tahoe from 4,500 SAR, one way for the whole car. We confirm the exact fare for your trip before you travel. The Cadillac Escalade, Hyundai Staria VIP, Mercedes S-Class and Mercedes Sprinter are quoted on request." },
   { question: "Is the fare per person or per car?", answer: "Per car. Everyone travelling together pays one fare, as long as the passengers and suitcases fit the vehicle you choose." },
   { question: "What does the fare include?", answer: "The private car and driver for the whole trip, fuel and road tolls, the car's UAE insurance and permits, help at the border with the car's papers and inspection, help with your luggage, and stops whenever you ask. Passenger visas and fees, meals, and unplanned detours or long waits are not included." },
   { question: "How far is Dubai from Riyadh by road?", answer: "About 995 km from central Riyadh to Downtown Dubai. Depending on your pickup and drop-off it is roughly 980–1,010 km." },
@@ -281,7 +281,7 @@ export const R2X_FAQS: Faq[] = [
   { question: "Is it better to drive or fly from Riyadh to Dubai?", answer: "Flying takes about 2 hours in the air and suits solo travellers in a hurry. Driving takes a full day but goes door to door with no check-in, no baggage allowance and one fare for the whole car, which suits families, groups and people with a lot of luggage." },
   { question: "Can you take me to Dubai International Airport?", answer: "Yes. DXB is about 1,011 km from central Riyadh. Send your flight's departure time and we plan the pickup with a wide margin for the border." },
   { question: "Can you pick me up at Riyadh airport?", answer: "Yes. King Khalid International Airport (RUH) is one of our pickup points for long-distance trips. The meeting point is confirmed with you when you book." },
-  { question: "Can I book the return trip from Dubai to Riyadh?", answer: "Yes. Dubai to Riyadh is the same one-car service at the same fares: sedan 3,500 SAR, Fortuner 3,800 SAR and GMC Yukon 4,500 SAR." },
+  { question: "Can I book the return trip from Dubai to Riyadh?", answer: "Yes. Dubai to Riyadh is the same one-car service at the same starting fares: sedan from 3,500 SAR, Fortuner from 3,800 SAR and GMC Yukon from 4,500 SAR." },
   { question: "Will the driver stop on the way?", answer: "Yes, whenever you ask, for prayer, food or rest. Haradh and the service areas on the UAE side are common stops. We don't arrange overnight stays." },
   { question: "Can I request child seats?", answer: "Child seats can be requested. Please tell us how many you need and the children's ages so availability can be confirmed." },
   { question: "What languages do the drivers speak?", answer: "Our drivers speak Arabic and Urdu." },

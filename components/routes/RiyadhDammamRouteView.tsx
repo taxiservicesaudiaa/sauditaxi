@@ -19,7 +19,7 @@ const MID = "#0b1726";
 const BRASS = "#c8a96b";
 const WA = "Hello! I'd like to book a private transfer from Riyadh to Dammam.";
 const TRAVELLER_ICONS = [Briefcase, Baby, Home, PlaneTakeoff];
-const FARES: Record<string, string> = { comfort: "1,000 SAR", suv: "1,500 SAR" };
+const FARES: Record<string, string> = { comfort: "From 1,000 SAR", suv: "From 1,500 SAR" };
 
 const LINKS = [
   { href: "/routes/dammam-to-riyadh", title: "Dammam to Riyadh", text: "The trip back to the capital" },
@@ -88,7 +88,7 @@ export function RiyadhDammamRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
                     <span className="block text-lg font-bold">{f.vehicle}</span>
                     <span className="block text-xs text-white/60">{f.eg}</span>
                   </span>
-                  <span className="font-mono text-3xl font-bold tracking-tight text-brass">{f.price}</span>
+                  <span className="whitespace-nowrap font-mono text-3xl font-bold tracking-tight text-brass"><span className="mr-1.5 font-sans text-sm font-semibold text-white/60">from</span>{f.price}</span>
                 </li>
               ))}
             </ul>
@@ -223,7 +223,8 @@ export function RiyadhDammamRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
             {c.price.fares.map((f, i) => (
               <div key={f.vehicle} className={`rounded-3xl p-7 ${i === 0 ? "bg-white ring-1 ring-hairline" : ""}`} style={i === 1 ? { background: BRASS } : undefined}>
                 <p className="text-sm font-bold uppercase tracking-wider text-midnight/70">{f.vehicle}</p>
-                <p className="mt-1 text-5xl font-bold tracking-tight text-midnight">{f.price}</p>
+                <p className="mt-2 text-sm font-bold uppercase tracking-widest text-midnight/60">From</p>
+                <p className="text-5xl font-bold tracking-tight text-midnight">{f.price}</p>
                 <p className="mt-1 text-midnight/80">{c.price.per}</p>
                 <p className="mt-4 text-sm text-midnight/75">{f.eg}</p>
                 <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-midnight"><Users className="size-4" aria-hidden="true" /> {f.fits}</p>

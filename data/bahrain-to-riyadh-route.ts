@@ -71,10 +71,10 @@ export const B2R = {
   intro:
     "We collect you in Bahrain, cross the King Fahd Causeway with you and drive on to your hotel, home or office in Riyadh, in the same car with the same driver. The border comes first and the long road west follows. We work 24/7.",
   summary:
-    "Bahrain to Riyadh is about 458–482 km by road, depending on where you are collected: about 468 km from central Manama to central Riyadh. Driving takes about 4½–5 hours, and time at the King Fahd Causeway border is extra. The route crosses the causeway into Saudi Arabia near Al Khobar, then follows Highway 95 and Highway 40 west to Riyadh. A private SUV costs 2,000 SAR one way for the whole vehicle, with the causeway toll included.",
+    "Bahrain to Riyadh is about 458–482 km by road, depending on where you are collected: about 468 km from central Manama to central Riyadh. Driving takes about 4½–5 hours, and time at the King Fahd Causeway border is extra. The route crosses the causeway into Saudi Arabia near Al Khobar, then follows Highway 95 and Highway 40 west to Riyadh. A private SUV costs from 2,000 SAR one way for the whole vehicle, with the causeway toll included.",
   ticket: {
     label: "Private SUV · one way",
-    price: "2,000 SAR",
+    price: "From 2,000 SAR",
     per: "for the whole vehicle, not per person",
     rows: [
       { k: "By road", v: "≈458–482 km" },
@@ -90,7 +90,7 @@ export const B2R = {
       { q: "How far?", a: "About 468 km from central Manama to central Riyadh, or 458–482 km depending on your pickup." },
       { q: "How long?", a: "About 4½–5 hours of driving, plus time at the border." },
       { q: "Which way?", a: "King Fahd Causeway, then Highway 95 past Al Khobar and Highway 40 west to Riyadh." },
-      { q: "How much?", a: "2,000 SAR one way for a private SUV. Other vehicles on request." },
+      { q: "How much?", a: "From 2,000 SAR one way for a private SUV. Other vehicles on request." },
     ],
   },
   fly: {
@@ -175,9 +175,9 @@ export const B2R = {
   },
   price: {
     heading: "Bahrain to Riyadh price",
-    intro: "The fare is for the car. Two travellers or six, it costs the same as long as everyone and the luggage fit.",
+    intro: "The fare is for the car, not each traveller, as long as everyone and the luggage fit. It starts from 2,000 SAR, and we confirm the exact fare before you travel.",
     vehicle: "Private SUV",
-    amount: "2,000 SAR",
+    amount: "From 2,000 SAR",
     per: "Bahrain to Riyadh, one way",
     examples: "A GMC Yukon, Toyota Land Cruiser or another SUV of that size",
     covers: [
@@ -207,19 +207,19 @@ export const B2R = {
       { title: "Pickup", text: "Your address or hotel in Bahrain, or Bahrain International Airport." },
       { title: "Destination", text: "Your hotel, address or the airport in Riyadh." },
       { title: "When and who", text: "The day you travel, the time you'd like to leave, and how many people and bags." },
-      { title: "Confirmation", text: "You get the vehicle and fare in writing; the SUV is 2,000 SAR." },
+      { title: "Confirmation", text: "You get the vehicle and your exact fare in writing; the SUV starts from 2,000 SAR." },
       { title: "Travel", text: "Your driver collects you and stays with you to Riyadh. Drivers speak Arabic and Urdu." },
     ],
   },
   cta: {
     heading: "Book Your Bahrain to Riyadh Transfer",
-    text: "Send the Bahrain pickup, the Riyadh drop-off, your travel day and the number of travellers and suitcases. The SUV fare is 2,000 SAR, and everything is confirmed with you before the day.",
+    text: "Send the Bahrain pickup, the Riyadh drop-off, your travel day and the number of travellers and suitcases. The SUV fare starts from 2,000 SAR, and the exact fare is confirmed with you before the day.",
   },
 };
 
 export const B2R_FAQS: Faq[] = [
-  { question: "How much is a taxi from Bahrain to Riyadh?", answer: "Our private SUV transfer from Bahrain to Riyadh costs 2,000 SAR one way. For a sedan, van or minibus, ask and we'll send the fare." },
-  { question: "Does the 2,000 SAR fare go up with more passengers?", answer: "No. The fare is for the SUV, not for each seat, so a family pays the same as one traveller as long as everyone and the luggage fit." },
+  { question: "How much is a taxi from Bahrain to Riyadh?", answer: "Our private SUV transfer from Bahrain to Riyadh starts from 2,000 SAR one way, and we confirm the exact fare before you travel. For a sedan, van or minibus, ask and we'll send the fare." },
+  { question: "Does the fare go up with more passengers?", answer: "No. The fare, from 2,000 SAR, is for the SUV, not for each seat, so it doesn't change with the number of travellers as long as everyone and the luggage fit." },
   { question: "How far is Riyadh from Bahrain by road?", answer: "About 468 km from central Manama to central Riyadh. Depending on where you are collected in Bahrain, it is about 458–482 km." },
   { question: "How long does it take to drive from Bahrain to Riyadh?", answer: "Plan on 4½–5 hours behind the wheel, then add the time you spend at the causeway border, which changes from day to day. That is why we don't quote a fixed arrival time." },
   { question: "Is it quicker to fly or drive from Bahrain to Riyadh?", answer: "The flight is about 1¼ hours in the air, but you also need time to get to Bahrain International Airport, check in and get from Riyadh airport into the city. Driving takes longer but goes door to door, which often suits families, groups and travellers with luggage." },
@@ -233,5 +233,5 @@ export const B2R_FAQS: Faq[] = [
   { question: "Can I leave Bahrain late at night?", answer: "Yes. We work 24/7, so an early-morning or late-night departure is fine." },
   { question: "Can I request child seats?", answer: "Child seats can be requested. Please tell us how many you need and the children's ages so availability can be confirmed." },
   { question: "What languages do the drivers speak?", answer: "Our drivers speak Arabic and Urdu." },
-  { question: "Can I book the return trip from Riyadh to Bahrain?", answer: "Yes. Riyadh to Bahrain is the same one-car service and a private SUV is also 2,000 SAR one way." },
+  { question: "Can I book the return trip from Riyadh to Bahrain?", answer: "Yes. Riyadh to Bahrain is the same one-car service and a private SUV also starts from 2,000 SAR one way." },
 ];

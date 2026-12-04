@@ -6,12 +6,12 @@ import { RB_PHOTOS } from "@/data/riyadh-to-bahrain-route";
  * Shared Kuwait photos and the fare are exported here and reused by /routes/kuwait-city-to-riyadh.
  *
  * Intent: "Riyadh to Kuwait by car / taxi: how far, how long, which border, how much, can I pay in KD?"
- * Angle: the destination: the road in three legs, one fixed fare and Kuwait drop-offs by area.
+ * Angle: the destination: the road in three legs, the starting fare and Kuwait drop-offs by area.
  * Kept distinct from /routes/kuwait-city-to-riyadh (pickups across Kuwait, kilometre markers, entering Saudi Arabia,
  * Riyadh drop-offs).
  *
  * OWNER-CONFIRMED (4 Dec 2026): Riyadh → Kuwait: collected in Riyadh and driven to the Kuwait address (same car).
- * GMC Yukon / Chevrolet Tahoe, 300 KD (≈3,650 SAR) one way, up to 7 passengers, both directions; other cars on
+ * GMC Yukon / Chevrolet Tahoe, from 300 KD (≈3,650 SAR) one way, up to 7 passengers, both directions (owner, 5 Dec 2026: all fares are starting prices, always shown as "from"); other cars on
  * request. Included: fuel, tolls and cross-border insurance; vehicle-side border help and luggage help; free waiting
  * if the border is slow. Payment: to the driver at the end of the trip, in KWD or SAR.
  * NOT published: cancellation policy, English-speaking drivers (drivers speak Arabic and Urdu), border waiting times,
@@ -151,9 +151,9 @@ export const R2K = {
   h1: "Riyadh to Kuwait Taxi by Road",
   kicker: "Saudi Arabia → Kuwait · one SUV, one driver",
   intro:
-    "We collect you anywhere in Riyadh and drive you to your address in Kuwait in the same car: about 715 km, crossing at Al Khafji and Nuwaiseeb. One GMC Yukon or Tahoe, 300 KD for the car, paid to the driver when you arrive.",
+    "We collect you anywhere in Riyadh and drive you to your address in Kuwait in the same car: about 715 km, crossing at Al Khafji and Nuwaiseeb. One GMC Yukon or Tahoe, from 300 KD for the car, paid to the driver when you arrive.",
   summary:
-    "Riyadh to Kuwait City is about 715 km by road and takes around 7½ hours of driving, plus time at the border. The road runs east on Highway 40, north through the desert past Al Nairyah, then up the Gulf coast on Highway 95 to the Al Khafji and Nuwaiseeb crossing, about 105 km short of Kuwait City. A private GMC Yukon or Chevrolet Tahoe for up to 7 passengers costs 300 KD (about 3,650 SAR) one way for the whole car, with fuel, tolls and the car's cross-border insurance included, and you pay the driver at the end in KD or riyals.",
+    "Riyadh to Kuwait City is about 715 km by road and takes around 7½ hours of driving, plus time at the border. The road runs east on Highway 40, north through the desert past Al Nairyah, then up the Gulf coast on Highway 95 to the Al Khafji and Nuwaiseeb crossing, about 105 km short of Kuwait City. A private GMC Yukon or Chevrolet Tahoe for up to 7 passengers costs from 300 KD (about 3,650 SAR) one way for the whole car, with fuel, tolls and the car's cross-border insurance included, and you pay the driver at the end in KD or riyals.",
   stats: [
     { k: "By road", v: "≈715 km", s: "central Riyadh to Kuwait City" },
     { k: "Driving", v: "About 7½ h", s: "plus time at the border" },
@@ -171,7 +171,7 @@ export const R2K = {
   },
   fare: {
     heading: "One car, one fare",
-    intro: "The fare is for the car, not per person, and the same whether you're two people or seven.",
+    intro: "The fare is for the car, not per person. It starts from 300 KD, and we confirm the exact fare for your date and addresses before you travel.",
   },
   border: {
     heading: "Crossing at Al Khafji and Nuwaiseeb",
@@ -210,7 +210,7 @@ export const R2K = {
     rows: [
       { k: "Time in the air or on the road", car: "About 7½ h driving + the border", air: "About 1 h 20 min flying" },
       { k: "Airports", car: "None: door to door", air: "Getting to RUH, check-in, then a taxi from KWI" },
-      { k: "Price", car: "300 KD for up to 7 people", air: "One ticket per person" },
+      { k: "Price", car: "From 300 KD for up to 7 people", air: "One ticket per person" },
       { k: "Luggage", car: "What fits in a full-size SUV", air: "Airline allowance per ticket" },
       { k: "Stops", car: "Whenever you ask", air: "None" },
     ],
@@ -232,7 +232,7 @@ export const R2K = {
     heading: "Booking in four steps",
     items: [
       { title: "Send the details", text: "Riyadh pickup, Kuwait address, date and time, and how many people." },
-      { title: "We confirm", text: "The car, the pickup time and the 300 KD fare." },
+      { title: "We confirm", text: "The car, the pickup time and your fare, from 300 KD." },
       { title: "Travel", text: "Your driver collects you and drives you all the way to Kuwait." },
       { title: "Pay on arrival", text: "Pay the driver at the end, in KD or riyals." },
     ],
@@ -244,7 +244,7 @@ export const R2K = {
 };
 
 export const R2K_FAQS: Faq[] = [
-  { question: "How much is a taxi from Riyadh to Kuwait?", answer: "A private GMC Yukon or Chevrolet Tahoe from Riyadh to Kuwait costs 300 KD (about 3,650 SAR) one way. That's the price for the whole car, for up to 7 passengers, with fuel, tolls and the car's cross-border insurance included." },
+  { question: "How much is a taxi from Riyadh to Kuwait?", answer: "A private GMC Yukon or Chevrolet Tahoe from Riyadh to Kuwait starts from 300 KD (about 3,650 SAR) one way. That's for the whole car, for up to 7 passengers, with fuel, tolls and the car's cross-border insurance included. We confirm the exact fare before you travel." },
   { question: "How far is Riyadh from Kuwait City by road?", answer: "About 715 km from central Riyadh to Kuwait City. Fahaheel and Mangaf, in the south of Kuwait, are a little closer at about 680 km." },
   { question: "How long does the drive take?", answer: "Around 7½ hours of driving, plus whatever time the border takes and any stops you make. Most people should plan for 9 to 10 hours door to door." },
   { question: "Which border crossing do you use?", answer: "Al Khafji on the Saudi side and Nuwaiseeb on the Kuwaiti side, on the coast road. Nuwaiseeb is about 105 km south of Kuwait City." },

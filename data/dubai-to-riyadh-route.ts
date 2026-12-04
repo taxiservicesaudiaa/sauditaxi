@@ -59,7 +59,7 @@ export const X2R = {
     { k: "Pickup", v: "Anywhere in Dubai", s: "homes, hotels, offices, DXB" },
   ],
   summary:
-    "Dubai to Riyadh is roughly 1,000–1,060 km by road, about 10–10½ hours of driving, with time at the Al Ghuwaifat / Al Batha border on top. The car heads west from Dubai on the E11 through Abu Dhabi emirate, crosses into Saudi Arabia, then continues to Riyadh either through Haradh or north through Al-Ahsa. Private fares are 3,500 SAR for a sedan, 3,800 SAR for a Toyota Fortuner and 4,500 SAR for a GMC Yukon or Tahoe, one way for the whole car, including fuel, tolls and the car's UAE insurance.",
+    "Dubai to Riyadh is roughly 1,000–1,060 km by road, about 10–10½ hours of driving, with time at the Al Ghuwaifat / Al Batha border on top. The car heads west from Dubai on the E11 through Abu Dhabi emirate, crosses into Saudi Arabia, then continues to Riyadh either through Haradh or north through Al-Ahsa. Private fares start from 3,500 SAR for a sedan, 3,800 SAR for a Toyota Fortuner and 4,500 SAR for a GMC Yukon or Tahoe, one way for the whole car, including fuel, tolls and the car's UAE insurance.",
   pickups: {
     heading: "Collected anywhere in Dubai",
     intro: "Road distance and driving time to central Riyadh, measured for this page. Border time is extra.",
@@ -147,19 +147,19 @@ export const X2R = {
     items: [
       { title: "Your Dubai pickup", text: "Hotel, building, office or DXB, plus the date and time." },
       { title: "Your Riyadh address", text: "Hotel, home, office or the airport." },
-      { title: "The car", text: "Sedan, Fortuner or GMC at the fixed fares, or a larger car on request." },
+      { title: "The car", text: "Sedan, Fortuner or GMC from the fares above, or a larger car on request." },
       { title: "Confirmation", text: "Fare, car and pickup in writing, then the driver's details. Drivers speak Arabic and Urdu." },
     ],
   },
   cta: {
     heading: "Book Your Dubai to Riyadh Car",
-    text: "Send your Dubai pickup, Riyadh address, travel day, the number of passengers and suitcases and the car you'd like. Sedan 3,500 SAR, Fortuner 3,800 SAR, GMC Yukon 4,500 SAR, one way for the car.",
+    text: "Send your Dubai pickup, Riyadh address, travel day, the number of passengers and suitcases and the car you'd like. Sedan from 3,500 SAR, Fortuner from 3,800 SAR, GMC Yukon from 4,500 SAR, one way for the car; we confirm the exact fare before you travel.",
   },
 };
 
 export const X2R_FAQS: Faq[] = [
-  { question: "How much is a taxi from Dubai to Riyadh?", answer: "A private sedan from Dubai to Riyadh is 3,500 SAR, a Toyota Fortuner 3,800 SAR and a GMC Yukon or Chevrolet Tahoe 4,500 SAR, one way for the whole car. The Cadillac Escalade, Hyundai Staria VIP, Mercedes S-Class and Mercedes Sprinter are quoted on request." },
-  { question: "Are the fares the same as Riyadh to Dubai?", answer: "Yes. The Dubai to Riyadh fares are the same as the trip out, and they cover the whole car, not each passenger." },
+  { question: "How much is a taxi from Dubai to Riyadh?", answer: "A private sedan from Dubai to Riyadh starts from 3,500 SAR, a Toyota Fortuner from 3,800 SAR and a GMC Yukon or Chevrolet Tahoe from 4,500 SAR, one way for the whole car. We confirm the exact fare for your trip before you travel. The Cadillac Escalade, Hyundai Staria VIP, Mercedes S-Class and Mercedes Sprinter are quoted on request." },
+  { question: "Are the fares the same as Riyadh to Dubai?", answer: "Yes. The Dubai to Riyadh starting fares are the same as the trip out, and they cover the whole car, not each passenger." },
   { question: "What's included in the Dubai to Riyadh fare?", answer: "The private car and driver all the way, fuel and road tolls, the car's UAE insurance and permits, help at the border with the car's papers and inspection, help with your luggage, and stops when you ask. Passenger visas and fees, meals, and unplanned detours or long waits are extra." },
   { question: "Where in Dubai can you pick me up?", answer: "Anywhere in Dubai: hotels, apartments and offices in Downtown, Business Bay, Dubai Marina, JBR, Jumeirah, Palm Jumeirah, Deira and Jebel Ali, or Dubai International Airport. Pickups in Abu Dhabi or Sharjah are quoted separately." },
   { question: "Can you collect me at Dubai International Airport?", answer: "Yes. DXB is one of our pickup points. The meeting point is confirmed with you when you book." },
