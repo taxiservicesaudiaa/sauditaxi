@@ -10,6 +10,7 @@ import { MED_PHOTOS } from "@/data/madinah-city-hub";
 import { JED_PHOTOS } from "@/data/jeddah-airport-page";
 import { MP } from "@/data/makkah-photos";
 import { Chip, FaqList, Head, Pic, QuotePanel } from "@/components/makkah/kit";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/jeddah-to-madinah (report 92). "Postcard and map" layout in the brand palette: full-bleed
@@ -111,6 +112,8 @@ export function JeddahMadinahRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: 
           </div>
         </div>
       </section>
+
+      <RouteVehicleFares slug="jeddah-to-madinah" path="/routes/jeddah-to-madinah" schema={false} />
 
       {/* City vs airport */}
       <section aria-label="Starting points" className="bg-white pb-14">

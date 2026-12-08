@@ -7,6 +7,7 @@ import { siteConfig, whatsappLink } from "@/lib/site";
 import { K2R as c, K2R_PHOTOS as P } from "@/data/kuwait-to-riyadh-route";
 import { KUWAIT_FARE as F, KUWAIT_INCLUDED } from "@/data/riyadh-to-kuwait-route";
 import { FaqList, Head, Pic, QuotePanel } from "@/components/makkah/kit";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/kuwait-city-to-riyadh (report 110). "Kilometre markers" layout in the brand palette: a dark hero with the
@@ -61,6 +62,8 @@ export function KuwaitRiyadhRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
           </figure>
         </div>
       </section>
+
+      <RouteVehicleFares slug="kuwait-city-to-riyadh" path="/routes/kuwait-city-to-riyadh" schema={false} />
 
       {/* Three answers */}
       <section aria-labelledby="qa-h" className="bg-offwhite py-16">

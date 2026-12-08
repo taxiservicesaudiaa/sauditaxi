@@ -1,0 +1,172 @@
+/**
+ * Vehicle line-up and starting fares for route pages that did not show a price
+ * before. Fares added 8 Dec 2026 on the owner's instruction. Every amount is a
+ * STARTING price ("from") for the whole vehicle, one way (owner, 5 Dec 2026):
+ * show it as "From X SAR", use minPrice in schema, never call it fixed, and
+ * never put it in a page title.
+ *
+ * Rendered by components/routes/RouteVehicleFares.tsx. A route only shows the
+ * section if its slug is listed in ROUTE_FARES below.
+ */
+
+const BYSA3 = { licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/" };
+const BYSA4 = { licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/" };
+const BY4 = { licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/" };
+const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, "_"))}`;
+
+export type VehicleId = "camry" | "fortuner" | "yukon" | "yukon-xl" | "tahoe" | "staria" | "hiace" | "s-class";
+
+export type VehiclePhoto = {
+  src: string;
+  alt: string;
+  caption: string;
+  w: number;
+  h: number;
+  credit: { title: string; author: string; licence: string; licenceUrl?: string; source: string };
+};
+
+export type FareVehicle = {
+  name: string;
+  /** Short line under the name: what kind of car it is. */
+  kind: string;
+  seats: number;
+  photo: VehiclePhoto;
+};
+
+export const VEHICLE_PHOTOS: Record<VehicleId, VehiclePhoto> = {
+  camry: {
+    src: "/images/vehicles/toyota-camry.webp",
+    alt: "A silver Toyota Camry saloon parked in a car park, seen from the front left",
+    caption: "Toyota Camry",
+    w: 1000, h: 442,
+    credit: { title: "2022 Toyota Camry SE Standard Package in Celestial Silver Metallic, Front Left", author: "Elise240SX", ...BYSA4, source: commons("2022 Toyota Camry SE Standard Package in Celestial Silver Metallic, Front Left.jpg") },
+  },
+  fortuner: {
+    src: "/images/vehicles/toyota-fortuner.webp",
+    alt: "A white Toyota Fortuner SUV parked on a city street, seen from the front left",
+    caption: "Toyota Fortuner",
+    w: 1000, h: 666,
+    credit: { title: "Toyota Fortuner GUN165 Legender 2.8 Q 4x2 Platinum White Pearl Mica", author: "Ethan Llamas", ...BYSA4, source: commons("Toyota Fortuner GUN165 Legender 2.8 Q 4x2 Platinum White Pearl Mica.jpg") },
+  },
+  yukon: {
+    src: "/images/vehicles/gmc-yukon.webp",
+    alt: "A dark grey GMC Yukon Denali SUV in a car park, seen from the front left",
+    caption: "GMC Yukon",
+    w: 1000, h: 644,
+    credit: { title: "2021 GMC Yukon Denali in Hunter Metallic, front left", author: "Mr.choppers", ...BYSA3, source: commons("2021 GMC Yukon Denali in Hunter Metallic, front left.jpg") },
+  },
+  "yukon-xl": {
+    src: "/images/vehicles/gmc-yukon-xl.webp",
+    alt: "A long-wheelbase grey GMC Yukon XL Denali parked on a driveway, seen from the front left",
+    caption: "GMC Yukon XL",
+    w: 1000, h: 635,
+    credit: { title: "2020 GMC Yukon XL Denali 4WD in Satin Steel Metallic, front left", author: "Mr.choppers", ...BYSA3, source: commons("2020 GMC Yukon XL Denali 4WD in Satin Steel Metallic, front left.jpg") },
+  },
+  tahoe: {
+    src: "/images/vehicles/chevrolet-tahoe.webp",
+    alt: "A white Chevrolet Tahoe High Country SUV in a car park, seen from the front",
+    caption: "Chevrolet Tahoe",
+    w: 1000, h: 592,
+    credit: { title: "2021 Chevrolet Tahoe High Country, front 12.24.20", author: "Kevauto", ...BYSA4, source: commons("2021 Chevrolet Tahoe High Country, front 12.24.20.jpg") },
+  },
+  staria: {
+    src: "/images/vehicles/hyundai-staria.webp",
+    alt: "A silver Hyundai Staria people carrier parked in a city, seen from the side",
+    caption: "Hyundai Staria",
+    w: 1000, h: 563,
+    credit: { title: "Hyundai Staria US4 Shimmering Silver Metallic (2) (cropped)", author: "Damian B Oh", ...BYSA4, source: commons("Hyundai Staria US4 Shimmering Silver Metallic (2) (cropped).jpg") },
+  },
+  hiace: {
+    src: "/images/vehicles/toyota-hiace.webp",
+    alt: "A silver Toyota HiAce passenger van parked on a street, seen from the front right",
+    caption: "Toyota HiAce",
+    w: 1000, h: 635,
+    credit: { title: "2020 Toyota HiAce (front)", author: "User3204", ...BY4, source: commons("2020 Toyota HiAce (front).jpg") },
+  },
+  "s-class": {
+    src: "/images/vehicles/mercedes-s-class.webp",
+    alt: "A Mercedes-Benz S-Class saloon, seen from the front",
+    caption: "Mercedes-Benz S-Class",
+    w: 1000, h: 598,
+    credit: { title: "Mercedes-Benz W223 1X7A7340", author: "Alexander-93", ...BYSA4, source: commons("Mercedes-Benz W223 1X7A7340.jpg") },
+  },
+};
+
+export const FARE_VEHICLES: Record<VehicleId, FareVehicle> = {
+  camry: { name: "Toyota Camry or similar", kind: "Sedan", seats: 3, photo: VEHICLE_PHOTOS.camry },
+  fortuner: { name: "Toyota Fortuner", kind: "Mid-size SUV", seats: 5, photo: VEHICLE_PHOTOS.fortuner },
+  yukon: { name: "GMC Yukon", kind: "Full-size SUV", seats: 7, photo: VEHICLE_PHOTOS.yukon },
+  "yukon-xl": { name: "GMC Yukon XL", kind: "Long full-size SUV", seats: 7, photo: VEHICLE_PHOTOS["yukon-xl"] },
+  tahoe: { name: "GMC Yukon / Chevrolet Tahoe", kind: "Full-size SUV", seats: 7, photo: VEHICLE_PHOTOS.tahoe },
+  staria: { name: "Hyundai Staria VIP", kind: "People carrier", seats: 7, photo: VEHICLE_PHOTOS.staria },
+  hiace: { name: "Toyota HiAce", kind: "Passenger van", seats: 11, photo: VEHICLE_PHOTOS.hiace },
+  "s-class": { name: "Mercedes-Benz S-Class", kind: "Luxury sedan", seats: 3, photo: VEHICLE_PHOTOS["s-class"] },
+};
+
+export type RouteFare = {
+  vehicle: VehicleId;
+  from: number;
+  currency: "SAR" | "KWD";
+  /** Passenger wording when the page already states its own (e.g. "3–4 passengers"); defaults to "Up to N passengers". */
+  seats?: string;
+};
+export type RouteFareSet = { from: string; to: string; fares: RouteFare[] };
+
+const f = (vehicle: VehicleId, from: number, seats?: string): RouteFare => ({ vehicle, from, currency: "SAR", ...(seats ? { seats } : {}) });
+const kwd = (vehicle: VehicleId, from: number): RouteFare => ({ vehicle, from, currency: "KWD" });
+
+export function seatsText(x: RouteFare): string {
+  return x.seats ?? `Up to ${FARE_VEHICLES[x.vehicle].seats} passengers`;
+}
+
+export const ROUTE_FARES: Record<string, RouteFareSet> = {
+  "jeddah-to-makkah": { from: "Jeddah", to: "Makkah", fares: [f("camry", 300), f("staria", 350), f("hiace", 500), f("yukon-xl", 600)] },
+  "jeddah-port-to-makkah": { from: "Jeddah Islamic Port", to: "Makkah", fares: [f("camry", 300), f("yukon", 600)] },
+  "jeddah-to-madinah": { from: "Jeddah", to: "Madinah", fares: [f("camry", 450)] },
+  "makkah-to-madinah": { from: "Makkah", to: "Madinah", fares: [f("camry", 400), f("staria", 550), f("yukon-xl", 600), f("hiace", 800)] },
+  "madinah-to-jeddah": { from: "Madinah", to: "Jeddah", fares: [f("camry", 450), f("yukon-xl", 1000)] },
+  "jeddah-to-riyadh": { from: "Jeddah", to: "Riyadh", fares: [f("camry", 1500), f("staria", 1700), f("yukon-xl", 2500)] },
+  "riyadh-to-jeddah": { from: "Riyadh", to: "Jeddah", fares: [f("camry", 1500), f("staria", 1700), f("yukon-xl", 2500)] },
+  "dammam-to-bahrain": { from: "Dammam", to: "Bahrain", fares: [f("camry", 400), f("yukon-xl", 650), f("s-class", 950)] },
+  "dammam-airport-to-bahrain": { from: "Dammam Airport", to: "Bahrain", fares: [f("camry", 400), f("fortuner", 450), f("yukon", 600)] },
+  "dammam-airport-to-khobar": { from: "Dammam Airport", to: "Al Khobar", fares: [f("camry", 150), f("yukon", 300)] },
+  "khobar-to-dammam-airport": { from: "Al Khobar", to: "Dammam Airport", fares: [f("camry", 150), f("yukon", 300)] },
+  "riyadh-to-doha": { from: "Riyadh", to: "Doha", fares: [f("yukon", 3000)] },
+  "doha-to-riyadh": { from: "Doha", to: "Riyadh", fares: [f("yukon", 3000)] },
+  "dammam-to-dubai": { from: "Dammam", to: "Dubai", fares: [f("yukon", 4500)] },
+  "dubai-to-dammam": { from: "Dubai", to: "Dammam", fares: [f("yukon", 4500)] },
+  "riyadh-to-abu-dhabi": { from: "Riyadh", to: "Abu Dhabi", fares: [f("camry", 3500), f("fortuner", 3800), f("tahoe", 4500)] },
+  "abu-dhabi-to-riyadh": { from: "Abu Dhabi", to: "Riyadh", fares: [f("camry", 3500), f("fortuner", 3800), f("tahoe", 4500)] },
+  // Pages that already showed these fares (owner prices, 3–7 Dec 2026); the band adds the vehicle photos.
+  "riyadh-to-dammam": { from: "Riyadh", to: "Dammam", fares: [f("camry", 1000), f("yukon", 1500, "Up to 5 passengers")] },
+  "riyadh-to-dubai": { from: "Riyadh", to: "Dubai", fares: [f("camry", 3500, "3–4 passengers"), f("fortuner", 3800, "5–6 passengers"), f("tahoe", 4500, "6–7 passengers")] },
+  "dubai-to-riyadh": { from: "Dubai", to: "Riyadh", fares: [f("camry", 3500, "3–4 passengers"), f("fortuner", 3800, "5–6 passengers"), f("tahoe", 4500, "6–7 passengers")] },
+  "riyadh-to-bahrain": { from: "Riyadh", to: "Bahrain", fares: [f("yukon", 2000)] },
+  "bahrain-to-riyadh": { from: "Bahrain", to: "Riyadh", fares: [f("yukon", 2000)] },
+  "riyadh-to-kuwait-city": { from: "Riyadh", to: "Kuwait City", fares: [kwd("tahoe", 300)] },
+  "kuwait-city-to-riyadh": { from: "Kuwait City", to: "Riyadh", fares: [kwd("tahoe", 300)] },
+};
+
+export function getRouteFares(slug: string): RouteFareSet | undefined {
+  return ROUTE_FARES[slug];
+}
+
+/** Lowest starting fare on a route, for short "from X SAR" mentions. */
+export function lowestFare(slug: string): RouteFare | undefined {
+  const set = ROUTE_FARES[slug];
+  return set ? set.fares.reduce((a, b) => (b.from < a.from ? b : a)) : undefined;
+}
+
+/** Offers for the long-route registry (data/long-route-pages.ts), same wording as the band's schema. */
+export function fareOffers(slug: string): { price: string; priceCurrency: string; description: string }[] {
+  const set = ROUTE_FARES[slug];
+  if (!set) return [];
+  return set.fares.map((x) => {
+    const v = FARE_VEHICLES[x.vehicle];
+    return {
+      price: String(x.from),
+      priceCurrency: x.currency,
+      description: `Starting price: ${v.name}, ${set.from} to ${set.to}, one way, for the whole vehicle (${seatsText(x).toLowerCase()})`,
+    };
+  });
+}

@@ -14,6 +14,7 @@ import {
   MAKKAH_TO_DAMMAM as DM,
 } from "@/data/makkah-pages/makkah-long-routes";
 import { Chip, FaqList, Head, Pic, QuotePanel, lightHeroBg, LIGHT_HERO_PAD } from "@/components/makkah/kit";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * Makkah long routes and Jeddah port pages (report 85), each with its own layout:
@@ -305,6 +306,8 @@ export function PortToMakkahView({ faqs, crumbs }: P) {
           <p className="mt-6 text-xs text-white/55">{MP.jeddahPort.caption}</p>
         </div>
       </section>
+
+      <RouteVehicleFares slug="jeddah-port-to-makkah" path="/routes/jeddah-port-to-makkah" schema={false} />
 
       <section aria-labelledby="steps-h" className="bg-white py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">

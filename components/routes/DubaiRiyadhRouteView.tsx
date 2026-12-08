@@ -7,6 +7,7 @@ import { siteConfig, whatsappLink } from "@/lib/site";
 import { DUBAI_FARES, DUBAI_ON_REQUEST, DUBAI_INCLUDED, DUBAI_NOT_INCLUDED } from "@/data/riyadh-to-dubai-route";
 import { X2R as c, X2R_PHOTOS as P } from "@/data/dubai-to-riyadh-route";
 import { FaqList, Head, Pic, QuotePanel } from "@/components/makkah/kit";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/dubai-to-riyadh (report 109). "Leaving the Emirates" layout in the brand palette, unlike the outbound
@@ -65,6 +66,8 @@ export function DubaiRiyadhRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cr
           <p className="absolute bottom-3 right-4 rounded-full bg-midnight/70 px-3 py-1 text-xs text-white/85">{P.hero.caption}</p>
         </div>
       </section>
+
+      <RouteVehicleFares slug="dubai-to-riyadh" path="/routes/dubai-to-riyadh" schema={false} />
 
       {/* Quick facts */}
       <section aria-labelledby="qk-h" className="bg-white py-16">

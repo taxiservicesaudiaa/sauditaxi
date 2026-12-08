@@ -699,7 +699,7 @@ const baseRoutes: Route[] = [
   {
     slug: "dammam-to-bahrain",
     metaTitle: "Dammam to Bahrain Private Transfer – Book Your Taxi",
-    metaDescription: "Book a private cross-border transfer from Dammam to Bahrain (70 km, 1 hour 15 min). Door-to-door service into Bahrain, fixed fare.",
+    metaDescription: "Book a private cross-border transfer from Dammam to Bahrain (70 km, 1 hour 15 min). Door-to-door service into Bahrain, sedan from 400 SAR.",
     from: "Dammam",
     to: "Bahrain",
     category: "border",
@@ -739,7 +739,7 @@ const baseRoutes: Route[] = [
       { question: "What happens if my flight into King Fahd Airport is delayed?", answer: "We track your flight and adjust pickup automatically, with free waiting time included, so a delayed landing doesn't cost you the transfer." },
       { question: "What documents do I need for this crossing?", answer: "A valid passport and, for most non-GCC travellers, a Bahrain visa. See our Bahrain Causeway border guide for full current requirements before you travel." },
       { question: "Is there a toll on the Causeway?", answer: "Yes, there's a causeway toll and cross-border vehicles need valid insurance and documentation, both of which we handle as part of the transfer." },
-      { question: "Is the price fixed regardless of border queue times?", answer: "Yes, we agree a fixed price before you travel, so immigration queues don't change your fare." },
+      { question: "Does the price change if the border queue is long?", answer: "No. The price we agree before you travel covers the trip, so immigration queues don't change your fare." },
       { question: "What vehicle suits a business trip to Bahrain?", answer: "A comfort sedan suits most business travellers; families or groups with more luggage often prefer an SUV." },
       { question: "Can I book a return Bahrain to Dammam transfer?", answer: "Yes, we can arrange your return pickup from Bahrain back into Dammam — let us know your return date when booking." },
     ],
@@ -821,14 +821,14 @@ const baseRoutes: Route[] = [
     relatedCitySlugs: ["khobar", "dammam"],
     metaTitle: "Private Taxi: Dammam Airport to Al Khobar",
     metaDescription:
-      "Travel from Dammam Airport to Al Khobar (35 km, about 30 min) in a comfortable private vehicle with a professional driver. No shared rides, fixed price.",
+      "Travel from Dammam Airport to Al Khobar (35 km, about 30 min) in a comfortable private vehicle with a professional driver. No shared rides, sedan from 150 SAR.",
     lastUpdated: "2026-08-05",
     sections: [
       {
         heading: "Airport meet-and-greet at King Fahd International",
         paragraphs: [
           "King Fahd International Airport (DMM) sits about 35 kilometres north of Al Khobar, and the transfer takes roughly 30 minutes under normal traffic. Your driver meets you in the arrivals hall with a name board, helps with luggage, and drives you directly to your hotel, office, or the King Fahd Causeway for onward travel to Bahrain.",
-          "There are no tolls on this route, and the fixed price you agree before travelling covers the complete transfer. We track your flight so pickup timing adjusts automatically if your arrival time changes — a delayed landing or a slow immigration queue is covered by the free waiting time included on every airport pickup.",
+          "There are no tolls on this route, and the price you agree before travelling covers the complete transfer. We track your flight so pickup timing adjusts automatically if your arrival time changes — a delayed landing or a slow immigration queue is covered by the free waiting time included on every airport pickup.",
         ],
       },
       {
@@ -846,8 +846,8 @@ const baseRoutes: Route[] = [
       { question: "How long does the Dammam Airport to Al Khobar taxi take?", answer: "The transfer is about 35 kilometres and takes roughly 30 minutes under normal traffic conditions." },
       { question: "Is free waiting time included?", answer: "Yes, free waiting time is included on airport pickups, so immigration queues or delayed baggage don't add to your cost." },
       { question: "What vehicle suits a family arriving with luggage?", answer: "An SUV or van is a good choice for families with more luggage; a standard sedan suits solo or business travellers." },
-      { question: "Is the price fixed regardless of flight delays?", answer: "Yes, the fare is agreed before you travel and doesn't change if your flight is delayed." },
-      { question: "Can I book a return Al Khobar to Dammam Airport transfer?", answer: "Yes, return airport transfers from Al Khobar are available at the same fixed-price standard." },
+      { question: "Does the price change if my flight is delayed?", answer: "No. The fare is agreed before you travel and doesn't change if your flight is delayed." },
+      { question: "Can I book a return Al Khobar to Dammam Airport transfer?", answer: "Yes, return airport transfers from Al Khobar are available on the same terms." },
     ],
   },
   {
@@ -897,7 +897,7 @@ const baseRoutes: Route[] = [
     relatedCitySlugs: ["madinah", "jeddah"],
     metaTitle: "Madinah to Jeddah Airport Transfer – Private Taxi",
     metaDescription:
-      "Book a private transfer from Madinah to Jeddah Airport (420 km, about 4 hours) for your departure flight. Comfortable car, fixed price, 24/7.",
+      "Book a private transfer from Madinah to Jeddah Airport (420 km, about 4 hours) for your departure flight. Sedan from 450 SAR, 24/7.",
     lastUpdated: "2026-08-05",
     sections: [
       {
@@ -919,8 +919,8 @@ const baseRoutes: Route[] = [
       { question: "Should I tell you if I'm flying home or continuing to Makkah?", answer: "Yes — both are common on this route, and telling us which applies means we plan the right drop-off (a timed airport run, or a city/onward-connection stop) from the start rather than deciding on arrival." },
       { question: "How is pickup timed to my flight from Jeddah?", answer: "We track your outbound flight and time your Madinah hotel pickup to get you to Jeddah airport comfortably ahead of departure, factoring in the four-hour drive itself." },
       { question: "How long does the Madinah to Jeddah taxi take?", answer: "The drive covers about 420 kilometres and takes roughly four hours under normal traffic conditions." },
-      { question: "Are rest stops included on this journey?", answer: "Yes, given the distance we build in rest-stop flexibility as needed, at no extra cost since the fare is fixed." },
-      { question: "Is the price fixed for the full 420 km journey?", answer: "Yes, we agree a fixed price before you travel that covers the complete highway journey, with no toll charges." },
+      { question: "Are rest stops included on this journey?", answer: "Yes, given the distance we build in rest-stop flexibility as needed, at no extra cost on the price agreed before you travel." },
+      { question: "Does the price cover the full 420 km journey?", answer: "Yes. The price we agree before you travel covers the complete highway journey, with no toll charges." },
       { question: "Do you offer larger vehicles for families with extra luggage?", answer: "Yes, SUVs and vans are available for families and groups carrying more luggage than a standard sedan comfortably fits after an extended stay." },
       { question: "Can I book this transfer at short notice?", answer: "Same-day booking is often possible, though booking a day ahead gives more vehicle choice, especially during Ramadan or peak Umrah season." },
       { question: "Can I book a return Jeddah to Madinah transfer?", answer: "Yes, see our Jeddah to Madinah route page for the reverse leg, or ask us to arrange both directions in one booking." },
@@ -1190,12 +1190,12 @@ const baseRoutes: Route[] = [
       "Meet-and-greet inside King Fahd Airport (DMM) arrivals",
       "Flight tracked so pickup adjusts to your actual landing time",
       "Direct crossing via the King Fahd Causeway, no vehicle change",
-      "Drop-off anywhere in Bahrain — Manama or elsewhere — on one fixed price",
+      "Drop-off anywhere in Bahrain — Manama or elsewhere — on one price agreed before you travel",
     ],
     relatedCitySlugs: ["dammam", "khobar"],
     metaTitle: "Private Taxi: Dammam Airport to Bahrain",
     metaDescription:
-      "Reserve a private Dammam Airport to Bahrain taxi (~100 km, 1 hr 30 min). Comfortable vehicle for the long-distance drive toward Bahrain, fixed price.",
+      "Reserve a private Dammam Airport to Bahrain taxi (~100 km, 1 hr 30 min). Comfortable vehicle for the long-distance drive toward Bahrain, sedan from 400 SAR.",
     sections: [
       {
         heading: "From the arrivals hall straight to Bahrain",
@@ -1235,7 +1235,7 @@ const baseRoutes: Route[] = [
       {
         heading: "Booking your Dammam Airport to Bahrain transfer",
         paragraphs: [
-          "Share your flight number, arrival date and exact Bahrain destination, and we confirm your vehicle and a fixed, all-in price before you travel — no deposit needed just to see a quote. Because flights into King Fahd Airport land at every hour of the day, we operate 24/7, and your driver is confirmed for your actual arrival time rather than a fixed slot.",
+          "Share your flight number, arrival date and exact Bahrain destination, and we confirm your vehicle and an all-in price before you travel — no deposit needed just to see a quote. Because flights into King Fahd Airport land at every hour of the day, we operate 24/7, and your driver is confirmed for your actual arrival time rather than a fixed slot.",
           "Request a quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form. If your trip runs the other way, our <a href='/routes/bahrain-airport-to-dammam'>Bahrain Airport to Dammam</a> transfer covers the return leg, and our <a href='/border-transfers/bahrain-causeway'>Bahrain Causeway</a> guide has more detail on the crossing itself.",
         ],
       },
@@ -1264,7 +1264,7 @@ const baseRoutes: Route[] = [
       {
         question: "Can you take me somewhere in Bahrain other than Manama?",
         answer:
-          "Yes. Tell us your exact destination — Seef, the Diplomatic Area, or elsewhere in Bahrain — when you book, and the fixed price covers the full journey from King Fahd Airport to that address.",
+          "Yes. Tell us your exact destination — Seef, the Diplomatic Area, or elsewhere in Bahrain — when you book, and the price we agree covers the full journey from King Fahd Airport to that address.",
       },
     ],
     keywords: [
@@ -2179,7 +2179,7 @@ const baseRoutes: Route[] = [
     intro:
       "The road journey between the two capitals is a genuine long-distance drive, not a quick hop — from the highway out of Riyadh to the Salwa border and on to Doha.",
     about:
-      "Riyadh to Doha is one of the longer capital-to-capital drives in the Gulf, and a private car turns a genuinely long day on the road into a comfortable one: your own vehicle, your own pace for rest stops, and a fixed price agreed before you set off, whatever the traffic or border does on the day.",
+      "Riyadh to Doha is one of the longer capital-to-capital drives in the Gulf, and a private car turns a genuinely long day on the road into a comfortable one: your own vehicle, your own pace for rest stops, and a price agreed before you set off, whatever the traffic or border does on the day.",
     notes: [
       "Door-to-door pickup anywhere in Riyadh",
       "Long-distance vehicle with rest-stop flexibility built in",
@@ -2189,7 +2189,7 @@ const baseRoutes: Route[] = [
     relatedCitySlugs: ["riyadh", "dammam"],
     metaTitle: "Riyadh to Doha Road Transfer – Private Long-Distance Taxi",
     metaDescription:
-      "Private car from Riyadh to Doha (~570-600 km, ~5.5-6.5 hours driving via Salwa). Comfortable long-distance vehicle, fixed price, 24/7.",
+      "Private car from Riyadh to Doha (~570-600 km, ~5.5-6.5 hours driving via Salwa). GMC Yukon from 3,000 SAR, 24/7.",
     richLayout: {
       journeyFlow: [
         { label: "Riyadh Departure", detail: "Pickup from your address" },
@@ -2245,7 +2245,7 @@ const baseRoutes: Route[] = [
       { question: "How far is Riyadh from Doha by road?", answer: "Approximately 570 to 600 kilometres depending on your exact starting point in Riyadh — sources vary somewhat on the precise figure, so we present a range rather than false precision." },
       { question: "How long does the drive take?", answer: "Pure driving time is roughly five and a half to six and a half hours in free-flowing conditions, before the Salwa border crossing is added separately." },
       { question: "Is it better to drive or fly from Riyadh to Doha?", answer: "Both have real advantages. Flying is faster in the air; driving is genuinely door-to-door with no check-in or baggage limits, and often suits families and groups better. Which is right depends on your priorities." },
-      { question: "Do you make rest stops on a journey this long?", answer: "Yes. We build in rest stops for refreshments and a break as needed on a drive of this length, and the fixed price does not change if a stop or the road takes longer." },
+      { question: "Do you make rest stops on a journey this long?", answer: "Yes. We build in rest stops for refreshments and a break as needed on a drive of this length, and the agreed price does not change if a stop or the road takes longer." },
       { question: "Is the Saudi-Qatar land border open?", answer: "Yes, the Salwa crossing reopened in January 2021 and functions as a normal land border for private vehicles, though we recommend confirming current passport and visa requirements for your nationality before travelling." },
       { question: "Can a large family or group travel together?", answer: "Yes, we offer larger vehicles suited to families and groups travelling with luggage for the full distance — let us know your group size when requesting a quote." },
     ],
@@ -2272,7 +2272,7 @@ const baseRoutes: Route[] = [
     relatedCitySlugs: ["riyadh", "dammam"],
     metaTitle: "Doha to Riyadh Transfer – Private Cross-Border Road Journey",
     metaDescription:
-      "Private car from Doha to Riyadh (~570-600 km, ~5.5-6.5 hours driving via Salwa). Fixed price, comfortable vehicle, WhatsApp booking.",
+      "Private car from Doha to Riyadh (~570-600 km, ~5.5-6.5 hours driving via Salwa). GMC Yukon from 3,000 SAR, WhatsApp booking.",
     richLayout: {
       journeyFlow: [
         { label: "Doha Departure", detail: "Pickup from your address" },
@@ -2328,7 +2328,7 @@ const baseRoutes: Route[] = [
       { question: "How long is the drive from Doha to Riyadh?", answer: "Around 570 to 600 kilometres, roughly five and a half to six and a half hours of pure driving, before the border crossing is added." },
       { question: "What documents do I need to enter Saudi Arabia?", answer: "A valid passport and any Saudi visa or entry permit for your nationality. Requirements vary by nationality and can change, so confirm current rules before travelling." },
       { question: "Can you time this for a flight from Riyadh?", answer: "Yes — if your journey continues by air, share your flight details when booking and we will factor a reasonable buffer into the schedule for the drive and the border." },
-      { question: "Is the price fixed for the whole journey?", answer: "Yes, the fare is agreed before you travel and does not change if the border or the drive runs longer than expected on the day." },
+      { question: "Does the price change if the trip runs long?", answer: "No. The fare is agreed before you travel and does not change if the border or the drive runs longer than expected on the day." },
     ],
     keywords: ["doha to riyadh taxi", "doha to riyadh by car", "qatar to riyadh cross border car", "doha to riyadh via salwa", "doha to riyadh private transfer"],
   },
@@ -2687,7 +2687,7 @@ const baseRoutes: Route[] = [
     relatedCitySlugs: ["dammam", "khobar"],
     metaTitle: "Dammam to Dubai Taxi – Eastern Province Road Journey",
     metaDescription:
-      "Private taxi from Dammam to Dubai (~850-870 km, ~7.5-8 hours driving via Al Batha). Fixed price, long-distance comfort, WhatsApp booking.",
+      "Private taxi from Dammam to Dubai (~850-870 km, ~7.5-8 hours driving via Al Batha). GMC Yukon from 4,500 SAR, WhatsApp booking.",
     richLayout: {
       journeyFlow: [
         { label: "Dammam Departure", detail: "Pickup from your Eastern Province address" },
@@ -2726,7 +2726,7 @@ const baseRoutes: Route[] = [
       {
         heading: "Understanding the Long-Distance Drive",
         paragraphs: [
-          "A drive approaching eight hours benefits from real rest-stop planning, and we build that in as standard — refreshment breaks and a genuine stretch as needed, at no extra cost given the fixed price agreed before you travel. Crossing into the UAE at Al Batha/Al Ghuwaifat, the sole land border between the two countries, requires the correct vehicle documentation in addition to a valid passport and any visa relevant to your nationality; we arrange the appropriate paperwork when you book.",
+          "A drive approaching eight hours benefits from real rest-stop planning, and we build that in as standard — refreshment breaks and a genuine stretch as needed, at no extra cost on the price agreed before you travel. Crossing into the UAE at Al Batha/Al Ghuwaifat, the sole land border between the two countries, requires the correct vehicle documentation in addition to a valid passport and any visa relevant to your nationality; we arrange the appropriate paperwork when you book.",
           "Processing time at the crossing itself is genuinely variable for passenger vehicles — commonly reported as around 45 minutes in quiet periods up to several hours during weekends and holidays — and we don't attach a fixed duration to it.",
         ],
       },
@@ -2742,7 +2742,7 @@ const baseRoutes: Route[] = [
       { question: "Is this drive shorter than from Riyadh?", answer: "Yes, meaningfully. The Eastern Province sits closer to the Al Batha border than Riyadh does, so the pure driving time is roughly ninety minutes to two hours less." },
       { question: "What documents do I need to drive into the UAE?", answer: "A valid passport, any visa or entry permit for your nationality, and the correct vehicle documentation for cross-border driving. We arrange the appropriate paperwork when you book." },
       { question: "How long does the border crossing take?", answer: "It's genuinely variable for passenger vehicles — commonly reported as around 45 minutes in quiet periods up to several hours at busy times such as weekends and holidays." },
-      { question: "Do you make rest stops on this drive?", answer: "Yes. A journey approaching eight hours benefits from real rest-stop planning, which we build in as standard at no extra cost given the fixed price." },
+      { question: "Do you make rest stops on this drive?", answer: "Yes. A journey approaching eight hours benefits from real rest-stop planning, which we build in as standard at no extra cost on the price agreed before you travel." },
       { question: "Can a family or group travel together?", answer: "Yes, we provide vehicles sized for families and groups with room for luggage and child seats on request." },
     ],
     keywords: ["dammam to dubai taxi", "dammam to dubai by car", "dammam to dubai cross border car", "dammam to dubai via al batha", "eastern province to dubai taxi"],
@@ -2758,17 +2758,17 @@ const baseRoutes: Route[] = [
     intro:
       "Leaving the UAE for the Eastern Province — a long north-westward drive where the border comes first, and exactly where in Dammam you're headed is the real variable at the end.",
     about:
-      "This journey starts at your Dubai address, crosses into Saudi Arabia at Al Ghuwaifat/Al Batha, and continues north-west into the Eastern Province. We collect you in Dubai and drive the whole distance on a single fixed price, with your specific Dammam destination — or King Fahd Airport, if that's where your trip continues — confirmed before you travel.",
+      "This journey starts at your Dubai address, crosses into Saudi Arabia at Al Ghuwaifat/Al Batha, and continues north-west into the Eastern Province. We collect you in Dubai and drive the whole distance on a single price agreed before you travel, with your specific Dammam destination — or King Fahd Airport, if that's where your trip continues — confirmed before you travel.",
     notes: [
       "Door-to-door pickup anywhere in Dubai",
       "Crossing at Al Ghuwaifat (UAE) / Al Batha (Saudi) — the sole Saudi-UAE land border",
       "Genuinely shorter than the Dubai-Riyadh drive, but still several hours",
-      "Fixed price, timed for onward flights from Dammam if needed",
+      "One agreed price, timed for onward flights from Dammam if needed",
     ],
     relatedCitySlugs: ["dammam", "khobar"],
     metaTitle: "Dubai to Dammam Transfer – Private Eastern Province Arrival",
     metaDescription:
-      "Private car from Dubai to Dammam (~850-870 km, ~7.5-8 hours driving via Al Batha). Fixed price, comfortable long-distance vehicle, 24/7.",
+      "Private car from Dubai to Dammam (~850-870 km, ~7.5-8 hours driving via Al Batha). GMC Yukon from 4,500 SAR, 24/7.",
     richLayout: {
       journeyFlow: [
         { label: "Dubai Departure", detail: "Pickup from your address" },
@@ -2808,7 +2808,7 @@ const baseRoutes: Route[] = [
         heading: "From the Border to Dammam",
         paragraphs: [
           "Once across, the route continues north-west into Saudi Arabia's Eastern Province. Total road distance for the full Dubai-to-Dammam journey runs approximately 850 to 870 kilometres, with pure driving time of roughly seven and a half to eight hours — a substantial drive, though meaningfully shorter than the same journey would be to Riyadh, given how much closer the Eastern Province sits to the UAE border.",
-          "We build in proper rest stops across a drive of this length, at no extra cost given the fixed price agreed before you travel.",
+          "We build in proper rest stops across a drive of this length, at no extra cost on the price agreed before you travel.",
         ],
       },
       {
@@ -2824,7 +2824,7 @@ const baseRoutes: Route[] = [
       { question: "Is this drive shorter than to Riyadh?", answer: "Yes, meaningfully. The Eastern Province sits closer to the Al Batha border than Riyadh does, so the pure driving time is roughly ninety minutes to two hours less." },
       { question: "What documents do I need to enter Saudi Arabia?", answer: "A valid passport, any Saudi visa or entry permit for your nationality, and the correct vehicle documentation for cross-border driving. We arrange the appropriate paperwork when you book." },
       { question: "How long does the border crossing take?", answer: "It's genuinely variable for passenger vehicles — commonly reported as around 45 minutes in quiet periods up to several hours at busy times such as weekends and holidays." },
-      { question: "Is the fare fixed for the whole journey?", answer: "Yes. The price is agreed before you travel and doesn't change if the border or the drive runs longer than expected on the day." },
+      { question: "Does the fare change if the trip runs long?", answer: "No. The price is agreed before you travel and doesn't change if the border or the drive runs longer than expected on the day." },
     ],
     keywords: ["dubai to dammam taxi", "dubai to dammam by car", "dubai to dammam cross border car", "dubai to dammam via al batha", "dubai to eastern province taxi"],
   },
@@ -2850,7 +2850,7 @@ const baseRoutes: Route[] = [
     heroAlt: "Desert highway crossing the Empty Quarter on the road from Riyadh toward the Saudi-UAE border",
     metaTitle: "Riyadh to Abu Dhabi by Road – Private International Transfer",
     metaDescription:
-      "Private door-to-door transfer from Riyadh to Abu Dhabi (~880-900 km, ~10-10.5 hrs driving). Real border guidance, comfort stops, fixed price.",
+      "Private door-to-door transfer from Riyadh to Abu Dhabi (~880-900 km, ~10-10.5 hrs driving). Real border guidance, comfort stops, sedan from 3,500 SAR.",
     h1: "Riyadh to Abu Dhabi: The Complete International Road Journey",
     lastUpdated: "2026-09-02",
     customLayout: [
@@ -2935,7 +2935,7 @@ const baseRoutes: Route[] = [
       {
         type: "ctaBanner",
         heading: "Ready to Book the Drive?",
-        body: "Share your Riyadh pickup point, preferred date and group size, and we'll confirm a fixed price for the whole journey to Abu Dhabi.",
+        body: "Share your Riyadh pickup point, preferred date and group size, and we'll confirm the price for the whole journey to Abu Dhabi.",
         whatsappMessage: "Hello! I'd like a quote for a Riyadh to Abu Dhabi private transfer.",
       },
     ],
@@ -3054,7 +3054,7 @@ const baseRoutes: Route[] = [
       {
         type: "ctaBanner",
         heading: "Plan Your Arrival",
-        body: "Share your Abu Dhabi pickup point, your Riyadh destination or flight details, and your group size — we'll confirm a fixed price before you travel.",
+        body: "Share your Abu Dhabi pickup point, your Riyadh destination or flight details, and your group size — we'll confirm the price before you travel.",
         whatsappMessage: "Hello! I'd like a quote for an Abu Dhabi to Riyadh private transfer.",
       },
     ],
@@ -3064,7 +3064,7 @@ const baseRoutes: Route[] = [
       { question: "Can you time the trip for a flight out of Riyadh?", answer: "Yes. Share your flight details when booking and we plan the whole journey — including the border and the long drive — around your departure, with a sensible buffer for check-in." },
       { question: "What documents do I need to enter Saudi Arabia?", answer: "A valid passport and any Saudi visa or entry permit that applies to your nationality. Requirements for cross-border driving vary by nationality and change periodically, so we confirm the current position when you book." },
       { question: "Is the drive shorter if I start from Dubai instead?", answer: "No — it's the other way round. Abu Dhabi sits closer to the Al Ghuwaifat crossing than Dubai does, so starting from Abu Dhabi is the shorter of the two by roughly an hour." },
-      { question: "Is the fare fixed if the crossing runs long?", answer: "Yes. The price is agreed before you travel and doesn't change if the border or the road takes longer than planned." },
+      { question: "Does the fare change if the crossing runs long?", answer: "No. The price is agreed before you travel and doesn't change if the border or the road takes longer than planned." },
     ],
     keywords: ["abu dhabi to riyadh taxi", "abu dhabi to riyadh transfer", "abu dhabi to riyadh by car", "al ghuwaifat border crossing", "abu dhabi to riyadh private driver"],
   },
@@ -6227,7 +6227,7 @@ const baseRoutes: Route[] = [
   {
     slug: "jeddah-to-riyadh",
     metaTitle: "Jeddah to Riyadh Transfer – Private Chauffeur Service",
-    metaDescription: "Get a private Jeddah to Riyadh transfer (950 km, roughly 9.5–10.5 hours of driving) with rest-stop flexibility and 24/7 booking. Reliable, on-time, fixed price.",
+    metaDescription: "Get a private Jeddah to Riyadh transfer (950 km, roughly 9.5–10.5 hours of driving) with rest-stop flexibility and 24/7 booking. Sedan from 1,500 SAR.",
     from: "Jeddah",
     to: "Riyadh",
     category: "intercity",
@@ -6242,7 +6242,7 @@ const baseRoutes: Route[] = [
       "Door-to-door service from any Jeddah hotel, residential address, or airport",
       "Direct drop-off at any Riyadh district, hotel, or King Khalid International Airport",
       "Flexible rest stops along Route 40 for dining, prayer, and stretching",
-      "Available 24/7 with fixed fares — zero surge pricing",
+      "Available 24/7, with the price agreed before you travel",
     ],
     relatedCitySlugs: ["jeddah", "riyadh"],
     lastUpdated: "2026-08-16",
@@ -6265,7 +6265,7 @@ const baseRoutes: Route[] = [
       { question: "How long does a private transfer from Jeddah to Riyadh take?", answer: "The 950 km drive typically takes roughly 9.5–10.5 hours of driving, plus any rest stops along Highway 40." },
       { question: "Can we stop for meals and prayer along the way?", answer: "Yes, your driver accommodates rest stops at major modern service stations along the route at your convenience." },
       { question: "Is hotel or airport pickup included in Jeddah?", answer: "Yes, your driver meets you directly at your Jeddah hotel lobby, private residence, or terminal at King Abdulaziz Airport." },
-      { question: "Are prices fixed before travelling?", answer: "Yes, our quotes are 100% fixed with no hidden fees, fuel surcharges, or toll charges." },
+      { question: "Is the price agreed before travelling?", answer: "Yes. Fares start from 1,500 SAR for a sedan, and the price we confirm before you travel has no hidden fees, fuel surcharges or toll charges." },
     ],
     keywords: ["jeddah to riyadh taxi", "jeddah to riyadh private transfer", "chauffeur jeddah to riyadh", "car transfer jeddah riyadh"],
   },

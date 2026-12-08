@@ -6,6 +6,7 @@ import { vehicles } from "@/data/vehicles";
 import { siteConfig, whatsappLink } from "@/lib/site";
 import { R2D as c, R2D_PHOTOS as P } from "@/data/riyadh-to-dammam-route";
 import { FaqList, Head, LIGHT_HERO_PAD, Pic, QuotePanel, lightHeroBg } from "@/components/makkah/kit";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/riyadh-to-dammam (report 107). "Timetable" layout in the brand palette, unlike the other rebuilt route
@@ -111,6 +112,8 @@ export function RiyadhDammamRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
           <Pic p={P.hero} ratio="aspect-[21/9]" sizes="(min-width: 1152px) 1152px, 100vw" caption priority />
         </div>
       </section>
+
+      <RouteVehicleFares slug="riyadh-to-dammam" path="/routes/riyadh-to-dammam" schema={false} />
 
       {/* Four answers */}
       <section aria-labelledby="ag-h" className="bg-white py-14">

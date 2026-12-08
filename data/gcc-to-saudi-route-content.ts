@@ -752,7 +752,7 @@ export const gccToSaudiRouteContent: Record<string, GccToSaudiRouteContent> = {
     ],
     bookingSteps: [
       { label: "Share pickup & destination", detail: "Your Doha pickup point, Riyadh destination, and group size." },
-      { label: "Confirm vehicle & price", detail: "A fixed, all-in price and long-distance vehicle." },
+      { label: "Confirm vehicle & price", detail: "An all-in price and long-distance vehicle, confirmed before you travel." },
       { label: "Driver meets you", detail: "At your Doha address, heading toward the border first." },
       { label: "Border crossing & long drive", detail: "Abu Samra/Salwa handled early, then the uninterrupted drive to Riyadh." },
     ],
@@ -901,7 +901,7 @@ export const gccToSaudiRouteContent: Record<string, GccToSaudiRouteContent> = {
     saudiJourneyHeading: "From the Border to Dammam",
     saudiJourneyParagraphs: [
       "Once across, the route continues north-west into Saudi Arabia's Eastern Province. Total road distance for the full Dubai-to-Dammam journey runs approximately 850 to 870 kilometres, with pure driving time of roughly seven and a half to eight hours — a substantial drive, though meaningfully shorter than the same journey would be to Riyadh, given how much closer the Eastern Province sits to the UAE border.",
-      "We build in proper rest stops across a drive of this length, at no extra cost given the fixed price agreed before you travel.",
+      "We build in proper rest stops across a drive of this length, at no extra cost on the price agreed before you travel.",
     ],
     destinationHeading: "Arriving in the Eastern Province",
     destinationParagraphs: [
@@ -922,7 +922,7 @@ export const gccToSaudiRouteContent: Record<string, GccToSaudiRouteContent> = {
     ],
     bookingSteps: [
       { label: "Share pickup & destination", detail: "Your Dubai pickup point, Dammam destination, and group size." },
-      { label: "Confirm vehicle & price", detail: "A fixed, all-in price and long-distance vehicle, with paperwork arranged." },
+      { label: "Confirm vehicle & price", detail: "An all-in price and long-distance vehicle, with paperwork arranged." },
       { label: "Driver meets you", detail: "At your Dubai address, with rest stops planned for the drive." },
       { label: "Border crossing & arrival", detail: "Al Ghuwaifat/Al Batha handled by your driver, then on to Dammam." },
     ],

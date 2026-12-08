@@ -6,6 +6,7 @@ import type { Faq } from "@/data/faqs";
 import { siteConfig, whatsappLink } from "@/lib/site";
 import { R2X as c, DUBAI_PHOTOS as P, DUBAI_FARES, DUBAI_ON_REQUEST, DUBAI_INCLUDED, DUBAI_NOT_INCLUDED } from "@/data/riyadh-to-dubai-route";
 import { FaqList, Head, Pic, QuotePanel } from "@/components/makkah/kit";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/riyadh-to-dubai (report 109). "Halfway line" layout in the brand palette: a full-bleed Downtown Dubai
@@ -76,6 +77,8 @@ export function RiyadhDubaiRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cr
           <p className="mt-3 text-sm text-ink-muted">Per car, one way, Riyadh address to Dubai address · fuel, tolls and the car&apos;s UAE insurance included · {P.downtownAerial.caption}</p>
         </div>
       </section>
+
+      <RouteVehicleFares slug="riyadh-to-dubai" path="/routes/riyadh-to-dubai" schema={false} />
 
       {/* Answer + stats */}
       <section aria-labelledby="an-h" className="bg-offwhite pb-16">

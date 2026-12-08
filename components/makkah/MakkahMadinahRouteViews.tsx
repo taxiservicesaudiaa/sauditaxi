@@ -5,6 +5,7 @@ import type { Faq } from "@/data/faqs";
 import { MP } from "@/data/makkah-photos";
 import { MAKKAH_TO_MADINAH as MM, MADINAH_TO_MAKKAH as DM } from "@/data/makkah-pages/makkah-madinah-routes";
 import { Chip, FaqList, Head, Pic, QuotePanel, lightHeroBg, LIGHT_HERO_PAD } from "@/components/makkah/kit";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * Makkah ⇄ Madinah route pages (report 82), each with its own layout:
@@ -52,6 +53,8 @@ export function MakkahToMadinahView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cru
           <p className="mt-4 text-xs text-white/50">{MP.marwa.caption} · {MP.nabawi.caption}</p>
         </div>
       </section>
+
+      <RouteVehicleFares slug="makkah-to-madinah" path="/routes/makkah-to-madinah" schema={false} />
 
       <section aria-labelledby="day-h" className="py-16" style={{ background: SAND }}>
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

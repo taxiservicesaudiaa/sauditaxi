@@ -9,6 +9,7 @@ import { JEDDAH_PHOTOS } from "@/data/jeddah-city-page";
 import { vehicles } from "@/data/vehicles";
 import { whatsappLink } from "@/lib/site";
 import { Chip, FaqList, Head, Pic, QuotePanel, lightHeroBg, LIGHT_HERO_PAD } from "@/components/makkah/kit";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * Three Jeddah ⇄ Makkah route pages (report 81), each with its own layout:
@@ -51,6 +52,8 @@ export function JeddahToMakkahView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crum
           <p className="mt-3 text-xs text-white/60">{MP.gate.caption}</p>
         </div>
       </section>
+
+      <RouteVehicleFares slug="jeddah-to-makkah" path="/routes/jeddah-to-makkah" schema={false} />
 
       <section aria-labelledby="tbl-h" className="bg-white py-16">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:px-8">

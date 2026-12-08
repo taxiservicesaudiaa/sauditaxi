@@ -7,6 +7,7 @@ import { FAQSection } from "@/components/sections/FAQSection";
 import type { Faq } from "@/data/faqs";
 import { RouteStatusNotice, type RouteStatusNoticeContent } from "@/components/routes/RouteStatusNotice";
 import { inlineLinks } from "@/components/ui/InlineLinks";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * "Airport Arrival Journey Guide" — the dedicated visual identity for
@@ -96,6 +97,8 @@ export interface AirportRouteViewProps {
   formHeading: string;
   formSubheading: string;
   formSlot: ReactNode;
+  /** Route slug for the vehicle-and-fares band (renders only for slugs in data/route-vehicle-fares.ts). */
+  fareSlug?: string;
   crumbs: Crumb[];
   /** Optional dated status notice under the hero; omitted routes render unchanged. */
   notice?: RouteStatusNoticeContent;
@@ -152,6 +155,7 @@ export function AirportRouteView({
   formSlot,
   crumbs,
   notice,
+  fareSlug,
 }: AirportRouteViewProps) {
   return (
     <>
@@ -198,6 +202,8 @@ export function AirportRouteView({
           </div>
         )}
       </section>
+
+      {fareSlug ? <RouteVehicleFares slug={fareSlug} /> : null}
 
       {notice && <RouteStatusNotice notice={notice} />}
 

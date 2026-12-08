@@ -7,6 +7,7 @@ import { FAQSection } from "@/components/sections/FAQSection";
 import { RouteJourneyBody } from "@/components/routes/RouteJourneyBlocks";
 import type { RouteBlock } from "@/data/routes";
 import type { Faq } from "@/data/faqs";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * New-brand shell for the Phase 3 domestic city-to-city route redesign.
@@ -59,6 +60,8 @@ export interface RouteJourneyViewProps {
   formHeading: string;
   formSubheading: string;
   formSlot: ReactNode;
+  /** Route slug for the vehicle-and-fares band (renders only for slugs in data/route-vehicle-fares.ts). */
+  fareSlug?: string;
   crumbs: Crumb[];
 }
 
@@ -90,6 +93,7 @@ export function RouteJourneyView({
   formSubheading,
   formSlot,
   crumbs,
+  fareSlug,
 }: RouteJourneyViewProps) {
   return (
     <>
@@ -126,6 +130,8 @@ export function RouteJourneyView({
           </div>
         )}
       </section>
+
+      {fareSlug ? <RouteVehicleFares slug={fareSlug} /> : null}
 
       <section className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">

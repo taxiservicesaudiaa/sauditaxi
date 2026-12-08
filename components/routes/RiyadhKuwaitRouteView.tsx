@@ -6,6 +6,7 @@ import type { Faq } from "@/data/faqs";
 import { siteConfig, whatsappLink } from "@/lib/site";
 import { R2K as c, KUWAIT_PHOTOS as P, KUWAIT_FARE as F, KUWAIT_INCLUDED } from "@/data/riyadh-to-kuwait-route";
 import { FaqList, Head, LIGHT_HERO_PAD, Pic, QuotePanel, lightHeroBg } from "@/components/makkah/kit";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/riyadh-to-kuwait-city (report 110). "Postcard" layout in the brand palette: a light sand hero with a
@@ -72,6 +73,8 @@ export function RiyadhKuwaitRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
           </div>
         </div>
       </section>
+
+      <RouteVehicleFares slug="riyadh-to-kuwait-city" path="/routes/riyadh-to-kuwait-city" schema={false} />
 
       {/* Answer + stats */}
       <section aria-labelledby="an-h" className="bg-white py-16">

@@ -1,4 +1,5 @@
 import type { Faq } from "@/data/faqs";
+import { fareOffers } from "@/data/route-vehicle-fares";
 import type { LongRouteContent } from "@/components/routes/LongDistanceRouteView";
 import { RIYADH_HAIL, RIYADH_HAIL_FAQS } from "@/data/riyadh-to-hail-route";
 import { RIYADH_QASSIM, RIYADH_QASSIM_FAQS, RIYADH_QASSIM_PATH, RIYADH_QASSIM_REVIEWED } from "@/data/riyadh-to-qassim-route";
@@ -524,6 +525,7 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     serviceName: "Jeddah to Madinah Private Transfer",
     areaServed: ["Jeddah", "Madinah"],
     view: "jeddah-madinah",
+    offers: fareOffers("jeddah-to-madinah"),
     image: { src: MAKKAH_P.nabawiGate.src, alt: MAKKAH_P.nabawiGate.alt, credit: MAKKAH_P.nabawiGate.credit },
     places: [
       { name: "Jeddah", lat: 21.5527, lon: 39.1628, region: "Makkah Province" },
@@ -789,6 +791,7 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     serviceName: "Jeddah to Makkah Private Transfer",
     areaServed: ["Jeddah", "Makkah"],
     view: "jeddah-makkah",
+    offers: fareOffers("jeddah-to-makkah"),
     image: { src: MAKKAH_P.gate.src, alt: MAKKAH_P.gate.alt, credit: MAKKAH_P.gate.credit },
     places: [{ name: "Jeddah", lat: 21.486, lon: 39.1877, region: "Makkah Province" }, { name: "Makkah", lat: 21.4246, lon: 39.8249, region: "Makkah Province" }],
     mentions: [{ "@type": "City", name: "Jeddah", sameAs: "https://en.wikipedia.org/wiki/Jeddah" }, { "@type": "City", name: "Makkah", sameAs: "https://en.wikipedia.org/wiki/Mecca" }, { "@type": "Mosque", name: "Al-Masjid al-Haram", sameAs: "https://en.wikipedia.org/wiki/Great_Mosque_of_Mecca" }],
@@ -839,6 +842,7 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     serviceName: "Makkah to Madinah Private Transfer",
     areaServed: ["Makkah", "Madinah"],
     view: "makkah-madinah",
+    offers: fareOffers("makkah-to-madinah"),
     image: { src: MAKKAH_P.nabawi.src, alt: MAKKAH_P.nabawi.alt, credit: MAKKAH_P.nabawi.credit },
     places: [{ name: "Makkah", lat: 21.4225, lon: 39.8262, region: "Makkah Province" }, { name: "Madinah", lat: 24.4672, lon: 39.6112, region: "Madinah Province" }],
     mentions: [{ "@type": "City", name: "Makkah", sameAs: "https://en.wikipedia.org/wiki/Mecca" }, { "@type": "City", name: "Madinah", sameAs: "https://en.wikipedia.org/wiki/Medina" }, { "@type": "Mosque", name: "Al-Masjid an-Nabawi", sameAs: "https://en.wikipedia.org/wiki/Al-Masjid_an-Nabawi" }, { "@type": "Thing", name: "Haramain High-Speed Railway", sameAs: "https://en.wikipedia.org/wiki/Haramain_high-speed_railway" }],
@@ -1045,6 +1049,7 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     serviceName: "Jeddah Islamic Port to Makkah Private Transfer",
     areaServed: ["Jeddah","Makkah"],
     view: "port-makkah",
+    offers: fareOffers("jeddah-port-to-makkah"),
     image: { src: MAKKAH_P.jeddahPort.src, alt: MAKKAH_P.jeddahPort.alt, credit: MAKKAH_P.jeddahPort.credit },
     places: [{ name: "Jeddah", lat: 21.4692, lon: 39.168, region: "Makkah Province" }, { name: "Makkah", lat: 21.4225, lon: 39.8262, region: "Makkah Province" }],
     mentions: [{ "@type": "Place", name: "Jeddah Islamic Port", sameAs: "https://en.wikipedia.org/wiki/Jeddah_Islamic_Port" }, { "@type": "City", name: "Makkah", sameAs: "https://en.wikipedia.org/wiki/Mecca" }, { "@type": "Mosque", name: "Al-Masjid al-Haram", sameAs: "https://en.wikipedia.org/wiki/Great_Mosque_of_Mecca" }],

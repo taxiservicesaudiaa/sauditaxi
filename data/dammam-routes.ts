@@ -729,25 +729,25 @@ export const dammamRoutes: Route[] = [
     intro:
       "The Al Khobar to King Fahd Airport taxi is a quick, reliable private transfer from the waterfront city to Dammam's airport, timed to your flight.",
     about:
-      "Our private Al Khobar to King Fahd International Airport transfer covers the 35-kilometre run in about 30 minutes, with pickup from your hotel or office in Khobar and a fixed price that stays the same whatever the traffic on the day. Given the airport's large land area, we build in extra time for the walk to check-in.",
+      "Our private Al Khobar to King Fahd International Airport transfer covers the 35-kilometre run in about 30 minutes, with pickup from your hotel or office in Khobar and a price agreed before you travel that stays the same whatever the traffic on the day. Given the airport's large land area, we build in extra time for the walk to check-in.",
     notes: [
       "Door-to-door pickup from any Al Khobar hotel or office",
       "Pickup timed to your flight departure",
-      "Fixed fare with no surge pricing",
+      "Price agreed before you travel, with no surge pricing",
       "Reverse King Fahd Airport to Al Khobar transfers available",
     ],
     relatedCitySlugs: ["khobar", "dammam"],
     metaTitle: "Private Taxi: Al Khobar to Dammam Airport (DMM)",
     metaDescription:
-      "Travel from Al Khobar to Dammam Airport (35 km, about 30 min) in a comfortable private vehicle with a professional driver. No shared rides, fixed price.",
+      "Travel from Al Khobar to Dammam Airport (35 km, about 30 min) in a comfortable private vehicle with a professional driver. No shared rides, sedan from 150 SAR.",
     faqs: [
       { question: "How long does the drive from Al Khobar to King Fahd Airport take?", answer: "It is about 35 kilometres, typically a 30-minute drive, though we add extra buffer time given the airport's large size." },
       { question: "How early should I leave my Khobar hotel for my flight?", answer: "Aim to reach the terminal about three hours before an international flight and two hours before a domestic one, then add the drive time and a traffic buffer." },
       { question: "Will the driver collect me from my hotel lobby?", answer: "Yes, this is a door-to-door pickup from any Al Khobar hotel or office entrance." },
-      { question: "Is the fare fixed regardless of traffic?", answer: "Yes, the price is agreed before you travel with no meter or surge pricing." },
+      { question: "Does the fare change with traffic?", answer: "No. The price is agreed before you travel with no meter or surge pricing." },
       { question: "What vehicle should I choose for Al Khobar to Dammam Airport?", answer: "A standard sedan suits most solo and business travellers on this short hop; for families or groups with extra luggage, a larger SUV or van is available — mention your group size when requesting a quote." },
-      { question: "Is the 30 min journey time from Al Khobar to Dammam Airport accurate at busy times?", answer: "30 min reflects normal traffic conditions; peak commuting hours can add a few minutes, though your fixed price agreed before travel never changes." },
-      { question: "Can I book the Al Khobar to Dammam Airport transfer for early morning or late night?", answer: "Yes, this route is available 24/7 with the same fixed-price, door-to-door standard at any hour." },
+      { question: "Is the 30 min journey time from Al Khobar to Dammam Airport accurate at busy times?", answer: "30 min reflects normal traffic conditions; peak commuting hours can add a few minutes, though the price agreed before travel stays the same." },
+      { question: "Can I book the Al Khobar to Dammam Airport transfer for early morning or late night?", answer: "Yes, this route is available 24/7 with the same door-to-door service at any hour." },
       { question: "Is this a shared ride or a private taxi from Al Khobar to Dammam Airport?", answer: "It's a fully private transfer for your booking only — no shared rides and no stops for other passengers." },
     ],
   },

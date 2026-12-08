@@ -520,6 +520,7 @@ export default async function RoutePage({
           ]}
         />
         <AirportRouteView
+          fareSlug={route.slug}
           eyebrow="Airport Transfer"
           h1={route.h1 ?? `Private Transfer from ${route.from} to ${route.to}`}
           dek={content.intro}
@@ -642,6 +643,7 @@ export default async function RoutePage({
           ]}
         />
         <CityAirportRouteView
+          fareSlug={route.slug}
           eyebrow="Airport Departure"
           h1={route.h1 ?? `Private Transfer from ${route.from} to ${route.to}`}
           dek={content.departureIntro}
@@ -764,6 +766,7 @@ export default async function RoutePage({
             ]}
           />
           <GccRouteView
+            fareSlug={route.slug}
             eyebrow="International Road Transfer"
             h1={route.h1 ?? `Private Transfer from ${route.from} to ${route.to}`}
             dek={route.intro}
@@ -899,6 +902,7 @@ export default async function RoutePage({
             ]}
           />
           <GccRouteView
+            fareSlug={route.slug}
             eyebrow="International Road Transfer"
             h1={route.h1 ?? `Private Transfer from ${route.from} to ${route.to}`}
             dek={route.about}
@@ -1048,6 +1052,7 @@ export default async function RoutePage({
             ]}
           />
           <GccToSaudiRouteView
+            fareSlug={route.slug}
             eyebrow="Cross-Border Arrival"
             h1={route.h1 ?? `Private Transfer from ${route.from} to ${route.to}`}
             dek={route.intro}
@@ -1184,6 +1189,7 @@ export default async function RoutePage({
             ]}
           />
           <GccToSaudiRouteView
+            fareSlug={route.slug}
             eyebrow="Cross-Border Arrival"
             h1={route.h1 ?? `Private Transfer from ${route.from} to ${route.to}`}
             dek={route.about}
@@ -2030,6 +2036,7 @@ export default async function RoutePage({
           ]}
         />
         <RouteJourneyView
+          fareSlug={route.slug}
           eyebrow={journeyTypeLabels[journeyType]}
           h1={route.h1 ?? `Private Transfer from ${route.from} to ${route.to}`}
           dek={route.intro}

@@ -8,6 +8,7 @@ import { whatsappLink } from "@/lib/site";
 import { RB as c, RB_PHOTOS } from "@/data/riyadh-to-bahrain-route";
 import { KHOBAR_PHOTOS } from "@/data/khobar-city-page";
 import { Chip, FaqList, Head, Pic, QuotePanel } from "@/components/makkah/kit";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/riyadh-to-bahrain (report 97). "To scale" layout in the brand palette: Manama hero with a large-number
@@ -103,6 +104,8 @@ export function RiyadhBahrainRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: 
           <p className="mt-4 text-xs text-white/60">{c.factsNote} · {RB_PHOTOS.hero.caption}</p>
         </div>
       </section>
+
+      <RouteVehicleFares slug="riyadh-to-bahrain" path="/routes/riyadh-to-bahrain" schema={false} />
 
       {/* Journey bar */}
       <section aria-labelledby="jb-h" className="bg-offwhite py-16">

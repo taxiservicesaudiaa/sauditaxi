@@ -6,6 +6,7 @@ import { vehicles } from "@/data/vehicles";
 import { whatsappLink } from "@/lib/site";
 import { B2R as c, B2R_PHOTOS as P } from "@/data/bahrain-to-riyadh-route";
 import { FaqList, Head, LIGHT_HERO_PAD, Pic, QuotePanel, lightHeroBg } from "@/components/makkah/kit";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/bahrain-to-riyadh (report 106). "Border first" layout in the brand palette, different from the reverse
@@ -94,6 +95,8 @@ export function BahrainRiyadhRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: 
         </div>
         <p className="mx-auto mt-4 max-w-6xl px-4 text-xs text-ink-muted sm:px-6 lg:px-8">{c.ticket.note} · {P.hero.caption}</p>
       </section>
+
+      <RouteVehicleFares slug="bahrain-to-riyadh" path="/routes/bahrain-to-riyadh" schema={false} />
 
       {/* At a glance */}
       <section aria-labelledby="ag-h" className="bg-white py-14">

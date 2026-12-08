@@ -269,7 +269,7 @@ export const gccRouteContent: Record<string, GccRouteContent> = {
     ],
     bookingSteps: [
       { label: "Share pickup & destination", detail: "Your Dammam pickup point (or flight number) and exact Bahrain address." },
-      { label: "Confirm vehicle & price", detail: "A fixed, all-in price and suitable vehicle confirmed before you travel." },
+      { label: "Confirm vehicle & price", detail: "An all-in price and suitable vehicle confirmed before you travel." },
       { label: "Driver meets you", detail: "At your address, or tracked to your flight if starting from the airport." },
       { label: "Door-to-door arrival", detail: "Continue across the causeway straight to your Bahrain destination." },
     ],
@@ -303,7 +303,7 @@ export const gccRouteContent: Record<string, GccRouteContent> = {
     vehicleText: "International arrivals usually mean more luggage than a short domestic hop. We size the vehicle to your group — a sedan for one or two passengers, an SUV for a family or extra bags, or a van for larger groups — so mention your group size and luggage when requesting a quote.",
     whoSuits: [
       { title: "International arrivals connecting onward", description: "One continuous journey from the terminal into Bahrain, with no second vehicle to arrange." },
-      { title: "Business travellers to Seef or the Diplomatic Area", description: "A specific destination beyond central Manama, on the same fixed price." },
+      { title: "Business travellers to Seef or the Diplomatic Area", description: "A specific destination beyond central Manama, on the price agreed when you book." },
       { title: "Families with checked luggage", description: "A vehicle sized to your group and bags, keeping everyone together through the border." },
     ],
     checklist: [
@@ -315,7 +315,7 @@ export const gccRouteContent: Record<string, GccRouteContent> = {
     ],
     bookingSteps: [
       { label: "Share your flight & destination", detail: "Flight number, arrival date, and exact Bahrain address." },
-      { label: "Confirm vehicle & price", detail: "A fixed, all-in price confirmed before you travel — no deposit needed for a quote." },
+      { label: "Confirm vehicle & price", detail: "An all-in price confirmed before you travel — no deposit needed for a quote." },
       { label: "Driver waits in arrivals", detail: "Name board held inside the terminal, flight tracked for delays." },
       { label: "Door-to-door arrival", detail: "Straight from the terminal across the causeway to your Bahrain address." },
     ],
@@ -720,7 +720,7 @@ export const gccRouteContent: Record<string, GccRouteContent> = {
     ],
     bookingSteps: [
       { label: "Share pickup & destination", detail: "Your Riyadh pickup point, Doha destination, and group size." },
-      { label: "Confirm vehicle & price", detail: "A fixed, all-in price and long-distance vehicle." },
+      { label: "Confirm vehicle & price", detail: "An all-in price and long-distance vehicle, confirmed before you travel." },
       { label: "Driver meets you", detail: "At your Riyadh address, with rest stops planned for the long drive." },
       { label: "Border crossing & arrival", detail: "Salwa handled by your driver, then straight to your Doha address." },
     ],
@@ -854,7 +854,7 @@ export const gccRouteContent: Record<string, GccRouteContent> = {
       "Once through the border, your driver continues to your specific Dubai destination — a hotel, a business meeting, or a residence — completing a single continuous journey from your Dammam door.",
       "For the return leg, see our Dubai to Dammam transfer, and our Dammam taxi service covers local journeys once you're back in the Eastern Province.",
     ],
-    vehicleText: "A drive approaching eight hours benefits from real rest-stop planning, which we build in as standard — refreshment breaks and a genuine stretch as needed, at no extra cost given the fixed price.",
+    vehicleText: "A drive approaching eight hours benefits from real rest-stop planning, which we build in as standard — refreshment breaks and a genuine stretch as needed, at no extra cost on the price agreed before you travel.",
     whoSuits: [
       { title: "Eastern Province travellers to the UAE", description: "A more direct approach to Dubai than starting from Riyadh, roughly 90 minutes to two hours shorter." },
       { title: "Families and groups", description: "Vehicles sized for families and groups, with room for luggage and child seats on request." },
@@ -869,7 +869,7 @@ export const gccRouteContent: Record<string, GccRouteContent> = {
     ],
     bookingSteps: [
       { label: "Share pickup & destination", detail: "Your Dammam pickup point, Dubai destination, and group size." },
-      { label: "Confirm vehicle & price", detail: "A fixed, all-in price and long-distance vehicle, with paperwork arranged." },
+      { label: "Confirm vehicle & price", detail: "An all-in price and long-distance vehicle, with paperwork arranged." },
       { label: "Driver meets you", detail: "At your Eastern Province address, with rest stops planned for the drive." },
       { label: "Border crossing & arrival", detail: "Al Batha/Al Ghuwaifat handled by your driver, then on to Dubai." },
     ],
