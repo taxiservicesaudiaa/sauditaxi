@@ -298,7 +298,7 @@ export function buildArabicRouteBlocks(
       type: "prose",
       heading: "التخطيط لرحلة العودة",
       paragraphs: [
-        `تخطط للعودة؟ نوفر أيضًا نقلًا خاصًا في الاتجاه المعاكس — راجع <a href='${reverseHref}'>${reverseArTo}</a> لمعرفة السعر الثابت وتفاصيل الاستلام في رحلة العودة.`,
+        `تخطط للعودة؟ نوفر أيضًا نقلًا خاصًا في الاتجاه المعاكس — راجع <a href='${reverseHref}'>${reverseArTo}</a> لمعرفة السعر وتفاصيل الاستلام في رحلة العودة.`,
       ],
     });
   }

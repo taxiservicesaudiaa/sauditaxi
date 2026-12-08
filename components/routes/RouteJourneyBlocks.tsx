@@ -93,9 +93,9 @@ function Timeline({ heading, orientation, steps, note }: Extract<RouteBlock, { t
     return (
       <div>
         <h2 className="text-xl font-bold text-ink sm:text-2xl">{heading}</h2>
-        <ol className="mt-5 flex min-w-max items-stretch gap-2 overflow-x-auto pb-1 sm:min-w-0 sm:flex-wrap">
+        <ol className="mt-5 flex items-stretch gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
           {steps.map((step, i) => (
-            <li key={step.label} className="flex items-center gap-2">
+            <li key={step.label} className="flex shrink-0 items-center gap-2">
               <div className="w-40 rounded-lg border border-brass/30 bg-sand/50 px-3 py-2.5 sm:w-44">
                 <p className="text-xs font-semibold text-ink">{step.label}</p>
                 {step.detail && <p className="mt-1 text-[11px] leading-snug text-ink-soft">{step.detail}</p>}

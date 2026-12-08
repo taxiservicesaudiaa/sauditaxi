@@ -137,6 +137,9 @@ export interface GccRouteViewProps {
 
   /** Route slug for the vehicle-and-fares band (renders only for slugs in data/route-vehicle-fares.ts). */
   fareSlug?: string;
+  /** "ar" renders the Arabic band on /ar pages; farePath is that page's path (schema URL). */
+  fareLocale?: "en" | "ar";
+  farePath?: string;
   crumbs: Crumb[];
 }
 
@@ -202,6 +205,8 @@ export function GccRouteView({
   formSlot,
   crumbs,
   fareSlug,
+  fareLocale,
+  farePath,
 }: GccRouteViewProps) {
   return (
     <>
@@ -237,7 +242,7 @@ export function GccRouteView({
         </div>
       </section>
 
-      {fareSlug ? <RouteVehicleFares slug={fareSlug} /> : null}
+      {fareSlug ? <RouteVehicleFares slug={fareSlug} locale={fareLocale} path={farePath} /> : null}
 
       {/* Journey snapshot facts. */}
       <section className="border-b border-hairline bg-white py-8">

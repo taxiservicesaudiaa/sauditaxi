@@ -62,6 +62,9 @@ export interface RouteJourneyViewProps {
   formSlot: ReactNode;
   /** Route slug for the vehicle-and-fares band (renders only for slugs in data/route-vehicle-fares.ts). */
   fareSlug?: string;
+  /** "ar" renders the Arabic band on /ar pages; farePath is that page's path (schema URL). */
+  fareLocale?: "en" | "ar";
+  farePath?: string;
   crumbs: Crumb[];
 }
 
@@ -94,6 +97,8 @@ export function RouteJourneyView({
   formSlot,
   crumbs,
   fareSlug,
+  fareLocale,
+  farePath,
 }: RouteJourneyViewProps) {
   return (
     <>
@@ -131,11 +136,11 @@ export function RouteJourneyView({
         )}
       </section>
 
-      {fareSlug ? <RouteVehicleFares slug={fareSlug} /> : null}
+      {fareSlug ? <RouteVehicleFares slug={fareSlug} locale={fareLocale} path={farePath} /> : null}
 
       <section className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-5">
             <div className="lg:col-span-3">
               <RouteJourneyBody blocks={blocks} from={from} to={to} />
 

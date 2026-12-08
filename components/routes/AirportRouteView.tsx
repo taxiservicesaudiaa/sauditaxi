@@ -99,6 +99,9 @@ export interface AirportRouteViewProps {
   formSlot: ReactNode;
   /** Route slug for the vehicle-and-fares band (renders only for slugs in data/route-vehicle-fares.ts). */
   fareSlug?: string;
+  /** "ar" renders the Arabic band on /ar pages; farePath is that page's path (schema URL). */
+  fareLocale?: "en" | "ar";
+  farePath?: string;
   crumbs: Crumb[];
   /** Optional dated status notice under the hero; omitted routes render unchanged. */
   notice?: RouteStatusNoticeContent;
@@ -156,6 +159,8 @@ export function AirportRouteView({
   crumbs,
   notice,
   fareSlug,
+  fareLocale,
+  farePath,
 }: AirportRouteViewProps) {
   return (
     <>
@@ -203,7 +208,7 @@ export function AirportRouteView({
         )}
       </section>
 
-      {fareSlug ? <RouteVehicleFares slug={fareSlug} /> : null}
+      {fareSlug ? <RouteVehicleFares slug={fareSlug} locale={fareLocale} path={farePath} /> : null}
 
       {notice && <RouteStatusNotice notice={notice} />}
 

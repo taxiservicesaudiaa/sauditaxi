@@ -29,6 +29,11 @@ export type FareVehicle = {
   name: string;
   /** Short line under the name: what kind of car it is. */
   kind: string;
+  /** Arabic name (model names stay in Latin script, as on the rest of the Arabic site) and kind. */
+  nameAr: string;
+  kindAr: string;
+  /** Arabic alt text for the photo. */
+  altAr: string;
   seats: number;
   photo: VehiclePhoto;
 };
@@ -93,14 +98,14 @@ export const VEHICLE_PHOTOS: Record<VehicleId, VehiclePhoto> = {
 };
 
 export const FARE_VEHICLES: Record<VehicleId, FareVehicle> = {
-  camry: { name: "Toyota Camry or similar", kind: "Sedan", seats: 3, photo: VEHICLE_PHOTOS.camry },
-  fortuner: { name: "Toyota Fortuner", kind: "Mid-size SUV", seats: 5, photo: VEHICLE_PHOTOS.fortuner },
-  yukon: { name: "GMC Yukon", kind: "Full-size SUV", seats: 7, photo: VEHICLE_PHOTOS.yukon },
-  "yukon-xl": { name: "GMC Yukon XL", kind: "Long full-size SUV", seats: 7, photo: VEHICLE_PHOTOS["yukon-xl"] },
-  tahoe: { name: "GMC Yukon / Chevrolet Tahoe", kind: "Full-size SUV", seats: 7, photo: VEHICLE_PHOTOS.tahoe },
-  staria: { name: "Hyundai Staria VIP", kind: "People carrier", seats: 7, photo: VEHICLE_PHOTOS.staria },
-  hiace: { name: "Toyota HiAce", kind: "Passenger van", seats: 11, photo: VEHICLE_PHOTOS.hiace },
-  "s-class": { name: "Mercedes-Benz S-Class", kind: "Luxury sedan", seats: 3, photo: VEHICLE_PHOTOS["s-class"] },
+  camry: { name: "Toyota Camry or similar", kind: "Sedan", nameAr: "Toyota Camry أو ما يماثلها", kindAr: "سيدان", altAr: "سيارة تويوتا كامري سيدان فضية متوقفة في موقف سيارات", seats: 3, photo: VEHICLE_PHOTOS.camry },
+  fortuner: { name: "Toyota Fortuner", kind: "Mid-size SUV", nameAr: "Toyota Fortuner", kindAr: "دفع رباعي متوسط", altAr: "سيارة تويوتا فورتشنر بيضاء من نوع الدفع الرباعي متوقفة في شارع", seats: 5, photo: VEHICLE_PHOTOS.fortuner },
+  yukon: { name: "GMC Yukon", kind: "Full-size SUV", nameAr: "GMC Yukon", kindAr: "دفع رباعي كبير", altAr: "سيارة جي إم سي يوكن دينالي رمادية داكنة متوقفة في موقف سيارات", seats: 7, photo: VEHICLE_PHOTOS.yukon },
+  "yukon-xl": { name: "GMC Yukon XL", kind: "Long full-size SUV", nameAr: "GMC Yukon XL", kindAr: "دفع رباعي كبير بقاعدة طويلة", altAr: "سيارة جي إم سي يوكن إكس إل رمادية بقاعدة عجلات طويلة متوقفة أمام منزل", seats: 7, photo: VEHICLE_PHOTOS["yukon-xl"] },
+  tahoe: { name: "GMC Yukon / Chevrolet Tahoe", kind: "Full-size SUV", nameAr: "GMC Yukon / Chevrolet Tahoe", kindAr: "دفع رباعي كبير", altAr: "سيارة شيفروليه تاهو بيضاء من نوع الدفع الرباعي متوقفة في موقف سيارات", seats: 7, photo: VEHICLE_PHOTOS.tahoe },
+  staria: { name: "Hyundai Staria VIP", kind: "People carrier", nameAr: "Hyundai Staria VIP", kindAr: "فان عائلي", altAr: "سيارة هيونداي ستاريا فضية لنقل الركاب متوقفة في المدينة", seats: 7, photo: VEHICLE_PHOTOS.staria },
+  hiace: { name: "Toyota HiAce", kind: "Passenger van", nameAr: "Toyota HiAce", kindAr: "فان ركاب", altAr: "حافلة تويوتا هايس فضية لنقل الركاب متوقفة في شارع", seats: 11, photo: VEHICLE_PHOTOS.hiace },
+  "s-class": { name: "Mercedes-Benz S-Class", kind: "Luxury sedan", nameAr: "Mercedes-Benz S-Class", kindAr: "سيدان فاخرة", altAr: "سيارة مرسيدس بنز الفئة S الفاخرة من الأمام", seats: 3, photo: VEHICLE_PHOTOS["s-class"] },
 };
 
 export type RouteFare = {
@@ -169,4 +174,38 @@ export function fareOffers(slug: string): { price: string; priceCurrency: string
       description: `Starting price: ${v.name}, ${set.from} to ${set.to}, one way, for the whole vehicle (${seatsText(x).toLowerCase()})`,
     };
   });
+}
+
+/** Arabic place names for the fares band on /ar route pages. */
+const PLACE_AR: Record<string, string> = {
+  Jeddah: "جدة",
+  "Jeddah Islamic Port": "ميناء جدة الإسلامي",
+  Makkah: "مكة المكرمة",
+  Madinah: "المدينة المنورة",
+  Riyadh: "الرياض",
+  Dammam: "الدمام",
+  "Dammam Airport": "مطار الدمام",
+  "Al Khobar": "الخبر",
+  Bahrain: "البحرين",
+  Doha: "الدوحة",
+  Dubai: "دبي",
+  "Abu Dhabi": "أبوظبي",
+  "Kuwait City": "الكويت",
+};
+
+export function placeAr(name: string): string {
+  return PLACE_AR[name] ?? name;
+}
+
+/** Arabic passenger wording: 3–10 take "ركاب", 11 and up take "راكبًا". */
+export function seatsTextAr(x: RouteFare): string {
+  const nums = (x.seats ?? String(FARE_VEHICLES[x.vehicle].seats)).match(/\d+/g) ?? [];
+  const last = Number(nums[nums.length - 1] ?? FARE_VEHICLES[x.vehicle].seats);
+  const noun = last >= 11 ? "راكبًا" : "ركاب";
+  if (nums.length >= 2) return `${nums[0]}–${nums[1]} ${noun}`;
+  return `حتى ${last} ${noun}`;
+}
+
+export function currencyAr(c: RouteFare["currency"]): string {
+  return c === "KWD" ? "دينار كويتي" : "ريال سعودي";
 }
