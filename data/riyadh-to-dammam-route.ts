@@ -194,7 +194,7 @@ export const R2D = {
   },
   contact: {
     heading: "Talk to us any time",
-    text: "Chat with us on WhatsApp 24/7, call us any time, and email us about anything: a fare, a change of plan or a question before you book.",
+    text: "Chat with us on WhatsApp 24/7, and email us about anything: a fare, a change of plan or a question before you book.",
   },
   booking: {
     heading: "How booking works",
@@ -228,5 +228,5 @@ export const R2D_FAQS: Faq[] = [
   { question: "Are there tolls between Riyadh and Dammam?", answer: "No. There are no road tolls on Highway 40." },
   { question: "Can I request child seats?", answer: "Child seats can be requested. Please tell us how many you need and the children's ages so availability can be confirmed." },
   { question: "What languages do the drivers speak?", answer: "Our drivers speak Arabic and Urdu." },
-  { question: "How do I contact you?", answer: "Chat with us on WhatsApp 24/7, call us any time on +966 53 901 3457, and email us about anything. You can also send the quote form on this page." },
+  { question: "How do I contact you?", answer: "Chat with us on WhatsApp 24/7 on +966 53 901 3457, and email us about anything. You can also send the quote form on this page." },
 ];

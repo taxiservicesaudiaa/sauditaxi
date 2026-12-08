@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Baby, Building2, Check, GraduationCap, HardHat, Luggage, Mail, MapPin, MessageCircle, Phone, PlaneLanding, Send, Users } from "lucide-react";
+import { ArrowRight, Baby, Building2, Check, GraduationCap, HardHat, Luggage, Mail, MapPin, MessageCircle, PlaneLanding, Send, Users } from "lucide-react";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import type { Faq } from "@/data/faqs";
 import { vehicles } from "@/data/vehicles";
@@ -270,9 +270,6 @@ export function DammamRiyadhRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
             <div className="flex flex-wrap gap-3">
               <a href={whatsappLink(WA)} className="inline-flex items-center gap-2 rounded-full bg-brass px-5 py-3 text-sm font-bold text-midnight transition hover:bg-white">
                 <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
-              </a>
-              <a href={`tel:${siteConfig.phoneHref}`} className="inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:border-brass hover:text-brass">
-                <Phone className="size-4" aria-hidden="true" /> <span dir="ltr">{siteConfig.phoneDisplay}</span>
               </a>
               <a href={`mailto:${siteConfig.bookingEmail}`} className="inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:border-brass hover:text-brass">
                 <Mail className="size-4" aria-hidden="true" /> {siteConfig.bookingEmail}

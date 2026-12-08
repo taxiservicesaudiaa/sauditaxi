@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { getDictionary, localeFromPathname } from "@/lib/i18n";
+import { WhatsAppQuickQuote } from "@/components/WhatsAppQuickQuote";
 
 const passengerOptions = ["1", "2", "3", "4", "5", "6", "7+"];
 
@@ -70,6 +71,7 @@ export function HeroQuickForm() {
           {t.continue}
           <ArrowRight className="size-5 rtl:rotate-180" />
         </Button>
+        <WhatsAppQuickQuote locale={locale === "ar" ? "ar" : "en"} />
       </form>
     </div>
   );

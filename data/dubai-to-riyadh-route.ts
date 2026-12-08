@@ -140,7 +140,7 @@ export const X2R = {
   ],
   contact: {
     heading: "Talk to us before you set off",
-    text: "Chat with us on WhatsApp 24/7, call us any time, and email us about anything: a pickup time, documents or what fits in which car.",
+    text: "Chat with us on WhatsApp 24/7, and email us about anything: a pickup time, documents or what fits in which car.",
   },
   booking: {
     heading: "Booking a Dubai pickup",
@@ -173,5 +173,5 @@ export const X2R_FAQS: Faq[] = [
   { question: "Can we stop at the Sheikh Zayed Grand Mosque on the way?", answer: "Yes, if you'd like to. The E11 passes Abu Dhabi, and stops are whenever you ask. Tell us when you book so the timing allows for it." },
   { question: "Can I request child seats?", answer: "Child seats can be requested. Please tell us how many you need and the children's ages so availability can be confirmed." },
   { question: "What languages do the drivers speak?", answer: "Our drivers speak Arabic and Urdu." },
-  { question: "How do I contact you?", answer: "Chat with us on WhatsApp 24/7, call us any time on +966 53 901 3457, and email us about anything. You can also send the quote form on this page." },
+  { question: "How do I contact you?", answer: "Chat with us on WhatsApp 24/7 on +966 53 901 3457, and email us about anything. You can also send the quote form on this page." },
 ];

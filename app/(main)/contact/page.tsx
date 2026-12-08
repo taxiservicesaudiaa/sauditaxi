@@ -60,11 +60,11 @@ export default function ContactPage() {
         methods={[
           {
             key: "whatsapp",
-            title: "WhatsApp or call",
+            title: "WhatsApp (24/7)",
             value: siteConfig.phoneDisplay,
             href: whatsappLink("Hello! I'd like to get in touch about a transfer in Saudi Arabia."),
             external: true,
-            bestFor: "Message or call this number for a quick question or a fast quote",
+            bestFor: "Message this number on WhatsApp for a quick question or a fast quote, any time of day",
           },
           {
             key: "email",

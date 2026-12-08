@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, Building2, CheckCircle2, Landmark, Mail, MapPin, MessageCircle, Moon, Plane, Route as RouteIcon, Send, Users } from "lucide-react";
+import { ArrowRight, Building2, CheckCircle2, Landmark, Mail, MapPin, Moon, Plane, Route as RouteIcon, Send, Users } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/SocialIcons";
 import type { Faq } from "@/data/faqs";
 import { HOME_PHOTOS, type HomeCopy, type HomePhotoKey } from "@/data/home-page";
 import { vehicles } from "@/data/vehicles";
@@ -73,6 +74,9 @@ export function HomeView({ c, faqs, locale, form, href = (p) => p, quoteHref, ph
               <Link href={quoteHref} className="inline-flex items-center gap-2 rounded-full bg-brass px-6 py-3 text-sm font-bold text-midnight transition hover:bg-white">
                 <Send className="size-4" aria-hidden="true" /> {c.hero.primary}
               </Link>
+              <a href={whatsappLink(waMessage)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-midnight">
+                <WhatsAppIcon className="size-4" /> {ar ? "احجز عبر واتساب" : "Book on WhatsApp"}
+              </a>
               <Link href={href(c.routes.allHref)} className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm font-semibold transition hover:border-brass hover:text-brass">
                 {c.hero.secondary} <ArrowRight className={arrow} aria-hidden="true" />
               </Link>
@@ -209,6 +213,9 @@ export function HomeView({ c, faqs, locale, form, href = (p) => p, quoteHref, ph
           </ul>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs text-ink-muted">{c.routes.figNote}</p>
+            <a href={whatsappLink(ar ? "مرحباً! أود معرفة سعر رحلة بين مدينتين في السعودية." : "Hello! I'd like a price for a route in Saudi Arabia.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-midnight">
+              <WhatsAppIcon className="size-4" /> {ar ? "اسأل عن سعر مسارك عبر واتساب" : "Ask for your route price on WhatsApp"}
+            </a>
             <Link href={href(c.routes.allHref)} className="inline-flex items-center gap-1 text-sm font-semibold text-midnight underline decoration-brass decoration-2 underline-offset-4">
               {c.routes.allLabel} <ArrowRight className={arrow} aria-hidden="true" />
             </Link>
@@ -357,6 +364,9 @@ export function HomeView({ c, faqs, locale, form, href = (p) => p, quoteHref, ph
                 </li>
               ))}
             </ol>
+            <a href={whatsappLink(waMessage)} target="_blank" rel="noopener noreferrer" className="mt-5 flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-5 py-4 text-sm font-bold text-white transition hover:bg-midnight">
+              <WhatsAppIcon className="size-5" /> {ar ? "تفضّل المحادثة؟ احجز عبر واتساب على مدار الساعة" : "Prefer to chat? Book on WhatsApp, 24/7"}
+            </a>
           </div>
         </div>
       </section>
@@ -432,8 +442,8 @@ export function HomeView({ c, faqs, locale, form, href = (p) => p, quoteHref, ph
             <Link href={href(c.routes.allHref)} className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm font-semibold transition hover:border-brass hover:text-brass">
               {c.final.secondary} <ArrowRight className={arrow} aria-hidden="true" />
             </Link>
-            <a href={whatsappLink(waMessage)} className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm font-semibold transition hover:border-brass hover:text-brass">
-              <MessageCircle className="size-4" aria-hidden="true" /> {c.final.whatsapp}
+            <a href={whatsappLink(waMessage)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-midnight">
+              <WhatsAppIcon className="size-4" /> {c.final.whatsapp}
             </a>
           </div>
         </div>

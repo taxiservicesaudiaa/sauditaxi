@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Car, Mail, MapPin, Phone } from "lucide-react";
-import { FacebookIcon, InstagramIcon, PinterestIcon, RedditIcon } from "@/components/icons/SocialIcons";
-import { siteConfig } from "@/lib/site";
+import { Car, Mail, MapPin } from "lucide-react";
+import { FacebookIcon, InstagramIcon, PinterestIcon, RedditIcon, WhatsAppIcon } from "@/components/icons/SocialIcons";
+import { siteConfig, whatsappLink } from "@/lib/site";
 import { cities } from "@/data/cities";
 import { services } from "@/data/services";
 import { airports } from "@/data/airports";
@@ -49,10 +49,16 @@ export function Footer() {
             </Link>
             <p className="mt-4 text-sm leading-relaxed">{dict.footer.description}</p>
             <div className="mt-5 space-y-2 text-sm">
-              <a href={`tel:${siteConfig.phoneHref}`} className="flex items-center gap-2 hover:text-brass">
-                <Phone className="size-4 text-brass" />
+              {/* WhatsApp only: the business doesn't take calls (owner, 8 Dec 2026). */}
+              <a
+                href={whatsappLink(isAr ? "مرحباً! أود الاستفسار عن نقل خاص في السعودية." : "Hello! I would like to ask about a private transfer in Saudi Arabia.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-brass"
+              >
+                <WhatsAppIcon className="size-4 text-[#25D366]" />
                 <span dir="ltr">{siteConfig.phoneDisplay}</span>
-                {!isAr && <span className="text-white/50">(call or WhatsApp)</span>}
+                <span className="text-white/50">{isAr ? "(واتساب)" : "(WhatsApp)"}</span>
               </a>
               {[siteConfig.bookingEmail, siteConfig.infoEmail].map((address) => (
                 <a
@@ -70,8 +76,8 @@ export function Footer() {
             {/* Owner statement (3 Dec 2026): shown on every page through the shared footer. */}
             <p className="mt-4 rounded-lg border border-brass/30 bg-white/5 px-3 py-2 text-sm leading-relaxed text-white/90">
               {isAr
-                ? "تواصل معنا عبر واتساب على مدار الساعة، واتصل بنا في أي وقت، وراسلنا بالبريد الإلكتروني لأي استفسار."
-                : "Chat with us on WhatsApp 24/7, call us any time, and email us about anything."}
+                ? "تواصل معنا عبر واتساب على مدار الساعة، وراسلنا بالبريد الإلكتروني لأي استفسار."
+                : "Chat with us on WhatsApp 24/7, and email us about anything."}
             </p>
             <div className="mt-5 flex items-center gap-3">
               <a

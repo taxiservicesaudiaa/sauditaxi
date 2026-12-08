@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { WhatsAppQuickQuote } from "@/components/WhatsAppQuickQuote";
 
 const passengerOptions = ["1", "2", "3", "4", "5", "6", "7+"];
 
@@ -86,6 +87,8 @@ export function HomeBookingPanel({
           Get a Quote
           <ArrowRight className="size-4 rtl:rotate-180" />
         </button>
+        <WhatsAppQuickQuote />
+        <p className="text-center text-xs text-ink-muted">Fill in what you know and we reply on WhatsApp, 24/7.</p>
       </form>
     </div>
   );

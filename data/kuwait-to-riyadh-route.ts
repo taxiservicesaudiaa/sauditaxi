@@ -105,8 +105,8 @@ export const K2R = {
     text: "The flight from Kuwait to Riyadh is about 1 h 20 min, and for one person travelling light it's usually the quicker choice. The car makes more sense for a family or group, with a lot of luggage, or going between two addresses neither of which is near an airport: one fare for up to seven people, no check-in, and no taxi at either end.",
   },
   contact: {
-    heading: "WhatsApp, call or email",
-    text: "Chat with us on WhatsApp 24/7, call us any time, and email us about anything.",
+    heading: "WhatsApp or email",
+    text: "Chat with us on WhatsApp 24/7, and email us about anything.",
   },
   good: [
     { title: "Stops whenever you ask", text: "Prayer, food or a stretch. We don't arrange overnight stays." },
@@ -131,5 +131,5 @@ export const K2R_FAQS: Faq[] = [
   { question: "Can you drop me at Riyadh airport?", answer: "Yes. We drop at King Khalid International Airport (RUH), about 708 km from Kuwait City. Tell us your flight time so we can set the pickup time with room for the border." },
   { question: "Can I book a different car?", answer: "The GMC Yukon or Tahoe is our standard car on this route. Other cars are available on request; ask and we'll tell you what's possible for your date." },
   { question: "Is there a time difference between Kuwait and Riyadh?", answer: "No. Both are on UTC+3." },
-  { question: "Can I book at night or on Friday?", answer: "Yes. We take bookings 24/7. Chat with us on WhatsApp 24/7, call us any time, and email us about anything." },
+  { question: "Can I book at night or on Friday?", answer: "Yes. We take bookings 24/7. Chat with us on WhatsApp 24/7, and email us about anything." },
 ];

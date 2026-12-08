@@ -226,7 +226,7 @@ export const R2K = {
   },
   contact: {
     heading: "Ask us anything, any time",
-    text: "Chat with us on WhatsApp 24/7, call us any time, and email us about anything.",
+    text: "Chat with us on WhatsApp 24/7, and email us about anything.",
   },
   booking: {
     heading: "Booking in four steps",

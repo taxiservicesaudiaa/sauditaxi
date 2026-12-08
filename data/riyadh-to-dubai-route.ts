@@ -251,7 +251,7 @@ export const R2X = {
   },
   contact: {
     heading: "Ask us anything, any time",
-    text: "Chat with us on WhatsApp 24/7, call us any time, and email us about anything: fares, documents, a return trip or a change of plan.",
+    text: "Chat with us on WhatsApp 24/7, and email us about anything: fares, documents, a return trip or a change of plan.",
   },
   booking: {
     heading: "How to book",
@@ -285,5 +285,5 @@ export const R2X_FAQS: Faq[] = [
   { question: "Will the driver stop on the way?", answer: "Yes, whenever you ask, for prayer, food or rest. Haradh and the service areas on the UAE side are common stops. We don't arrange overnight stays." },
   { question: "Can I request child seats?", answer: "Child seats can be requested. Please tell us how many you need and the children's ages so availability can be confirmed." },
   { question: "What languages do the drivers speak?", answer: "Our drivers speak Arabic and Urdu." },
-  { question: "How do I contact you?", answer: "Chat with us on WhatsApp 24/7, call us any time on +966 53 901 3457, and email us about anything. You can also send the quote form on this page." },
+  { question: "How do I contact you?", answer: "Chat with us on WhatsApp 24/7 on +966 53 901 3457, and email us about anything. You can also send the quote form on this page." },
 ];

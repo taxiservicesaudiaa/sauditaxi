@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Banknote, Check, ExternalLink, Mail, MapPin, MessageCircle, Phone, Send, Users } from "lucide-react";
+import { ArrowRight, Banknote, Check, ExternalLink, Mail, MapPin, MessageCircle, Send, Users } from "lucide-react";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import type { Faq } from "@/data/faqs";
 import { siteConfig, whatsappLink } from "@/lib/site";
@@ -244,9 +244,6 @@ export function KuwaitRiyadhRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a href={whatsappLink(WA)} className="inline-flex items-center gap-2 rounded-full bg-brass px-5 py-3 text-sm font-bold text-midnight transition hover:bg-white">
               <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
-            </a>
-            <a href={`tel:${siteConfig.phoneHref}`} className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-midnight transition hover:bg-brass">
-              <Phone className="size-4" aria-hidden="true" /> <span dir="ltr">{siteConfig.phoneDisplay}</span>
             </a>
             <a href={`mailto:${siteConfig.bookingEmail}`} className="inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-bold transition hover:border-brass hover:text-brass">
               <Mail className="size-4" aria-hidden="true" /> {siteConfig.bookingEmail}
