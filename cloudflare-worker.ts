@@ -19,6 +19,9 @@
  *   a clean cache; no purge step needed.
  * - ETag = deployment version + path. Within one deployment a prerendered page
  *   is identical, so a matching If-None-Match gets a 304 with no body.
+ * - Last-Modified = deployment time, honoured via If-Modified-Since. Cloudflare
+ *   drops ETags from HTML when a zone feature rewrites it (e.g. Email
+ *   Obfuscation), so Last-Modified is what crawlers reliably see.
  */
 // @ts-expect-error: generated at build time by `opennextjs-cloudflare build`
 import openNextWorker from "./.open-next/worker.js";
@@ -27,7 +30,7 @@ import openNextWorker from "./.open-next/worker.js";
 // @ts-expect-error: generated at build time by `opennextjs-cloudflare build`
 export { DOQueueHandler, DOShardedTagCache, BucketCachePurge } from "./.open-next/worker.js";
 
-type Env = { CF_VERSION_METADATA?: { id?: string } } & Record<string, unknown>;
+type Env = { CF_VERSION_METADATA?: { id?: string; timestamp?: string } } & Record<string, unknown>;
 type Ctx = { waitUntil(p: Promise<unknown>): void; passThroughOnException?(): void };
 
 const BYPASS_PREFIXES = ["/admin", "/api", "/_next/data"];
@@ -69,8 +72,18 @@ function etagMatches(header: string | null, etag: string): boolean {
   });
 }
 
-function notModified(from: Response | null, etag: string): Response {
+/** True when the client's copy is current. If-None-Match wins when present (RFC 9110 13.2.2). */
+function isFresh(request: Request, etag: string, lastModified: string | null): boolean {
+  const inm = request.headers.get("if-none-match");
+  if (inm) return etagMatches(inm, etag);
+  const ims = Date.parse(request.headers.get("if-modified-since") ?? "");
+  if (!lastModified || Number.isNaN(ims)) return false;
+  return ims >= Date.parse(lastModified);
+}
+
+function notModified(from: Response | null, etag: string, lastModified: string | null): Response {
   const headers = new Headers({ ETag: etag, "x-edge-cache": "304" });
+  if (lastModified) headers.set("Last-Modified", lastModified);
   for (const h of ["cache-control", "vary", "content-location", "expires"]) {
     const v = from?.headers.get(h);
     if (v) headers.set(h, v);
@@ -78,9 +91,10 @@ function notModified(from: Response | null, etag: string): Response {
   return new Response(null, { status: 304, headers });
 }
 
-function withHeaders(response: Response, etag: string, state: string): Response {
+function withHeaders(response: Response, etag: string, lastModified: string | null, state: string): Response {
   const out = new Response(response.body, response);
   out.headers.set("ETag", etag);
+  if (lastModified) out.headers.set("Last-Modified", lastModified);
   out.headers.set("x-edge-cache", state);
   return out;
 }
@@ -92,21 +106,23 @@ export default {
 
     const version = env.CF_VERSION_METADATA?.id ?? "local";
     const etag = `W/"${version.slice(0, 12)}-${pathHash(url.pathname + url.search)}"`;
+    const deployedAt = Date.parse(env.CF_VERSION_METADATA?.timestamp ?? "");
+    const lastModified = Number.isNaN(deployedAt) ? null : new Date(deployedAt).toUTCString();
     const cache = (caches as unknown as { default: Cache }).default;
     const key = new Request(`${url.origin}${url.pathname}${url.search}${url.search ? "&" : "?"}__edge_v=${encodeURIComponent(version)}`);
 
     const cached = await cache.match(key);
     if (cached) {
-      if (etagMatches(request.headers.get("if-none-match"), etag)) return notModified(cached, etag);
-      return withHeaders(cached, etag, "HIT");
+      if (isFresh(request, etag, lastModified)) return notModified(cached, etag, lastModified);
+      return withHeaders(cached, etag, lastModified, "HIT");
     }
 
     const response: Response = await openNextWorker.fetch(request, env, ctx);
     if (!cacheableResponse(response)) return response;
 
-    const stored = withHeaders(response, etag, "HIT");
+    const stored = withHeaders(response, etag, lastModified, "HIT");
     ctx.waitUntil(cache.put(key, stored.clone()));
-    if (etagMatches(request.headers.get("if-none-match"), etag)) return notModified(stored, etag);
+    if (isFresh(request, etag, lastModified)) return notModified(stored, etag, lastModified);
     stored.headers.set("x-edge-cache", "MISS");
     return stored;
   },
