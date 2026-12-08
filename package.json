@@ -10,7 +10,8 @@
     "lint": "eslint",
     "check:ar-500": "node scripts/check-ar-500-regression.mjs",
     "check:ar-index": "node --experimental-strip-types scripts/check-ar-index-sync.mjs",
-    "gen:ar-index": "node --experimental-strip-types scripts/generate-ar-index.mjs"
+    "gen:ar-index": "node --experimental-strip-types scripts/generate-ar-index.mjs",
+    "lastmod": "node scripts/update-page-lastmod.mjs"
   },
   "dependencies": {
     "@prisma/client": "^7.8.0",

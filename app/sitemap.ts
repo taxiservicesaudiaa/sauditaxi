@@ -16,14 +16,24 @@ import { distancePages } from "@/data/distance-pages";
 import { journeyPages } from "@/data/journey-pages";
 import { distanceGuideV2Pages } from "@/data/distance-guide-v2";
 import { journeyGuideV2Pages } from "@/data/journey-guide-v2";
+// Real per-page "content last changed" dates, maintained by
+// scripts/update-page-lastmod.mjs (`npm run build && npm run lastmod`).
+import pageLastmod from "@/data/page-lastmod.json";
+
+// <lastmod> must only move when a page's content changes; stamping the deploy
+// time on every URL (the old behaviour) teaches Google to ignore it.
+// Pages missing from the manifest fall back to the manifest's baseline date.
+const LASTMOD = pageLastmod as Record<string, { d: string; h: string }>;
+const BASELINE = "2026-12-08";
+function lastmodFor(path: string): string {
+  return LASTMOD[path]?.d ?? BASELINE;
+}
 
 // Prerendered at deploy time with no `revalidate`: on the Cloudflare Workers
 // Free plan an hourly regeneration render exceeded the CPU limit (error 1102).
 // Newly published blog posts enter the sitemap on the next deploy.
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
-
   const staticPaths: {
     path: string;
     priority: number;
@@ -159,7 +169,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const ar = entry.path === "/" ? "/ar" : getArPathForEnPathLight(entry.path);
     return {
       url: absoluteUrl(entry.path),
-      lastModified: now,
+      lastModified: lastmodFor(entry.path),
       changeFrequency: entry.changeFrequency,
       priority: entry.priority,
       ...(ar
@@ -192,7 +202,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((p) => p.type !== "hotel-transfer")
     .map((p) => ({
     url: absoluteUrl(arIndexPath(p)),
-    lastModified: now,
+    lastModified: lastmodFor(arIndexPath(p)),
     changeFrequency: "monthly",
     priority: p.type === "about" || p.type === "contact" ? 0.5 : 0.7,
     alternates: {
@@ -204,7 +214,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The Arabic homepage itself.
   arEntries.push({
     url: absoluteUrl("/ar"),
-    lastModified: now,
+    lastModified: lastmodFor("/ar"),
     changeFrequency: "weekly",
     priority: 1,
     alternates: { languages: { en: absoluteUrl("/"), ar: absoluteUrl("/ar") } },
