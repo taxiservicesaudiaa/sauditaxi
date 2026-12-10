@@ -29,11 +29,38 @@ function lastmodFor(path: string): string {
   return LASTMOD[path]?.d ?? BASELINE;
 }
 
-// Prerendered at deploy time with no `revalidate`: on the Cloudflare Workers
+// Served by app/sitemap.xml/route.ts (index) and app/sitemaps/[file]/route.ts,
+// both prerendered at deploy time with no `revalidate`: on the Cloudflare Workers
 // Free plan an hourly regeneration render exceeded the CPU limit (error 1102).
 // Newly published blog posts enter the sitemap on the next deploy.
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export type SitemapEntry = MetadataRoute.Sitemap[number];
+
+/**
+ * Sections of the split sitemap (/sitemap.xml is an index of /sitemaps/{id}.xml).
+ * One file per page type so Search Console's Page indexing report can be
+ * filtered by sitemap and show which kind of page Google does or doesn't index.
+ * Every URL that was in the single sitemap is in exactly one section.
+ */
+export const SITEMAP_SECTIONS = [
+  { id: "pages", label: "Main, service, city, airport, border and local transfer pages" },
+  { id: "routes", label: "Route pages (/routes)" },
+  { id: "distance", label: "Distance guides (/distance)" },
+  { id: "blog", label: "Blog posts (/blog)" },
+  { id: "ar-pages", label: "Arabic main, city, airport and local pages" },
+  { id: "ar-routes", label: "Arabic route pages" },
+  { id: "ar-distance", label: "Arabic distance guides" },
+  { id: "ar-blog", label: "Arabic blog posts" },
+] as const;
+export type SitemapSectionId = (typeof SITEMAP_SECTIONS)[number]["id"];
+
+function sectionForEnPath(path: string): "pages" | "routes" | "distance" {
+  if (path.startsWith("/routes/")) return "routes";
+  if (path.startsWith("/distance/")) return "distance";
+  return "pages";
+}
+
+export async function sitemapSections(): Promise<Record<SitemapSectionId, SitemapEntry[]>> {
   const staticPaths: {
     path: string;
     priority: number;
@@ -163,11 +190,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...journeyGuideV2Paths,
     ...pointTransferPaths,
   ].map((entry) => {
+    const section = sectionForEnPath(entry.path);
     // Cross-link to the Arabic version, when one exists, for hreflang in the sitemap.
     // The Arabic homepage (/ar) isn't an arPageIndex entry, so pair "/" with it
     // explicitly — reciprocating the /ar entry below, as the page HTML does.
     const ar = entry.path === "/" ? "/ar" : getArPathForEnPathLight(entry.path);
     return {
+      section,
       url: absoluteUrl(entry.path),
       lastModified: lastmodFor(entry.path),
       changeFrequency: entry.changeFrequency,
@@ -198,9 +227,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // city-hub anchor (proxy.ts) and is excluded here, mirroring hotelTransfers
   // above; type: "city-hub" (5 entries, the Arabic /cities/{city} counterpart)
   // is included normally like every other type.
-  const arEntries: MetadataRoute.Sitemap = arPageIndex
+  const arSection = (enPath: string): SitemapSectionId =>
+    enPath.startsWith("/routes/") ? "ar-routes" : enPath.startsWith("/distance/") ? "ar-distance" : enPath.startsWith("/blog/") ? "ar-blog" : "ar-pages";
+  const arEntries: (SitemapEntry & { section: SitemapSectionId })[] = arPageIndex
     .filter((p) => p.type !== "hotel-transfer")
     .map((p) => ({
+    section: arSection(p.enPath),
     url: absoluteUrl(arIndexPath(p)),
     lastModified: lastmodFor(arIndexPath(p)),
     changeFrequency: "monthly",
@@ -213,6 +245,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
   // The Arabic homepage itself.
   arEntries.push({
+    section: "ar-pages",
     url: absoluteUrl("/ar"),
     lastModified: lastmodFor("/ar"),
     changeFrequency: "weekly",
@@ -220,5 +253,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     alternates: { languages: { en: absoluteUrl("/"), ar: absoluteUrl("/ar") } },
   });
 
-  return [...base, ...blogEntries, ...arEntries];
+  const out = Object.fromEntries(SITEMAP_SECTIONS.map((x) => [x.id, [] as SitemapEntry[]])) as Record<SitemapSectionId, SitemapEntry[]>;
+  for (const { section, ...entry } of base) out[section].push(entry);
+  out.blog.push(...blogEntries);
+  for (const { section, ...entry } of arEntries) out[section].push(entry);
+  return out;
 }

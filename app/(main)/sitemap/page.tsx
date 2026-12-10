@@ -24,7 +24,7 @@ import { arPageIndex, arIndexPath } from "@/data/translations/ar-index";
 
 /**
  * Visual, user-facing HTML sitemap at /sitemap — entirely separate from the
- * machine-readable /sitemap.xml (app/sitemap.ts, untouched by this page).
+ * machine-readable /sitemap.xml (index; sections built in lib/sitemap-entries.ts, untouched by this page).
  * Every link here is a plain server-rendered <a> (via next/link, which SSRs
  * to a real anchor), reusing the exact same data sources /sitemap.xml reads
  * from so the two never drift apart. Prerendered at deploy with no
