@@ -1050,6 +1050,19 @@
         "https://saudiprivatetransfers.com/routes/taif-to-riyadh",
         "https://saudiprivatetransfers.com/ar/%D9%86%D9%82%D9%84-%D9%85%D9%86-%D8%A7%D9%84%D8%B7%D8%A7%D8%A6%D9%81-%D8%A7%D9%84%D9%89-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6"
       ]
+    },
+    {
+      "submittedAt": "2026-12-10T13:20:59.973076Z",
+      "method": "IndexNow (bing.com/indexnow)",
+      "note": "Rebuilt Dammam-Dubai pages (EN + AR) and Get Quote pages (10 Dec 2026)",
+      "urls": [
+        "https://saudiprivatetransfers.com/routes/dammam-to-dubai",
+        "https://saudiprivatetransfers.com/ar/%D8%AA%D8%A7%D9%83%D8%B3%D9%8A-%D9%85%D9%86-%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D9%85-%D8%A5%D9%84%D9%89-%D8%AF%D8%A8%D9%8A",
+        "https://saudiprivatetransfers.com/routes/dubai-to-dammam",
+        "https://saudiprivatetransfers.com/ar/%D8%AA%D8%A7%D9%83%D8%B3%D9%8A-%D9%85%D9%86-%D8%AF%D8%A8%D9%8A-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D9%85",
+        "https://saudiprivatetransfers.com/get-quote",
+        "https://saudiprivatetransfers.com/ar/%D8%A7%D8%B7%D9%84%D8%A8-%D8%B9%D8%B1%D8%B6-%D8%B3%D8%B9%D8%B1"
+      ]
     }
   ]
 }
