@@ -2107,83 +2107,29 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "doha-to-riyadh",
+    // Rendered by components/routes/DohaRiyadhRouteView.tsx (data/doha-to-riyadh-route.ts, rebuilt 10 Dec 2026).
     from: "Doha",
     to: "Riyadh",
     category: "border",
-    distance: "~570-600 km",
-    duration: "~5.5-6.5 hours driving + border",
-    lastUpdated: "2026-08-28",
+    distance: "≈584 km",
+    duration: "about 6½ hours + border",
+    lastUpdated: "2026-12-10",
     intro:
-      "Leaving Doha for the Saudi capital is a genuine long-distance crossing — this transfer covers the whole journey from your Doha pickup to wherever you actually need to be in Riyadh.",
+      "A private car from Doha to Riyadh via Abu Samra and Salwa: change cars at the border from 1,500 SAR, or the same car all the way from 2,500 SAR.",
     about:
-      "This is the reverse of a well-travelled capital-to-capital route, but the journey itself has its own shape: departure from Doha, the Salwa/Abu Samra border, a long drive across the Saudi interior, and finally the question of exactly where in Riyadh you are headed — a hotel, a business address, or the airport for an onward flight.",
+      "A private car from Doha to Riyadh via Abu Samra and Salwa: change cars at the border from 1,500 SAR, or the same car all the way from 2,500 SAR.",
     notes: [
-      "Door-to-door pickup anywhere in Doha",
-      "Crossing at Abu Samra (Qatar) / Salwa (Saudi) into the interior",
-      "Comfortable long-distance vehicle with rest stops",
-      "Final Riyadh drop-off tailored to your actual destination",
+      "Pickup anywhere in Doha",
+      "Two options: change cars at the border, or the same car all the way",
+      "Crossing at Abu Samra and Salwa",
+      "Valid passport and any Saudi entry permission needed",
     ],
     relatedCitySlugs: ["riyadh", "dammam"],
-    metaTitle: "Doha to Riyadh Transfer – Private Cross-Border Road Journey",
+    metaTitle: "Doha to Riyadh Private Transfer | Book Your Car to Riyadh",
     metaDescription:
-      "Private car from Doha to Riyadh (~570-600 km, ~5.5-6.5 hours driving via Salwa). Toyota Fortuner from 1,500 SAR, GMC Yukon from 2,500 SAR, WhatsApp booking.",
-    richLayout: {
-      journeyFlow: [
-        { label: "Doha Departure", detail: "Pickup from your address" },
-        { label: "Border Crossing", detail: "Abu Samra / Salwa" },
-        { label: "Saudi Interior Drive", detail: "Long highway journey north-west" },
-        { label: "Approaching Riyadh", detail: "City outskirts" },
-        { label: "Riyadh Drop-off", detail: "Hotel, business address, or airport" },
-      ],
-      journeyFacts: [
-        { label: "Road distance", value: "~570-600 km", emphasis: true },
-        { label: "Pure driving time", value: "~5.5-6.5 hours", emphasis: true },
-        { label: "Journey type", value: "Cross-border road journey to the capital" },
-        { label: "Border crossing", value: "Abu Samra (Qatar) / Salwa (Saudi)" },
-      ],
-      mapOrigin: "Doha, Qatar",
-      mapDestination: "Riyadh, Saudi Arabia",
-      mapNote: "The map shows a typical driving route. Your actual Riyadh destination and current road/border conditions will affect the real distance and time.",
-      hideGenericIntro: true,
-      pickupPoints: ["Doha hotel or residence", "West Bay business district", "The Pearl-Qatar", "Hamad International Airport area"],
-      dropoffPoints: ["Riyadh hotel", "Business or embassy district", "King Khalid International Airport", "Residential address"],
-    },
-    sections: [
-      {
-        heading: "Leaving Doha for Riyadh",
-        paragraphs: [
-          "The journey begins with pickup anywhere in Doha — your hotel, home, or office — and heads for the Abu Samra crossing on the Qatari side of the border, the starting point of the long drive into Saudi Arabia. Unlike a short domestic transfer, this is a full-day undertaking, and the pickup time is planned with that in mind rather than treated as a quick errand.",
-        ],
-      },
-      {
-        heading: "The Cross-Border Road Journey into Saudi Arabia",
-        paragraphs: [
-          "The crossing at Abu Samra/Salwa — the only land border between Qatar and Saudi Arabia, reopened in January 2021 — comes early in this direction, right after leaving Doha, rather than at the end as it would on the return trip. That has a practical upside: once you are through, the rest of the journey is a single uninterrupted drive across Saudi Arabia with nothing else to clear.",
-          "As with any land border, processing time is genuinely variable — reports range from under an hour in quiet periods to several hours during weekends and holidays — so we build flexibility into the schedule rather than promising an exact crossing time.",
-        ],
-      },
-      {
-        heading: "Understanding the Long Drive to Riyadh",
-        paragraphs: [
-          "Once across the border, the route continues north-west across the Saudi interior toward Riyadh, covering roughly 570 to 600 kilometres in total and around five and a half to six and a half hours of pure driving. It is a long, straightforward highway drive rather than a technically difficult one, and the vehicle is set up accordingly — comfortable for distance, with rest stops built in as needed.",
-        ],
-      },
-      {
-        heading: "Choosing the Right Final Drop-Off in Riyadh",
-        paragraphs: [
-          "Riyadh is a large, spread-out city, and where exactly you need to be changes the practical end of the journey — a hotel in the business district, a residential compound, an embassy or company address, or King Khalid International Airport for an onward flight all sit in different parts of the city. Tell us your specific destination when booking so the final approach is planned correctly rather than assumed.",
-          "If your journey continues by air from Riyadh, mention that too — we can factor a reasonable buffer into the schedule. For the outbound direction, see our <a href='/routes/riyadh-to-doha'>Riyadh to Doha</a> transfer, and for local travel once you are in the capital, our <a href='/taxi-service/riyadh'>Riyadh taxi service</a> covers city journeys.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "Where in Riyadh can you drop me off?", answer: "Anywhere you need — a hotel, business address, residential compound, or King Khalid International Airport if you are continuing by air. Tell us your specific destination when booking." },
-      { question: "Does the border crossing happen at the start or end of this journey?", answer: "At the start, shortly after leaving Doha. Once you are through the Abu Samra/Salwa crossing, the rest of the trip is a single continuous drive across Saudi Arabia to Riyadh." },
-      { question: "How long is the drive from Doha to Riyadh?", answer: "Around 570 to 600 kilometres, roughly five and a half to six and a half hours of pure driving, before the border crossing is added." },
-      { question: "What documents do I need to enter Saudi Arabia?", answer: "A valid passport and any Saudi visa or entry permit for your nationality. Requirements vary by nationality and can change, so confirm current rules before travelling." },
-      { question: "Can you time this for a flight from Riyadh?", answer: "Yes — if your journey continues by air, share your flight details when booking and we will factor a reasonable buffer into the schedule for the drive and the border." },
-      { question: "Does the price change if the trip runs long?", answer: "No. The fare is agreed before you travel and does not change if the border or the drive runs longer than expected on the day." },
-    ],
+      "Doha to Riyadh by private car, about 584 km via Abu Samra and Salwa. Change cars at the border from 1,500 SAR or keep the same car from 2,500 SAR. 24/7 on WhatsApp.",
+    sections: [],
+    faqs: [],
     keywords: ["doha to riyadh taxi", "doha to riyadh by car", "qatar to riyadh cross border car", "doha to riyadh via salwa", "doha to riyadh private transfer"],
   },
   {

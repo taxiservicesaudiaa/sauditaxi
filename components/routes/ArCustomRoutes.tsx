@@ -6,9 +6,11 @@ import { absoluteUrl, siteConfig } from "@/lib/site";
 import { DammamBahrainRouteView } from "@/components/routes/DammamBahrainRouteView";
 import { DmmBahrainRouteView } from "@/components/routes/DmmBahrainRouteView";
 import { RiyadhDohaRouteView } from "@/components/routes/RiyadhDohaRouteView";
+import { DohaRiyadhRouteView } from "@/components/routes/DohaRiyadhRouteView";
 import { D2B_AR, D2B_FAQS_AR, D2B_PHOTOS, D2B_REVIEWED } from "@/data/dammam-to-bahrain-route";
 import { DMB_AR, DMB_FAQS_AR, DMB_PHOTOS, DMB_REVIEWED } from "@/data/dammam-airport-to-bahrain-route";
 import { R2Q_AR, R2Q_FAQS_AR, R2Q_PHOTOS, R2Q_REVIEWED } from "@/data/riyadh-to-doha-route";
+import { Q2R_AR, Q2R_FAQS_AR, Q2R_PHOTOS, Q2R_REVIEWED } from "@/data/doha-to-riyadh-route";
 
 /**
  * Arabic pages that use the same rebuilt layout as their English page (owner, 10 Dec 2026:
@@ -58,6 +60,16 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Cross-border Transfer",
     areaServed: "قطر",
     render: (p) => <RiyadhDohaRouteView locale="ar" {...p} />,
+  },
+  "doha-to-riyadh": {
+    h1: Q2R_AR.h1,
+    summary: Q2R_AR.summary,
+    faqs: Q2R_FAQS_AR,
+    reviewed: Q2R_REVIEWED,
+    image: Q2R_PHOTOS.skyline.src,
+    serviceType: "Cross-border Transfer",
+    areaServed: "المملكة العربية السعودية",
+    render: (p) => <DohaRiyadhRouteView locale="ar" {...p} />,
   },
 };
 

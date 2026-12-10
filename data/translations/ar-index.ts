@@ -2098,7 +2098,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-الدوحة-إلى-الرياض",
     "enPath": "/routes/doha-to-riyadh",
     "type": "route",
-    "h1": "توصيل خاص من الدوحة إلى الرياض عبر منفذ سلوى"
+    "h1": "نقل خاص من الدوحة إلى الرياض"
   },
   {
     "slug": "تاكسي-من-الدوحة-إلى-الخبر",
