@@ -32,6 +32,10 @@ import { D2B, D2B_FAQS, D2B_PATH, D2B_PHOTOS, D2B_REVIEWED } from "@/data/dammam
 import { DMB, DMB_FAQS, DMB_PATH, DMB_PHOTOS, DMB_REVIEWED } from "@/data/dammam-airport-to-bahrain-route";
 import { R2Q, R2Q_FAQS, R2Q_PATH, R2Q_PHOTOS, R2Q_REVIEWED } from "@/data/riyadh-to-doha-route";
 import { Q2R, Q2R_FAQS, Q2R_PATH, Q2R_PHOTOS, Q2R_REVIEWED } from "@/data/doha-to-riyadh-route";
+import { RKH, RKH_FAQS, RKH_PATH, RKH_PHOTOS, RKH_REVIEWED } from "@/data/riyadh-to-khobar-route";
+import { KHR, KHR_FAQS, KHR_PATH, KHR_PHOTOS, KHR_REVIEWED } from "@/data/khobar-to-riyadh-route";
+import { RTF, RTF_FAQS, RTF_PATH, RTF_PHOTOS, RTF_REVIEWED } from "@/data/riyadh-to-taif-route";
+import { TFR, TFR_FAQS, TFR_PATH, TFR_PHOTOS, TFR_REVIEWED } from "@/data/taif-to-riyadh-route";
 import { RT, RT_FAQS, RT_PATH, RT_PHOTOS, RT_REVIEWED } from "@/data/riyadh-to-tabuk-route";
 import { RAR, RAR_FAQS, RAR_PATH, RAR_PHOTOS, RAR_REVIEWED } from "@/data/riyadh-airport-to-riyadh-route";
 import { R2A, R2A_FAQS, R2A_PATH, R2A_PHOTOS, R2A_REVIEWED } from "@/data/riyadh-to-riyadh-airport-route";
@@ -71,7 +75,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -214,6 +218,121 @@ export const longRoutePages: Record<string, LongRoutePage> = {
       { "@type": "Country", name: "Bahrain", sameAs: "https://en.wikipedia.org/wiki/Bahrain" },
     ],
     ogImage: KB_PHOTOS.hero.src,
+  },
+  // Rebuilt 10 Dec 2026: components/routes/RiyadhTaifRouteView.tsx (data/riyadh-to-taif-route.ts).
+  "riyadh-to-taif": {
+    path: RTF_PATH,
+    reviewed: RTF_REVIEWED,
+    h1: RTF.h1,
+    summary: RTF.summary,
+    faqs: RTF_FAQS,
+    serviceName: "Riyadh to Taif Private Transfer",
+    areaServed: ["Riyadh", "Taif"],
+    view: "riyadh-taif",
+    offers: fareOffers("riyadh-to-taif"),
+    image: { src: RTF_PHOTOS.hero.src, alt: RTF_PHOTOS.hero.alt, credit: RTF_PHOTOS.hero.credit },
+    places: [
+      { name: "Riyadh", lat: 24.7114, lon: 46.6744, region: "Riyadh Province" },
+      { name: "Taif", lat: 21.2703, lon: 40.4158, region: "Makkah Province" },
+    ],
+    geo: { region: "SA-02", placename: "Taif, Makkah Province, Saudi Arabia", lat: 21.2703, lon: 40.4158 },
+    mentions: [
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "City", name: "Taif", sameAs: "https://en.wikipedia.org/wiki/Taif" },
+      { "@type": "Place", name: "Hejaz Mountains", sameAs: "https://en.wikipedia.org/wiki/Hejaz_Mountains" },
+      { "@type": "Place", name: "Shubra Palace", sameAs: "https://en.wikipedia.org/wiki/Shubra_Palace" },
+      { "@type": "Place", name: "Al Hada", sameAs: "https://en.wikipedia.org/wiki/Al_Hada" },
+      { "@type": "Thing", name: "Taif rose", sameAs: "https://en.wikipedia.org/wiki/Rosa_%C3%97_damascena" },
+      { "@type": "Place", name: "Tuwaiq Escarpment", sameAs: "https://en.wikipedia.org/wiki/Tuwaiq" },
+      { "@type": "Place", name: "As-Sayl al-Kabir (Qarn al-Manazil)", sameAs: "https://en.wikipedia.org/wiki/As_Sayl_al_Kabir" },
+      { "@type": "Airport", name: "Taif International Airport", iataCode: "TIF", sameAs: "https://en.wikipedia.org/wiki/Taif_International_Airport" },
+    ],
+    ogImage: RTF_PHOTOS.hero.src,
+  },
+  // Rebuilt 10 Dec 2026: components/routes/TaifRiyadhRouteView.tsx (data/taif-to-riyadh-route.ts).
+  "taif-to-riyadh": {
+    path: TFR_PATH,
+    reviewed: TFR_REVIEWED,
+    h1: TFR.h1,
+    summary: TFR.summary,
+    faqs: TFR_FAQS,
+    serviceName: "Taif to Riyadh Private Transfer",
+    areaServed: ["Taif", "Riyadh"],
+    view: "taif-riyadh",
+    offers: fareOffers("taif-to-riyadh"),
+    image: { src: TFR_PHOTOS.hero.src, alt: TFR_PHOTOS.hero.alt, credit: TFR_PHOTOS.hero.credit },
+    places: [
+      { name: "Taif", lat: 21.2703, lon: 40.4158, region: "Makkah Province" },
+      { name: "Riyadh", lat: 24.7114, lon: 46.6744, region: "Riyadh Province" },
+    ],
+    geo: { region: "SA-01", placename: "Riyadh, Saudi Arabia", lat: 24.7114, lon: 46.6744 },
+    mentions: [
+      { "@type": "City", name: "Taif", sameAs: "https://en.wikipedia.org/wiki/Taif" },
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "Place", name: "Tuwaiq Escarpment", sameAs: "https://en.wikipedia.org/wiki/Tuwaiq" },
+      { "@type": "Airport", name: "King Khalid International Airport", iataCode: "RUH", sameAs: "https://en.wikipedia.org/wiki/King_Khalid_International_Airport" },
+      { "@type": "Place", name: "King Abdullah Financial District", sameAs: "https://en.wikipedia.org/wiki/King_Abdullah_Financial_District" },
+      { "@type": "Place", name: "Olaya", sameAs: "https://en.wikipedia.org/wiki/Olaya" },
+      { "@type": "Place", name: "Diriyah", sameAs: "https://en.wikipedia.org/wiki/Diriyah" },
+    ],
+    ogImage: TFR_PHOTOS.hero.src,
+  },
+  // Rebuilt 10 Dec 2026: components/routes/RiyadhKhobarRouteView.tsx (data/riyadh-to-khobar-route.ts).
+  "riyadh-to-khobar": {
+    path: RKH_PATH,
+    reviewed: RKH_REVIEWED,
+    h1: RKH.h1,
+    summary: RKH.summary,
+    faqs: RKH_FAQS,
+    serviceName: "Riyadh to Khobar Private Transfer",
+    areaServed: ["Riyadh", "Al Khobar", "Dhahran"],
+    view: "riyadh-khobar",
+    offers: fareOffers("riyadh-to-khobar"),
+    image: { src: RKH_PHOTOS.lawns.src, alt: RKH_PHOTOS.lawns.alt, credit: RKH_PHOTOS.lawns.credit },
+    places: [
+      { name: "Riyadh", lat: 24.7136, lon: 46.6753, region: "Riyadh Province" },
+      { name: "Al Khobar", lat: 26.2794, lon: 50.2083, region: "Eastern Province" },
+    ],
+    geo: { region: "SA-04", placename: "Al Khobar, Eastern Province, Saudi Arabia", lat: 26.2794, lon: 50.2083 },
+    mentions: [
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "City", name: "Al Khobar", sameAs: "https://en.wikipedia.org/wiki/Khobar" },
+      { "@type": "City", name: "Dhahran", sameAs: "https://en.wikipedia.org/wiki/Dhahran" },
+      { "@type": "Organization", name: "Saudi Aramco", sameAs: "https://en.wikipedia.org/wiki/Saudi_Aramco" },
+      { "@type": "CollegeOrUniversity", name: "King Fahd University of Petroleum and Minerals", sameAs: "https://en.wikipedia.org/wiki/King_Fahd_University_of_Petroleum_and_Minerals" },
+      { "@type": "Place", name: "King Fahd Causeway", sameAs: "https://en.wikipedia.org/wiki/King_Fahd_Causeway" },
+      { "@type": "Place", name: "Half Moon Bay", sameAs: "https://en.wikipedia.org/wiki/Half_Moon_Bay,_Saudi_Arabia" },
+    ],
+    ogImage: RKH_PHOTOS.lawns.src,
+  },
+  // Rebuilt 10 Dec 2026: components/routes/KhobarRiyadhRouteView.tsx (data/khobar-to-riyadh-route.ts).
+  "khobar-to-riyadh": {
+    path: KHR_PATH,
+    reviewed: KHR_REVIEWED,
+    h1: KHR.h1,
+    summary: KHR.summary,
+    faqs: KHR_FAQS,
+    serviceName: "Khobar to Riyadh Private Transfer",
+    areaServed: ["Al Khobar", "Dhahran", "Riyadh"],
+    view: "khobar-riyadh",
+    offers: fareOffers("khobar-to-riyadh"),
+    image: { src: KHR_PHOTOS.kingdom.src, alt: KHR_PHOTOS.kingdom.alt, credit: KHR_PHOTOS.kingdom.credit },
+    places: [
+      { name: "Al Khobar", lat: 26.2794, lon: 50.2083, region: "Eastern Province" },
+      { name: "Riyadh", lat: 24.7136, lon: 46.6753, region: "Riyadh Province" },
+    ],
+    geo: { region: "SA-01", placename: "Riyadh, Saudi Arabia", lat: 24.7136, lon: 46.6753 },
+    mentions: [
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "City", name: "Al Khobar", sameAs: "https://en.wikipedia.org/wiki/Khobar" },
+      { "@type": "City", name: "Dhahran", sameAs: "https://en.wikipedia.org/wiki/Dhahran" },
+      { "@type": "Airport", name: "King Khalid International Airport", iataCode: "RUH", sameAs: "https://en.wikipedia.org/wiki/King_Khalid_International_Airport" },
+      { "@type": "Place", name: "King Abdullah Financial District", sameAs: "https://en.wikipedia.org/wiki/King_Abdullah_Financial_District" },
+      { "@type": "Place", name: "Olaya", sameAs: "https://en.wikipedia.org/wiki/Olaya" },
+      { "@type": "Place", name: "Diplomatic Quarter", sameAs: "https://en.wikipedia.org/wiki/Diplomatic_Quarter_(Riyadh)" },
+      { "@type": "Place", name: "Diriyah", sameAs: "https://en.wikipedia.org/wiki/Diriyah" },
+    ],
+    ogImage: KHR_PHOTOS.kingdom.src,
   },
   // Rebuilt 10 Dec 2026: components/routes/DohaRiyadhRouteView.tsx (data/doha-to-riyadh-route.ts).
   "doha-to-riyadh": {

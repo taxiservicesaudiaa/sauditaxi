@@ -640,13 +640,13 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-الرياض-الى-الخبر",
     "enPath": "/routes/riyadh-to-khobar",
     "type": "route",
-    "h1": "تاكسي خاص من الرياض إلى الخبر"
+    "h1": "نقل خاص من الرياض إلى الخبر"
   },
   {
     "slug": "نقل-من-الخبر-الى-الرياض",
     "enPath": "/routes/khobar-to-riyadh",
     "type": "route",
-    "h1": "تاكسي خاص من الخبر إلى الرياض"
+    "h1": "نقل خاص من الخبر إلى الرياض"
   },
   {
     "slug": "نقل-من-الرياض-الى-الجبيل",
@@ -712,13 +712,13 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-الرياض-الى-الطائف",
     "enPath": "/routes/riyadh-to-taif",
     "type": "route",
-    "h1": "تاكسي خاص من الرياض إلى الطائف"
+    "h1": "نقل خاص من الرياض إلى الطائف"
   },
   {
     "slug": "نقل-من-الطائف-الى-الرياض",
     "enPath": "/routes/taif-to-riyadh",
     "type": "route",
-    "h1": "تاكسي خاص من الطائف إلى الرياض"
+    "h1": "نقل خاص من الطائف إلى الرياض"
   },
   {
     "slug": "نقل-من-الرياض-الى-ابها",

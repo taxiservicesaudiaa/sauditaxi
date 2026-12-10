@@ -7,10 +7,18 @@ import { DammamBahrainRouteView } from "@/components/routes/DammamBahrainRouteVi
 import { DmmBahrainRouteView } from "@/components/routes/DmmBahrainRouteView";
 import { RiyadhDohaRouteView } from "@/components/routes/RiyadhDohaRouteView";
 import { DohaRiyadhRouteView } from "@/components/routes/DohaRiyadhRouteView";
+import { RiyadhKhobarRouteView } from "@/components/routes/RiyadhKhobarRouteView";
+import { KhobarRiyadhRouteView } from "@/components/routes/KhobarRiyadhRouteView";
+import { RiyadhTaifRouteView } from "@/components/routes/RiyadhTaifRouteView";
+import { TaifRiyadhRouteView } from "@/components/routes/TaifRiyadhRouteView";
 import { D2B_AR, D2B_FAQS_AR, D2B_PHOTOS, D2B_REVIEWED } from "@/data/dammam-to-bahrain-route";
 import { DMB_AR, DMB_FAQS_AR, DMB_PHOTOS, DMB_REVIEWED } from "@/data/dammam-airport-to-bahrain-route";
 import { R2Q_AR, R2Q_FAQS_AR, R2Q_PHOTOS, R2Q_REVIEWED } from "@/data/riyadh-to-doha-route";
 import { Q2R_AR, Q2R_FAQS_AR, Q2R_PHOTOS, Q2R_REVIEWED } from "@/data/doha-to-riyadh-route";
+import { RKH_AR, RKH_FAQS_AR, RKH_PHOTOS, RKH_REVIEWED } from "@/data/riyadh-to-khobar-route";
+import { KHR_AR, KHR_FAQS_AR, KHR_PHOTOS, KHR_REVIEWED } from "@/data/khobar-to-riyadh-route";
+import { RTF_AR, RTF_FAQS_AR, RTF_PHOTOS, RTF_REVIEWED } from "@/data/riyadh-to-taif-route";
+import { TFR_AR, TFR_FAQS_AR, TFR_PHOTOS, TFR_REVIEWED } from "@/data/taif-to-riyadh-route";
 
 /**
  * Arabic pages that use the same rebuilt layout as their English page (owner, 10 Dec 2026:
@@ -70,6 +78,46 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Cross-border Transfer",
     areaServed: "المملكة العربية السعودية",
     render: (p) => <DohaRiyadhRouteView locale="ar" {...p} />,
+  },
+  "riyadh-to-khobar": {
+    h1: RKH_AR.h1,
+    summary: RKH_AR.summary,
+    faqs: RKH_FAQS_AR,
+    reviewed: RKH_REVIEWED,
+    image: RKH_PHOTOS.lawns.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "الخبر",
+    render: (p) => <RiyadhKhobarRouteView locale="ar" {...p} />,
+  },
+  "khobar-to-riyadh": {
+    h1: KHR_AR.h1,
+    summary: KHR_AR.summary,
+    faqs: KHR_FAQS_AR,
+    reviewed: KHR_REVIEWED,
+    image: KHR_PHOTOS.kingdom.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "الرياض",
+    render: (p) => <KhobarRiyadhRouteView locale="ar" {...p} />,
+  },
+  "riyadh-to-taif": {
+    h1: RTF_AR.h1,
+    summary: RTF_AR.summary,
+    faqs: RTF_FAQS_AR,
+    reviewed: RTF_REVIEWED,
+    image: RTF_PHOTOS.hero.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "الطائف",
+    render: (p) => <RiyadhTaifRouteView locale="ar" {...p} />,
+  },
+  "taif-to-riyadh": {
+    h1: TFR_AR.h1,
+    summary: TFR_AR.summary,
+    faqs: TFR_FAQS_AR,
+    reviewed: TFR_REVIEWED,
+    image: TFR_PHOTOS.hero.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "الرياض",
+    render: (p) => <TaifRiyadhRouteView locale="ar" {...p} />,
   },
 };
 

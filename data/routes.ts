@@ -4269,284 +4269,54 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "riyadh-to-khobar",
+    // Rendered by components/routes/RiyadhKhobarRouteView.tsx (data/riyadh-to-khobar-route.ts, rebuilt 10 Dec 2026).
+    metaTitle: "Riyadh to Khobar Private Transfer | Book Your Car to the Coast",
+    metaDescription: "Private car from Riyadh to your door in Al Khobar or Dhahran: about 423 km and 4 hours on Highway 40. Sedan from 650 SAR, GMC Yukon from 1,200 SAR. Book 24/7.",
     from: "Riyadh",
     to: "Khobar",
     category: "intercity",
-    distance: "~405 km",
+    distance: "≈423 km",
     duration: "About 4 hours",
     intro:
-      "The Riyadh to Khobar taxi is a direct private highway transfer connecting the capital with the Eastern Province's coastal business hub, popular with commuters, families, and travellers heading on to Bahrain.",
+      "A private car from anywhere in Riyadh to your address in Al Khobar or Dhahran, about 423 km on Highway 40. Sedan from 650 SAR.",
     about:
-      "Our private Riyadh to Khobar transfer runs door to door along the Riyadh–Dammam expressway (Highway 40), collecting you anywhere in Riyadh and dropping you at your Khobar address, hotel, or the Corniche — no changing vehicles, no shared waiting room, and a fixed price agreed before you travel.",
+      "A private car from anywhere in Riyadh to your address in Al Khobar or Dhahran, about 423 km on Highway 40. Sedan from 650 SAR.",
     notes: [
-      "Door-to-door pickup anywhere in Riyadh",
-      "Direct drop-off in Khobar, including the Corniche and Half Moon Bay area",
-      "Comfortable vehicles for the roughly four-hour highway drive",
-      "Onward connection to the Bahrain Causeway available",
+      "Pickup anywhere in Riyadh, including King Khalid International Airport",
+      "Drop-off anywhere in Al Khobar or Dhahran",
+      "About 4 hours of driving, stops on request",
+      "Prices for the whole car",
     ],
-    whoSuits: [
-      {
-        title: "Families visiting the Gulf coast",
-        description: "From a Riyadh home to a Corniche hotel or a Half Moon Bay resort in one vehicle, luggage included."
-      },
-      {
-        title: "Compound residents and visitors",
-        description: "Dropped at the compound gate you specify, following its visitor procedure, instead of finding a taxi on arrival."
-      },
-      {
-        title: "Travellers heading on to Bahrain",
-        description: "Khobar is the last stop before the King Fahd Causeway, so the trip can continue to Manama rather than end in Khobar."
-      }
-    ],
-    richLayout: {
-      journeyFlow: [
-        {
-          label: "Riyadh pickup",
-          detail: "Home, hotel or office — or King Khalid Airport (RUH) arrivals."
-        },
-        {
-          label: "East on Highway 40",
-          detail: "The Riyadh–Dammam expressway across the Ad-Dahna sands."
-        },
-        {
-          label: "Into the tri-city area",
-          detail: "Past Dammam and Dhahran to Khobar at the southern end."
-        },
-        {
-          label: "Khobar drop-off",
-          detail: "Corniche, King Fahd Road, your compound gate — or onward to the Causeway."
-        }
-      ],
-      journeyFacts: [
-        {
-          label: "Main road",
-          value: "Riyadh–Dammam expressway (Highway 40)",
-          emphasis: true
-        },
-        {
-          label: "Further than Dammam?",
-          value: "Slightly — Khobar is at the southern end of the tri-city area"
-        },
-        {
-          label: "Beyond Khobar",
-          value: "Half Moon Bay to the south; King Fahd Causeway to Bahrain"
-        },
-        {
-          label: "Tolls",
-          value: "None"
-        }
-      ],
-      mapOrigin: "Riyadh, Saudi Arabia",
-      mapDestination: "Al Khobar, Saudi Arabia",
-      mapNote: "City centre to city centre. Half Moon Bay or the King Fahd Causeway extends the route beyond central Khobar.",
-      pickupPoints: [
-        "Homes, hotels and offices anywhere in Riyadh",
-        "King Khalid International Airport (RUH) arrivals"
-      ],
-      dropoffPoints: [
-        "Khobar Corniche hotels and apartments",
-        "Offices on King Fahd Road and in Dhahran",
-        "Residential compound gates in Khobar and Dhahran",
-        "Half Moon Bay resorts",
-        "King Fahd Causeway, for onward travel to Bahrain"
-      ]
-    },
-    relatedCitySlugs: ["riyadh", "khobar", "dammam"],
-    metaTitle: "Riyadh to Khobar Taxi Service – Reliable Private Transfer",
-    metaDescription:
-      "Book a private taxi from Riyadh to Khobar (~405 km, about 4 hours). Professional driver, comfortable vehicle, fixed price agreed before you travel.",
-    sections: [
-      {
-        heading: "Riyadh to Khobar: route overview and distance",
-        paragraphs: [
-          "The drive from Riyadh to Khobar covers approximately 405 kilometres and takes about four hours in free-flowing traffic. The route runs east on the Riyadh–Dammam expressway (Highway 40), across the reddish Ad-Dahna sand belt, and into the Dammam–Dhahran–Khobar area, with Khobar at its southern end — which is why it takes slightly longer than the Riyadh–Dammam run.",
-          "There are no toll roads on the way, so the fixed price agreed before you set off covers the whole journey, including any rest stop. Time on the day depends mostly on getting out of Riyadh at rush hour and on how far into Khobar you're going, not on the highway itself.",
-        ],
-      },
-      {
-        heading: "Arriving in Khobar: Corniche, compounds and the business district",
-        paragraphs: [
-          "Khobar drop-offs vary more than most cities. Hotels and apartments line the Corniche, offices cluster along King Fahd Road, and many residents live in gated compounds where the driver follows the compound's own gate procedure — share the compound name and any instructions when you book.",
-          "Half Moon Bay lies south of Khobar itself, so a beach or resort drop-off there adds some extra driving beyond the city. Mention it when booking and it's included in the fixed price from the start.",
-        ],
-      },
-      {
-        heading: "Continuing to Bahrain over the King Fahd Causeway",
-        paragraphs: [
-          "The King Fahd Causeway to Bahrain starts on Khobar's western side, so many travellers combine the two: Riyadh to Khobar, a night or a meeting, then across to Manama. The crossing needs a valid passport and whatever Bahrain entry permission applies to your nationality, and border queues vary a lot by day and time.",
-          "If you're going on to Bahrain, see our <a href='/routes/khobar-to-bahrain'>Khobar to Bahrain</a> transfer or the <a href='/border-transfers/bahrain-causeway'>Bahrain Causeway</a> page, or ask us to quote the whole journey when booking.",
-        ],
-      },
-      {
-        heading: "Vehicle options for a four-hour highway drive",
-        paragraphs: [
-          "Most travellers choose a comfort sedan or SUV for the legroom on a four-hour drive. Families and small groups with luggage often prefer a full-size SUV or minivan so bags don't need to be split across vehicles, and business travellers heading to a Khobar meeting frequently pick a business sedan for a quieter cabin.",
-          "For larger groups — a family visit or a company team — one minibus keeps everyone together for the whole journey and usually works out better value per person than several cars. If you're travelling home to Riyadh later, see our <a href='/routes/khobar-to-riyadh'>Khobar to Riyadh transfer</a> for the opposite direction.",
-        ],
-      },
-      {
-        heading: "Booking your Riyadh to Khobar transfer",
-        paragraphs: [
-          "Send your Riyadh pickup address, your Khobar destination (including any compound name or gate instructions), the date and time you want to leave, and how many passengers and bags are travelling. We reply with a fixed price for the whole journey and a suggested vehicle.",
-          "No payment is needed to receive a quote. The payment method and any deposit are confirmed when you book, and cancellation terms for your booking are shared at the same time — see our <a href='/terms-and-conditions'>terms and conditions</a>. Request your quote on WhatsApp or through the <a href='/get-quote'>get a quote</a> form.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How far is Khobar from Riyadh, and how long does the drive take?", answer: "The distance is approximately 405 kilometres, and the drive takes about four hours in free-flowing traffic along the Riyadh–Dammam expressway (Highway 40). We build a small buffer into scheduling for a rest stop, so plan on roughly four to four and a half hours door to door." },
-      { question: "Is the price fixed for the whole journey?", answer: "Yes. The fare is agreed before you travel and covers the complete door-to-door trip, including any rest stop. There is no meter, no surge pricing, and no toll charges to add, since Saudi Arabia's highways have no toll roads." },
-      { question: "Do you drop off anywhere in Khobar, or only at specific hotels?", answer: "We drop off anywhere in Khobar — a private residence, a business address on King Fahd Road, a hotel, or the Corniche and Half Moon Bay area. Just share your exact destination when booking." },
-      { question: "Can I be picked up from Riyadh airport instead of a city address?", answer: "Yes. We collect from King Khalid International Airport just as readily as from a home, hotel, or office address anywhere in Riyadh — simply share your flight details so we can track your arrival." },
-      { question: "Are there rest stops on the way?", answer: "Yes. On a drive of this length we build in a rest stop for refreshments and a stretch as needed, particularly for families and older travellers. Because the fare is fixed, a longer break never adds to the cost." },
-      { question: "What vehicle should I choose for four passengers with luggage?", answer: "A full-size SUV comfortably handles four passengers with standard luggage for a highway drive of this length. For five or more, or unusually large amounts of luggage, a minivan gives more room to spread out over the four-hour journey." },
-      { question: "Is this route safe to drive at night?", answer: "Yes. The Riyadh–Dammam expressway is a divided multi-lane highway, and evening and night departures are common, especially in summer. Tell us your preferred departure time when booking." },
-      { question: "Can you continue from Khobar to the Bahrain Causeway?", answer: "Yes, this is a common onward request. Let us know when booking if you're continuing to the Causeway, and we can either route the full journey through or arrange a connecting transfer from Khobar." },
-      { question: "How does this differ from booking a Riyadh to Dammam transfer?", answer: "Dammam and Khobar are close neighbours in the same coastal metro area but have different typical destinations — Dammam for the airport and central business district, Khobar for the Corniche, Half Moon Bay, and its own commercial district. Book whichever matches your actual destination; both are the same approximate distance and drive time from Riyadh." },
-      { question: "What documents or information do I need to provide when booking?", answer: "Your exact pickup address, your destination in Khobar, preferred date and time, passenger count, and luggage amount. If you're being picked up from an airport, your flight number lets us track your arrival and adjust automatically for any delay." },
-      { question: "Do you offer a return Khobar to Riyadh transfer as well?", answer: "Yes, we cover both directions. See our <a href='/routes/khobar-to-riyadh'>Khobar to Riyadh</a> page to book the return leg, whether immediately or for a later date." },
-      { question: "Is the vehicle air-conditioned for the desert sections of the drive?", answer: "Yes, every vehicle used for this transfer is fully air-conditioned, which matters given the exposed desert stretches of the Riyadh–Dammam expressway, particularly during summer months." },
-    ],
+    relatedCitySlugs: ["riyadh", "khobar"],
+    lastUpdated: "2026-12-10",
+    sections: [],
+    faqs: [],
     keywords: ["riyadh to khobar taxi", "riyadh to khobar transfer", "riyadh khobar private car", "riyadh to khobar distance", "riyadh eastern province taxi"],
   },
   {
     slug: "khobar-to-riyadh",
+    // Rendered by components/routes/KhobarRiyadhRouteView.tsx (data/khobar-to-riyadh-route.ts, rebuilt 10 Dec 2026).
+    metaTitle: "Khobar to Riyadh Private Transfer | Book Your Car to the Capital",
+    metaDescription: "Private car from Al Khobar or Dhahran to KAFD, Olaya, King Khalid Airport or anywhere in Riyadh: about 4 hours. Sedan from 650 SAR. Plan when to leave and book 24/7.",
     from: "Khobar",
     to: "Riyadh",
     category: "intercity",
-    distance: "~405 km",
+    distance: "≈418–434 km",
     duration: "About 4 hours",
     intro:
-      "The Khobar to Riyadh taxi is a direct private highway transfer from the Eastern Province's coastal business hub to the capital, popular with business travellers, families, and residents connecting to Riyadh's airport.",
+      "A private car from anywhere in Al Khobar or Dhahran to your address in Riyadh, including King Khalid International Airport. Sedan from 650 SAR.",
     about:
-      "Our private Khobar to Riyadh transfer collects you from your home, hotel, or office anywhere in Khobar and drives you along the Riyadh–Dammam expressway (Highway 40) to your exact destination in Riyadh, whether that's King Khalid International Airport, a business address, or a family home — one vehicle, one fixed price, no changes along the way.",
+      "A private car from anywhere in Al Khobar or Dhahran to your address in Riyadh, including King Khalid International Airport. Sedan from 650 SAR.",
     notes: [
-      "Door-to-door pickup anywhere in Khobar, including the Corniche",
-      "Direct drop-off anywhere in Riyadh, including the airport",
-      "Comfortable vehicles for the roughly four-hour highway drive",
-      "Timed pickups available for onward Riyadh flight connections",
+      "Pickup anywhere in Al Khobar or Dhahran",
+      "Drop-off anywhere in Riyadh, including the airport",
+      "About 4 hours of driving, stops on request",
+      "Prices for the whole car",
     ],
-    whoSuits: [
-      {
-        title: "Khobar residents flying out of Riyadh",
-        description: "A drop-off at King Khalid Airport timed from your departure, instead of a connecting domestic flight from Dammam."
-      },
-      {
-        title: "Business travellers with a Riyadh meeting",
-        description: "Door to door from a Khobar office or compound to Olaya or KAFD, with a quiet cabin to work in on the way."
-      },
-      {
-        title: "Travellers arriving from Bahrain",
-        description: "Collected after the King Fahd Causeway and taken straight on to the capital in the same vehicle."
-      }
-    ],
-    richLayout: {
-      journeyFlow: [
-        {
-          label: "Khobar pickup",
-          detail: "Home, hotel, compound or office — or the Saudi side of the Causeway."
-        },
-        {
-          label: "Onto Highway 40",
-          detail: "Out through the Dhahran and Dammam road network to the Riyadh–Dammam expressway."
-        },
-        {
-          label: "Across the Ad-Dahna sands",
-          detail: "The long desert stretch; a rest stop if you want one."
-        },
-        {
-          label: "Riyadh or RUH drop-off",
-          detail: "Your Riyadh address, or King Khalid Airport timed to your flight."
-        }
-      ],
-      journeyFacts: [
-        {
-          label: "Main road",
-          value: "Riyadh–Dammam expressway (Highway 40)",
-          emphasis: true
-        },
-        {
-          label: "Slowest parts",
-          value: "Khobar/Dhahran rush hour and Riyadh's ring roads"
-        },
-        {
-          label: "Airport note",
-          value: "RUH is on Riyadh's northern edge — plan extra time"
-        },
-        {
-          label: "Tolls",
-          value: "None"
-        }
-      ],
-      mapOrigin: "Al Khobar, Saudi Arabia",
-      mapDestination: "Riyadh, Saudi Arabia",
-      mapNote: "City centre to city centre. A drop-off at King Khalid International Airport ends the route on Riyadh's northern edge instead.",
-      pickupPoints: [
-        "Khobar homes, hotels and the Corniche",
-        "Residential compounds in Khobar and Dhahran",
-        "Offices on King Fahd Road and in the Dhahran business district",
-        "Saudi side of the King Fahd Causeway"
-      ],
-      dropoffPoints: [
-        "King Khalid International Airport (RUH), timed to your flight",
-        "Riyadh hotels and offices — Olaya, King Fahd Road and KAFD",
-        "Residential addresses anywhere in Riyadh"
-      ]
-    },
-    relatedCitySlugs: ["khobar", "riyadh", "dammam"],
-    metaTitle: "Khobar to Riyadh Transfer – Private Chauffeur Service",
-    metaDescription:
-      "Get a private Khobar to Riyadh transfer (~405 km, about 4 hours) via the Riyadh–Dammam expressway, with drop-offs anywhere in Riyadh including King Khalid Airport. Fixed price agreed before you travel.",
-    sections: [
-      {
-        heading: "Khobar to Riyadh: route overview and distance",
-        paragraphs: [
-          "The drive from Khobar to Riyadh covers approximately 405 kilometres and takes about four hours in free-flowing traffic. From Khobar the route works out through the Dhahran and Dammam road network to join the Riyadh–Dammam expressway (Highway 40), then runs west across the reddish Ad-Dahna sand belt into the capital. There are no toll roads on the way, so the fixed price you agree covers the whole trip.",
-          "Most of the variation in journey time comes at the two ends rather than on the open highway: weekday rush hour getting out of Khobar and Dhahran, and the ring roads on the way into Riyadh. A pickup outside the morning and evening peaks usually saves more time than anything on the desert stretch itself.",
-        ],
-      },
-      {
-        heading: "Making a flight at King Khalid International Airport",
-        paragraphs: [
-          "King Khalid International Airport sits on the northern edge of Riyadh, well away from the city centre, so an airport drop-off isn't simply 'arriving in Riyadh'. Coming in from the east, the driver takes the ring road north to the airport instead of crossing the city, but the extra distance still needs to be in the plan.",
-          "Give us your flight number and terminal when booking. We work the Khobar pickup time back from your departure, allowing for the drive, the airport approach and check-in, rather than quoting a fixed four hours and hoping. If the flight changes before you leave, message us and the pickup moves with it.",
-        ],
-      },
-      {
-        heading: "Vehicle options for the four-hour drive",
-        paragraphs: [
-          "A comfort sedan or SUV suits one or two travellers who want legroom over four hours, while families with luggage usually prefer a full-size SUV or minivan so nothing has to be squeezed in. Business travellers heading to a Riyadh meeting often choose a business sedan for a quieter cabin to work or rest in.",
-          "Groups — a family, a work team, or travellers who've just crossed from Bahrain and are continuing to the capital — are usually better off in one minibus than split across several cars, both for convenience and on price.",
-        ],
-      },
-      {
-        heading: "Khobar, Dammam or Dhahran — which page to book",
-        paragraphs: [
-          "Khobar, Dammam and Dhahran sit side by side, but they're separate pickup areas. If your trip really starts in Dammam, use our <a href='/routes/dammam-to-riyadh'>Dammam to Riyadh</a> transfer; if you're crossing from Bahrain, the pickup can be on the Saudi side of the <a href='/border-transfers/bahrain-causeway'>King Fahd Causeway</a> instead of a Khobar address.",
-          "At the Riyadh end, typical drop-offs are King Khalid Airport, hotels and offices in Olaya, King Fahd Road and the King Abdullah Financial District, and family homes across the city's residential districts. If your trip continues beyond Riyadh — towards Qassim or Hail, for example — mention it when booking, as a single longer transfer can sometimes be arranged.",
-        ],
-      },
-      {
-        heading: "Booking your Khobar to Riyadh transfer",
-        paragraphs: [
-          "Send your Khobar pickup address, your Riyadh destination (including flight details if you're going to the airport), the date and time you want to leave, and how many passengers and bags are travelling. We reply with a fixed price for the whole journey and a suggested vehicle.",
-          "No payment is needed to receive a quote. The payment method and any deposit are confirmed when you book, and cancellation terms for your booking are shared at the same time — see our <a href='/terms-and-conditions'>terms and conditions</a>. Request your quote on WhatsApp or through the <a href='/get-quote'>get a quote</a> form.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How far is Riyadh from Khobar, and how long does the drive take?", answer: "The distance is approximately 405 kilometres, and the drive takes about four hours in free-flowing traffic. If you're timing the trip around a flight out of Riyadh, we build in extra buffer for the drive plus airport processing time." },
-      { question: "Can you drop me directly at Riyadh airport?", answer: "Yes. We drop off directly at King Khalid International Airport, and if you share your flight details, we track your departure and adjust the pickup time automatically if anything changes." },
-      { question: "Is the fare fixed regardless of traffic?", answer: "Yes. The price is agreed before you travel and covers the complete door-to-door journey with no meter, no surge pricing, and no toll charges, since Saudi highways have no toll roads." },
-      { question: "Where can I be picked up in Khobar?", answer: "Anywhere — a private residence, hotel, the Corniche, Half Moon Bay area, or a business address on King Fahd Road. Just share your exact pickup point when booking." },
-      { question: "Do you make rest stops on such a long drive?", answer: "Yes, we build in a rest stop for refreshments and a stretch, particularly for families and older travellers, at no extra cost since the fare is fixed." },
-      { question: "What if my flight from Riyadh gets delayed and I haven't left Khobar yet?", answer: "Share your flight number when booking and we track it; if your departure shifts, we simply adjust your pickup time from Khobar accordingly, so you're not left waiting unnecessarily early or rushing." },
-      { question: "Which vehicle suits a family of five with luggage?", answer: "A minivan gives the most comfortable space for five passengers plus standard luggage over a four-hour drive; a full-size SUV can also work for four passengers with moderate luggage." },
-      { question: "Is night driving on this route safe?", answer: "Yes. The Riyadh–Dammam expressway is a divided multi-lane highway, and night departures are common — for early-morning flights out of Riyadh or to avoid the summer heat. Tell us your preferred departure time when booking." },
-      { question: "How is this different from booking a Dammam to Riyadh transfer?", answer: "Khobar and Dammam are neighbouring cities in the same coastal metro area, but pickup points and typical routes into each differ slightly. Book based on your actual starting point — both take approximately the same distance and time to reach Riyadh." },
-      { question: "What information do you need when I book?", answer: "Your exact Khobar pickup address, your Riyadh destination, preferred date and time, passenger count, luggage amount, and — for airport drop-offs — your flight details." },
-      { question: "Can I book the outbound Riyadh to Khobar leg with the same provider?", answer: "Yes, we cover both directions. See our <a href='/routes/riyadh-to-khobar'>Riyadh to Khobar</a> page to book that leg for a separate trip." },
-      { question: "Are vehicles air-conditioned throughout the drive?", answer: "Yes, every vehicle is fully air-conditioned for the entire journey, which matters given the exposed desert sections of the route, especially in summer." },
-    ],
+    relatedCitySlugs: ["khobar", "riyadh"],
+    lastUpdated: "2026-12-10",
+    sections: [],
+    faqs: [],
     keywords: ["khobar to riyadh taxi", "khobar to riyadh transfer", "khobar riyadh private car", "khobar to riyadh airport taxi", "eastern province to riyadh taxi"],
   },
   {
@@ -5343,214 +5113,54 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "riyadh-to-taif",
+    // Rendered by its rebuilt view (data/riyadh-to-taif-route.ts, rebuilt 10 Dec 2026).
+    metaTitle: "Riyadh to Taif Private Transfer | Book Your Car to the Mountains",
+    metaDescription: "Private car from Riyadh to Taif, Al Hada or Al Shafa: about 787 km on Route 40, roughly 8 hours. Sedan from 1,200 SAR, GMC Yukon from 1,500 SAR. Book 24/7 on WhatsApp.",
     from: "Riyadh",
     to: "Taif",
     category: "intercity",
-    distance: "~740 km",
-    duration: "About 7 hours 30 min",
+    distance: "≈787 km",
+    duration: "About 8 hours",
     intro:
-      "The Riyadh to Taif taxi is a private long-distance transfer to the Kingdom's mountain resort city, popular with families seeking cooler weather, visitors timing a trip around the Taif rose season, and travellers continuing on to Makkah.",
+      "A private car from anywhere in Riyadh to Taif, about 787 km on Route 40, the Makkah road. Sedan from 1,200 SAR.",
     about:
-      "Our private Riyadh to Taif transfer covers the cross-country distance in comfortable vehicles, delivering you door to door to a hotel or address in Taif at around 1,700 metres elevation — a fixed price and rest-stop flexibility for the long drive.",
+      "A private car from anywhere in Riyadh to Taif, about 787 km on Route 40, the Makkah road. Sedan from 1,200 SAR.",
     notes: [
-      "Door-to-door pickup anywhere in Riyadh",
-      "Direct drop-off anywhere in Taif, including mountain-view hotels",
-      "Comfortable vehicles for the roughly seven-and-a-half-hour drive",
-      "Onward connections to Makkah available via the Al-Hada mountain road",
+      "Pickup anywhere in Riyadh",
+      "Drop-off anywhere in Taif, Al Hada or Al Shafa",
+      "About 8 hours of driving, stops on request",
+      "Prices for the whole car",
     ],
     relatedCitySlugs: ["riyadh", "taif"],
-    metaTitle: "Riyadh to Taif Taxi Service – Reliable Private Transfer",
-    metaDescription:
-      "Private transfer from Riyadh to Taif (~740 km, about 7 hours 30 min) with a fixed fare and door-to-door service. Reserve online or via WhatsApp.",
-    sections: [
-      {
-        heading: "Riyadh to Taif: route overview and distance",
-        paragraphs: [
-          "The drive from Riyadh to Taif covers approximately 740 kilometres, taking around seven and a half hours in free-flowing traffic. Taif sits at roughly 1,700 metres elevation in the Sarawat mountains, giving it a noticeably cooler climate than most of the Kingdom — a major reason it's long served as a mountain retreat, particularly for those escaping Makkah's summer heat.",
-          "A private transfer covers the whole distance door to door, with rest-stop flexibility built in given the drive's length.",
-        ],
-      },
-      {
-        heading: "The fastest route and the mountain approach",
-        paragraphs: [
-          "The route runs largely across open highway before the final approach into Taif climbs through mountainous terrain — a genuinely scenic final stretch after hours of flatter desert driving. Drivers experienced with the mountain roads around Taif handle this final section with appropriate care, quite different from the long, straight highway stretches earlier in the journey.",
-        ],
-      },
-      {
-        heading: "Scenic highlights along the way",
-        paragraphs: [
-          "Taif is famous nationally for its rose production — the annual Taif Rose Festival celebrates the Damask roses grown in terraced mountain fields, used to produce rose water and oil exported across the region. The city is also home to Shubra Palace, a historic Ottoman-era building, and Souq Okaz, the site of a renowned pre-Islamic poetry and trading fair. The Al-Hada mountain road connecting Taif to Makkah offers dramatic viewpoints for travellers continuing that way.",
-        ],
-      },
-      {
-        heading: "Road conditions and driving comfort",
-        paragraphs: [
-          "The highway portion of the journey is well-maintained and straightforward, while the mountain approach into Taif itself involves winding roads that require a more measured pace — not a concern for an experienced driver, but a genuine difference from the earlier flat highway stretches.",
-        ],
-      },
-      {
-        heading: "Tolls and highway fees",
-        paragraphs: [
-          "There are no toll roads on this route or anywhere in Saudi Arabia. Your fixed price covers the complete journey.",
-        ],
-      },
-      {
-        heading: "Best time to travel this route",
-        paragraphs: [
-          "Taif's cooler mountain climate makes it a popular escape specifically during summer, when much of the rest of the Kingdom is at its hottest — this is genuinely one of the best reasons to time a Taif visit for the summer months rather than avoiding travel then. The rose harvest season in spring is another popular window, drawing visitors specifically for the Taif Rose Festival.",
-        ],
-      },
-      {
-        heading: "Vehicle options for a long mountain journey",
-        paragraphs: [
-          "Given the distance and the mountain approach, a comfort SUV is generally the preferred choice, and families visiting for the cooler climate or the rose festival often choose a minivan for extra room across the journey.",
-        ],
-      },
-      {
-        heading: "A note for travellers continuing to Makkah",
-        paragraphs: [
-          "Many visitors combine a Taif stay with an onward trip to Makkah via the scenic Al-Hada mountain road — see our <a href='/routes/taif-to-makkah'>Taif to Makkah transfer</a> for that connection, a popular way to break up a longer Umrah trip with some cooler mountain time.",
-        ],
-      },
-      {
-        heading: "Popular stops and onward connections",
-        paragraphs: [
-          "Within Taif, the rose fields (seasonal), Shubra Palace, Souq Okaz, and the mountain viewpoints along Al-Hada road are the main draws. Travellers whose final destination is Makkah or Jeddah rather than Taif itself should check our <a href='/routes/riyadh-to-makkah'>Riyadh to Makkah</a> transfer instead.",
-        ],
-      },
-      {
-        heading: "Safety on a long mountain-approach transfer",
-        paragraphs: [
-          "The combination of a long highway stretch and a mountain approach makes driver experience specifically valuable on this route — our drivers pace the highway portion sensibly and take particular care on the winding mountain roads into Taif itself.",
-        ],
-      },
-      {
-        heading: "Booking your Riyadh to Taif transfer",
-        paragraphs: [
-          "Share your Riyadh pickup point, your Taif destination, your preferred time, and your group size and luggage. We confirm a suitable vehicle and fixed, all-in price before you travel, operate 24/7, and require no deposit to see a quote. Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How far is Taif from Riyadh, and how long does the drive take?", answer: "The distance is approximately 740 kilometres, and the drive takes about seven and a half hours, including the mountain approach into the city." },
-      { question: "Why is Taif cooler than the rest of Saudi Arabia?", answer: "Taif sits at roughly 1,700 metres elevation in the Sarawat mountains, giving it a noticeably cooler climate than the lowland cities, which is why it's long served as a summer retreat." },
-      { question: "When is the best time to visit for the rose festival?", answer: "The Taif Rose Festival takes place during the spring harvest season, when the terraced Damask rose fields are in bloom — timing your visit then is worthwhile if this interests you." },
-      { question: "Is the price fixed including the mountain section?", answer: "Yes, the fare is agreed before you travel and covers the complete door-to-door trip, including the mountain approach, with no meter, no surge, and no toll charges." },
-      { question: "Can you continue to Makkah after Taif?", answer: "Yes, this is a popular onward journey via the scenic Al-Hada mountain road — see our <a href='/routes/taif-to-makkah'>Taif to Makkah transfer</a> for that leg." },
-      { question: "Which vehicle suits this longer journey best?", answer: "A comfort SUV is generally preferred given the distance and mountain approach, and families often choose a minivan for extra room." },
-      { question: "Are rest stops included?", answer: "Yes, given the roughly seven-and-a-half-hour distance, we build in rest stops as needed at no extra cost." },
-      { question: "Is there a return Taif to Riyadh transfer?", answer: "Yes, see our <a href='/routes/taif-to-riyadh'>Taif to Riyadh</a> page to book the return leg." },
-      { question: "What information do you need when booking?", answer: "Your Riyadh pickup point, your Taif destination, preferred date and time, passenger count, and luggage amount." },
-      { question: "Is the mountain approach into Taif safe?", answer: "Yes, our drivers are experienced with the winding mountain roads and take a measured, careful pace on that section specifically." },
-      { question: "Is Taif a good escape from summer heat?", answer: "Yes, genuinely — its elevation gives it a noticeably cooler climate than most of the Kingdom, making it one of the more popular summer retreat destinations." },
-      { question: "Is night travel on this route routine?", answer: "Given the mountain approach, we generally recommend a daytime arrival into Taif specifically, though the highway portion is handled routinely at any hour." },
-    ],
+    lastUpdated: "2026-12-10",
+    sections: [],
+    faqs: [],
     keywords: ["riyadh to taif taxi", "riyadh to taif transfer", "riyadh taif private car", "riyadh to taif distance", "riyadh taif mountain taxi"],
   },
   {
     slug: "taif-to-riyadh",
+    // Rendered by its rebuilt view (data/taif-to-riyadh-route.ts, rebuilt 10 Dec 2026).
+    metaTitle: "Taif to Riyadh Private Transfer | Book Your Car Home to Riyadh",
+    metaDescription: "Private car from Taif, Al Hada or Al Shafa to anywhere in Riyadh, about 788 km to Olaya. Road log with stops, sedan from 1,200 SAR, GMC Yukon from 1,500 SAR. 24/7.",
     from: "Taif",
     to: "Riyadh",
     category: "intercity",
-    distance: "~740 km",
-    duration: "About 7 hours 30 min",
+    distance: "≈777–821 km",
+    duration: "About 8–9 hours",
     intro:
-      "The Taif to Riyadh taxi is a private long-distance transfer from the Kingdom's mountain resort city back to the capital, popular with residents, rose-season visitors heading home, and business travellers connecting to Riyadh's airport.",
+      "A private car from Taif to anywhere in Riyadh, about 777\u2013821 km on Route 40. Sedan from 1,200 SAR.",
     about:
-      "Our private Taif to Riyadh transfer collects you from a hotel or address anywhere in Taif and drives the cross-country distance to your exact destination in Riyadh — one vehicle, one fixed price, with rest-stop flexibility for the long drive.",
+      "A private car from Taif to anywhere in Riyadh, about 777\u2013821 km on Route 40. Sedan from 1,200 SAR.",
     notes: [
-      "Door-to-door pickup anywhere in Taif",
-      "Direct drop-off anywhere in Riyadh, including the airport",
-      "Comfortable vehicles for the roughly seven-and-a-half-hour drive",
-      "Timed pickups available for onward Riyadh flight connections",
+      "Pickup anywhere around Taif",
+      "Drop-off anywhere in Riyadh, including the airport",
+      "About 8\u20139 hours of driving, stops on request",
+      "Prices for the whole car",
     ],
     relatedCitySlugs: ["taif", "riyadh"],
-    metaTitle: "Taif to Riyadh Taxi Service – Reliable Private Transfer",
-    metaDescription:
-      "Reserve a private car from Taif to Riyadh (~740 km, about 7 hours 30 min). Comfortable vehicles for solo travellers, families and small groups.",
-    sections: [
-      {
-        heading: "Taif to Riyadh: route overview and distance",
-        paragraphs: [
-          "The drive from Taif to Riyadh covers approximately 740 kilometres, taking around seven and a half hours in free-flowing traffic. The journey begins with Taif's mountain descent before joining the long open highway east to the capital.",
-          "A private transfer collects you from your exact address in Taif and delivers you precisely where you need to be in Riyadh, including a direct run to King Khalid International Airport.",
-        ],
-      },
-      {
-        heading: "The fastest route and the mountain descent",
-        paragraphs: [
-          "Leaving Taif, the route first descends through mountainous terrain before opening onto the long, straight highway stretch to Riyadh — the reverse of the outbound approach, with the same need for a measured pace on the winding early section.",
-        ],
-      },
-      {
-        heading: "Scenic highlights along the way",
-        paragraphs: [
-          "The mountain descent from Taif offers dramatic views before the landscape opens into flatter desert terrain for the remainder of the drive to Riyadh, a genuinely varied journey across its seven-and-a-half-hour length.",
-        ],
-      },
-      {
-        heading: "Road conditions and driving comfort",
-        paragraphs: [
-          "The mountain descent requires a careful, measured pace, while the highway portion that follows is well-maintained and straightforward for the remaining distance to Riyadh.",
-        ],
-      },
-      {
-        heading: "Tolls and highway fees",
-        paragraphs: [
-          "No toll roads apply on this route or anywhere in Saudi Arabia. Your fixed price is fully inclusive.",
-        ],
-      },
-      {
-        heading: "Best time to travel this route",
-        paragraphs: [
-          "If your trip connects to a Riyadh flight, we build in a generous buffer for the drive plus airport processing. Otherwise, timing is flexible, though a daytime departure makes the mountain descent from Taif more comfortable.",
-        ],
-      },
-      {
-        heading: "Vehicle options for the return journey",
-        paragraphs: [
-          "A comfort SUV remains generally preferred for this longer journey, and families or groups often choose a minivan for extra room, particularly useful when returning with rose products or other Taif purchases.",
-        ],
-      },
-      {
-        heading: "A note for travellers connecting from Makkah",
-        paragraphs: [
-          "Visitors who combined a Makkah trip with a Taif stopover via the Al-Hada mountain road can arrange this leg as the final part of their journey — see our <a href='/routes/makkah-to-taif'>Makkah to Taif transfer</a> if you're starting further back in your itinerary.",
-        ],
-      },
-      {
-        heading: "Popular stops and onward connections",
-        paragraphs: [
-          "Most transfers from Taif begin at a hotel or mountain-area address, and end at a Riyadh airport terminal or city address. Travellers whose journey started in Makkah or Jeddah should check our <a href='/routes/makkah-to-riyadh'>Makkah to Riyadh</a> transfer instead if that better matches their actual starting point.",
-        ],
-      },
-      {
-        heading: "Safety on a long mountain-descent transfer",
-        paragraphs: [
-          "The mountain descent from Taif requires the same careful driving as the outbound ascent, and our drivers handle this section with appropriate care before settling into the longer, straighter highway stretch that follows.",
-        ],
-      },
-      {
-        heading: "Booking your Taif to Riyadh transfer",
-        paragraphs: [
-          "Share your pickup point in Taif, your Riyadh destination or flight details, preferred time, and group size and luggage. We confirm a suitable vehicle and fixed price before you travel, operate 24/7, and require no deposit to see a quote. Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How far is Riyadh from Taif, and how long does the drive take?", answer: "The distance is approximately 740 kilometres, and the drive takes about seven and a half hours, including the mountain descent from Taif." },
-      { question: "Can you drop me directly at Riyadh airport?", answer: "Yes, and if you share your flight details we track your departure and adjust the pickup time automatically if it changes." },
-      { question: "Is the fare fixed including the mountain section?", answer: "Yes, the price is agreed before you travel and covers the complete trip, including the mountain descent, with no meter, no surge, and no toll charges." },
-      { question: "Is the mountain descent from Taif safe?", answer: "Yes, our drivers are experienced with these roads and take a measured, careful pace on that section." },
-      { question: "Which vehicle suits this journey best?", answer: "A comfort SUV is generally preferred given the distance, and families or groups often choose a minivan for extra room." },
-      { question: "Are rest stops included?", answer: "Yes, given the distance, we build in rest stops as needed at no extra cost." },
-      { question: "Is there a return Riyadh to Taif transfer?", answer: "Yes, see our <a href='/routes/riyadh-to-taif'>Riyadh to Taif</a> page to book that direction." },
-      { question: "What information do you need when booking?", answer: "Your pickup point in Taif, your Riyadh destination or flight details, preferred date and time, passenger count, and luggage amount." },
-      { question: "Can I bring rose products or other Taif purchases?", answer: "Yes, our vehicles have ample luggage space for purchases from the region." },
-      { question: "Can this trip connect from Makkah?", answer: "Yes, travellers who visited Makkah first can arrange this as the final leg of their journey — see our <a href='/routes/makkah-to-taif'>Makkah to Taif transfer</a> if starting from there." },
-      { question: "Is this drive suitable for elderly travellers?", answer: "Yes, with a daytime departure for the mountain descent and a comfortable vehicle, it's manageable for most elderly travellers." },
-      { question: "Is night travel on this route routine?", answer: "We generally recommend a daytime departure given the mountain descent, though the highway portion is handled routinely at any hour." },
-    ],
+    lastUpdated: "2026-12-10",
+    sections: [],
+    faqs: [],
     keywords: ["taif to riyadh taxi", "taif to riyadh transfer", "taif riyadh private car", "taif to riyadh airport taxi", "taif mountain to riyadh taxi"],
   },
   {
