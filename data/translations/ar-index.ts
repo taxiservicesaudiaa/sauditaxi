@@ -2044,7 +2044,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-الدمام-إلى-دبي",
     "enPath": "/routes/dammam-to-dubai",
     "type": "route",
-    "h1": "توصيل خاص من الدمام إلى دبي عبر منفذ البطحاء"
+    "h1": "نقل خاص من الدمام إلى دبي"
   },
   {
     "slug": "تاكسي-من-الرياض-إلى-أبوظبي",
@@ -2116,7 +2116,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-دبي-إلى-الدمام",
     "enPath": "/routes/dubai-to-dammam",
     "type": "route",
-    "h1": "توصيل خاص من دبي إلى الدمام عبر منفذ الغويفات"
+    "h1": "نقل خاص من دبي إلى الدمام"
   },
   {
     "slug": "تاكسي-من-أبوظبي-إلى-الرياض",

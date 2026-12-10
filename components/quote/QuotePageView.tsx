@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
+import { WhatsAppIcon } from "@/components/icons/SocialIcons";
+import { whatsappLink } from "@/lib/site";
 
 /**
  * Dedicated /get-quote layout — form-first and conversion-focused, distinct
@@ -31,9 +33,23 @@ export interface QuotePageViewContent {
   resources: { label: string; href: string }[];
 }
 
+/** WhatsApp shortcut shown under the H1 and at the top of the form (owner, 10 Dec 2026). */
+export interface QuoteWhatsApp {
+  label: string;
+  message: string;
+  formNote: string;
+}
+
+const WA_EN: QuoteWhatsApp = {
+  label: "Chat on WhatsApp",
+  message: "Hello! I'd like a quotation for a private transfer.",
+  formNote: "Don't want to fill in the form? Send us your trip on WhatsApp instead.",
+};
+
 interface QuotePageViewProps extends QuotePageViewContent {
   crumbs: Crumb[];
   formSlot: ReactNode;
+  whatsapp?: QuoteWhatsApp;
 }
 
 export function QuotePageView({
@@ -54,7 +70,9 @@ export function QuotePageView({
   resources,
   crumbs,
   formSlot,
+  whatsapp = WA_EN,
 }: QuotePageViewProps) {
+  const wa = whatsappLink(whatsapp.message);
   return (
     <>
       {/* Compact image hero — shorter than Contact's, keeps the form above the fold. */}
@@ -78,6 +96,14 @@ export function QuotePageView({
           <p className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-brass">{eyebrow}</p>
           <h1 className="mt-2 max-w-2xl text-3xl font-bold tracking-tight drop-shadow-sm sm:text-4xl">{h1}</h1>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/85">{dek}</p>
+          <a
+            href={wa}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-bold text-white shadow-lg transition hover:brightness-95"
+          >
+            <WhatsAppIcon className="size-5" aria-hidden="true" /> {whatsapp.label}
+          </a>
         </div>
       </section>
 
@@ -87,6 +113,17 @@ export function QuotePageView({
           <div className="grid gap-10 lg:grid-cols-5 lg:gap-14">
             <div className="lg:col-span-3">
               <div className="rounded-2xl border border-brass/30 bg-sand/20 p-6 shadow-sm sm:p-8">
+                <div className="mb-6 flex flex-col gap-3 rounded-xl bg-[#25D366]/10 p-4 ring-1 ring-[#25D366]/30 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-sm font-semibold text-ink">{whatsapp.formNote}</p>
+                  <a
+                    href={wa}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-95"
+                  >
+                    <WhatsAppIcon className="size-4" aria-hidden="true" /> {whatsapp.label}
+                  </a>
+                </div>
                 {formSlot}
               </div>
             </div>

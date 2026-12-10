@@ -11,6 +11,8 @@ import { RiyadhKhobarRouteView } from "@/components/routes/RiyadhKhobarRouteView
 import { KhobarRiyadhRouteView } from "@/components/routes/KhobarRiyadhRouteView";
 import { RiyadhTaifRouteView } from "@/components/routes/RiyadhTaifRouteView";
 import { TaifRiyadhRouteView } from "@/components/routes/TaifRiyadhRouteView";
+import { DammamDubaiRouteView } from "@/components/routes/DammamDubaiRouteView";
+import { DubaiDammamRouteView } from "@/components/routes/DubaiDammamRouteView";
 import { D2B_AR, D2B_FAQS_AR, D2B_PHOTOS, D2B_REVIEWED } from "@/data/dammam-to-bahrain-route";
 import { DMB_AR, DMB_FAQS_AR, DMB_PHOTOS, DMB_REVIEWED } from "@/data/dammam-airport-to-bahrain-route";
 import { R2Q_AR, R2Q_FAQS_AR, R2Q_PHOTOS, R2Q_REVIEWED } from "@/data/riyadh-to-doha-route";
@@ -19,6 +21,8 @@ import { RKH_AR, RKH_FAQS_AR, RKH_PHOTOS, RKH_REVIEWED } from "@/data/riyadh-to-
 import { KHR_AR, KHR_FAQS_AR, KHR_PHOTOS, KHR_REVIEWED } from "@/data/khobar-to-riyadh-route";
 import { RTF_AR, RTF_FAQS_AR, RTF_PHOTOS, RTF_REVIEWED } from "@/data/riyadh-to-taif-route";
 import { TFR_AR, TFR_FAQS_AR, TFR_PHOTOS, TFR_REVIEWED } from "@/data/taif-to-riyadh-route";
+import { D2X_AR, D2X_FAQS_AR, D2X_PHOTOS, D2X_REVIEWED } from "@/data/dammam-to-dubai-route";
+import { X2D_AR, X2D_FAQS_AR, X2D_PHOTOS, X2D_REVIEWED } from "@/data/dubai-to-dammam-route";
 
 /**
  * Arabic pages that use the same rebuilt layout as their English page (owner, 10 Dec 2026:
@@ -118,6 +122,26 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Intercity Transfer",
     areaServed: "الرياض",
     render: (p) => <TaifRiyadhRouteView locale="ar" {...p} />,
+  },
+  "dammam-to-dubai": {
+    h1: D2X_AR.h1,
+    summary: D2X_AR.summary,
+    faqs: D2X_FAQS_AR,
+    reviewed: D2X_REVIEWED,
+    image: D2X_PHOTOS.hero.src,
+    serviceType: "Cross-border Transfer",
+    areaServed: "دبي",
+    render: (p) => <DammamDubaiRouteView locale="ar" {...p} />,
+  },
+  "dubai-to-dammam": {
+    h1: X2D_AR.h1,
+    summary: X2D_AR.summary,
+    faqs: X2D_FAQS_AR,
+    reviewed: X2D_REVIEWED,
+    image: X2D_PHOTOS.hero.src,
+    serviceType: "Cross-border Transfer",
+    areaServed: "الدمام",
+    render: (p) => <DubaiDammamRouteView locale="ar" {...p} />,
   },
 };
 

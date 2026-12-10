@@ -168,7 +168,7 @@ export const ROUTE_FARES: Record<string, RouteFareSet> = {
   "dammam-to-abqaiq": { from: "Dammam", to: "Abqaiq", fares: [f("camry", 350), f("fortuner", 600)] },
   "dammam-to-bahrain": { from: "Dammam", to: "Bahrain", fares: [f("camry", 500), f("yukon-xl", 600), f("s-class", 950)] },
   "dammam-to-bahrain-airport": { from: "Dammam", to: "Bahrain Airport", fares: [f("camry", 500), f("yukon", 600)] },
-  "dammam-to-dubai": { from: "Dammam", to: "Dubai", fares: [f("yukon", 4000)] },
+  "dammam-to-dubai": { from: "Dammam", to: "Dubai", fares: [f("tahoe", 4000)] },
   "dammam-to-hofuf": { from: "Dammam", to: "Hofuf", fares: [f("fortuner", 700)] },
   "dammam-to-jubail": { from: "Dammam", to: "Jubail", fares: [f("camry", 450), f("van", 700), f("fortuner", 800)] },
   "dammam-to-khafji-border": { from: "Dammam", to: "Khafji Border", fares: [f("camry", 500), f("yukon", 1000)] },
@@ -180,7 +180,7 @@ export const ROUTE_FARES: Record<string, RouteFareSet> = {
   "doha-to-dammam-airport": { from: "Doha", to: "Dammam Airport", fares: [f("fortuner", 1000), f("yukon", 2000)] },
   // Owner, 10 Dec 2026: two options both ways: change cars at the Salwa border (from 1,500) or the same car all the way (from 2,500).
   "doha-to-riyadh": { from: "Doha", to: "Riyadh", fares: [opt(f("fortuner", 1500), ...SWITCH), opt(f("yukon", 2500), "Same car to Riyadh", "السيارة نفسها حتى الرياض")] },
-  "dubai-to-dammam": { from: "Dubai", to: "Dammam", fares: [f("yukon", 4500)] },
+  "dubai-to-dammam": { from: "Dubai", to: "Dammam", fares: [f("tahoe", 4500)] },
   "dubai-to-jeddah": { from: "Dubai", to: "Jeddah", fares: [f("yukon", 8000)] },
   "dubai-to-riyadh": { from: "Dubai", to: "Riyadh", fares: [f("camry", 3500, "3–4 passengers"), f("fortuner", 3800, "5–6 passengers"), f("tahoe", 4500, "6–7 passengers")] },
   "hail-to-riyadh": { from: "Hail", to: "Riyadh", fares: [f("camry", 1000)] },

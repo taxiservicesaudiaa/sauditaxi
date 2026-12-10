@@ -2468,164 +2468,54 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "dammam-to-dubai",
+    // Rendered by its rebuilt view (data/dammam-to-dubai-route.ts, rebuilt 10 Dec 2026).
+    metaTitle: "Dammam to Dubai Private Transfer | Book One Car All the Way",
+    metaDescription: "Private car from Dammam to Dubai, same driver across Al Batha: about 801 km, 7\u00be hours plus the border. GMC Yukon from 4,000 SAR with fuel, tolls and UAE insurance. 24/7.",
     from: "Dammam",
     to: "Dubai",
     category: "border",
-    distance: "~850-870 km",
-    duration: "~7.5-8 hours driving + border",
-    lastUpdated: "2026-08-28",
+    distance: "≈801 km",
+    duration: "about 7¾ hours + border",
     intro:
-      "A long-distance drive from the Eastern Province to Dubai — genuinely shorter than the Riyadh journey, but still a real full day's undertaking, not a quick regional trip.",
+      "A private car from Dammam to Dubai with the same driver across the Al Batha border. GMC Yukon from 4,000 SAR.",
     about:
-      "This journey starts at your Dammam address, heads south-east across the Eastern Province and into the UAE at Al Batha, and continues on to your specific Dubai destination. We collect you in Dammam and drive the whole distance on a single fixed price, with rest stops built in for a drive of this length.",
+      "A private car from Dammam to Dubai with the same driver across the Al Batha border. GMC Yukon from 4,000 SAR.",
     notes: [
-      "Door-to-door pickup anywhere in Dammam and the Eastern Province",
-      "Crossing at Al Batha (Saudi) / Al Ghuwaifat (UAE) — the sole Saudi-UAE land border",
-      "Genuinely shorter than the Riyadh-Dubai drive, but still several hours",
-      "Valid passport and correct vehicle documentation needed at the border",
+      "Pickup anywhere in Dammam, Al Khobar or King Fahd International Airport",
+      "The same car and driver cross into the UAE",
+      "Fuel, tolls and the car's UAE insurance included",
+      "Time at the border varies",
     ],
     relatedCitySlugs: ["dammam", "khobar"],
-    metaTitle: "Dammam to Dubai Taxi – Eastern Province Road Journey",
-    metaDescription:
-      "Private taxi from Dammam to Dubai (~850-870 km, ~7.5-8 hours driving via Al Batha). GMC Yukon from 4,000 SAR, WhatsApp booking.",
-    richLayout: {
-      journeyFlow: [
-        { label: "Dammam Departure", detail: "Pickup from your Eastern Province address" },
-        { label: "Toward the UAE", detail: "South-east across the Eastern Province" },
-        { label: "Al Batha Border", detail: "Saudi exit / Emirati entry" },
-        { label: "UAE Road Journey", detail: "On toward Dubai" },
-        { label: "Dubai Arrival", detail: "Door-to-door to your destination" },
-      ],
-      journeyFacts: [
-        { label: "Road distance", value: "~850-870 km", emphasis: true },
-        { label: "Pure driving time", value: "~7.5-8 hours", emphasis: true },
-        { label: "Border crossing", value: "Al Batha (Saudi) / Al Ghuwaifat (UAE)" },
-        { label: "Journey type", value: "Eastern Province to UAE road journey" },
-      ],
-      mapOrigin: "Dammam, Saudi Arabia",
-      mapDestination: "Dubai, United Arab Emirates",
-      mapNote: "The map shows a typical driving route. Your actual starting point in Dammam and current road/border conditions will affect the real distance and time.",
-      hideGenericIntro: true,
-      pickupPoints: ["Dammam hotel or residence", "Khobar Corniche on request", "Dammam Corniche", "King Fahd International Airport"],
-      dropoffPoints: ["Dubai hotel or residence", "Downtown Dubai / Business Bay", "Dubai Marina", "Dubai International Airport area"],
-    },
-    sections: [
-      {
-        heading: "Starting the Journey from Dammam",
-        paragraphs: [
-          "Pickup is door-to-door anywhere in Dammam or the wider Eastern Province, and the route heads south-east from the outset toward the UAE. This is still a genuine multi-hour undertaking — shorter than the equivalent journey from Riyadh, but not a route to underestimate as a quick trip.",
-        ],
-      },
-      {
-        heading: "From the Eastern Province Toward the UAE",
-        paragraphs: [
-          "The Eastern Province sits meaningfully closer to the Al Batha border than the Saudi capital does, which is what makes this route a genuinely more direct approach to Dubai than starting from Riyadh. Independent distance sources put the total road distance at approximately 850 to 870 kilometres, with pure driving time of roughly seven and a half to eight hours before the border stage.",
-          "That's still a substantial drive by any measure — around ninety minutes to two hours shorter than the Riyadh-Dubai journey, not a dramatically different undertaking.",
-        ],
-      },
-      {
-        heading: "Understanding the Long-Distance Drive",
-        paragraphs: [
-          "A drive approaching eight hours benefits from real rest-stop planning, and we build that in as standard — refreshment breaks and a genuine stretch as needed, at no extra cost on the price agreed before you travel. Crossing into the UAE at Al Batha/Al Ghuwaifat, the sole land border between the two countries, requires the correct vehicle documentation in addition to a valid passport and any visa relevant to your nationality; we arrange the appropriate paperwork when you book.",
-          "Processing time at the crossing itself is genuinely variable for passenger vehicles — commonly reported as around 45 minutes in quiet periods up to several hours during weekends and holidays — and we don't attach a fixed duration to it.",
-        ],
-      },
-      {
-        heading: "Arriving in Dubai",
-        paragraphs: [
-          "Once through the border, your driver continues to your specific Dubai destination — a hotel, a business meeting, or a residence — completing a single continuous journey from your Dammam door. For the return leg, see our <a href='/routes/dubai-to-dammam'>Dubai to Dammam</a> transfer, and our <a href='/taxi-service/dammam'>Dammam taxi service</a> covers local journeys once you're back in the Eastern Province.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How far is Dubai from Dammam by road?", answer: "Approximately 850 to 870 kilometres, with pure driving time of roughly seven and a half to eight hours before the Al Batha border crossing is added." },
-      { question: "Is this drive shorter than from Riyadh?", answer: "Yes, meaningfully. The Eastern Province sits closer to the Al Batha border than Riyadh does, so the pure driving time is roughly ninety minutes to two hours less." },
-      { question: "What documents do I need to drive into the UAE?", answer: "A valid passport, any visa or entry permit for your nationality, and the correct vehicle documentation for cross-border driving. We arrange the appropriate paperwork when you book." },
-      { question: "How long does the border crossing take?", answer: "It's genuinely variable for passenger vehicles — commonly reported as around 45 minutes in quiet periods up to several hours at busy times such as weekends and holidays." },
-      { question: "Do you make rest stops on this drive?", answer: "Yes. A journey approaching eight hours benefits from real rest-stop planning, which we build in as standard at no extra cost on the price agreed before you travel." },
-      { question: "Can a family or group travel together?", answer: "Yes, we provide vehicles sized for families and groups with room for luggage and child seats on request." },
-    ],
+    lastUpdated: "2026-12-10",
+    sections: [],
+    faqs: [],
     keywords: ["dammam to dubai taxi", "dammam to dubai by car", "dammam to dubai cross border car", "dammam to dubai via al batha", "eastern province to dubai taxi"],
   },
   {
     slug: "dubai-to-dammam",
+    // Rendered by its rebuilt view (data/dubai-to-dammam-route.ts, rebuilt 10 Dec 2026).
+    metaTitle: "Dubai to Dammam Private Transfer | Book Your Car to the Eastern Province",
+    metaDescription: "Private car from anywhere in Dubai to Dammam, Al Khobar or Dhahran, same driver all the way: about 806 km, 8 hours plus the border. GMC Yukon from 4,500 SAR. 24/7 on WhatsApp.",
     from: "Dubai",
     to: "Dammam",
     category: "border",
-    distance: "~850-870 km",
-    duration: "~7.5-8 hours driving + border",
-    lastUpdated: "2026-08-28",
+    distance: "≈806 km",
+    duration: "about 8 hours + border",
     intro:
-      "Leaving the UAE for the Eastern Province — a long north-westward drive where the border comes first, and exactly where in Dammam you're headed is the real variable at the end.",
+      "A private car from Dubai to Dammam, Al Khobar or Dhahran with the same driver across the border. GMC Yukon from 4,500 SAR.",
     about:
-      "This journey starts at your Dubai address, crosses into Saudi Arabia at Al Ghuwaifat/Al Batha, and continues north-west into the Eastern Province. We collect you in Dubai and drive the whole distance on a single price agreed before you travel, with your specific Dammam destination — or King Fahd Airport, if that's where your trip continues — confirmed before you travel.",
+      "A private car from Dubai to Dammam, Al Khobar or Dhahran with the same driver across the border. GMC Yukon from 4,500 SAR.",
     notes: [
-      "Door-to-door pickup anywhere in Dubai",
-      "Crossing at Al Ghuwaifat (UAE) / Al Batha (Saudi) — the sole Saudi-UAE land border",
-      "Genuinely shorter than the Dubai-Riyadh drive, but still several hours",
-      "One agreed price, timed for onward flights from Dammam if needed",
+      "Pickup anywhere in Dubai, including DXB",
+      "The same car and driver cross into Saudi Arabia",
+      "Fuel, tolls and the car's UAE insurance included",
+      "Time at the border varies",
     ],
     relatedCitySlugs: ["dammam", "khobar"],
-    metaTitle: "Dubai to Dammam Transfer – Private Eastern Province Arrival",
-    metaDescription:
-      "Private car from Dubai to Dammam (~850-870 km, ~7.5-8 hours driving via Al Batha). GMC Yukon from 4,500 SAR, 24/7.",
-    richLayout: {
-      journeyFlow: [
-        { label: "Dubai Departure", detail: "Pickup from your address" },
-        { label: "Crossing into Saudi Arabia", detail: "Al Ghuwaifat / Al Batha" },
-        { label: "Saudi Road Journey", detail: "North-west toward the Eastern Province" },
-        { label: "Eastern Province", detail: "Approaching Dammam" },
-        { label: "Dammam Arrival", detail: "Address or King Fahd Airport" },
-      ],
-      journeyFacts: [
-        { label: "Road distance", value: "~850-870 km", emphasis: true },
-        { label: "Pure driving time", value: "~7.5-8 hours", emphasis: true },
-        { label: "Border crossing", value: "Al Ghuwaifat (UAE) / Al Batha (Saudi)" },
-        { label: "Journey type", value: "UAE departure to Eastern Province arrival" },
-      ],
-      mapOrigin: "Dubai, United Arab Emirates",
-      mapDestination: "Dammam, Saudi Arabia",
-      mapNote: "The map shows a typical driving route. Your actual Dammam destination and current road/border conditions will affect the real distance and time.",
-      hideGenericIntro: true,
-      pickupPoints: ["Dubai hotel or residence", "Downtown Dubai / Business Bay", "Dubai Marina", "Dubai International Airport area"],
-      dropoffPoints: ["Dammam hotel or residence", "Dammam Corniche", "King Fahd International Airport", "Khobar on request"],
-    },
-    sections: [
-      {
-        heading: "Starting the Journey from Dubai",
-        paragraphs: [
-          "Pickup is door-to-door anywhere in Dubai, and the route heads north-west from the outset toward the Al Ghuwaifat crossing — a genuine full-day undertaking, though somewhat shorter than the equivalent journey to Riyadh, since the Eastern Province sits closer to the border than the Saudi capital does.",
-        ],
-      },
-      {
-        heading: "Crossing into Saudi Arabia",
-        paragraphs: [
-          "Emirati exit and Saudi entry formalities are handled at Al Ghuwaifat/Al Batha, the sole land border between the UAE and Saudi Arabia, operating 24 hours a day. Processing time for passenger vehicles is genuinely variable — commonly reported as around 45 minutes during quiet periods up to several hours at busy times, particularly weekends and holidays — and we don't attach a fixed figure to it.",
-          "Cross-border driving into Saudi Arabia requires the correct vehicle documentation alongside a valid passport and any visa relevant to your specific nationality. We arrange the appropriate paperwork when you book.",
-        ],
-      },
-      {
-        heading: "From the Border to Dammam",
-        paragraphs: [
-          "Once across, the route continues north-west into Saudi Arabia's Eastern Province. Total road distance for the full Dubai-to-Dammam journey runs approximately 850 to 870 kilometres, with pure driving time of roughly seven and a half to eight hours — a substantial drive, though meaningfully shorter than the same journey would be to Riyadh, given how much closer the Eastern Province sits to the UAE border.",
-          "We build in proper rest stops across a drive of this length, at no extra cost on the price agreed before you travel.",
-        ],
-      },
-      {
-        heading: "Arriving in the Eastern Province",
-        paragraphs: [
-          "Your driver continues to your specific Dammam address, the Corniche, Khobar on request, or directly to King Fahd International Airport if your journey continues by air — tell us which when booking so the final approach and any check-in buffer are planned correctly. For the outbound direction, see our <a href='/routes/dammam-to-dubai'>Dammam to Dubai</a> transfer, and our <a href='/taxi-service/dammam'>Dammam taxi service</a> and <a href='/airport-transfer/dammam-airport'>Dammam airport transfers</a> cover any local legs.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How far is Dammam from Dubai by road?", answer: "Approximately 850 to 870 kilometres, with pure driving time of roughly seven and a half to eight hours before the Al Batha border crossing is added." },
-      { question: "Can you time the trip for my flight from Dammam?", answer: "Yes. If your journey ends at King Fahd International Airport, share your flight details when booking and we'll plan the trip around your departure with a reasonable buffer for the border and the drive." },
-      { question: "Is this drive shorter than to Riyadh?", answer: "Yes, meaningfully. The Eastern Province sits closer to the Al Batha border than Riyadh does, so the pure driving time is roughly ninety minutes to two hours less." },
-      { question: "What documents do I need to enter Saudi Arabia?", answer: "A valid passport, any Saudi visa or entry permit for your nationality, and the correct vehicle documentation for cross-border driving. We arrange the appropriate paperwork when you book." },
-      { question: "How long does the border crossing take?", answer: "It's genuinely variable for passenger vehicles — commonly reported as around 45 minutes in quiet periods up to several hours at busy times such as weekends and holidays." },
-      { question: "Does the fare change if the trip runs long?", answer: "No. The price is agreed before you travel and doesn't change if the border or the drive runs longer than expected on the day." },
-    ],
+    lastUpdated: "2026-12-10",
+    sections: [],
+    faqs: [],
     keywords: ["dubai to dammam taxi", "dubai to dammam by car", "dubai to dammam cross border car", "dubai to dammam via al batha", "dubai to eastern province taxi"],
   },
   {

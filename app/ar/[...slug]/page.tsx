@@ -625,6 +625,11 @@ export default async function ArabicPage({
         <QuotePageView
           {...page.quoteV2}
           crumbs={page.breadcrumbs}
+          whatsapp={{
+            label: "تحدث معنا عبر واتساب",
+            message: "مرحبًا، أرغب في عرض سعر لرحلة نقل خاصة.",
+            formNote: "لا تريد تعبئة النموذج؟ أرسل لنا تفاصيل رحلتك عبر واتساب.",
+          }}
           formSlot={
             // Query-param prefill happens in the browser (prefillFromQuery) so
             // this page stays prerendered — see QuoteForm.
