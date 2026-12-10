@@ -7,6 +7,7 @@ import type { Faq } from "@/data/faqs";
 import { TAIF as c, TAIF_PHOTOS, type TaifPhoto } from "@/data/jeddah-to-taif-route";
 import { vehicles } from "@/data/vehicles";
 import { whatsappLink } from "@/lib/site";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/jeddah-to-taif — "the ascent" layout: escarpment-road hero with a
@@ -113,6 +114,8 @@ export function JeddahTaifRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cru
           ))}
         </ol>
       </nav>
+
+      <RouteVehicleFares slug="jeddah-to-taif" path="/routes/jeddah-to-taif" />
 
       {/* ── Glance ── */}
       <section id="glance" aria-labelledby="glance-h" className="scroll-mt-28 bg-white py-16 sm:py-20">

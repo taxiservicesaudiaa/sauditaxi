@@ -9,6 +9,7 @@ import { MP } from "@/data/makkah-photos";
 import { RUH_JED as c } from "@/data/riyadh-airport-to-jeddah-route";
 import { whatsappLink } from "@/lib/site";
 import { Chip, FaqList, Head, Pic, QuotePanel } from "@/components/makkah/kit";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/riyadh-airport-to-jeddah (report 85). "Across the country" layout in the brand palette:
@@ -52,6 +53,8 @@ export function RuhJeddahRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crum
           <p className="mt-3 text-xs text-white/55">{MP.tuwaiq.caption}</p>
         </div>
       </section>
+
+      <RouteVehicleFares slug="riyadh-airport-to-jeddah" path="/routes/riyadh-airport-to-jeddah" />
 
       <section aria-labelledby="why-h" className="bg-white py-16">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:px-8">

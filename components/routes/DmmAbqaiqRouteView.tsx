@@ -9,6 +9,7 @@ import type { Faq } from "@/data/faqs";
 import { DMM_ABQAIQ as c, DMM_ABQAIQ_REVIEWED } from "@/data/dammam-airport-to-abqaiq-route";
 import { vehicles } from "@/data/vehicles";
 import { whatsappLink } from "@/lib/site";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/dammam-airport-to-abqaiq — "arrivals". Its own layout: hero with a
@@ -81,6 +82,8 @@ export function DmmAbqaiqRouteView({ faqs, crumbs, relatedRoutes }: { faqs: Faq[
           <div className="absolute inset-x-0 bottom-1 h-px bg-[repeating-linear-gradient(to_right,#c8a96b_0_4px,transparent_4px_40px)]" />
         </div>
       </section>
+
+      <RouteVehicleFares slug="dammam-airport-to-abqaiq" path="/routes/dammam-airport-to-abqaiq" />
 
       {/* ── Flight-information board ── */}
       <section aria-labelledby="board" className="bg-white py-14 sm:py-20">

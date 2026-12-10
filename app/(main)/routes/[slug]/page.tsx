@@ -1347,6 +1347,7 @@ export default async function RoutePage({
             ]}
           />
           <CityToBorderRouteView
+            fareSlug={route.slug}
             eyebrow="Saudi-Side Border Transfer"
             h1={route.h1 ?? `Private Transfer from ${route.from} to ${route.to}`}
             dek={route.intro}
@@ -1476,6 +1477,7 @@ export default async function RoutePage({
             ]}
           />
           <CityToBorderRouteView
+            fareSlug={route.slug}
             eyebrow="Saudi-Side Border Transfer"
             h1={route.h1 ?? `Private Transfer from ${route.from} to ${route.to}`}
             dek={route.about}
@@ -1646,6 +1648,7 @@ export default async function RoutePage({
             ]}
           />
           <BorderToCityRouteView
+            fareSlug={route.slug}
             eyebrow="Saudi Arrival Transfer"
             h1={route.h1 ?? `Private Transfer from ${route.from} to ${route.to}`}
             dek={route.intro}
@@ -1761,6 +1764,7 @@ export default async function RoutePage({
             ]}
           />
           <BorderToCityRouteView
+            fareSlug={route.slug}
             eyebrow="Saudi Arrival Transfer"
             h1={route.h1 ?? `Private Transfer from ${route.from} to ${route.to}`}
             dek={route.about}
@@ -1909,6 +1913,7 @@ export default async function RoutePage({
             ]}
           />
           <SaudiJordanRouteView
+            fareSlug={route.slug}
             eyebrow="Saudi-Jordan International Journey"
             h1={route.h1 ?? `Private Transfer from ${route.from} to ${route.to}`}
             dek={route.intro}

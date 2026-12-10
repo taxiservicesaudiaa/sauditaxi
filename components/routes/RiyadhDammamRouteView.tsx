@@ -20,7 +20,7 @@ const MID = "#0b1726";
 const BRASS = "#c8a96b";
 const WA = "Hello! I'd like to book a private transfer from Riyadh to Dammam.";
 const TRAVELLER_ICONS = [Briefcase, Baby, Home, PlaneTakeoff];
-const FARES: Record<string, string> = { comfort: "From 1,000 SAR", suv: "From 1,500 SAR" };
+const FARES: Record<string, string> = { comfort: "From 700 SAR", suv: "From 1,000 SAR" };
 
 const LINKS = [
   { href: "/routes/dammam-to-riyadh", title: "Dammam to Riyadh", text: "The trip back to the capital" },

@@ -8,6 +8,7 @@ import { RT as c, RT_MAP_MAIN, RT_MAP_PLACES, RT_MAP_TAYMA, RT_PHOTOS as P } fro
 import { TUU_PHOTOS } from "@/data/tabuk-airport-page";
 import { Chip, FaqList, Head, Pic, QuotePanel } from "@/components/makkah/kit";
 import { whatsappLink } from "@/lib/site";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/riyadh-to-tabuk (report 101). "Across the north" layout in the brand palette: a space-view
@@ -101,6 +102,8 @@ export function RiyadhTabukRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cr
           <p className="mt-3 text-xs text-white/55">{P.hero.caption}</p>
         </div>
       </section>
+
+      <RouteVehicleFares slug="riyadh-to-tabuk" path="/routes/riyadh-to-tabuk" />
 
       <section aria-labelledby="ans-h" className="bg-sand py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

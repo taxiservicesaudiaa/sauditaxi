@@ -9,6 +9,7 @@ import {
   TIF_TO_MAKKAH as TIF,
 } from "@/data/makkah-pages/taif-riyadh-routes";
 import { Chip, FaqList, Head, Pic, QuotePanel, lightHeroBg, LIGHT_HERO_PAD } from "@/components/makkah/kit";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * Makkah ⇄ Taif route pages (report 84), each with its own layout. The Riyadh ⇄ Makkah pages moved to
@@ -53,6 +54,8 @@ export function MakkahToTaifView({ faqs, crumbs }: P) {
           <p className="mt-6 text-xs text-white/55">{MP.hadaHero.caption}</p>
         </div>
       </section>
+
+      <RouteVehicleFares slug="makkah-to-taif" path="/routes/makkah-to-taif" />
 
       <section aria-labelledby="up-h" className="bg-white py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
@@ -141,6 +144,8 @@ export function TaifToMakkahView({ faqs, crumbs }: P) {
         </div>
       </section>
 
+      <RouteVehicleFares slug="taif-to-makkah" path="/routes/taif-to-makkah" />
+
       <section aria-labelledby="roads-h" className="bg-white py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Head id="roads-h" kicker="Choose your road" title={TM.roads.heading} intro={TM.roads.intro} />
@@ -222,6 +227,8 @@ export function TifToMakkahView({ faqs, crumbs }: P) {
           <p className="mt-6 text-xs text-white/55">{MP.qarnManazil.caption}</p>
         </div>
       </section>
+
+      <RouteVehicleFares slug="taif-airport-to-makkah" path="/routes/taif-airport-to-makkah" />
 
       <section aria-labelledby="steps-h" className="bg-white py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

@@ -6,6 +6,7 @@ import { QuoteForm } from "@/components/QuoteForm";
 import type { Faq } from "@/data/faqs";
 import { JUBAIL_DAMMAM as c, JUBAIL_DAMMAM_PHOTOS as P } from "@/data/jubail-to-dammam-route";
 import { whatsappLink } from "@/lib/site";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/jubail-to-dammam — "coast road" layout: a photo hero of the Dammam
@@ -73,6 +74,8 @@ export function JubailDammamRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
           </div>
         </div>
       </section>
+
+      <RouteVehicleFares slug="jubail-to-dammam" path="/routes/jubail-to-dammam" />
 
       {/* ── At a glance + steps ── */}
       <section aria-labelledby="glance-h" className="bg-offwhite py-14">

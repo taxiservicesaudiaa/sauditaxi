@@ -24,6 +24,7 @@ import type { Faq } from "@/data/faqs";
 import { RIYADH_QASSIM as c, RIYADH_QASSIM_REVIEWED } from "@/data/riyadh-to-qassim-route";
 import { vehicles } from "@/data/vehicles";
 import { whatsappLink } from "@/lib/site";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/riyadh-to-qassim — "the farming region". Its own layout: a hero with
@@ -100,6 +101,8 @@ export function RiyadhQassimRouteView({ faqs, crumbs, relatedRoutes }: { faqs: F
           </div>
         </div>
       </section>
+
+      <RouteVehicleFares slug="riyadh-to-qassim" path="/routes/riyadh-to-qassim" />
 
       {/* ── At a glance: answer + per-destination comparison ── */}
       <section aria-labelledby="glance" className="bg-white py-14 sm:py-20">

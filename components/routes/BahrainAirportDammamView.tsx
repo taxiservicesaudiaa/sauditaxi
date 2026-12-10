@@ -8,6 +8,7 @@ import { whatsappLink } from "@/lib/site";
 import { BAH as c, BAH_PHOTOS, BORDER_POINT, MAP_PLACES, MAP_ROUTE } from "@/data/bahrain-airport-to-dammam-route";
 import { BATHA_PHOTOS } from "@/data/dammam-to-al-batha-route";
 import { Chip, FaqList, Head, Pic, QuotePanel } from "@/components/makkah/kit";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/bahrain-airport-to-dammam (report 96). "One continuous journey" layout in the brand palette:
@@ -107,6 +108,8 @@ export function BahrainAirportDammamView({ faqs, crumbs }: { faqs: Faq[]; crumbs
           <p className="mt-3 max-w-3xl text-xs text-white/60">{c.figuresNote} · {BAH_PHOTOS.hero.caption}</p>
         </div>
       </section>
+
+      <RouteVehicleFares slug="bahrain-airport-to-dammam" path="/routes/bahrain-airport-to-dammam" />
 
       {/* At a glance */}
       <section aria-label="Journey at a glance" className="border-b border-hairline bg-white">

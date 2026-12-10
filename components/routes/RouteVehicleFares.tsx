@@ -135,7 +135,8 @@ export function RouteVehicleFares({
             );
           })}
         </ul>
-        <p className="mt-5 text-sm text-ink-muted">{t.note}</p>
+        {set.note ? <p className="mt-6 text-[15px] font-semibold text-ink">{ar ? set.note.ar : set.note.en}</p> : null}
+        <p className={`${set.note ? "mt-2" : "mt-5"} text-sm text-ink-muted`}>{t.note}</p>
       </div>
     </section>
   );

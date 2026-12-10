@@ -16,6 +16,7 @@ import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { FAQSection } from "@/components/sections/FAQSection";
 import type { Faq } from "@/data/faqs";
 import { inlineLinks } from "@/components/ui/InlineLinks";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * "Border Departure Planner" — the dedicated visual identity for Saudi
@@ -134,6 +135,11 @@ export interface CityToBorderRouteViewProps {
   formSubheading: string;
   formSlot: ReactNode;
 
+  /** Route slug for the vehicle-and-fares band (renders only for slugs in data/route-vehicle-fares.ts). */
+  fareSlug?: string;
+  /** "ar" renders the Arabic band on /ar pages; farePath is that page's path (schema URL). */
+  fareLocale?: "en" | "ar";
+  farePath?: string;
   crumbs: Crumb[];
 }
 
@@ -202,6 +208,9 @@ export function CityToBorderRouteView({
   formSubheading,
   formSlot,
   crumbs,
+  fareSlug,
+  fareLocale,
+  farePath,
 }: CityToBorderRouteViewProps) {
   return (
     <>
@@ -236,6 +245,8 @@ export function CityToBorderRouteView({
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/85">{dek}</p>
         </div>
       </section>
+
+      {fareSlug ? <RouteVehicleFares slug={fareSlug} locale={fareLocale} path={farePath} /> : null}
 
       {/* Journey snapshot facts. */}
       <section className="border-b border-hairline bg-white py-8">

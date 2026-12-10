@@ -739,7 +739,7 @@ export const dammamRoutes: Route[] = [
     relatedCitySlugs: ["khobar", "dammam"],
     metaTitle: "Private Taxi: Al Khobar to Dammam Airport (DMM)",
     metaDescription:
-      "Travel from Al Khobar to Dammam Airport (35 km, about 30 min) in a comfortable private vehicle with a professional driver. No shared rides, sedan from 150 SAR.",
+      "Travel from Al Khobar to Dammam Airport (35 km, about 30 min) in a comfortable private vehicle with a professional driver. No shared rides, sedan from 200 SAR.",
     faqs: [
       { question: "How long does the drive from Al Khobar to King Fahd Airport take?", answer: "It is about 35 kilometres, typically a 30-minute drive, though we add extra buffer time given the airport's large size." },
       { question: "How early should I leave my Khobar hotel for my flight?", answer: "Aim to reach the terminal about three hours before an international flight and two hours before a domestic one, then add the drive time and a traffic buffer." },

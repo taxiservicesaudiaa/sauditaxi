@@ -257,10 +257,7 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     serviceType: "Intercity Transfer",
     areaServed: ["Riyadh", "Dammam"],
     view: "riyadh-dammam",
-    offers: [
-      { price: "1000", priceCurrency: "SAR", description: "Starting price: Private sedan, Riyadh to Dammam, one way, for the whole car" },
-      { price: "1500", priceCurrency: "SAR", description: "Starting price: Private SUV, Riyadh to Dammam, one way, for the whole car" },
-    ],
+    offers: fareOffers("riyadh-to-dammam"),
     image: { src: R2D_PHOTOS.hero.src, alt: R2D_PHOTOS.hero.alt, credit: R2D_PHOTOS.hero.credit },
     places: [
       { name: "Riyadh", lat: 24.7136, lon: 46.6753, region: "Riyadh Province" },

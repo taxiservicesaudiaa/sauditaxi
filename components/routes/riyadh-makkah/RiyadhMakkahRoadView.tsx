@@ -7,6 +7,7 @@ import type { Faq } from "@/data/faqs";
 import { RMK as c } from "@/data/riyadh-makkah/riyadh-to-makkah";
 import { RMC_PHOTOS as P, RMC_VEHICLES } from "@/data/riyadh-makkah/shared";
 import { whatsappLink } from "@/lib/site";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/riyadh-to-makkah (report 104). "The long road" layout: a full-bleed escarpment hero with a figure strip,
@@ -69,6 +70,8 @@ export function RiyadhMakkahRoadView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cr
           <p className="mt-4 text-xs text-white/50">{P.tuwaiq.caption}</p>
         </div>
       </section>
+
+      <RouteVehicleFares slug="riyadh-to-makkah" path="/routes/riyadh-to-makkah" />
 
       {/* Short answer + example day */}
       <section aria-labelledby="short-h" className="bg-sand py-16 sm:py-20">

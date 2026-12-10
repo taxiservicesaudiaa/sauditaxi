@@ -1786,6 +1786,9 @@ export default async function ArabicPage({
             ]}
           />
           <CityToBorderRouteView
+            fareSlug={enSlug}
+            fareLocale="ar"
+            farePath={arPath(page)}
             eyebrow="نقل للجانب السعودي فقط"
             h1={page.h1}
             dek={page.intro}
@@ -1980,6 +1983,9 @@ export default async function ArabicPage({
             ]}
           />
           <BorderToCityRouteView
+            fareSlug={enSlug}
+            fareLocale="ar"
+            farePath={arPath(page)}
             eyebrow="نقل الوصول السعودي"
             h1={page.h1}
             dek={page.intro}
@@ -2226,6 +2232,9 @@ export default async function ArabicPage({
             ]}
           />
           <SaudiJordanRouteView
+            fareSlug={enSlug}
+            fareLocale="ar"
+            farePath={arPath(page)}
             eyebrow="رحلة دولية سعودية-أردنية"
             h1={page.h1}
             dek={page.intro}

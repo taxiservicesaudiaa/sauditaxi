@@ -7,6 +7,7 @@ import type { Faq } from "@/data/faqs";
 import { MKR as c } from "@/data/riyadh-makkah/makkah-to-riyadh";
 import { RMC_PHOTOS as P, RMC_VEHICLES } from "@/data/riyadh-makkah/shared";
 import { whatsappLink } from "@/lib/site";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/makkah-to-riyadh (report 104). "The journey home after Umrah": a Makkah hillside hero with a
@@ -81,6 +82,8 @@ export function MakkahRiyadhHomeView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cr
           <p className="mt-10 text-xs text-white/50">{P.makkahAerial.caption}</p>
         </div>
       </section>
+
+      <RouteVehicleFares slug="makkah-to-riyadh" path="/routes/makkah-to-riyadh" />
 
       {/* In short */}
       <section aria-label="Makkah to Riyadh in short" className="bg-white py-12">

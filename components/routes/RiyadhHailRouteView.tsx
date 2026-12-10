@@ -29,6 +29,7 @@ import type { Faq } from "@/data/faqs";
 import { RIYADH_HAIL as c, RIYADH_HAIL_DESIGN as d } from "@/data/riyadh-to-hail-route";
 import { vehicles } from "@/data/vehicles";
 import { whatsappLink } from "@/lib/site";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/riyadh-to-hail — "the road north". A layout of its own (not the
@@ -158,6 +159,8 @@ export function RiyadhHailRouteView({
           </dl>
         </div>
       </section>
+
+      <RouteVehicleFares slug="riyadh-to-hail" path="/routes/riyadh-to-hail" />
 
       {/* ── 01 At a glance: answer + facts + kilometre strip ── */}
       <section aria-labelledby="glance" className="bg-white pb-16 pt-16 sm:pb-20 sm:pt-20">

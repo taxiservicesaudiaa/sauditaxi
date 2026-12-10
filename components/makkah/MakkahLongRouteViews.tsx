@@ -57,6 +57,8 @@ export function MakkahToAbhaView({ faqs, crumbs }: P) {
         </div>
       </section>
 
+      <RouteVehicleFares slug="makkah-to-abha" path="/routes/makkah-to-abha" />
+
       <section aria-labelledby="climb-h" className="bg-white py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Head id="climb-h" kicker="≈640–700 km · 8–9 hours with stops" title="Up into the highlands" />
@@ -122,6 +124,8 @@ export function MakkahToAlulaView({ faqs, crumbs }: P) {
           <Pic p={MP.alulaValley} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 50vw, 100vw" priority rounded="rounded-[2rem]" caption />
         </div>
       </section>
+
+      <RouteVehicleFares slug="makkah-to-alula" path="/routes/makkah-to-alula" />
 
       <section aria-labelledby="days-h" className="bg-white py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -258,6 +262,8 @@ export function MakkahToYanbuView({ faqs, crumbs }: P) {
           <p className="mt-6 text-xs text-ink-muted">Photos: {MP.yanbuStreet.caption}; {MP.yanbuHouse.caption}; {MP.yanbuNight.caption}.</p>
         </div>
       </section>
+
+      <RouteVehicleFares slug="makkah-to-yanbu" path="/routes/makkah-to-yanbu" />
 
       <section aria-labelledby="chk-h" className="bg-offwhite py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">

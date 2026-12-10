@@ -8,6 +8,7 @@ import type { Faq } from "@/data/faqs";
 import { ABHA as c, ELEVATION, PHOTOS, type Photo } from "@/data/riyadh-to-abha-route";
 import { vehicles } from "@/data/vehicles";
 import { whatsappLink } from "@/lib/site";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/riyadh-to-abha — "the climb" layout: a full-bleed Asir photo hero
@@ -214,6 +215,8 @@ export function RiyadhAbhaRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cru
           ))}
         </ol>
       </nav>
+
+      <RouteVehicleFares slug="riyadh-to-abha" path="/routes/riyadh-to-abha" />
 
       {/* 1 ── At a glance */}
       <Chapter id="glance" n={1} alt="630 m" title={c.glance.heading}>

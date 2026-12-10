@@ -8,6 +8,7 @@ import type { Faq } from "@/data/faqs";
 import { NEOM as c, NEOM_REVIEWED } from "@/data/riyadh-to-neom-route";
 import { vehicles } from "@/data/vehicles";
 import { whatsappLink } from "@/lib/site";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/riyadh-to-neom — editorial long-read layout: full-bleed photo hero,
@@ -92,6 +93,8 @@ export function RiyadhNeomRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cru
           </dl>
         </div>
       </section>
+
+      <RouteVehicleFares slug="riyadh-to-neom" path="/routes/riyadh-to-neom" />
 
       {/* ── Editorial body with sticky chapter nav ── */}
       <div className="bg-white">

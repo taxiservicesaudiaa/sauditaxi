@@ -174,6 +174,8 @@ export function MadinahToMakkahView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cru
         </div>
       </section>
 
+      <RouteVehicleFares slug="madinah-to-makkah" path="/routes/madinah-to-makkah" />
+
       <section aria-labelledby="route-h" className="bg-white py-20">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:px-8">
           <div>

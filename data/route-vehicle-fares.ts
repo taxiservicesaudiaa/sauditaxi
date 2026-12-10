@@ -14,7 +14,9 @@ const BYSA4 = { licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.or
 const BY4 = { licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/" };
 const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, "_"))}`;
 
-export type VehicleId = "camry" | "fortuner" | "yukon" | "yukon-xl" | "tahoe" | "staria" | "hiace" | "s-class";
+type PhotoId = "camry" | "fortuner" | "yukon" | "yukon-xl" | "tahoe" | "staria" | "hiace" | "s-class";
+// "van" is the owner's standard van class (Staria or H1) and reuses the Staria photo.
+export type VehicleId = PhotoId | "van";
 
 export type VehiclePhoto = {
   src: string;
@@ -38,7 +40,7 @@ export type FareVehicle = {
   photo: VehiclePhoto;
 };
 
-export const VEHICLE_PHOTOS: Record<VehicleId, VehiclePhoto> = {
+export const VEHICLE_PHOTOS: Record<PhotoId, VehiclePhoto> = {
   camry: {
     src: "/images/vehicles/toyota-camry.webp",
     alt: "A silver Toyota Camry saloon parked in a car park, seen from the front left",
@@ -104,6 +106,7 @@ export const FARE_VEHICLES: Record<VehicleId, FareVehicle> = {
   "yukon-xl": { name: "GMC Yukon XL", kind: "Long full-size SUV", nameAr: "GMC Yukon XL", kindAr: "دفع رباعي كبير بقاعدة طويلة", altAr: "سيارة جي إم سي يوكن إكس إل رمادية بقاعدة عجلات طويلة متوقفة أمام منزل", seats: 7, photo: VEHICLE_PHOTOS["yukon-xl"] },
   tahoe: { name: "GMC Yukon / Chevrolet Tahoe", kind: "Full-size SUV", nameAr: "GMC Yukon / Chevrolet Tahoe", kindAr: "دفع رباعي كبير", altAr: "سيارة شيفروليه تاهو بيضاء من نوع الدفع الرباعي متوقفة في موقف سيارات", seats: 7, photo: VEHICLE_PHOTOS.tahoe },
   staria: { name: "Hyundai Staria VIP", kind: "People carrier", nameAr: "Hyundai Staria VIP", kindAr: "فان عائلي", altAr: "سيارة هيونداي ستاريا فضية لنقل الركاب متوقفة في المدينة", seats: 7, photo: VEHICLE_PHOTOS.staria },
+  van: { name: "Hyundai Staria or H1", kind: "Van", nameAr: "Hyundai Staria أو H1", kindAr: "فان", altAr: "سيارة هيونداي ستاريا فضية لنقل الركاب متوقفة في المدينة", seats: 7, photo: VEHICLE_PHOTOS.staria },
   hiace: { name: "Toyota HiAce", kind: "Passenger van", nameAr: "Toyota HiAce", kindAr: "فان ركاب", altAr: "حافلة تويوتا هايس فضية لنقل الركاب متوقفة في شارع", seats: 11, photo: VEHICLE_PHOTOS.hiace },
   "s-class": { name: "Mercedes-Benz S-Class", kind: "Luxury sedan", nameAr: "Mercedes-Benz S-Class", kindAr: "سيدان فاخرة", altAr: "سيارة مرسيدس بنز الفئة S الفاخرة من الأمام", seats: 3, photo: VEHICLE_PHOTOS["s-class"] },
 };
@@ -115,7 +118,8 @@ export type RouteFare = {
   /** Passenger wording when the page already states its own (e.g. "3–4 passengers"); defaults to "Up to N passengers". */
   seats?: string;
 };
-export type RouteFareSet = { from: string; to: string; fares: RouteFare[] };
+/** note: a condition the owner attached to this route's prices, shown under the cards. */
+export type RouteFareSet = { from: string; to: string; fares: RouteFare[]; note?: { en: string; ar: string } };
 
 const f = (vehicle: VehicleId, from: number, seats?: string): RouteFare => ({ vehicle, from, currency: "SAR", ...(seats ? { seats } : {}) });
 const kwd = (vehicle: VehicleId, from: number): RouteFare => ({ vehicle, from, currency: "KWD" });
@@ -125,31 +129,129 @@ export function seatsText(x: RouteFare): string {
 }
 
 export const ROUTE_FARES: Record<string, RouteFareSet> = {
-  "jeddah-to-makkah": { from: "Jeddah", to: "Makkah", fares: [f("camry", 300), f("staria", 350), f("hiace", 500), f("yukon-xl", 600)] },
-  "jeddah-port-to-makkah": { from: "Jeddah Islamic Port", to: "Makkah", fares: [f("camry", 300), f("yukon", 600)] },
-  "jeddah-to-madinah": { from: "Jeddah", to: "Madinah", fares: [f("camry", 450)] },
-  "makkah-to-madinah": { from: "Makkah", to: "Madinah", fares: [f("camry", 400), f("staria", 550), f("yukon-xl", 600), f("hiace", 800)] },
-  "madinah-to-jeddah": { from: "Madinah", to: "Jeddah", fares: [f("camry", 450), f("yukon-xl", 1000)] },
-  "jeddah-to-riyadh": { from: "Jeddah", to: "Riyadh", fares: [f("camry", 1500), f("staria", 1700), f("yukon-xl", 2500)] },
-  "riyadh-to-jeddah": { from: "Riyadh", to: "Jeddah", fares: [f("camry", 1500), f("staria", 1700), f("yukon-xl", 2500)] },
-  "dammam-to-bahrain": { from: "Dammam", to: "Bahrain", fares: [f("camry", 400), f("yukon-xl", 650), f("s-class", 950)] },
-  "dammam-airport-to-bahrain": { from: "Dammam Airport", to: "Bahrain", fares: [f("camry", 400), f("fortuner", 450), f("yukon", 600)] },
-  "dammam-airport-to-khobar": { from: "Dammam Airport", to: "Al Khobar", fares: [f("camry", 150), f("yukon", 300)] },
-  "khobar-to-dammam-airport": { from: "Al Khobar", to: "Dammam Airport", fares: [f("camry", 150), f("yukon", 300)] },
-  "riyadh-to-doha": { from: "Riyadh", to: "Doha", fares: [f("yukon", 3000)] },
-  "doha-to-riyadh": { from: "Doha", to: "Riyadh", fares: [f("yukon", 3000)] },
-  "dammam-to-dubai": { from: "Dammam", to: "Dubai", fares: [f("yukon", 4500)] },
-  "dubai-to-dammam": { from: "Dubai", to: "Dammam", fares: [f("yukon", 4500)] },
-  "riyadh-to-abu-dhabi": { from: "Riyadh", to: "Abu Dhabi", fares: [f("camry", 3500), f("fortuner", 3800), f("tahoe", 4500)] },
+  // Owner price list, 10 Dec 2026 (docs/route-price-list). Airport = city price; Jeddah = Makkah; reverse direction = same
+  // unless the owner priced both directions.
+  // dammam-to-riyadh stays quote-only (owner, 3 Dec 2026) until the owner says otherwise. Extras (HiAce, S-Class) and the Kuwait KWD fares are from earlier owner approvals.
+  "abha-airport-to-jeddah": { from: "Abha Airport", to: "Jeddah", fares: [f("camry", 1200)] },
+  "abha-airport-to-riyadh": { from: "Abha Airport", to: "Riyadh", fares: [f("camry", 1500)] },
+  "abha-to-jeddah": { from: "Abha", to: "Jeddah", fares: [f("camry", 1200)] },
+  "abha-to-riyadh": { from: "Abha", to: "Riyadh", fares: [f("camry", 1500)] },
+  "abqaiq-to-dammam": { from: "Abqaiq", to: "Dammam", fares: [f("camry", 350), f("fortuner", 600)] },
+  "abqaiq-to-dammam-airport": { from: "Abqaiq", to: "Dammam Airport", fares: [f("camry", 350), f("fortuner", 600)] },
   "abu-dhabi-to-riyadh": { from: "Abu Dhabi", to: "Riyadh", fares: [f("camry", 3500), f("fortuner", 3800), f("tahoe", 4500)] },
-  // Pages that already showed these fares (owner prices, 3–7 Dec 2026); the band adds the vehicle photos.
-  "riyadh-to-dammam": { from: "Riyadh", to: "Dammam", fares: [f("camry", 1000), f("yukon", 1500, "Up to 5 passengers")] },
-  "riyadh-to-dubai": { from: "Riyadh", to: "Dubai", fares: [f("camry", 3500, "3–4 passengers"), f("fortuner", 3800, "5–6 passengers"), f("tahoe", 4500, "6–7 passengers")] },
-  "dubai-to-riyadh": { from: "Dubai", to: "Riyadh", fares: [f("camry", 3500, "3–4 passengers"), f("fortuner", 3800, "5–6 passengers"), f("tahoe", 4500, "6–7 passengers")] },
-  "riyadh-to-bahrain": { from: "Riyadh", to: "Bahrain", fares: [f("yukon", 2000)] },
+  "al-khobar-to-doha": { from: "Al Khobar", to: "Doha", fares: [f("fortuner", 1100), f("yukon", 2200)] },
+  "alula-airport-to-jeddah": { from: "AlUla Airport", to: "Jeddah", fares: [f("camry", 1000)] },
+  "alula-airport-to-madinah": { from: "AlUla Airport", to: "Madinah", fares: [f("camry", 800)] },
+  "alula-airport-to-neom": { from: "AlUla Airport", to: "NEOM", fares: [f("camry", 500)] },
+  "alula-airport-to-riyadh": { from: "AlUla Airport", to: "Riyadh", fares: [f("camry", 1700)] },
+  "alula-airport-to-tabuk": { from: "AlUla Airport", to: "Tabuk", fares: [f("camry", 500)] },
+  "alula-to-jeddah": { from: "AlUla", to: "Jeddah", fares: [f("camry", 1000)] },
+  "alula-to-madinah": { from: "AlUla", to: "Madinah", fares: [f("camry", 800)] },
+  "alula-to-neom": { from: "AlUla", to: "NEOM", fares: [f("camry", 500)] },
+  "alula-to-riyadh": { from: "AlUla", to: "Riyadh", fares: [f("camry", 1700)] },
+  "alula-to-tabuk": { from: "AlUla", to: "Tabuk", fares: [f("camry", 500)] },
+  "amman-to-tabuk": { from: "Amman", to: "Tabuk", fares: [f("camry", 1200), f("yukon", 1500)], note: { en: "The sedan fare includes a change of car at the border. The GMC Yukon goes straight through in the same car.", ar: "سعر السيدان يشمل تبديل السيارة عند الحدود، أما GMC Yukon فتكمل الرحلة بالسيارة نفسها دون تبديل." } },
+  "bahrain-airport-to-dammam": { from: "Bahrain Airport", to: "Dammam", fares: [f("camry", 500), f("yukon", 600)] },
   "bahrain-to-riyadh": { from: "Bahrain", to: "Riyadh", fares: [f("yukon", 2000)] },
-  "riyadh-to-kuwait-city": { from: "Riyadh", to: "Kuwait City", fares: [kwd("tahoe", 300)] },
+  "dammam-airport-to-abqaiq": { from: "Dammam Airport", to: "Abqaiq", fares: [f("camry", 350), f("fortuner", 600)] },
+  "dammam-airport-to-bahrain": { from: "Dammam Airport", to: "Bahrain", fares: [f("camry", 500), f("yukon", 600)] },
+  "dammam-airport-to-doha": { from: "Dammam Airport", to: "Doha", fares: [f("fortuner", 1000), f("yukon", 2000)] },
+  "dammam-airport-to-hofuf": { from: "Dammam Airport", to: "Hofuf", fares: [f("fortuner", 700)] },
+  "dammam-airport-to-jubail": { from: "Dammam Airport", to: "Jubail", fares: [f("camry", 450), f("van", 700), f("fortuner", 800)] },
+  "dammam-airport-to-khafji-border": { from: "Dammam Airport", to: "Khafji Border", fares: [f("camry", 500), f("yukon", 1000)] },
+  "dammam-airport-to-khobar": { from: "Dammam Airport", to: "Al Khobar", fares: [f("camry", 200), f("fortuner", 250)] },
+  "dammam-airport-to-riyadh": { from: "Dammam Airport", to: "Riyadh", fares: [f("camry", 550), f("fortuner", 700), f("van", 750), f("yukon", 1000)] },
+  "dammam-to-abqaiq": { from: "Dammam", to: "Abqaiq", fares: [f("camry", 350), f("fortuner", 600)] },
+  "dammam-to-bahrain": { from: "Dammam", to: "Bahrain", fares: [f("camry", 500), f("yukon-xl", 600), f("s-class", 950)] },
+  "dammam-to-bahrain-airport": { from: "Dammam", to: "Bahrain Airport", fares: [f("camry", 500), f("yukon", 600)] },
+  "dammam-to-dubai": { from: "Dammam", to: "Dubai", fares: [f("yukon", 4000)] },
+  "dammam-to-hofuf": { from: "Dammam", to: "Hofuf", fares: [f("fortuner", 700)] },
+  "dammam-to-jubail": { from: "Dammam", to: "Jubail", fares: [f("camry", 450), f("van", 700), f("fortuner", 800)] },
+  "dammam-to-khafji-border": { from: "Dammam", to: "Khafji Border", fares: [f("camry", 500), f("yukon", 1000)] },
+  "dammam-to-khobar": { from: "Dammam", to: "Al Khobar", fares: [f("camry", 200), f("fortuner", 250)] },
+  "dammam-to-kuwait-airport": { from: "Dammam", to: "Kuwait Airport", fares: [f("camry", 500), f("yukon", 1200)] },
+  "dammam-to-kuwait-city": { from: "Dammam", to: "Kuwait City", fares: [f("camry", 500), f("yukon", 1200)] },
+  "dammam-to-qatar-border": { from: "Dammam", to: "Qatar Border", fares: [f("camry", 500), f("fortuner", 1000), f("yukon", 2000)] },
+  "doha-to-al-khobar": { from: "Doha", to: "Al Khobar", fares: [f("fortuner", 1100), f("yukon", 2200)] },
+  "doha-to-dammam-airport": { from: "Doha", to: "Dammam Airport", fares: [f("fortuner", 1000), f("yukon", 2000)] },
+  "doha-to-riyadh": { from: "Doha", to: "Riyadh", fares: [f("fortuner", 1500), f("yukon", 2500)] },
+  "dubai-to-dammam": { from: "Dubai", to: "Dammam", fares: [f("yukon", 4500)] },
+  "dubai-to-jeddah": { from: "Dubai", to: "Jeddah", fares: [f("yukon", 8000)] },
+  "dubai-to-riyadh": { from: "Dubai", to: "Riyadh", fares: [f("camry", 3500, "3–4 passengers"), f("fortuner", 3800, "5–6 passengers"), f("tahoe", 4500, "6–7 passengers")] },
+  "hail-to-riyadh": { from: "Hail", to: "Riyadh", fares: [f("camry", 1000)] },
+  "hofuf-to-dammam": { from: "Hofuf", to: "Dammam", fares: [f("fortuner", 700)] },
+  "hofuf-to-dammam-airport": { from: "Hofuf", to: "Dammam Airport", fares: [f("fortuner", 700)] },
+  "hofuf-to-riyadh": { from: "Hofuf", to: "Riyadh", fares: [f("camry", 600), f("yukon", 1000)] },
+  "jeddah-airport-to-madinah": { from: "Jeddah Airport", to: "Madinah", fares: [f("camry", 350), f("van", 450), f("fortuner", 600), f("yukon", 1000)], note: { en: "Umrah travellers collected at Jeddah Airport: add 90 SAR for airport parking. Other travellers pay the fare shown.", ar: "لمسافري العمرة الذين نستقبلهم في مطار جدة: يُضاف 90 ريالًا رسوم موقف المطار. باقي المسافرين يدفعون السعر الظاهر." } },
+  "jeddah-airport-to-riyadh": { from: "Jeddah Airport", to: "Riyadh", fares: [f("camry", 1500), f("fortuner", 1700), f("van", 2500), f("yukon", 3000)], note: { en: "Umrah travellers collected at Jeddah Airport: add 90 SAR for airport parking. Other travellers pay the fare shown.", ar: "لمسافري العمرة الذين نستقبلهم في مطار جدة: يُضاف 90 ريالًا رسوم موقف المطار. باقي المسافرين يدفعون السعر الظاهر." } },
+  "jeddah-airport-to-taif": { from: "Jeddah Airport", to: "Taif", fares: [f("camry", 500), f("van", 500), f("fortuner", 600)], note: { en: "Umrah travellers collected at Jeddah Airport: add 90 SAR for airport parking. Other travellers pay the fare shown.", ar: "لمسافري العمرة الذين نستقبلهم في مطار جدة: يُضاف 90 ريالًا رسوم موقف المطار. باقي المسافرين يدفعون السعر الظاهر." } },
+  "jeddah-airport-to-yanbu": { from: "Jeddah Airport", to: "Yanbu", fares: [f("camry", 550), f("fortuner", 1000)], note: { en: "Umrah travellers collected at Jeddah Airport: add 90 SAR for airport parking. Other travellers pay the fare shown.", ar: "لمسافري العمرة الذين نستقبلهم في مطار جدة: يُضاف 90 ريالًا رسوم موقف المطار. باقي المسافرين يدفعون السعر الظاهر." } },
+  "jeddah-port-to-makkah": { from: "Jeddah Islamic Port", to: "Makkah", fares: [f("camry", 300), f("yukon", 600)] },
+  "jeddah-to-abha": { from: "Jeddah", to: "Abha", fares: [f("camry", 1200)] },
+  "jeddah-to-alula": { from: "Jeddah", to: "AlUla", fares: [f("camry", 1000)] },
+  "jeddah-to-dubai": { from: "Jeddah", to: "Dubai", fares: [f("yukon", 8000)] },
+  "jeddah-to-madinah": { from: "Jeddah", to: "Madinah", fares: [f("camry", 350), f("van", 450), f("fortuner", 600), f("yukon", 1000)] },
+  "jeddah-to-makkah": { from: "Jeddah", to: "Makkah", fares: [f("camry", 300), f("staria", 350), f("hiace", 500), f("yukon-xl", 600)] },
+  "jeddah-to-riyadh": { from: "Jeddah", to: "Riyadh", fares: [f("camry", 1500), f("fortuner", 1700), f("van", 2500), f("yukon-xl", 3000)] },
+  "jeddah-to-taif": { from: "Jeddah", to: "Taif", fares: [f("camry", 500), f("van", 500), f("fortuner", 600)] },
+  "jeddah-to-yanbu": { from: "Jeddah", to: "Yanbu", fares: [f("camry", 550), f("fortuner", 1000)] },
+  "jizan-to-riyadh": { from: "Jizan", to: "Riyadh", fares: [f("camry", 2000), f("yukon", 3500)] },
+  "jubail-to-dammam": { from: "Jubail", to: "Dammam", fares: [f("camry", 450), f("van", 700), f("fortuner", 800)] },
+  "jubail-to-dammam-airport": { from: "Jubail", to: "Dammam Airport", fares: [f("camry", 450), f("van", 700), f("fortuner", 800)] },
+  "jubail-to-riyadh": { from: "Jubail", to: "Riyadh", fares: [f("camry", 700), f("fortuner", 800), f("yukon", 1500)] },
+  "khafji-border-to-dammam": { from: "Khafji Border", to: "Dammam", fares: [f("camry", 500), f("yukon", 1000)] },
+  "khafji-border-to-dammam-airport": { from: "Khafji Border", to: "Dammam Airport", fares: [f("camry", 500), f("yukon", 1000)] },
+  "khobar-to-dammam": { from: "Al Khobar", to: "Dammam", fares: [f("camry", 200), f("fortuner", 250)] },
+  "khobar-to-dammam-airport": { from: "Al Khobar", to: "Dammam Airport", fares: [f("camry", 200), f("fortuner", 250)] },
+  "khobar-to-riyadh": { from: "Khobar", to: "Riyadh", fares: [f("camry", 650), f("fortuner", 800), f("van", 800), f("yukon", 1200)] },
+  "kuwait-airport-to-dammam": { from: "Kuwait Airport", to: "Dammam", fares: [f("camry", 500), f("yukon", 1200)] },
+  "kuwait-city-to-dammam": { from: "Kuwait City", to: "Dammam", fares: [f("camry", 500), f("yukon", 1200)] },
   "kuwait-city-to-riyadh": { from: "Kuwait City", to: "Riyadh", fares: [kwd("tahoe", 300)] },
+  "madinah-to-alula": { from: "Madinah", to: "AlUla", fares: [f("camry", 800)] },
+  "madinah-to-jeddah": { from: "Madinah", to: "Jeddah", fares: [f("camry", 350), f("van", 450), f("fortuner", 600), f("yukon-xl", 1000)] },
+  "madinah-to-jeddah-airport": { from: "Madinah", to: "Jeddah Airport", fares: [f("camry", 350), f("van", 450), f("fortuner", 600), f("yukon", 1000)] },
+  "madinah-to-makkah": { from: "Madinah", to: "Makkah", fares: [f("camry", 350), f("van", 450), f("fortuner", 600), f("yukon", 1000)] },
+  "makkah-to-abha": { from: "Makkah", to: "Abha", fares: [f("camry", 1200)] },
+  "makkah-to-alula": { from: "Makkah", to: "AlUla", fares: [f("camry", 1000)] },
+  "makkah-to-madinah": { from: "Makkah", to: "Madinah", fares: [f("camry", 350), f("van", 450), f("fortuner", 600), f("hiace", 800), f("yukon-xl", 1000)] },
+  "makkah-to-riyadh": { from: "Makkah", to: "Riyadh", fares: [f("camry", 1500), f("fortuner", 1700), f("van", 2500), f("yukon", 3000)] },
+  "makkah-to-taif": { from: "Makkah", to: "Taif", fares: [f("camry", 500), f("van", 500), f("fortuner", 600)] },
+  "makkah-to-yanbu": { from: "Makkah", to: "Yanbu", fares: [f("camry", 550), f("fortuner", 1000)] },
+  "manama-to-dammam": { from: "Manama", to: "Dammam", fares: [f("camry", 500), f("yukon", 600)] },
+  "neom-to-alula": { from: "NEOM", to: "AlUla", fares: [f("camry", 500)] },
+  "neom-to-riyadh": { from: "NEOM", to: "Riyadh", fares: [f("camry", 2500), f("yukon", 5000)] },
+  "qassim-to-riyadh": { from: "Qassim", to: "Riyadh", fares: [f("camry", 600), f("fortuner", 700), f("yukon", 1200)] },
+  "riyadh-airport-to-jeddah": { from: "Riyadh Airport", to: "Jeddah", fares: [f("camry", 1500), f("fortuner", 1700), f("van", 2500), f("yukon", 3000)] },
+  "riyadh-airport-to-makkah": { from: "Riyadh Airport", to: "Makkah", fares: [f("camry", 1500), f("fortuner", 1700), f("van", 2500), f("yukon", 3000)] },
+  "riyadh-to-abha": { from: "Riyadh", to: "Abha", fares: [f("camry", 1500)] },
+  "riyadh-to-abu-dhabi": { from: "Riyadh", to: "Abu Dhabi", fares: [f("camry", 3500), f("fortuner", 3800), f("tahoe", 4500)] },
+  "riyadh-to-alula": { from: "Riyadh", to: "AlUla", fares: [f("camry", 1700)] },
+  "riyadh-to-bahrain": { from: "Riyadh", to: "Bahrain", fares: [f("yukon", 2000)] },
+  "riyadh-to-dammam": { from: "Riyadh", to: "Dammam", fares: [f("camry", 700), f("yukon", 1000, "Up to 5 passengers")] },
+  "riyadh-to-doha": { from: "Riyadh", to: "Doha", fares: [f("fortuner", 1500), f("yukon", 2500)] },
+  "riyadh-to-dubai": { from: "Riyadh", to: "Dubai", fares: [f("camry", 3500, "3–4 passengers"), f("fortuner", 3800, "5–6 passengers"), f("tahoe", 4500, "6–7 passengers")] },
+  "riyadh-to-hail": { from: "Riyadh", to: "Hail", fares: [f("camry", 1000)] },
+  "riyadh-to-hofuf": { from: "Riyadh", to: "Hofuf", fares: [f("camry", 600), f("yukon", 1000)] },
+  "riyadh-to-jeddah": { from: "Riyadh", to: "Jeddah", fares: [f("camry", 1500), f("fortuner", 1700), f("van", 2500), f("yukon-xl", 3000)] },
+  "riyadh-to-jizan": { from: "Riyadh", to: "Jizan", fares: [f("camry", 2000), f("yukon", 3500)] },
+  "riyadh-to-jubail": { from: "Riyadh", to: "Jubail", fares: [f("camry", 700), f("fortuner", 800), f("yukon", 1500)] },
+  "riyadh-to-khobar": { from: "Riyadh", to: "Khobar", fares: [f("camry", 650), f("fortuner", 800), f("van", 800), f("yukon", 1200)] },
+  "riyadh-to-kuwait-city": { from: "Riyadh", to: "Kuwait City", fares: [kwd("tahoe", 300)] },
+  "riyadh-to-makkah": { from: "Riyadh", to: "Makkah", fares: [f("camry", 1500), f("fortuner", 1700), f("van", 2500), f("yukon", 3000)] },
+  "riyadh-to-neom": { from: "Riyadh", to: "NEOM", fares: [f("camry", 2500), f("yukon", 5000)] },
+  "riyadh-to-qassim": { from: "Riyadh", to: "Qassim", fares: [f("camry", 600), f("fortuner", 700), f("yukon", 1200)] },
+  "riyadh-to-tabuk": { from: "Riyadh", to: "Tabuk", fares: [f("camry", 1700), f("yukon", 3500)] },
+  "riyadh-to-taif": { from: "Riyadh", to: "Taif", fares: [f("camry", 1200), f("yukon", 1500)] },
+  "tabuk-to-alula": { from: "Tabuk", to: "AlUla", fares: [f("camry", 500)] },
+  "tabuk-to-amman": { from: "Tabuk", to: "Amman", fares: [f("camry", 1200), f("yukon", 1500)], note: { en: "The sedan fare includes a change of car at the border. The GMC Yukon goes straight through in the same car.", ar: "سعر السيدان يشمل تبديل السيارة عند الحدود، أما GMC Yukon فتكمل الرحلة بالسيارة نفسها دون تبديل." } },
+  "tabuk-to-riyadh": { from: "Tabuk", to: "Riyadh", fares: [f("camry", 1700), f("yukon", 3500)] },
+  "taif-airport-to-makkah": { from: "Taif Airport", to: "Makkah", fares: [f("camry", 500), f("van", 500), f("fortuner", 600)] },
+  "taif-to-jeddah": { from: "Taif", to: "Jeddah", fares: [f("camry", 500), f("van", 500), f("fortuner", 600)] },
+  "taif-to-jeddah-airport": { from: "Taif", to: "Jeddah Airport", fares: [f("camry", 500), f("van", 500), f("fortuner", 600)] },
+  "taif-to-makkah": { from: "Taif", to: "Makkah", fares: [f("camry", 500), f("van", 500), f("fortuner", 600)] },
+  "taif-to-riyadh": { from: "Taif", to: "Riyadh", fares: [f("camry", 1200), f("yukon", 1500)] },
+  "yanbu-to-jeddah": { from: "Yanbu", to: "Jeddah", fares: [f("camry", 550), f("fortuner", 1000)] },
+  "yanbu-to-jeddah-airport": { from: "Yanbu", to: "Jeddah Airport", fares: [f("camry", 550), f("fortuner", 1000)] },
 };
 
 export function getRouteFares(slug: string): RouteFareSet | undefined {
@@ -191,6 +293,30 @@ const PLACE_AR: Record<string, string> = {
   Dubai: "دبي",
   "Abu Dhabi": "أبوظبي",
   "Kuwait City": "الكويت",
+  "Kuwait Airport": "مطار الكويت",
+  Abha: "أبها",
+  "Abha Airport": "مطار أبها",
+  Abqaiq: "بقيق",
+  "AlUla": "العلا",
+  "AlUla Airport": "مطار العلا",
+  Amman: "عمّان",
+  "Bahrain Airport": "مطار البحرين",
+  Hail: "حائل",
+  Hofuf: "الهفوف",
+  "Jeddah Airport": "مطار جدة",
+  Jizan: "جازان",
+  Jubail: "الجبيل",
+  "Khafji Border": "منفذ الخفجي",
+  Khobar: "الخبر",
+  Manama: "المنامة",
+  NEOM: "نيوم",
+  Qassim: "القصيم",
+  "Qatar Border": "منفذ سلوى (الحدود القطرية)",
+  "Riyadh Airport": "مطار الرياض",
+  Tabuk: "تبوك",
+  Taif: "الطائف",
+  "Taif Airport": "مطار الطائف",
+  Yanbu: "ينبع",
 };
 
 export function placeAr(name: string): string {

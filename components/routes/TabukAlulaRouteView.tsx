@@ -7,6 +7,7 @@ import type { Faq } from "@/data/faqs";
 import { vehicles } from "@/data/vehicles";
 import { TABUK_ALULA as c, TABUK_ALULA_PHOTOS as P, type AlulaPhoto } from "@/data/tabuk-to-alula-route";
 import { whatsappLink } from "@/lib/site";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/tabuk-to-alula — "sandstone journey" layout: an AlUla valley hero
@@ -89,6 +90,8 @@ export function TabukAlulaRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cru
           <p className="mt-3 text-xs text-white/60">{P.valley.caption}</p>
         </div>
       </section>
+
+      <RouteVehicleFares slug="tabuk-to-alula" path="/routes/tabuk-to-alula" />
 
       {/* ── At a glance: journey sequence ── */}
       <section aria-labelledby="glance-h" className="bg-offwhite py-16">

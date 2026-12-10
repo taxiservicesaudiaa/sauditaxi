@@ -263,7 +263,7 @@ const baseRoutes: Route[] = [
   {
     slug: "riyadh-to-dammam",
     metaTitle: "Riyadh to Dammam Taxi & Private Transfer | Book Now",
-    metaDescription: "Private car from your Riyadh door to Dammam: sedan from 1,000 SAR, SUV from 1,500 SAR one way for the whole car. About 4 hours on Highway 40. Book 24/7 on WhatsApp.",
+    metaDescription: "Private car from your Riyadh door to Dammam: sedan from 700 SAR, SUV from 1,000 SAR one way for the whole car. About 4 hours on Highway 40. Book 24/7 on WhatsApp.",
     from: "Riyadh",
     to: "Dammam",
     category: "intercity",
@@ -699,7 +699,7 @@ const baseRoutes: Route[] = [
   {
     slug: "dammam-to-bahrain",
     metaTitle: "Dammam to Bahrain Private Transfer – Book Your Taxi",
-    metaDescription: "Book a private cross-border transfer from Dammam to Bahrain (70 km, 1 hour 15 min). Door-to-door service into Bahrain, sedan from 400 SAR.",
+    metaDescription: "Book a private cross-border transfer from Dammam to Bahrain (70 km, 1 hour 15 min). Door-to-door service into Bahrain, sedan from 500 SAR.",
     from: "Dammam",
     to: "Bahrain",
     category: "border",
@@ -821,7 +821,7 @@ const baseRoutes: Route[] = [
     relatedCitySlugs: ["khobar", "dammam"],
     metaTitle: "Private Taxi: Dammam Airport to Al Khobar",
     metaDescription:
-      "Travel from Dammam Airport to Al Khobar (35 km, about 30 min) in a comfortable private vehicle with a professional driver. No shared rides, sedan from 150 SAR.",
+      "Travel from Dammam Airport to Al Khobar (35 km, about 30 min) in a comfortable private vehicle with a professional driver. No shared rides, sedan from 200 SAR.",
     lastUpdated: "2026-08-05",
     sections: [
       {
@@ -897,7 +897,7 @@ const baseRoutes: Route[] = [
     relatedCitySlugs: ["madinah", "jeddah"],
     metaTitle: "Madinah to Jeddah Airport Transfer – Private Taxi",
     metaDescription:
-      "Book a private transfer from Madinah to Jeddah Airport (420 km, about 4 hours) for your departure flight. Sedan from 450 SAR, 24/7.",
+      "Book a private transfer from Madinah to Jeddah Airport (420 km, about 4 hours) for your departure flight. Sedan from 350 SAR, 24/7.",
     lastUpdated: "2026-08-05",
     sections: [
       {
@@ -1195,7 +1195,7 @@ const baseRoutes: Route[] = [
     relatedCitySlugs: ["dammam", "khobar"],
     metaTitle: "Private Taxi: Dammam Airport to Bahrain",
     metaDescription:
-      "Reserve a private Dammam Airport to Bahrain taxi (~100 km, 1 hr 30 min). Comfortable vehicle for the long-distance drive toward Bahrain, sedan from 400 SAR.",
+      "Reserve a private Dammam Airport to Bahrain taxi (~100 km, 1 hr 30 min). Comfortable vehicle for the long-distance drive toward Bahrain, sedan from 500 SAR.",
     sections: [
       {
         heading: "From the arrivals hall straight to Bahrain",
@@ -2189,7 +2189,7 @@ const baseRoutes: Route[] = [
     relatedCitySlugs: ["riyadh", "dammam"],
     metaTitle: "Riyadh to Doha Road Transfer – Private Long-Distance Taxi",
     metaDescription:
-      "Private car from Riyadh to Doha (~570-600 km, ~5.5-6.5 hours driving via Salwa). GMC Yukon from 3,000 SAR, 24/7.",
+      "Private car from Riyadh to Doha (~570-600 km, ~5.5-6.5 hours driving via Salwa). Toyota Fortuner from 1,500 SAR, GMC Yukon from 2,500 SAR, 24/7.",
     richLayout: {
       journeyFlow: [
         { label: "Riyadh Departure", detail: "Pickup from your address" },
@@ -2272,7 +2272,7 @@ const baseRoutes: Route[] = [
     relatedCitySlugs: ["riyadh", "dammam"],
     metaTitle: "Doha to Riyadh Transfer – Private Cross-Border Road Journey",
     metaDescription:
-      "Private car from Doha to Riyadh (~570-600 km, ~5.5-6.5 hours driving via Salwa). GMC Yukon from 3,000 SAR, WhatsApp booking.",
+      "Private car from Doha to Riyadh (~570-600 km, ~5.5-6.5 hours driving via Salwa). Toyota Fortuner from 1,500 SAR, GMC Yukon from 2,500 SAR, WhatsApp booking.",
     richLayout: {
       journeyFlow: [
         { label: "Doha Departure", detail: "Pickup from your address" },
@@ -2687,7 +2687,7 @@ const baseRoutes: Route[] = [
     relatedCitySlugs: ["dammam", "khobar"],
     metaTitle: "Dammam to Dubai Taxi – Eastern Province Road Journey",
     metaDescription:
-      "Private taxi from Dammam to Dubai (~850-870 km, ~7.5-8 hours driving via Al Batha). GMC Yukon from 4,500 SAR, WhatsApp booking.",
+      "Private taxi from Dammam to Dubai (~850-870 km, ~7.5-8 hours driving via Al Batha). GMC Yukon from 4,000 SAR, WhatsApp booking.",
     richLayout: {
       journeyFlow: [
         { label: "Dammam Departure", detail: "Pickup from your Eastern Province address" },

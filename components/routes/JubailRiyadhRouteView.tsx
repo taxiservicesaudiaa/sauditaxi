@@ -25,6 +25,7 @@ import type { Faq } from "@/data/faqs";
 import { JUBAIL_RIYADH as c, JUBAIL_RIYADH_REVIEWED } from "@/data/jubail-to-riyadh-route";
 import { vehicles } from "@/data/vehicles";
 import { whatsappLink } from "@/lib/site";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/jubail-to-riyadh — "compound gate to capital". Its own layout:
@@ -94,6 +95,8 @@ export function JubailRiyadhRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
           </div>
         </div>
       </section>
+
+      <RouteVehicleFares slug="jubail-to-riyadh" path="/routes/jubail-to-riyadh" />
 
       {/* ── At a glance: answer + spec grid ── */}
       <section aria-labelledby="glance" className="bg-white py-14 sm:py-20">

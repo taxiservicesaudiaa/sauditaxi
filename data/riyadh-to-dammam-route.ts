@@ -13,7 +13,7 @@ import { KHOBAR_PHOTOS } from "@/data/khobar-city-page";
  * and an Eastern Province drop-off board. Kept distinct from /routes/riyadh-to-khobar, /routes/riyadh-to-jubail
  * and /routes/riyadh-to-bahrain, which cover their own destinations.
  *
- * PRICES (user, 3 Dec 2026, from the reference page the owner matches): sedan 1,000 SAR, SUV 1,500 SAR, Riyadh to
+ * PRICES (owner price list, 10 Dec 2026): sedan 700 SAR, SUV 1,000 SAR, Riyadh to
  * Dammam. Shown as one way, for the whole car. Other vehicles and other Eastern Province drop-offs are quoted.
  * OWNER-CONFIRMED: 24/7 (WhatsApp chat, calls and email: "Chat with us on WhatsApp 24/7, call us any time, and email
  * us about anything", 3 Dec 2026); stops anywhere on request; no overnight stays (30 Nov 2026); drivers speak Arabic
@@ -48,14 +48,14 @@ export const R2D = {
   h1: "Riyadh to Dammam Taxi and Private Transfer",
   kicker: "Intercity private transfer · Riyadh → Dammam",
   intro:
-    "A private car and driver from your door in Riyadh to your address in Dammam, about four hours away along Highway 40. Fares start from 1,000 SAR for a sedan and 1,500 SAR for an SUV, for the whole car. Nobody else rides with you, and you leave when it suits you.",
+    "A private car and driver from your door in Riyadh to your address in Dammam, about four hours away along Highway 40. Fares start from 700 SAR for a sedan and 1,000 SAR for an SUV, for the whole car. Nobody else rides with you, and you leave when it suits you.",
   summary:
-    "Riyadh to Dammam is about 414 km by road from central Riyadh to central Dammam, almost all of it on Highway 40, the Riyadh–Dammam expressway. Driving takes about 4 hours in normal traffic. A private sedan costs from 1,000 SAR and a private SUV from 1,500 SAR, one way for the whole car. The car can leave at any hour, collects you from your address and drops you at your door in Dammam, Al Khobar, Dhahran or King Fahd International Airport.",
+    "Riyadh to Dammam is about 414 km by road from central Riyadh to central Dammam, almost all of it on Highway 40, the Riyadh–Dammam expressway. Driving takes about 4 hours in normal traffic. A private sedan costs from 700 SAR and a private SUV from 1,000 SAR, one way for the whole car. The car can leave at any hour, collects you from your address and drops you at your door in Dammam, Al Khobar, Dhahran or King Fahd International Airport.",
   board: {
     label: "Riyadh → Dammam · one way",
     fares: [
-      { vehicle: "Sedan", eg: "Toyota Camry or similar", price: "1,000 SAR" },
-      { vehicle: "SUV", eg: "GMC Yukon or similar", price: "1,500 SAR" },
+      { vehicle: "Sedan", eg: "Toyota Camry or similar", price: "700 SAR" },
+      { vehicle: "SUV", eg: "GMC Yukon or similar", price: "1,000 SAR" },
     ],
     per: "Per car, not per person",
     rows: [
@@ -71,7 +71,7 @@ export const R2D = {
       { q: "How far?", a: "About 414 km from central Riyadh to central Dammam; 400–425 km to most addresses in the Dammam, Khobar and Dhahran area." },
       { q: "How long?", a: "About 4 hours of driving in normal traffic. Leaving Riyadh at rush hour can add time." },
       { q: "Which road?", a: "Highway 40, the Riyadh–Dammam expressway, almost the whole way." },
-      { q: "How much?", a: "Sedan from 1,000 SAR, SUV from 1,500 SAR, one way for the car. Vans and minibuses on request." },
+      { q: "How much?", a: "Sedan from 700 SAR, SUV from 1,000 SAR, one way for the car. Vans and minibuses on request." },
     ],
   },
   ledger: {
@@ -168,8 +168,8 @@ export const R2D = {
     heading: "Riyadh to Dammam price",
     intro: "You pay for the car, not the seats. Three colleagues in a sedan or five family members in the SUV pay the same as one traveller, as long as everyone and the bags fit.",
     fares: [
-      { vehicle: "Private sedan", price: "1,000 SAR", eg: "A Toyota Camry, Hyundai Sonata or similar", fits: "Up to 3 passengers with 3 bags" },
-      { vehicle: "Private SUV", price: "1,500 SAR", eg: "A GMC Yukon, Toyota Land Cruiser or similar", fits: "Up to 5 passengers with 4 bags" },
+      { vehicle: "Private sedan", price: "700 SAR", eg: "A Toyota Camry, Hyundai Sonata or similar", fits: "Up to 3 passengers with 3 bags" },
+      { vehicle: "Private SUV", price: "1,000 SAR", eg: "A GMC Yukon, Toyota Land Cruiser or similar", fits: "Up to 5 passengers with 4 bags" },
     ],
     per: "Riyadh to Dammam, one way, for the whole car",
     covers: [
@@ -201,19 +201,19 @@ export const R2D = {
     items: [
       { title: "Tell us the trip", text: "Your Riyadh pickup, the Dammam address, the day and the time you want to leave." },
       { title: "Who's travelling", text: "How many people and bags, and any child seats with the children's ages." },
-      { title: "Get the fare", text: "Sedan from 1,000 SAR or SUV from 1,500 SAR to Dammam; we confirm your exact fare, and other cars and places are quoted." },
+      { title: "Get the fare", text: "Sedan from 700 SAR or SUV from 1,000 SAR to Dammam; we confirm your exact fare, and other cars and places are quoted." },
       { title: "Confirm", text: "You get the car, the fare and the pickup time in writing." },
       { title: "Travel", text: "The driver collects you and takes you to the door. Drivers speak Arabic and Urdu." },
     ],
   },
   cta: {
     heading: "Book Your Riyadh to Dammam Transfer",
-    text: "Send the Riyadh pickup, the Dammam address, your travel day and the number of travellers and bags. A sedan starts from 1,000 SAR and an SUV from 1,500 SAR, and the exact fare is confirmed with you before the day.",
+    text: "Send the Riyadh pickup, the Dammam address, your travel day and the number of travellers and bags. A sedan starts from 700 SAR and an SUV from 1,000 SAR, and the exact fare is confirmed with you before the day.",
   },
 };
 
 export const R2D_FAQS: Faq[] = [
-  { question: "How much is a taxi from Riyadh to Dammam?", answer: "A private sedan from Riyadh to Dammam starts from 1,000 SAR and a private SUV from 1,500 SAR, one way for the whole car. We confirm the exact fare for your trip before you travel. Vans and minibuses are quoted on request." },
+  { question: "How much is a taxi from Riyadh to Dammam?", answer: "A private sedan from Riyadh to Dammam starts from 700 SAR and a private SUV from 1,000 SAR, one way for the whole car. We confirm the exact fare for your trip before you travel. Vans and minibuses are quoted on request." },
   { question: "Is the fare per person?", answer: "No. The fare is for the car, so everyone travelling together pays one price, as long as all the passengers and bags fit in the vehicle you choose." },
   { question: "How far is Dammam from Riyadh by road?", answer: "About 414 km from central Riyadh to central Dammam. Most addresses in Dammam, Al Khobar and Dhahran are 400–425 km away." },
   { question: "How long is the drive from Riyadh to Dammam?", answer: "About 4 hours of driving in normal traffic. Leaving Riyadh during the morning or evening rush can add time, and so can any stops you ask for." },

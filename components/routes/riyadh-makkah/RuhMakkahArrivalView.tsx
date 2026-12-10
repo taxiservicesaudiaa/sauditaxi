@@ -9,6 +9,7 @@ import { RMC_PHOTOS as P, RMC_VEHICLES } from "@/data/riyadh-makkah/shared";
 import { LIGHT_HERO_PAD, lightHeroBg } from "@/components/makkah/kit";
 import { whatsappLink } from "@/lib/site";
 import { RUH_STATUS_NOTICE } from "@/data/airport-status";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/riyadh-airport-to-makkah (report 104). "From arrivals to the holy city": a light split hero with the
@@ -88,6 +89,8 @@ export function RuhMakkahArrivalView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cr
           <p className="mt-10 max-w-3xl rounded-2xl bg-white/70 p-5 text-[15px] leading-relaxed text-ink ring-1 ring-hairline">{c.summary}</p>
         </div>
       </section>
+
+      <RouteVehicleFares slug="riyadh-airport-to-makkah" path="/routes/riyadh-airport-to-makkah" />
 
       {/* Three ways */}
       <section aria-labelledby="ways-h" className="bg-white py-16 sm:py-24">
