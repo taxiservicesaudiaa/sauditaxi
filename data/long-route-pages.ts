@@ -28,6 +28,8 @@ import { X2R, X2R_FAQS, X2R_PATH, X2R_REVIEWED, X2R_PHOTOS } from "@/data/dubai-
 import { R2K, R2K_FAQS, R2K_PATH, R2K_REVIEWED, KUWAIT_PHOTOS, KUWAIT_FARE } from "@/data/riyadh-to-kuwait-route";
 import { K2R, K2R_FAQS, K2R_PATH, K2R_REVIEWED, K2R_PHOTOS } from "@/data/kuwait-to-riyadh-route";
 import { KB, KB_FAQS, KB_PATH, KB_PHOTOS, KB_REVIEWED } from "@/data/khobar-to-bahrain-route";
+import { D2B, D2B_FAQS, D2B_PATH, D2B_PHOTOS, D2B_REVIEWED } from "@/data/dammam-to-bahrain-route";
+import { DMB, DMB_FAQS, DMB_PATH, DMB_PHOTOS, DMB_REVIEWED } from "@/data/dammam-airport-to-bahrain-route";
 import { RT, RT_FAQS, RT_PATH, RT_PHOTOS, RT_REVIEWED } from "@/data/riyadh-to-tabuk-route";
 import { RAR, RAR_FAQS, RAR_PATH, RAR_PHOTOS, RAR_REVIEWED } from "@/data/riyadh-airport-to-riyadh-route";
 import { R2A, R2A_FAQS, R2A_PATH, R2A_PHOTOS, R2A_REVIEWED } from "@/data/riyadh-to-riyadh-airport-route";
@@ -67,7 +69,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -210,6 +212,68 @@ export const longRoutePages: Record<string, LongRoutePage> = {
       { "@type": "Country", name: "Bahrain", sameAs: "https://en.wikipedia.org/wiki/Bahrain" },
     ],
     ogImage: KB_PHOTOS.hero.src,
+  },
+  // Rebuilt 10 Dec 2026: components/routes/DammamBahrainRouteView.tsx (data/dammam-to-bahrain-route.ts).
+  "dammam-to-bahrain": {
+    path: D2B_PATH,
+    reviewed: D2B_REVIEWED,
+    h1: D2B.h1,
+    summary: D2B.summary,
+    faqs: D2B_FAQS,
+    serviceName: "Dammam to Bahrain Private Transfer",
+    serviceType: "Cross-border Transfer",
+    areaServed: ["Dammam", "Bahrain"],
+    view: "dammam-bahrain",
+    offers: fareOffers("dammam-to-bahrain"),
+    image: { src: D2B_PHOTOS.hero.src, alt: D2B_PHOTOS.hero.alt, credit: D2B_PHOTOS.hero.credit },
+    places: [
+      { name: "Dammam", lat: 26.4344, lon: 50.1033, region: "Eastern Province" },
+      { name: "Manama", lat: 26.2357, lon: 50.5765, region: "Capital Governorate, Bahrain" },
+    ],
+    geo: { region: "BH-13", placename: "Manama, Bahrain", lat: 26.2357, lon: 50.5765 },
+    mentions: [
+      { "@type": "City", name: "Dammam", sameAs: "https://en.wikipedia.org/wiki/Dammam" },
+      { "@type": "Place", name: "King Fahd Causeway", sameAs: "https://en.wikipedia.org/wiki/King_Fahd_Causeway" },
+      { "@type": "Place", name: "Umm an Nasan", sameAs: "https://en.wikipedia.org/wiki/Umm_an_Nasan" },
+      { "@type": "City", name: "Manama", sameAs: "https://en.wikipedia.org/wiki/Manama" },
+      { "@type": "Place", name: "Seef", sameAs: "https://en.wikipedia.org/wiki/Seef" },
+      { "@type": "Place", name: "Juffair", sameAs: "https://en.wikipedia.org/wiki/Juffair" },
+      { "@type": "City", name: "Riffa", sameAs: "https://en.wikipedia.org/wiki/Riffa" },
+      { "@type": "Place", name: "Amwaj Islands", sameAs: "https://en.wikipedia.org/wiki/Amwaj_Islands" },
+      { "@type": "Airport", name: "Bahrain International Airport", iataCode: "BAH", sameAs: "https://en.wikipedia.org/wiki/Bahrain_International_Airport" },
+      { "@type": "Country", name: "Bahrain", sameAs: "https://en.wikipedia.org/wiki/Bahrain" },
+    ],
+    ogImage: D2B_PHOTOS.hero.src,
+  },
+  // Rebuilt 10 Dec 2026: components/routes/DmmBahrainRouteView.tsx (data/dammam-airport-to-bahrain-route.ts).
+  "dammam-airport-to-bahrain": {
+    path: DMB_PATH,
+    reviewed: DMB_REVIEWED,
+    h1: DMB.h1,
+    summary: DMB.summary,
+    faqs: DMB_FAQS,
+    serviceName: "Dammam Airport to Bahrain Private Transfer",
+    serviceType: "Cross-border Airport Transfer",
+    areaServed: ["Dammam", "Bahrain"],
+    view: "dmm-bahrain",
+    offers: fareOffers("dammam-airport-to-bahrain"),
+    image: { src: DMB_PHOTOS.hero.src, alt: DMB_PHOTOS.hero.alt, credit: DMB_PHOTOS.hero.credit },
+    places: [
+      { name: "King Fahd International Airport", lat: 26.4712, lon: 49.7979, region: "Eastern Province" },
+      { name: "Manama", lat: 26.2357, lon: 50.5765, region: "Capital Governorate, Bahrain" },
+    ],
+    geo: { region: "BH-13", placename: "Manama, Bahrain", lat: 26.2357, lon: 50.5765 },
+    mentions: [
+      { "@type": "Airport", name: "King Fahd International Airport", iataCode: "DMM", sameAs: "https://en.wikipedia.org/wiki/King_Fahd_International_Airport" },
+      { "@type": "City", name: "Dammam", sameAs: "https://en.wikipedia.org/wiki/Dammam" },
+      { "@type": "Place", name: "King Fahd Causeway", sameAs: "https://en.wikipedia.org/wiki/King_Fahd_Causeway" },
+      { "@type": "City", name: "Manama", sameAs: "https://en.wikipedia.org/wiki/Manama" },
+      { "@type": "Place", name: "Seef", sameAs: "https://en.wikipedia.org/wiki/Seef" },
+      { "@type": "Place", name: "Juffair", sameAs: "https://en.wikipedia.org/wiki/Juffair" },
+      { "@type": "Airport", name: "Bahrain International Airport", iataCode: "BAH", sameAs: "https://en.wikipedia.org/wiki/Bahrain_International_Airport" },
+      { "@type": "Country", name: "Bahrain", sameAs: "https://en.wikipedia.org/wiki/Bahrain" },
+    ],
+    ogImage: DMB_PHOTOS.hero.src,
   },
   // Rebuilt in report 106: components/routes/BahrainRiyadhRouteView.tsx (data/bahrain-to-riyadh-route.ts).
   "bahrain-to-riyadh": {

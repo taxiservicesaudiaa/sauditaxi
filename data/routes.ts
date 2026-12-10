@@ -698,51 +698,28 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "dammam-to-bahrain",
-    metaTitle: "Dammam to Bahrain Private Transfer – Book Your Taxi",
-    metaDescription: "Book a private cross-border transfer from Dammam to Bahrain (70 km, 1 hour 15 min). Door-to-door service into Bahrain, sedan from 500 SAR.",
+    // Rendered by components/routes/DammamBahrainRouteView.tsx (data/dammam-to-bahrain-route.ts, rebuilt 10 Dec 2026).
+    metaTitle: "Dammam to Bahrain Private Transfer | Book Your Car Across the Causeway",
+    metaDescription: "Private car from Dammam to your address in Bahrain, same driver across the King Fahd Causeway: about 73 km, 1 hour plus border. Sedan from 500 SAR. Book 24/7.",
     from: "Dammam",
     to: "Bahrain",
     category: "border",
-    distance: "70 km",
-    duration: "1 hour 15 min (plus border)",
+    distance: "≈73 km",
+    duration: "about 1 hour + border",
     intro:
-      "Unlike the short Khobar-to-Causeway hop, this route usually starts further back — at King Fahd International Airport, a Dammam hotel, or a corporate office — which means the border crossing is only the middle part of a longer journey rather than the whole trip. Corporate travellers connecting through DMM to a Manama meeting, and Dammam families making the causeway trip, both start further from the border than a Khobar-based traveller would.",
+      "A private car from Dammam across the King Fahd Causeway to your address in Bahrain, with the same driver the whole way. Sedan from 500 SAR.",
     about:
-      "Our private Dammam to Bahrain transfer collects you from King Fahd Airport, your hotel, or office and drives directly across the causeway to Bahrain. We guide you through the border process and offer comfortable vehicles for families and business travellers, timing airport pickups to your actual flight rather than a fixed schedule.",
+      "A private car from Dammam across the King Fahd Causeway to your address in Bahrain, with the same driver the whole way. Sedan from 500 SAR.",
     notes: [
-      "Pickup from Dammam airport, hotel, or office",
-      "Longer approach to the Causeway than from Khobar, about 70 km",
-      "Valid passports and visas required",
-      "Allow extra time for border crossing at Passport Island",
+      "Pickup anywhere in Dammam",
+      "The same driver and car cross the King Fahd Causeway",
+      "Drop-off at your address in Bahrain",
+      "Time at the border varies",
     ],
     relatedCitySlugs: ["dammam", "khobar"],
-    lastUpdated: "2026-08-05",
-    sections: [
-      {
-        heading: "Dammam city and King Fahd Airport departures",
-        paragraphs: [
-          "The drive from Dammam to the King Fahd Causeway covers about 70 kilometres and takes around an hour fifteen minutes before border formalities — noticeably further than the Khobar approach, since Dammam and its airport sit further from the border. Many travellers begin this trip from King Fahd International Airport, going straight from arrivals to the Causeway without a stop in the city, which is where a tracked, flight-timed pickup matters most.",
-          "There's a causeway toll and cross-border vehicles need valid insurance and documentation, which we handle as part of the transfer. For full detail on passports, visas, and customs, see our <a href='/border-transfers/bahrain-causeway'>Bahrain Causeway border transfer guide</a>.",
-        ],
-      },
-      {
-        heading: "Corporate travel and the airport-to-Bahrain journey",
-        paragraphs: [
-          "A meaningful share of this route's bookings are corporate travellers landing at King Fahd Airport and continuing straight on to Manama for a same-day or overnight meeting — for that pattern, the value is in a single tracked transfer rather than an airport taxi followed by a separate Causeway booking. For a shorter, Khobar-based version of this same crossing, see our <a href='/routes/khobar-to-bahrain'>Khobar to Bahrain route</a>.",
-          "Weekend evenings and public holidays see the longest queues at Passport Island, so weekday mornings are generally the smoothest time to cross regardless of whether you're starting from the airport, a hotel, or an office.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "Can I book this transfer directly from King Fahd Airport?", answer: "Yes, we regularly collect passengers straight from arrivals at King Fahd International Airport for a direct transfer to the Causeway, with pickup timed to your actual flight." },
-      { question: "Is Dammam further from the Causeway than Khobar?", answer: "Yes — the Dammam approach is about 70 km compared to roughly 55 km from Khobar, so allow slightly more driving time before border formalities begin." },
-      { question: "What happens if my flight into King Fahd Airport is delayed?", answer: "We track your flight and adjust pickup automatically, with free waiting time included, so a delayed landing doesn't cost you the transfer." },
-      { question: "What documents do I need for this crossing?", answer: "A valid passport and, for most non-GCC travellers, a Bahrain visa. See our Bahrain Causeway border guide for full current requirements before you travel." },
-      { question: "Is there a toll on the Causeway?", answer: "Yes, there's a causeway toll and cross-border vehicles need valid insurance and documentation, both of which we handle as part of the transfer." },
-      { question: "Does the price change if the border queue is long?", answer: "No. The price we agree before you travel covers the trip, so immigration queues don't change your fare." },
-      { question: "What vehicle suits a business trip to Bahrain?", answer: "A comfort sedan suits most business travellers; families or groups with more luggage often prefer an SUV." },
-      { question: "Can I book a return Bahrain to Dammam transfer?", answer: "Yes, we can arrange your return pickup from Bahrain back into Dammam — let us know your return date when booking." },
-    ],
+    lastUpdated: "2026-12-10",
+    sections: [],
+    faqs: [],
     keywords: ["dammam to bahrain taxi", "dammam causeway transfer", "dammam to manama taxi", "king fahd causeway taxi dammam", "dammam bahrain private car"],
   },
   {
@@ -1177,96 +1154,29 @@ const baseRoutes: Route[] = [
   // ── International / cross-border — Saudi ↔ Bahrain (King Fahd Causeway) ──────
   {
     slug: "dammam-airport-to-bahrain",
+    // Rendered by components/routes/DmmBahrainRouteView.tsx (data/dammam-airport-to-bahrain-route.ts, rebuilt 10 Dec 2026).
     from: "Dammam Airport",
     to: "Bahrain",
     category: "border",
-    distance: "~100 km",
-    duration: "1 hr 30 min + border",
+    distance: "≈103 km",
+    duration: "about 1¼ hours + border",
     intro:
-      "Landing at King Fahd International Airport with Bahrain as your final stop? Our private Dammam Airport to Bahrain transfer meets you the moment you clear arrivals and drives you across the King Fahd Causeway to Manama or wherever in Bahrain you're headed, door to door.",
+      "A private car from King Fahd International Airport (DMM) to your address in Bahrain, with the same driver across the King Fahd Causeway. Sedan from 500 SAR.",
     about:
-      "King Fahd International Airport (DMM) is the Saudi gateway most travellers use for a Bahrain-bound trip that starts by air, and a private car over the King Fahd Causeway turns the connection into one continuous journey rather than two separate legs. We track your flight, meet you inside the terminal, handle your luggage, and drive the whole way to your Bahrain address at a fixed price agreed before you travel.",
+      "A private car from King Fahd International Airport (DMM) to your address in Bahrain, with the same driver across the King Fahd Causeway. Sedan from 500 SAR.",
     notes: [
-      "Meet-and-greet inside King Fahd Airport (DMM) arrivals",
-      "Flight tracked so pickup adjusts to your actual landing time",
-      "Direct crossing via the King Fahd Causeway, no vehicle change",
-      "Drop-off anywhere in Bahrain — Manama or elsewhere — on one price agreed before you travel",
+      "Pickup at King Fahd International Airport; your flight is tracked",
+      "The same driver and car cross the King Fahd Causeway",
+      "Drop-off at your address in Bahrain",
+      "Time at the border varies",
     ],
     relatedCitySlugs: ["dammam", "khobar"],
-    metaTitle: "Private Taxi: Dammam Airport to Bahrain",
+    lastUpdated: "2026-12-10",
+    metaTitle: "Dammam Airport to Bahrain Private Transfer | Book From King Fahd Airport",
     metaDescription:
-      "Reserve a private Dammam Airport to Bahrain taxi (~100 km, 1 hr 30 min). Comfortable vehicle for the long-distance drive toward Bahrain, sedan from 500 SAR.",
-    sections: [
-      {
-        heading: "From the arrivals hall straight to Bahrain",
-        paragraphs: [
-          "King Fahd International Airport sits well outside Dammam itself, on a large site shared by the wider Eastern Province, and for travellers whose actual destination is Bahrain, driving into the city first only to head back out to the causeway makes little sense. Our transfer skips that detour: your driver waits inside the arrivals hall with your name clearly displayed, and the route from there runs directly toward the causeway rather than through central Dammam.",
-          "King Fahd Airport's own published figures put the drive to Manama via the causeway at around 103 kilometres, typically about an hour and a half of driving before border formalities. That's a meaningfully different starting point from a Khobar or Dammam city pickup, since the airport sits closer to the highway leading north to the causeway than it does to the city centre.",
-        ],
-      },
-      {
-        heading: "Flight tracking and what happens if your flight runs late",
-        paragraphs: [
-          "International arrivals don't always land on schedule, and after a long flight the last thing you want is a driver who assumed you'd clear immigration an hour earlier than you actually did. We track your flight in real time, so if your inbound is delayed, your driver's arrival is adjusted rather than fixed to the original schedule. We can't promise an exact wait through immigration and baggage claim on any given day, but free waiting time after landing is built into the service, so you're not paying extra simply because the terminal was busy.",
-          "This matters more on this route than on a short domestic transfer, because the plan for the rest of the day includes an international border crossing — arriving at the causeway rested rather than rushed straight off the plane makes the whole trip more comfortable.",
-        ],
-      },
-      {
-        heading: "Crossing the King Fahd Causeway",
-        paragraphs: [
-          "The King Fahd Causeway runs 25 kilometres across the Gulf, linking Al Khobar on the Saudi side with Al Jasra on the Bahraini side. Partway across sits Passport Island, an artificial island built specifically to house both countries' border facilities — since 2017 it has operated as a one-stop crossing, meaning passport control, vehicle clearance and customs for both Saudi exit and Bahraini entry are handled together rather than at two separate stops.",
-          "You'll need a valid passport and whatever visa or entry permit applies to your nationality; requirements differ significantly depending on where you're travelling from, so check the current rules for your passport before you fly rather than assuming they match a neighbouring country's. Border volume varies by time and day — weekends and public holidays typically see more crossings than a weekday morning — and we can't promise an exact processing time, but your driver manages the crossing itself so there's nothing for you to navigate alone.",
-        ],
-      },
-      {
-        heading: "Manama or elsewhere in Bahrain — the destination changes the trip",
-        paragraphs: [
-          "Not every Bahrain-bound traveller from this airport is headed to central Manama. Some are continuing to the Seef District's hotels and offices, others to the Diplomatic Area, and some to addresses well beyond the capital. Because the fare is agreed based on where you're actually going, tell us your exact destination when booking rather than just 'Bahrain' — the drop-off point changes the total distance meaningfully, even though the airport pickup and the causeway crossing stay the same.",
-          "This is why we ask for your specific destination rather than assuming Manama by default: business travellers heading to a Seef District office, families going to a particular hotel, and residents returning to a Bahrain address all start from the same King Fahd Airport pickup but end up on genuinely different final legs.",
-        ],
-      },
-      {
-        heading: "Vehicles and luggage after an international flight",
-        paragraphs: [
-          "International arrivals usually mean more luggage than a short domestic hop — checked bags, duty-free, sometimes equipment for a business trip. We size the vehicle to your group and what you're carrying: a sedan for one or two passengers with standard luggage, an SUV for a family or anyone with extra bags, or a van for larger groups travelling together. Mention your group size and luggage when you request a quote so the right vehicle is waiting.",
-          "Keeping everyone in a single vehicle also simplifies the border crossing itself, since the whole group and its documents move through Passport Island together rather than being split across separate cars.",
-        ],
-      },
-      {
-        heading: "Booking your Dammam Airport to Bahrain transfer",
-        paragraphs: [
-          "Share your flight number, arrival date and exact Bahrain destination, and we confirm your vehicle and an all-in price before you travel — no deposit needed just to see a quote. Because flights into King Fahd Airport land at every hour of the day, we operate 24/7, and your driver is confirmed for your actual arrival time rather than a fixed slot.",
-          "Request a quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form. If your trip runs the other way, our <a href='/routes/bahrain-airport-to-dammam'>Bahrain Airport to Dammam</a> transfer covers the return leg, and our <a href='/border-transfers/bahrain-causeway'>Bahrain Causeway</a> guide has more detail on the crossing itself.",
-        ],
-      },
-    ],
-    faqs: [
-      {
-        question: "How far is Bahrain from Dammam Airport?",
-        answer:
-          "King Fahd International Airport's own published figures put the drive to Manama via the King Fahd Causeway at around 103 kilometres, typically about an hour and a half before border formalities. The exact distance depends on your specific destination within Bahrain.",
-      },
-      {
-        question: "Can I travel directly from Dammam Airport to Bahrain without stopping in the city?",
-        answer:
-          "Yes — this transfer goes straight from the arrivals hall to the causeway, without a detour through central Dammam, since the airport already sits closer to the northbound highway than to the city centre.",
-      },
-      {
-        question: "Does border processing affect the total journey time?",
-        answer:
-          "Yes. The driving time is fairly predictable, but time spent at the Passport Island border facility varies with how busy the crossing is when you travel — weekends and holidays typically see more traffic than a weekday morning. We can't promise an exact crossing time, but your fixed price doesn't change however long it takes.",
-      },
-      {
-        question: "What happens if my flight into Dammam is delayed?",
-        answer:
-          "We track your flight and adjust your driver's arrival accordingly, with free waiting time included after you land. We can't guarantee a specific wait through immigration and baggage claim, but you won't be charged extra for a busy terminal.",
-      },
-      {
-        question: "Can you take me somewhere in Bahrain other than Manama?",
-        answer:
-          "Yes. Tell us your exact destination — Seef, the Diplomatic Area, or elsewhere in Bahrain — when you book, and the price we agree covers the full journey from King Fahd Airport to that address.",
-      },
-    ],
+      "Land at King Fahd International Airport (DMM) and ride one car to your Bahrain address: about 103 km to Manama via the King Fahd Causeway. Sedan from 500 SAR. 24/7.",
+    sections: [],
+    faqs: [],
     keywords: [
       "dammam airport to bahrain taxi",
       "king fahd airport to manama transfer",

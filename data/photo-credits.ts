@@ -35,6 +35,8 @@ import { DUBAI_PHOTOS } from "@/data/riyadh-to-dubai-route";
 import { X2R_PHOTOS } from "@/data/dubai-to-riyadh-route";
 import { KUWAIT_PHOTOS } from "@/data/riyadh-to-kuwait-route";
 import { KB_PHOTOS } from "@/data/khobar-to-bahrain-route";
+import { D2B_PHOTOS } from "@/data/dammam-to-bahrain-route";
+import { DMB_PHOTOS } from "@/data/dammam-airport-to-bahrain-route";
 import { RT_PHOTOS } from "@/data/riyadh-to-tabuk-route";
 import { RAR_PHOTOS } from "@/data/riyadh-airport-to-riyadh-route";
 import { R2A_PHOTOS } from "@/data/riyadh-to-riyadh-airport-route";
@@ -117,6 +119,8 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   { page: "Riyadh to Kuwait Private Transfer", href: "/routes/riyadh-to-kuwait-city", items: items({ towers: KUWAIT_PHOTOS.towers, skyline: KUWAIT_PHOTOS.skyline, dasman: KUWAIT_PHOTOS.dasman, gulfRoad: KUWAIT_PHOTOS.gulfRoad, marina: KUWAIT_PHOTOS.marina, salmiya: KUWAIT_PHOTOS.salmiya, seif: KUWAIT_PHOTOS.seif, hamra: KUWAIT_PHOTOS.hamra, towersNight: KUWAIT_PHOTOS.towersNight }) },
   { page: "Kuwait to Riyadh Private Transfer", href: "/routes/kuwait-city-to-riyadh", items: items({ liberation: KUWAIT_PHOTOS.liberation, mubarakiya: KUWAIT_PHOTOS.mubarakiya, mosque: KUWAIT_PHOTOS.mosque }) },
   { page: "Khobar to Bahrain Private Transfer", href: "/routes/khobar-to-bahrain", items: items(KB_PHOTOS) },
+  { page: "Dammam to Bahrain Private Transfer", href: "/routes/dammam-to-bahrain", items: items(D2B_PHOTOS) },
+  { page: "Dammam Airport to Bahrain Private Transfer", href: "/routes/dammam-airport-to-bahrain", items: items(DMB_PHOTOS) },
   { page: "Riyadh to Tabuk Private Transfer", href: "/routes/riyadh-to-tabuk", items: items(RT_PHOTOS) },
   { page: "Riyadh Airport to Riyadh Private Transfer", href: "/routes/riyadh-airport-to-riyadh", items: items(RAR_PHOTOS) },
   { page: "Riyadh to Riyadh Airport Private Transfer", href: "/routes/riyadh-to-riyadh-airport", items: items({ departures: R2A_PHOTOS.departures, gate: R2A_PHOTOS.gate }) },
