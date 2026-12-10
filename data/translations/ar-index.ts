@@ -1294,7 +1294,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-الدمام-إلى-مملكة-البحرين",
     "enPath": "/routes/dammam-to-bahrain",
     "type": "route",
-    "h1": "خدمة تاكسي وتوصيل خاص من الدمام إلى البحرين"
+    "h1": "نقل خاص من الدمام إلى البحرين"
   },
   {
     "slug": "تاكسي-من-البحرين-إلى-مدينة-الخبر",
@@ -1312,7 +1312,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "توصيل-من-مطار-الدمام-إلى-مملكة-البحرين",
     "enPath": "/routes/dammam-airport-to-bahrain",
     "type": "route",
-    "h1": "توصيل خاص من مطار الملك فهد إلى مملكة البحرين عبر الجسر"
+    "h1": "نقل خاص من مطار الدمام إلى البحرين"
   },
   {
     "slug": "توصيل-من-مطار-الدمام-إلى-مدينة-الظهران",
@@ -2026,7 +2026,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-الرياض-إلى-الدوحة",
     "enPath": "/routes/riyadh-to-doha",
     "type": "route",
-    "h1": "توصيل خاص من الرياض إلى الدوحة عبر منفذ سلوى"
+    "h1": "نقل خاص من الرياض إلى الدوحة"
   },
   {
     "slug": "تاكسي-من-الخبر-إلى-الدوحة",

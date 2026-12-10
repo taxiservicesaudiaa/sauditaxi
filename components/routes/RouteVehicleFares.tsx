@@ -74,8 +74,8 @@ export function RouteVehicleFares({
                 priceCurrency: x.currency,
                 priceSpecification: { "@type": "PriceSpecification", minPrice: String(x.from), priceCurrency: x.currency },
                 description: ar
-                  ? `سعر يبدأ من: ${v.nameAr}، ${route}، اتجاه واحد، للسيارة كاملة (${seatsTextAr(x)})`
-                  : `Starting price: ${v.name}, ${route}, one way, for the whole vehicle (${seatsText(x).toLowerCase()})`,
+                  ? `سعر يبدأ من: ${v.nameAr}، ${route}${x.option ? `، ${x.option.ar}` : ""}، اتجاه واحد، للسيارة كاملة (${seatsTextAr(x)})`
+                  : `Starting price: ${v.name}, ${route}${x.option ? `, ${x.option.en.toLowerCase()}` : ""}, one way, for the whole vehicle (${seatsText(x).toLowerCase()})`,
                 url: pageUrl,
                 image: absoluteUrl(v.photo.src),
                 seller: { "@id": `${siteConfig.url}/#organization` },
@@ -98,10 +98,10 @@ export function RouteVehicleFares({
             const v = FARE_VEHICLES[x.vehicle];
             const cur = ar ? currencyAr(x.currency) : x.currency;
             const msg = ar
-              ? `مرحبًا، أرغب في حجز رحلة ${route} بسيارة ${v.nameAr} (يبدأ السعر من ${num(x.from)} ${cur}).\nمكان الانطلاق:\nالتاريخ والوقت:\nعدد الركاب:`
-              : `Hello, I'd like to book a ${route} transfer in the ${v.name} (from ${num(x.from)} ${x.currency}).\nPickup:\nDate and time:\nPassengers:`;
+              ? `مرحبًا، أرغب في حجز رحلة ${route} بسيارة ${v.nameAr}${x.option ? ` (${x.option.ar})` : ""} (يبدأ السعر من ${num(x.from)} ${cur}).\nمكان الانطلاق:\nالتاريخ والوقت:\nعدد الركاب:`
+              : `Hello, I'd like to book a ${route} transfer in the ${v.name}${x.option ? ` (${x.option.en.toLowerCase()})` : ""} (from ${num(x.from)} ${x.currency}).\nPickup:\nDate and time:\nPassengers:`;
             return (
-              <li key={x.vehicle} className="flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-hairline">
+              <li key={`${x.vehicle}-${x.from}`} className="flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-hairline">
                 <div className="relative aspect-[16/10] bg-offwhite">
                   <Image
                     src={v.photo.src}
@@ -112,6 +112,9 @@ export function RouteVehicleFares({
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5">
+                  {x.option ? (
+                    <p className="mb-3 self-start rounded-full bg-midnight px-3 py-1 text-xs font-bold text-white">{ar ? x.option.ar : x.option.en}</p>
+                  ) : null}
                   <p className={`text-xs font-semibold text-ink-muted ${ar ? "" : "uppercase tracking-wide"}`}>{ar ? v.kindAr : v.kind}</p>
                   <h3 className="mt-1 text-lg font-bold text-ink">{ar ? v.nameAr : v.name}</h3>
                   <p className="mt-2 flex items-center gap-2 text-sm text-ink-soft">

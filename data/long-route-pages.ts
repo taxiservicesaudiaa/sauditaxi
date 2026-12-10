@@ -30,6 +30,7 @@ import { K2R, K2R_FAQS, K2R_PATH, K2R_REVIEWED, K2R_PHOTOS } from "@/data/kuwait
 import { KB, KB_FAQS, KB_PATH, KB_PHOTOS, KB_REVIEWED } from "@/data/khobar-to-bahrain-route";
 import { D2B, D2B_FAQS, D2B_PATH, D2B_PHOTOS, D2B_REVIEWED } from "@/data/dammam-to-bahrain-route";
 import { DMB, DMB_FAQS, DMB_PATH, DMB_PHOTOS, DMB_REVIEWED } from "@/data/dammam-airport-to-bahrain-route";
+import { R2Q, R2Q_FAQS, R2Q_PATH, R2Q_PHOTOS, R2Q_REVIEWED } from "@/data/riyadh-to-doha-route";
 import { RT, RT_FAQS, RT_PATH, RT_PHOTOS, RT_REVIEWED } from "@/data/riyadh-to-tabuk-route";
 import { RAR, RAR_FAQS, RAR_PATH, RAR_PHOTOS, RAR_REVIEWED } from "@/data/riyadh-airport-to-riyadh-route";
 import { R2A, R2A_FAQS, R2A_PATH, R2A_PHOTOS, R2A_REVIEWED } from "@/data/riyadh-to-riyadh-airport-route";
@@ -69,7 +70,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -212,6 +213,36 @@ export const longRoutePages: Record<string, LongRoutePage> = {
       { "@type": "Country", name: "Bahrain", sameAs: "https://en.wikipedia.org/wiki/Bahrain" },
     ],
     ogImage: KB_PHOTOS.hero.src,
+  },
+  // Rebuilt 10 Dec 2026: components/routes/RiyadhDohaRouteView.tsx (data/riyadh-to-doha-route.ts).
+  "riyadh-to-doha": {
+    path: R2Q_PATH,
+    reviewed: R2Q_REVIEWED,
+    h1: R2Q.h1,
+    summary: R2Q.summary,
+    faqs: R2Q_FAQS,
+    serviceName: "Riyadh to Doha Private Transfer",
+    serviceType: "Cross-border Transfer",
+    areaServed: ["Riyadh", "Doha"],
+    view: "riyadh-doha",
+    offers: fareOffers("riyadh-to-doha"),
+    image: { src: R2Q_PHOTOS.hero.src, alt: R2Q_PHOTOS.hero.alt, credit: R2Q_PHOTOS.hero.credit },
+    places: [
+      { name: "Riyadh", lat: 24.7136, lon: 46.6753, region: "Riyadh Province" },
+      { name: "Doha", lat: 25.2867, lon: 51.5333, region: "Ad Dawhah, Qatar" },
+    ],
+    geo: { region: "QA-DA", placename: "Doha, Qatar", lat: 25.2867, lon: 51.5333 },
+    mentions: [
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "City", name: "Doha", sameAs: "https://en.wikipedia.org/wiki/Doha" },
+      { "@type": "Place", name: "Abu Samra", sameAs: "https://en.wikipedia.org/wiki/Abu_Samra" },
+      { "@type": "City", name: "Al-Ahsa", sameAs: "https://en.wikipedia.org/wiki/Al-Ahsa_Oasis" },
+      { "@type": "Place", name: "West Bay, Doha", sameAs: "https://en.wikipedia.org/wiki/West_Bay_(Doha)" },
+      { "@type": "Place", name: "Souq Waqif", sameAs: "https://en.wikipedia.org/wiki/Souq_Waqif" },
+      { "@type": "Airport", name: "Hamad International Airport", iataCode: "DOH", sameAs: "https://en.wikipedia.org/wiki/Hamad_International_Airport" },
+      { "@type": "Country", name: "Qatar", sameAs: "https://en.wikipedia.org/wiki/Qatar" },
+    ],
+    ogImage: R2Q_PHOTOS.hero.src,
   },
   // Rebuilt 10 Dec 2026: components/routes/DammamBahrainRouteView.tsx (data/dammam-to-bahrain-route.ts).
   "dammam-to-bahrain": {

@@ -2080,85 +2080,29 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "riyadh-to-doha",
+    // Rendered by components/routes/RiyadhDohaRouteView.tsx (data/riyadh-to-doha-route.ts, rebuilt 10 Dec 2026).
     from: "Riyadh",
     to: "Doha",
     category: "border",
-    distance: "~570-600 km",
-    duration: "~5.5-6.5 hours driving + border",
-    lastUpdated: "2026-08-28",
+    distance: "≈583 km",
+    duration: "about 6½ hours + border",
+    lastUpdated: "2026-12-10",
     intro:
-      "The road journey between the two capitals is a genuine long-distance drive, not a quick hop — from the highway out of Riyadh to the Salwa border and on to Doha.",
+      "A private car from Riyadh to Doha via the Salwa border: change cars at the border from 1,500 SAR, or stay in the same car all the way from 2,500 SAR.",
     about:
-      "Riyadh to Doha is one of the longer capital-to-capital drives in the Gulf, and a private car turns a genuinely long day on the road into a comfortable one: your own vehicle, your own pace for rest stops, and a price agreed before you set off, whatever the traffic or border does on the day.",
+      "A private car from Riyadh to Doha via the Salwa border: change cars at the border from 1,500 SAR, or stay in the same car all the way from 2,500 SAR.",
     notes: [
-      "Door-to-door pickup anywhere in Riyadh",
-      "Long-distance vehicle with rest-stop flexibility built in",
+      "Pickup anywhere in Riyadh",
+      "Two options: change cars at the Salwa border, or the same car all the way",
       "Crossing at Salwa, opposite Abu Samra on the Qatari side",
-      "Valid passport and any required visa needed at the border",
+      "Valid passport and any Qatar entry permission needed",
     ],
     relatedCitySlugs: ["riyadh", "dammam"],
-    metaTitle: "Riyadh to Doha Road Transfer – Private Long-Distance Taxi",
+    metaTitle: "Riyadh to Doha Private Transfer | Book Your Car to Qatar",
     metaDescription:
-      "Private car from Riyadh to Doha (~570-600 km, ~5.5-6.5 hours driving via Salwa). Toyota Fortuner from 1,500 SAR, GMC Yukon from 2,500 SAR, 24/7.",
-    richLayout: {
-      journeyFlow: [
-        { label: "Riyadh Departure", detail: "Pickup from your address" },
-        { label: "Long-Distance Highway", detail: "South-east across the interior" },
-        { label: "Eastern Province", detail: "Approaching the border region" },
-        { label: "Salwa Border Crossing", detail: "Saudi exit / Qatari entry" },
-        { label: "Doha Arrival", detail: "Door-to-door to your destination" },
-      ],
-      journeyFacts: [
-        { label: "Road distance", value: "~570-600 km", emphasis: true },
-        { label: "Pure driving time", value: "~5.5-6.5 hours", emphasis: true },
-        { label: "Journey type", value: "Capital-to-capital road journey" },
-        { label: "Border crossing", value: "Salwa (Saudi) / Abu Samra (Qatar)" },
-      ],
-      mapOrigin: "Riyadh, Saudi Arabia",
-      mapDestination: "Doha, Qatar",
-      mapNote: "The map shows a typical driving route. Your actual starting point in Riyadh and current road/border conditions will affect the real distance and time.",
-      hideGenericIntro: true,
-      pickupPoints: ["Riyadh hotel or residence", "King Khalid International Airport", "Business or embassy district", "Diplomatic Quarter"],
-      dropoffPoints: ["Doha hotel or residence", "West Bay business district", "The Pearl-Qatar", "Hamad International Airport area"],
-    },
-    sections: [
-      {
-        heading: "Driving to Doha from Riyadh: How the Journey Unfolds",
-        paragraphs: [
-          "The route leaves Riyadh heading south-east, crossing the width of the Saudi interior before reaching the Eastern Province and the Salwa border. It is a genuinely long single-day journey — around 570 to 600 kilometres depending on your exact starting point in Riyadh, with pure driving time of roughly five and a half to six and a half hours before the border crossing is added.",
-          "Independent route-distance sources vary somewhat on the exact figure for this specific city pair, generally clustering in the 550-600 kilometre range rather than a single precise number, so we present it as a range rather than false precision.",
-        ],
-      },
-      {
-        heading: "A Long Drive Done Comfortably",
-        paragraphs: [
-          "A drive of this length is only pleasant in the right vehicle, so this route uses cars specifically suited to distance — air-conditioned, comfortable for a full day, with rest stops built in as needed rather than treated as an inconvenience. For families travelling with children, elderly relatives, or simply a lot of luggage, having your own vehicle for the whole day removes the need to coordinate multiple legs or connections.",
-          "Groups and business travellers who want to rest, work, or simply spread out across a single vehicle for six-plus hours often find this more comfortable than the combination of a short flight plus airport transfers at both ends — though which is right depends on your priorities, and we do not claim the drive is always faster.",
-        ],
-      },
-      {
-        heading: "Crossing the Salwa Border on a Long Drive",
-        paragraphs: [
-          "By the time you reach Salwa, you have already covered the bulk of the distance, and the crossing — opposite Abu Samra on the Qatari side — is the final stage before Doha. It reopened in January 2021 and functions as a normal land crossing for private vehicles, though processing time is genuinely variable: reports range from under an hour in quiet periods to several hours at busy times, especially weekends and holidays.",
-          "We do not promise an exact crossing time, and recommend treating the last stretch of the journey with some flexibility, particularly if you are timing arrival in Doha around anything specific.",
-        ],
-      },
-      {
-        heading: "Road or Air: A Practical Comparison",
-        paragraphs: [
-          "Flying is faster in the air, and if speed alone is the priority, a short flight will usually win. What the road journey offers instead is a genuine door-to-door service with no check-in, no baggage limits, and no need to arrange separate transport at either end — you are picked up at your Riyadh address and delivered to your actual Doha destination, not just the airport.",
-          "For groups and families in particular, a single vehicle covering the whole distance can work out more practical than multiple flight tickets plus transfers on both sides, even though the total travel time is longer. We do not publish flight schedules or prices here — this is simply a private road alternative for travellers who would rather have that door-to-door continuity.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How far is Riyadh from Doha by road?", answer: "Approximately 570 to 600 kilometres depending on your exact starting point in Riyadh — sources vary somewhat on the precise figure, so we present a range rather than false precision." },
-      { question: "How long does the drive take?", answer: "Pure driving time is roughly five and a half to six and a half hours in free-flowing conditions, before the Salwa border crossing is added separately." },
-      { question: "Is it better to drive or fly from Riyadh to Doha?", answer: "Both have real advantages. Flying is faster in the air; driving is genuinely door-to-door with no check-in or baggage limits, and often suits families and groups better. Which is right depends on your priorities." },
-      { question: "Do you make rest stops on a journey this long?", answer: "Yes. We build in rest stops for refreshments and a break as needed on a drive of this length, and the agreed price does not change if a stop or the road takes longer." },
-      { question: "Is the Saudi-Qatar land border open?", answer: "Yes, the Salwa crossing reopened in January 2021 and functions as a normal land border for private vehicles, though we recommend confirming current passport and visa requirements for your nationality before travelling." },
-      { question: "Can a large family or group travel together?", answer: "Yes, we offer larger vehicles suited to families and groups travelling with luggage for the full distance — let us know your group size when requesting a quote." },
-    ],
+      "Riyadh to Doha by private car, about 583 km via the Salwa border. Change cars at the border from 1,500 SAR or keep the same car all the way from 2,500 SAR. 24/7.",
+    sections: [],
+    faqs: [],
     keywords: ["riyadh to doha taxi", "riyadh to doha by car", "riyadh to qatar cross border car", "riyadh to doha via salwa", "riyadh to doha private transfer"],
   },
   {

@@ -158,3 +158,167 @@ export const DMB_FAQS: Faq[] = [
   { question: "Can you take me to Bahrain International Airport?", answer: "Yes. It's about 111 km from King Fahd International Airport, roughly 1 hour 25 minutes of driving plus the border. Leave a generous margin for the crossing before your flight." },
   { question: "Do you pick up late at night?", answer: "Yes. We work 24/7." },
 ];
+
+/** Interface labels for DmmBahrainRouteView, per locale. */
+export const DMB_UI = {
+  seePrices: "See cars and prices",
+  waFlight: "WhatsApp your flight",
+  wa: "Hello! I'd like a price for a private car from Dammam Airport (King Fahd International) to Bahrain. My flight number is:",
+  waLabel: "Prefer WhatsApp?",
+  boardTo: "Bahrain",
+  cols: { to: "To", road: "Road", drive: "Drive" },
+  boardCaption: "Road distance and driving time from King Fahd International Airport to places in Bahrain",
+  sendWa: "Send it on WhatsApp",
+  k: { journey: "The journey", booking: "Booking", delays: "Delays", why: "Same driver, same car", border: "The border", faq: "Questions" },
+  whyTitle: "Why book one car from the airport",
+  relatedLabel: "Related trips",
+  faqTitle: "Dammam Airport to Bahrain questions",
+  chips: {
+    causeway: { href: "/border-transfers/bahrain-causeway", label: "King Fahd Causeway transfers" },
+    airport: { href: "/airport-transfer/dammam-airport", label: "Dammam Airport transfers" },
+    related: [
+      { href: "/routes/khobar-to-bahrain", label: "Khobar to Bahrain" },
+      { href: "/routes/riyadh-to-bahrain", label: "Riyadh to Bahrain" },
+      { href: "/distance/dammam-airport-to-bahrain-distance", label: "Dammam Airport to Bahrain distance" },
+      { href: "/taxi-service/dammam", label: "Dammam taxi service" },
+    ],
+  },
+  form: { serviceType: "Cross-border Transfer", route: "Dammam Airport to Bahrain", pickup: "King Fahd International Airport (DMM)", dropoff: "Bahrain", message: "Flight number, Bahrain address, bags, child seats" },
+};
+
+export const DMB_UI_AR: typeof DMB_UI = {
+  seePrices: "السيارات والأسعار",
+  waFlight: "أرسل رحلتك عبر واتساب",
+  wa: "مرحبًا، أرغب في معرفة سعر سيارة خاصة من مطار الملك فهد الدولي بالدمام إلى البحرين. رقم رحلتي:",
+  waLabel: "تفضّل واتساب؟",
+  boardTo: "البحرين",
+  cols: { to: "إلى", road: "الطريق", drive: "القيادة" },
+  boardCaption: "المسافة بالطريق ومدة القيادة من مطار الملك فهد الدولي إلى مناطق البحرين",
+  sendWa: "أرسلها عبر واتساب",
+  k: { journey: "الرحلة", booking: "الحجز", delays: "التأخير", why: "السائق نفسه والسيارة نفسها", border: "الحدود", faq: "أسئلة" },
+  whyTitle: "لماذا تحجز سيارة واحدة من المطار",
+  relatedLabel: "رحلات ذات صلة",
+  faqTitle: "أسئلة عن الرحلة من مطار الدمام إلى البحرين",
+  chips: {
+    causeway: { href: "/border-transfers/bahrain-causeway", label: "النقل عبر جسر الملك فهد" },
+    airport: { href: "/airport-transfer/dammam-airport", label: "النقل من مطار الدمام" },
+    related: [
+      { href: "/routes/khobar-to-bahrain", label: "من الخبر إلى البحرين" },
+      { href: "/routes/riyadh-to-bahrain", label: "من الرياض إلى البحرين" },
+      { href: "/distance/dammam-airport-to-bahrain-distance", label: "المسافة من مطار الدمام إلى البحرين" },
+      { href: "/taxi-service/dammam", label: "تاكسي الدمام" },
+    ],
+  },
+  form: { serviceType: "نقل عبر الحدود", route: "Dammam Airport to Bahrain", pickup: "King Fahd International Airport (DMM)", dropoff: "Bahrain", message: "رقم الرحلة، العنوان في البحرين، الحقائب، مقاعد الأطفال" },
+};
+
+export const DMB_PHOTOS_AR: typeof DMB_PHOTOS = {
+  hero: { ...DMB_PHOTOS.hero, alt: "مبنى الركاب في مطار الملك فهد الدولي بالدمام من ساحة الطائرات عند الفجر، واسم المطار على الواجهة وسلالم الصعود وعربات الخدمة أمامه", caption: "مطار الملك فهد الدولي (DMM)، الدمام" },
+  border: { ...DMB_PHOTOS.border, alt: "منظر جوي لمنطقة الحدود على جسر الملك فهد، والجسر الطويل ممتد في البحر والمباني بجانب الطريق", caption: "منطقة الحدود على جسر الملك فهد، على بعد نحو 73 كم من المطار" },
+  bay: { ...DMB_PHOTOS.bay, alt: "أبراج خليج البحرين في المنامة تحت سماء ضبابية، والبرج الزجاجي الملتوي في الوسط وبرجا مرفأ البحرين المالي على اليسار", caption: "خليج البحرين، المنامة" },
+};
+
+export const DMB_AR: typeof DMB = {
+  h1: "نقل خاص من مطار الدمام إلى البحرين",
+  kicker: "مطار الملك فهد الدولي (DMM) ← البحرين",
+  summary:
+    "سيارة خاصة من مطار الملك فهد الدولي (DMM) مباشرة إلى عنوانك في البحرين، مع السائق نفسه عبر جسر الملك فهد: نحو 103 كم إلى وسط المنامة، وقرابة ساعة وربع من القيادة إضافة إلى الحدود. نتابع رحلتك الجوية. السيدان يبدأ من 500 ريال والـSUV من 600 ريال، للسيارة كاملة.",
+  intro:
+    "تهبط في مطار الملك فهد الدولي، وتركب سيارة واحدة، وتنزل في البحرين. يسلك السائق الطرق السريعة غرب الدمام والخبر مباشرة إلى الجسر، فلا تمر بأي من المدينتين في الطريق.",
+  board: {
+    title: "من DMM",
+    note: "المسافة بالطريق من المطار ومدة القيادة المعتادة. أضف وقت الحدود.",
+    rows: [
+      { to: "السيف", km: "99 كم", time: "1 س 10 د" },
+      { to: "الرفاع", km: "101 كم", time: "1 س 15 د" },
+      { to: "المنامة", km: "103 كم", time: "1 س 15 د" },
+      { to: "الجفير", km: "104 كم", time: "1 س 15 د" },
+      { to: "خليج البحرين", km: "104 كم", time: "1 س 20 د" },
+      { to: "مطار البحرين", km: "111 كم", time: "1 س 25 د" },
+      { to: "جزر أمواج", km: "116 كم", time: "1 س 25 د" },
+    ],
+  },
+  timeline: {
+    heading: "من الهبوط إلى البحرين",
+    intro: "ما يحدث بعد هبوط طائرتك، مع المسافات من المطار على الطريق إلى وسط المنامة.",
+    items: [
+      { km: "قبل الرحلة", title: "أرسل رقم رحلتك", text: "نتابع الرحلة الجوية، فيتبع موعد الاستلام وقت هبوطك الفعلي، مبكرًا كان أو متأخرًا." },
+      { km: "0 كم", title: "قابل سائقك", text: "في نقطة اللقاء المؤكدة مع حجزك. اتبع تلك التعليمات بدلًا من البحث عن لافتة." },
+      { km: "نحو 61 كم", title: "مباشرة إلى الجسر", text: "طريق المطار وطريق الملك فهد وطريق مجلس التعاون تمر بك بجوار الدمام والخبر دون الدخول إليهما." },
+      { km: "نحو 73 كم", title: "جزيرة الجوازات", text: "الخروج السعودي، ثم الدخول والجمارك البحرينية. يبقى معك السائق والسيارة." },
+      { km: "نحو 86 كم", title: "داخل البحرين", text: "النزول من الجسر عند الجسرة، ثم الطرق السريعة نحو المنامة." },
+      { km: "نحو 99–116 كم", title: "باب وجهتك", text: "فندق أو منزل أو مكتب في أي مكان بالبحرين." },
+    ],
+  },
+  send: {
+    heading: "ما ترسله عند الحجز",
+    items: [
+      "رقم الرحلة وتاريخ الوصول",
+      "عنوانك في البحرين أو اسم الفندق أو موقع على الخريطة",
+      "عدد الركاب والحقائب",
+      "مقاعد الأطفال إن احتجتها، مع أعمار الأطفال",
+    ],
+  },
+  delays: {
+    heading: "إذا تأخرت رحلتك",
+    text: "لأننا نتابع الرحلة، يُخطَّط الاستلام حسب وقت هبوطك الفعلي. وقت الانتظار غير معلن على أنه مجاني: أي ترتيبات للانتظار تُذكر في حجزك المؤكد. وإذا تغيرت خططك، راسلنا عبر واتساب.",
+  },
+  why: [
+    { title: "سيارة واحدة من المطار إلى البحرين", text: "لا تاكسي مطار ولا حجز ثانٍ عند الحدود." },
+    { title: "الرسوم والتأمين والتصاريح", text: "رسوم عبور الجسر وتأمين المركبة وتصاريحها في البحرين مشمولة في عرض السعر." },
+    { title: "ليلًا ونهارًا", text: "نعمل على مدار الساعة، فالوصول المتأخر لا مشكلة فيه." },
+    { title: "توقف عند الطلب", text: "للصلاة أو الطعام أو الراحة بعد الرحلة: اطلب ذلك فقط." },
+  ],
+  border: {
+    heading: "في جزيرة الجوازات",
+    paragraphs: [
+      "على بعد نحو 73 كم من المطار يصل الجسر إلى جزيرة الجوازات، حيث يُجري البلدان إجراءاتهما: الجوازات السعودية أولًا، ثم الدخول والجمارك البحرينية.",
+      "تعتمد المدة هناك على الازدحام والموظفين المناوبين، لذلك لا نَعِد بوقت محدد للعبور. تنشر المؤسسة العامة لجسر الملك فهد متوسط أوقات العبور.",
+    ],
+  },
+  documents: {
+    heading: "مستندات دخول البحرين",
+    items: [
+      "جواز سفر ساري (أو وثيقة سفر سارية) لكل راكب بمن فيهم الأطفال",
+      "إذن دخول البحرين إذا كانت جنسيتك تحتاجه، ويستطيع كثير من الزوار استخدام التأشيرة الإلكترونية",
+      "المقيمون في السعودية: الإقامة وتأشيرة خروج وعودة سارية",
+      "أي شيء يلزم الإفصاح عنه في الجمارك",
+    ],
+    sources: [
+      { href: "https://www.evisa.gov.bh/", label: "التأشيرة الإلكترونية للبحرين" },
+      { href: "https://www.kfca.sa/en", label: "المؤسسة العامة لجسر الملك فهد" },
+      { href: "https://zatca.gov.sa/en/", label: "هيئة الزكاة والضريبة والجمارك" },
+    ],
+    note: "قرارات الدخول تعود إلى السلطات السعودية والبحرينية. تحقق من القواعد الخاصة بجنسيتك قبل رحلتك.",
+  },
+  city: {
+    heading: "ستنطلق من مدينة الدمام بدلًا من المطار؟",
+    text: "من وسط الدمام الطريق أقصر، نحو 73 كم إلى المنامة، وبسعر البداية نفسه.",
+    href: "/routes/dammam-to-bahrain",
+    label: "من الدمام إلى البحرين",
+  },
+  ret: {
+    heading: "ستغادر من مطار الدمام لاحقًا؟",
+    text: "نوصلك أيضًا في الاتجاه المعاكس، من البحرين إلى مطار الملك فهد الدولي لرحلة مغادرتك. اترك وقتًا كافيًا للحدود قبل تسجيل الوصول.",
+    href: "/routes/bahrain-airport-to-dammam",
+    label: "من مطار البحرين إلى الدمام",
+  },
+  childSeats: "يمكن طلب مقاعد الأطفال. أخبرنا بعددها وأعمار الأطفال لنؤكد توفرها.",
+  cta: {
+    heading: "احجز سيارتك من مطار الدمام إلى البحرين",
+    text: "أرسل رقم رحلتك وعنوانك في البحرين وعدد الركاب، ونرد عليك بالسعر والسيارة.",
+  },
+};
+
+export const DMB_FAQS_AR: Faq[] = [
+  { question: "كم سعر التاكسي من مطار الدمام إلى البحرين؟", answer: "يبدأ سعر السيدان الخاصة من مطار الملك فهد الدولي إلى البحرين من 500 ريال، والـSUV الكبيرة من 600 ريال، للاتجاه الواحد وللسيارة كاملة. وهو سعر البداية نفسه من مدينة الدمام. أرسل رحلتك وعنوانك ونؤكد لك السعر النهائي." },
+  { question: "كم يبعد مطار الدمام عن البحرين؟", answer: "نحو 103 كم بالطريق من مطار الملك فهد الدولي إلى وسط المنامة، وقرابة ساعة وربع من القيادة إضافة إلى وقت الحدود. السيف على بعد نحو 99 كم، ومطار البحرين الدولي نحو 111 كم." },
+  { question: "هل نمر بمدينة الدمام؟", answer: "لا. يسلك الطريق المعتاد طريق المطار وطريق الملك فهد وطريق مجلس التعاون بجوار الدمام والخبر، ويصل إلى الجسر على بعد نحو 61 كم من المطار." },
+  { question: "أين ألتقي بالسائق في مطار الدمام؟", answer: "في نقطة اللقاء المؤكدة مع حجزك. اتبع تلك التعليمات بدلًا من توقع مكان أو لافتة بعينها." },
+  { question: "ماذا لو تأخرت رحلتي؟", answer: "نتابع رحلتك الجوية، فيُخطَّط الاستلام حسب وقت هبوطك الفعلي. وقت الانتظار غير معلن على أنه مجاني، وأي ترتيبات للانتظار تُذكر في حجزك المؤكد." },
+  { question: "هل أغيّر السيارة عند الحدود؟", answer: "لا. السائق والسيارة نفسهما ينقلانك من المطار عبر جسر الملك فهد إلى عنوانك في البحرين." },
+  { question: "هل رسوم الجسر والتأمين مشمولة؟", answer: "نعم. رسوم عبور الجسر وتأمين المركبة وتصاريحها في البحرين مشمولة في عرض السعر." },
+  { question: "ما المستندات المطلوبة؟", answer: "جواز سفر ساري لكل راكب وأي إذن دخول إلى البحرين تحتاجه جنسيتك، ويستطيع كثير من الزوار استخدام التأشيرة الإلكترونية البحرينية. ويحتاج المقيمون في السعودية أيضًا إلى الإقامة وتأشيرة خروج وعودة سارية." },
+  { question: "هل توصلونني إلى مطار البحرين الدولي؟", answer: "نعم. يبعد نحو 111 كم عن مطار الملك فهد الدولي، أي قرابة ساعة و25 دقيقة من القيادة إضافة إلى الحدود. اترك هامشًا واسعًا للعبور قبل رحلتك." },
+  { question: "هل تستقبلون الرحلات المتأخرة ليلًا؟", answer: "نعم. نعمل على مدار الساعة." },
+];

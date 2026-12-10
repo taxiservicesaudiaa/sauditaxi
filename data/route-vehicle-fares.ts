@@ -117,11 +117,15 @@ export type RouteFare = {
   currency: "SAR" | "KWD";
   /** Passenger wording when the page already states its own (e.g. "3–4 passengers"); defaults to "Up to N passengers". */
   seats?: string;
+  /** Service option this fare belongs to (e.g. car change at the border vs same car), shown on the card. */
+  option?: { en: string; ar: string };
 };
 /** note: a condition the owner attached to this route's prices, shown under the cards. */
 export type RouteFareSet = { from: string; to: string; fares: RouteFare[]; note?: { en: string; ar: string } };
 
 const f = (vehicle: VehicleId, from: number, seats?: string): RouteFare => ({ vehicle, from, currency: "SAR", ...(seats ? { seats } : {}) });
+const opt = (x: RouteFare, en: string, ar: string): RouteFare => ({ ...x, option: { en, ar } });
+const SWITCH = ["Car change at the border", "تبديل السيارة عند الحدود"] as const;
 const kwd = (vehicle: VehicleId, from: number): RouteFare => ({ vehicle, from, currency: "KWD" });
 
 export function seatsText(x: RouteFare): string {
@@ -174,7 +178,8 @@ export const ROUTE_FARES: Record<string, RouteFareSet> = {
   "dammam-to-qatar-border": { from: "Dammam", to: "Qatar Border", fares: [f("camry", 500), f("fortuner", 1000), f("yukon", 2000)] },
   "doha-to-al-khobar": { from: "Doha", to: "Al Khobar", fares: [f("fortuner", 1100), f("yukon", 2200)] },
   "doha-to-dammam-airport": { from: "Doha", to: "Dammam Airport", fares: [f("fortuner", 1000), f("yukon", 2000)] },
-  "doha-to-riyadh": { from: "Doha", to: "Riyadh", fares: [f("fortuner", 1500), f("yukon", 2500)] },
+  // Owner, 10 Dec 2026: two options both ways: change cars at the Salwa border (from 1,500) or the same car all the way (from 2,500).
+  "doha-to-riyadh": { from: "Doha", to: "Riyadh", fares: [opt(f("fortuner", 1500), ...SWITCH), opt(f("yukon", 2500), "Same car to Riyadh", "السيارة نفسها حتى الرياض")] },
   "dubai-to-dammam": { from: "Dubai", to: "Dammam", fares: [f("yukon", 4500)] },
   "dubai-to-jeddah": { from: "Dubai", to: "Jeddah", fares: [f("yukon", 8000)] },
   "dubai-to-riyadh": { from: "Dubai", to: "Riyadh", fares: [f("camry", 3500, "3–4 passengers"), f("fortuner", 3800, "5–6 passengers"), f("tahoe", 4500, "6–7 passengers")] },
@@ -228,7 +233,7 @@ export const ROUTE_FARES: Record<string, RouteFareSet> = {
   "riyadh-to-alula": { from: "Riyadh", to: "AlUla", fares: [f("camry", 1700)] },
   "riyadh-to-bahrain": { from: "Riyadh", to: "Bahrain", fares: [f("yukon", 2000)] },
   "riyadh-to-dammam": { from: "Riyadh", to: "Dammam", fares: [f("camry", 700), f("yukon", 1000, "Up to 5 passengers")] },
-  "riyadh-to-doha": { from: "Riyadh", to: "Doha", fares: [f("fortuner", 1500), f("yukon", 2500)] },
+  "riyadh-to-doha": { from: "Riyadh", to: "Doha", fares: [opt(f("fortuner", 1500), ...SWITCH), opt(f("yukon", 2500), "Same car to Doha", "السيارة نفسها حتى الدوحة")] },
   "riyadh-to-dubai": { from: "Riyadh", to: "Dubai", fares: [f("camry", 3500, "3–4 passengers"), f("fortuner", 3800, "5–6 passengers"), f("tahoe", 4500, "6–7 passengers")] },
   "riyadh-to-hail": { from: "Riyadh", to: "Hail", fares: [f("camry", 1000)] },
   "riyadh-to-hofuf": { from: "Riyadh", to: "Hofuf", fares: [f("camry", 600), f("yukon", 1000)] },
@@ -273,7 +278,7 @@ export function fareOffers(slug: string): { price: string; priceCurrency: string
     return {
       price: String(x.from),
       priceCurrency: x.currency,
-      description: `Starting price: ${v.name}, ${set.from} to ${set.to}, one way, for the whole vehicle (${seatsText(x).toLowerCase()})`,
+      description: `Starting price: ${v.name}, ${set.from} to ${set.to}${x.option ? `, ${x.option.en.toLowerCase()}` : ""}, one way, for the whole vehicle (${seatsText(x).toLowerCase()})`,
     };
   });
 }

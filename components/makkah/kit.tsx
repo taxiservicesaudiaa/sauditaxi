@@ -15,7 +15,7 @@ import { whatsappLink } from "@/lib/site";
 export function Head({ id, kicker, title, intro, light = false, center = false }: { id: string; kicker: string; title: string; intro?: string; light?: boolean; center?: boolean }) {
   return (
     <header className={`max-w-3xl ${center ? "mx-auto text-center" : ""}`}>
-      <p className={`text-xs font-bold uppercase tracking-[0.18em] ${light ? "text-brass" : "text-brass"}`}>{kicker}</p>
+      <p className={`text-xs font-bold uppercase tracking-[0.18em] rtl:tracking-normal ${light ? "text-brass" : "text-brass"}`}>{kicker}</p>
       <h2 id={id} className={`mt-2 text-2xl font-bold tracking-tight sm:text-3xl ${light ? "text-white" : "text-ink"}`}>
         {title}
       </h2>
@@ -45,7 +45,7 @@ export function Chip({ href, label, light = false }: { href: string; label: stri
           : "inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-ink ring-1 ring-hairline transition hover:ring-brass"
       }
     >
-      {label} <ArrowRight className="size-3.5" aria-hidden="true" />
+      {label} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
     </Link>
   );
 }
@@ -77,11 +77,13 @@ export function QuotePanel({
   bg,
   wa,
   form,
+  waLabel = "Prefer WhatsApp?",
 }: {
   title: string;
   text: string;
   bg: string;
   wa: string;
+  waLabel?: string;
   form: { serviceType: string; route?: string; city?: string; pickup?: string; dropoff?: string; dropoffPlaceholder?: string; messagePlaceholder?: string; flight?: "always" | "airport" };
 }) {
   return (
@@ -90,7 +92,7 @@ export function QuotePanel({
         <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
         <p className="mt-3 leading-relaxed text-white/80">{text}</p>
         <a href={whatsappLink(wa)} className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-2.5 text-sm font-semibold hover:border-brass hover:text-brass">
-          <MessageCircle className="size-4" aria-hidden="true" /> Prefer WhatsApp?
+          <MessageCircle className="size-4" aria-hidden="true" /> {waLabel}
         </a>
       </div>
       <div className="rounded-2xl bg-white p-5 text-ink sm:p-6">

@@ -42,6 +42,7 @@ import { RouteJourneyView } from "@/components/routes/RouteJourneyView";
 import { AirportRouteView } from "@/components/routes/AirportRouteView";
 import { CityAirportRouteView } from "@/components/routes/CityAirportRouteView";
 import { GccRouteView } from "@/components/routes/GccRouteView";
+import { ArCustomRoutePage, AR_CUSTOM_ROUTES } from "@/components/routes/ArCustomRoutes";
 import { GccToSaudiRouteView } from "@/components/routes/GccToSaudiRouteView";
 import { CityToBorderRouteView } from "@/components/routes/CityToBorderRouteView";
 import { BorderToCityRouteView } from "@/components/routes/BorderToCityRouteView";
@@ -912,6 +913,10 @@ export default async function ArabicPage({
   // the generic renderer below, unchanged.
   if (page.type === "route") {
     const enSlug = page.enPath.replace("/routes/", "");
+    // Rebuilt routes whose Arabic page shares the English layout (components/routes/ArCustomRoutes.tsx).
+    if (AR_CUSTOM_ROUTES[enSlug]) {
+      return <ArCustomRoutePage enSlug={enSlug} crumbs={page.breadcrumbs} path={arPath(page)} />;
+    }
     const enRoute = getRoute(enSlug);
     if (enRoute && isDomesticCityRoute(enRoute)) {
       const journeyType = classifyRoute(enRoute);

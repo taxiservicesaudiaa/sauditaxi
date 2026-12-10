@@ -1,0 +1,98 @@
+import type { Crumb } from "@/components/Breadcrumbs";
+import { SchemaScript } from "@/components/seo/SchemaScript";
+import type { Faq } from "@/data/faqs";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
+import { absoluteUrl, siteConfig } from "@/lib/site";
+import { DammamBahrainRouteView } from "@/components/routes/DammamBahrainRouteView";
+import { DmmBahrainRouteView } from "@/components/routes/DmmBahrainRouteView";
+import { RiyadhDohaRouteView } from "@/components/routes/RiyadhDohaRouteView";
+import { D2B_AR, D2B_FAQS_AR, D2B_PHOTOS, D2B_REVIEWED } from "@/data/dammam-to-bahrain-route";
+import { DMB_AR, DMB_FAQS_AR, DMB_PHOTOS, DMB_REVIEWED } from "@/data/dammam-airport-to-bahrain-route";
+import { R2Q_AR, R2Q_FAQS_AR, R2Q_PHOTOS, R2Q_REVIEWED } from "@/data/riyadh-to-doha-route";
+
+/**
+ * Arabic pages that use the same rebuilt layout as their English page (owner, 10 Dec 2026:
+ * "update Arabic pages along the way"). Keyed by the English route slug; app/ar/[...slug]/page.tsx
+ * renders these before the generic Arabic route shells. Copy lives next to the English copy in
+ * each route's data file (…_AR exports), so both languages stay in step.
+ */
+
+type ArCustomRoute = {
+  h1: string;
+  summary: string;
+  faqs: Faq[];
+  reviewed: string;
+  image: string;
+  serviceType: string;
+  areaServed: string;
+  render: (p: { crumbs: Crumb[]; path: string; faqs: Faq[] }) => React.ReactNode;
+};
+
+export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
+  "dammam-to-bahrain": {
+    h1: D2B_AR.h1,
+    summary: D2B_AR.summary,
+    faqs: D2B_FAQS_AR,
+    reviewed: D2B_REVIEWED,
+    image: D2B_PHOTOS.hero.src,
+    serviceType: "Cross-border Transfer",
+    areaServed: "البحرين",
+    render: (p) => <DammamBahrainRouteView locale="ar" {...p} />,
+  },
+  "dammam-airport-to-bahrain": {
+    h1: DMB_AR.h1,
+    summary: DMB_AR.summary,
+    faqs: DMB_FAQS_AR,
+    reviewed: DMB_REVIEWED,
+    image: DMB_PHOTOS.hero.src,
+    serviceType: "Cross-border Airport Transfer",
+    areaServed: "البحرين",
+    render: (p) => <DmmBahrainRouteView locale="ar" {...p} />,
+  },
+  "riyadh-to-doha": {
+    h1: R2Q_AR.h1,
+    summary: R2Q_AR.summary,
+    faqs: R2Q_FAQS_AR,
+    reviewed: R2Q_REVIEWED,
+    image: R2Q_PHOTOS.hero.src,
+    serviceType: "Cross-border Transfer",
+    areaServed: "قطر",
+    render: (p) => <RiyadhDohaRouteView locale="ar" {...p} />,
+  },
+};
+
+/** The Arabic page for a rebuilt route, with its schema, or null when the route has no custom layout. */
+export function ArCustomRoutePage({ enSlug, crumbs, path }: { enSlug: string; crumbs: Crumb[]; path: string }) {
+  const r = AR_CUSTOM_ROUTES[enSlug];
+  if (!r) return null;
+  const pageUrl = absoluteUrl(path);
+  return (
+    <>
+      <SchemaScript
+        schema={[
+          breadcrumbSchema(crumbs),
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: r.h1,
+            description: r.summary,
+            inLanguage: "ar",
+            isPartOf: { "@id": `${siteConfig.url}/#website` },
+            about: { "@id": `${pageUrl}#service` },
+            dateModified: r.reviewed,
+            primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(r.image) },
+          },
+          {
+            ...serviceSchema({ name: r.h1, description: r.summary, path, serviceType: r.serviceType, areaServed: r.areaServed, dateModified: r.reviewed }),
+            "@id": `${pageUrl}#service`,
+            hasOfferCatalog: { "@id": `${pageUrl}#fares` },
+          },
+          faqSchema(r.faqs),
+        ]}
+      />
+      {r.render({ crumbs, path, faqs: r.faqs })}
+    </>
+  );
+}
