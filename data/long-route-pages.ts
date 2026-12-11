@@ -38,6 +38,8 @@ import { RTF, RTF_FAQS, RTF_PATH, RTF_PHOTOS, RTF_REVIEWED } from "@/data/riyadh
 import { TFR, TFR_FAQS, TFR_PATH, TFR_PHOTOS, TFR_REVIEWED } from "@/data/taif-to-riyadh-route";
 import { D2X, D2X_FAQS, D2X_PATH, D2X_PHOTOS, D2X_REVIEWED } from "@/data/dammam-to-dubai-route";
 import { X2D, X2D_FAQS, X2D_PATH, X2D_PHOTOS, X2D_REVIEWED } from "@/data/dubai-to-dammam-route";
+import { RAD, RAD_FAQS, RAD_PATH, RAD_PHOTOS, RAD_REVIEWED } from "@/data/riyadh-to-abu-dhabi-route";
+import { ADR, ADR_FAQS, ADR_PATH, ADR_PHOTOS, ADR_REVIEWED } from "@/data/abu-dhabi-to-riyadh-route";
 import { RT, RT_FAQS, RT_PATH, RT_PHOTOS, RT_REVIEWED } from "@/data/riyadh-to-tabuk-route";
 import { RAR, RAR_FAQS, RAR_PATH, RAR_PHOTOS, RAR_REVIEWED } from "@/data/riyadh-airport-to-riyadh-route";
 import { R2A, R2A_FAQS, R2A_PATH, R2A_PHOTOS, R2A_REVIEWED } from "@/data/riyadh-to-riyadh-airport-route";
@@ -77,7 +79,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -220,6 +222,74 @@ export const longRoutePages: Record<string, LongRoutePage> = {
       { "@type": "Country", name: "Bahrain", sameAs: "https://en.wikipedia.org/wiki/Bahrain" },
     ],
     ogImage: KB_PHOTOS.hero.src,
+  },
+  // Rebuilt 11 Dec 2026: components/routes/RiyadhAbuDhabiRouteView.tsx (data/riyadh-to-abu-dhabi-route.ts).
+  "riyadh-to-abu-dhabi": {
+    path: RAD_PATH,
+    reviewed: RAD_REVIEWED,
+    h1: RAD.h1,
+    summary: RAD.summary,
+    faqs: RAD_FAQS,
+    serviceName: "Riyadh to Abu Dhabi Private Transfer",
+    serviceType: "Cross-border Transfer",
+    areaServed: ["Riyadh", "Abu Dhabi"],
+    view: "riyadh-abudhabi",
+    offers: fareOffers("riyadh-to-abu-dhabi"),
+    image: { src: RAD_PHOTOS.hero.src, alt: RAD_PHOTOS.hero.alt, credit: RAD_PHOTOS.hero.credit },
+    places: [
+      { name: "Riyadh", lat: 24.7114, lon: 46.6744, region: "Riyadh Province" },
+      { name: "Abu Dhabi", lat: 24.48, lon: 54.35, region: "Emirate of Abu Dhabi, UAE" },
+    ],
+    geo: { region: "AE-AZ", placename: "Abu Dhabi, United Arab Emirates", lat: 24.48, lon: 54.35 },
+    mentions: [
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "City", name: "Abu Dhabi", sameAs: "https://en.wikipedia.org/wiki/Abu_Dhabi" },
+      { "@type": "Place", name: "Al Ghuwaifat border crossing", sameAs: "https://en.wikipedia.org/wiki/Ghuwaifat" },
+      { "@type": "Country", name: "United Arab Emirates", sameAs: "https://en.wikipedia.org/wiki/United_Arab_Emirates" },
+      { "@type": "City", name: "Al-Kharj", sameAs: "https://en.wikipedia.org/wiki/Al-Kharj" },
+      { "@type": "Place", name: "Haradh", sameAs: "https://en.wikipedia.org/wiki/Haradh" },
+      { "@type": "Place", name: "Al Dhafra", sameAs: "https://en.wikipedia.org/wiki/Al_Dhafra,_Abu_Dhabi" },
+      { "@type": "Place", name: "Sheikh Zayed Grand Mosque", sameAs: "https://en.wikipedia.org/wiki/Sheikh_Zayed_Grand_Mosque" },
+      { "@type": "Place", name: "Emirates Palace", sameAs: "https://en.wikipedia.org/wiki/Emirates_Palace_Mandarin_Oriental,_Abu_Dhabi" },
+      { "@type": "Place", name: "Yas Island", sameAs: "https://en.wikipedia.org/wiki/Yas_Island" },
+      { "@type": "Place", name: "Saadiyat Island", sameAs: "https://en.wikipedia.org/wiki/Saadiyat_Island" },
+      { "@type": "Airport", name: "Zayed International Airport", iataCode: "AUH", sameAs: "https://en.wikipedia.org/wiki/Zayed_International_Airport" },
+      { "@type": "City", name: "Dubai", sameAs: "https://en.wikipedia.org/wiki/Dubai" },
+    ],
+    ogImage: RAD_PHOTOS.hero.src,
+  },
+  // Rebuilt 11 Dec 2026: components/routes/AbuDhabiRiyadhRouteView.tsx (data/abu-dhabi-to-riyadh-route.ts).
+  "abu-dhabi-to-riyadh": {
+    path: ADR_PATH,
+    reviewed: ADR_REVIEWED,
+    h1: ADR.h1,
+    summary: ADR.summary,
+    faqs: ADR_FAQS,
+    serviceName: "Abu Dhabi to Riyadh Private Transfer",
+    serviceType: "Cross-border Transfer",
+    areaServed: ["Abu Dhabi", "Riyadh"],
+    view: "abudhabi-riyadh",
+    offers: fareOffers("abu-dhabi-to-riyadh"),
+    image: { src: ADR_PHOTOS.hero.src, alt: ADR_PHOTOS.hero.alt, credit: ADR_PHOTOS.hero.credit },
+    places: [
+      { name: "Abu Dhabi", lat: 24.48, lon: 54.35, region: "Emirate of Abu Dhabi, UAE" },
+      { name: "Riyadh", lat: 24.7114, lon: 46.6744, region: "Riyadh Province" },
+    ],
+    geo: { region: "SA-01", placename: "Riyadh, Saudi Arabia", lat: 24.7114, lon: 46.6744 },
+    mentions: [
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "City", name: "Abu Dhabi", sameAs: "https://en.wikipedia.org/wiki/Abu_Dhabi" },
+      { "@type": "Place", name: "Al Ghuwaifat border crossing", sameAs: "https://en.wikipedia.org/wiki/Ghuwaifat" },
+      { "@type": "Country", name: "United Arab Emirates", sameAs: "https://en.wikipedia.org/wiki/United_Arab_Emirates" },
+      { "@type": "Airport", name: "Zayed International Airport", iataCode: "AUH", sameAs: "https://en.wikipedia.org/wiki/Zayed_International_Airport" },
+      { "@type": "Place", name: "Haradh", sameAs: "https://en.wikipedia.org/wiki/Haradh" },
+      { "@type": "City", name: "Hofuf", sameAs: "https://en.wikipedia.org/wiki/Hofuf" },
+      { "@type": "Airport", name: "King Khalid International Airport", iataCode: "RUH", sameAs: "https://en.wikipedia.org/wiki/King_Khalid_International_Airport" },
+      { "@type": "Place", name: "King Abdullah Financial District", sameAs: "https://en.wikipedia.org/wiki/King_Abdullah_Financial_District" },
+      { "@type": "Place", name: "Diriyah", sameAs: "https://en.wikipedia.org/wiki/Diriyah" },
+      { "@type": "Country", name: "Saudi Arabia", sameAs: "https://en.wikipedia.org/wiki/Saudi_Arabia" },
+    ],
+    ogImage: ADR_PHOTOS.hero.src,
   },
   // Rebuilt 10 Dec 2026: components/routes/DammamDubaiRouteView.tsx (data/dammam-to-dubai-route.ts).
   "dammam-to-dubai": {

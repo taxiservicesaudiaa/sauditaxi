@@ -2050,7 +2050,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-الرياض-إلى-أبوظبي",
     "enPath": "/routes/riyadh-to-abu-dhabi",
     "type": "route",
-    "h1": "الرياض إلى أبوظبي: رحلة الطريق الدولية الكاملة"
+    "h1": "نقل خاص من الرياض إلى أبوظبي"
   },
   {
     "slug": "تاكسي-من-جدة-إلى-دبي",
@@ -2122,7 +2122,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-أبوظبي-إلى-الرياض",
     "enPath": "/routes/abu-dhabi-to-riyadh",
     "type": "route",
-    "h1": "توصيل خاص من أبوظبي إلى الرياض: دليل الوصول عبر الحدود"
+    "h1": "نقل خاص من أبوظبي إلى الرياض"
   },
   {
     "slug": "تاكسي-من-دبي-إلى-جدة",

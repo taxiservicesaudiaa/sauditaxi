@@ -142,7 +142,7 @@ export const ROUTE_FARES: Record<string, RouteFareSet> = {
   "abha-to-riyadh": { from: "Abha", to: "Riyadh", fares: [f("camry", 1500)] },
   "abqaiq-to-dammam": { from: "Abqaiq", to: "Dammam", fares: [f("camry", 350), f("fortuner", 600)] },
   "abqaiq-to-dammam-airport": { from: "Abqaiq", to: "Dammam Airport", fares: [f("camry", 350), f("fortuner", 600)] },
-  "abu-dhabi-to-riyadh": { from: "Abu Dhabi", to: "Riyadh", fares: [f("camry", 3500), f("fortuner", 3800), f("tahoe", 4500)] },
+  "abu-dhabi-to-riyadh": { from: "Abu Dhabi", to: "Riyadh", fares: [opt(f("tahoe", 3700), "Same car to Riyadh", "السيارة نفسها حتى الرياض")] },
   "al-khobar-to-doha": { from: "Al Khobar", to: "Doha", fares: [f("fortuner", 1100), f("yukon", 2200)] },
   "alula-airport-to-jeddah": { from: "AlUla Airport", to: "Jeddah", fares: [f("camry", 1000)] },
   "alula-airport-to-madinah": { from: "AlUla Airport", to: "Madinah", fares: [f("camry", 800)] },
@@ -229,7 +229,8 @@ export const ROUTE_FARES: Record<string, RouteFareSet> = {
   "riyadh-airport-to-jeddah": { from: "Riyadh Airport", to: "Jeddah", fares: [f("camry", 1500), f("fortuner", 1700), f("van", 2500), f("yukon", 3000)] },
   "riyadh-airport-to-makkah": { from: "Riyadh Airport", to: "Makkah", fares: [f("camry", 1500), f("fortuner", 1700), f("van", 2500), f("yukon", 3000)] },
   "riyadh-to-abha": { from: "Riyadh", to: "Abha", fares: [f("camry", 1500)] },
-  "riyadh-to-abu-dhabi": { from: "Riyadh", to: "Abu Dhabi", fares: [f("camry", 3500), f("fortuner", 3800), f("tahoe", 4500)] },
+  // Owner, 11 Dec 2026: from SAR 3,700 for an SUV all the way; car change at the border (sedans) on request.
+  "riyadh-to-abu-dhabi": { from: "Riyadh", to: "Abu Dhabi", fares: [opt(f("tahoe", 3700), "Same car to Abu Dhabi", "السيارة نفسها حتى أبوظبي")] },
   "riyadh-to-alula": { from: "Riyadh", to: "AlUla", fares: [f("camry", 1700)] },
   "riyadh-to-bahrain": { from: "Riyadh", to: "Bahrain", fares: [f("yukon", 2000)] },
   "riyadh-to-dammam": { from: "Riyadh", to: "Dammam", fares: [f("camry", 700), f("yukon", 1000, "Up to 5 passengers")] },

@@ -13,6 +13,8 @@ import { RiyadhTaifRouteView } from "@/components/routes/RiyadhTaifRouteView";
 import { TaifRiyadhRouteView } from "@/components/routes/TaifRiyadhRouteView";
 import { DammamDubaiRouteView } from "@/components/routes/DammamDubaiRouteView";
 import { DubaiDammamRouteView } from "@/components/routes/DubaiDammamRouteView";
+import { RiyadhAbuDhabiRouteView } from "@/components/routes/RiyadhAbuDhabiRouteView";
+import { AbuDhabiRiyadhRouteView } from "@/components/routes/AbuDhabiRiyadhRouteView";
 import { D2B_AR, D2B_FAQS_AR, D2B_PHOTOS, D2B_REVIEWED } from "@/data/dammam-to-bahrain-route";
 import { DMB_AR, DMB_FAQS_AR, DMB_PHOTOS, DMB_REVIEWED } from "@/data/dammam-airport-to-bahrain-route";
 import { R2Q_AR, R2Q_FAQS_AR, R2Q_PHOTOS, R2Q_REVIEWED } from "@/data/riyadh-to-doha-route";
@@ -23,6 +25,8 @@ import { RTF_AR, RTF_FAQS_AR, RTF_PHOTOS, RTF_REVIEWED } from "@/data/riyadh-to-
 import { TFR_AR, TFR_FAQS_AR, TFR_PHOTOS, TFR_REVIEWED } from "@/data/taif-to-riyadh-route";
 import { D2X_AR, D2X_FAQS_AR, D2X_PHOTOS, D2X_REVIEWED } from "@/data/dammam-to-dubai-route";
 import { X2D_AR, X2D_FAQS_AR, X2D_PHOTOS, X2D_REVIEWED } from "@/data/dubai-to-dammam-route";
+import { RAD_AR, RAD_FAQS_AR, RAD_PHOTOS, RAD_REVIEWED } from "@/data/riyadh-to-abu-dhabi-route";
+import { ADR_AR, ADR_FAQS_AR, ADR_PHOTOS, ADR_REVIEWED } from "@/data/abu-dhabi-to-riyadh-route";
 
 /**
  * Arabic pages that use the same rebuilt layout as their English page (owner, 10 Dec 2026:
@@ -142,6 +146,26 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Cross-border Transfer",
     areaServed: "الدمام",
     render: (p) => <DubaiDammamRouteView locale="ar" {...p} />,
+  },
+  "riyadh-to-abu-dhabi": {
+    h1: RAD_AR.h1,
+    summary: RAD_AR.summary,
+    faqs: RAD_FAQS_AR,
+    reviewed: RAD_REVIEWED,
+    image: RAD_PHOTOS.hero.src,
+    serviceType: "Cross-border Transfer",
+    areaServed: "أبوظبي",
+    render: (p) => <RiyadhAbuDhabiRouteView locale="ar" {...p} />,
+  },
+  "abu-dhabi-to-riyadh": {
+    h1: ADR_AR.h1,
+    summary: ADR_AR.summary,
+    faqs: ADR_FAQS_AR,
+    reviewed: ADR_REVIEWED,
+    image: ADR_PHOTOS.hero.src,
+    serviceType: "Cross-border Transfer",
+    areaServed: "الرياض",
+    render: (p) => <AbuDhabiRiyadhRouteView locale="ar" {...p} />,
   },
 };
 
