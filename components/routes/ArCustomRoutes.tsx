@@ -23,6 +23,8 @@ import { RiyadhJeddahRouteView } from "@/components/routes/RiyadhJeddahRouteView
 import { JeddahRiyadhRouteView } from "@/components/routes/JeddahRiyadhRouteView";
 import { MadinahJeddahRouteView } from "@/components/routes/MadinahJeddahRouteView";
 import { MadinahJedRouteView } from "@/components/routes/MadinahJedRouteView";
+import { JeddahMadinahRouteView } from "@/components/routes/JeddahMadinahRouteView";
+import { JedMadinahRouteView } from "@/components/routes/JedMadinahRouteView";
 import { D2B_AR, D2B_FAQS_AR, D2B_PHOTOS, D2B_REVIEWED } from "@/data/dammam-to-bahrain-route";
 import { DMB_AR, DMB_FAQS_AR, DMB_PHOTOS, DMB_REVIEWED } from "@/data/dammam-airport-to-bahrain-route";
 import { R2Q_AR, R2Q_FAQS_AR, R2Q_PHOTOS, R2Q_REVIEWED } from "@/data/riyadh-to-doha-route";
@@ -43,6 +45,8 @@ import { RJD_AR, RJD_FAQS_AR, RJD_PHOTOS, RJD_REVIEWED } from "@/data/riyadh-to-
 import { JRD_AR, JRD_FAQS_AR, JRD_PHOTOS, JRD_REVIEWED } from "@/data/jeddah-to-riyadh-route";
 import { MDJ_AR, MDJ_FAQS_AR, MDJ_PHOTOS, MDJ_REVIEWED } from "@/data/madinah-to-jeddah-route";
 import { MJA_AR, MJA_FAQS_AR, MJA_PHOTOS, MJA_REVIEWED } from "@/data/madinah-to-jeddah-airport-route";
+import { JMD_AR, JMD_FAQS_AR, JMD_PHOTOS, JMD_REVIEWED } from "@/data/jeddah-to-madinah-route";
+import { JAM_AR, JAM_FAQS_AR, JAM_PHOTOS, JAM_REVIEWED } from "@/data/jeddah-airport-to-madinah-route";
 
 /**
  * Arabic pages that use the same rebuilt layout as their English page (owner, 10 Dec 2026:
@@ -262,6 +266,26 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Airport Transfer",
     areaServed: "جدة",
     render: (p) => <MadinahJedRouteView locale="ar" {...p} />,
+  },
+  "jeddah-to-madinah": {
+    h1: JMD_AR.h1,
+    summary: JMD_AR.summary,
+    faqs: JMD_FAQS_AR,
+    reviewed: JMD_REVIEWED,
+    image: JMD_PHOTOS.hero.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "المدينة المنورة",
+    render: (p) => <JeddahMadinahRouteView locale="ar" {...p} />,
+  },
+  "jeddah-airport-to-madinah": {
+    h1: JAM_AR.h1,
+    summary: JAM_AR.summary,
+    faqs: JAM_FAQS_AR,
+    reviewed: JAM_REVIEWED,
+    image: JAM_PHOTOS.hero.src,
+    serviceType: "Airport Transfer",
+    areaServed: "المدينة المنورة",
+    render: (p) => <JedMadinahRouteView locale="ar" {...p} />,
   },
 };
 

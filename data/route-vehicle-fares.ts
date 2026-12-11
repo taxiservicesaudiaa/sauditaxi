@@ -197,7 +197,7 @@ export const ROUTE_FARES: Record<string, RouteFareSet> = {
   "jeddah-to-alula": { from: "Jeddah", to: "AlUla", fares: [f("camry", 1000)] },
   // Owner, 11 Dec 2026: same car and driver all the way, one long day; other vehicles priced on WhatsApp.
   "jeddah-to-dubai": { from: "Jeddah", to: "Dubai", fares: [opt(f("yukon", 8000), "Same car to Dubai", "السيارة نفسها حتى دبي")] },
-  "jeddah-to-madinah": { from: "Jeddah", to: "Madinah", fares: [f("camry", 350), f("van", 450), f("fortuner", 600), f("yukon", 1000)] },
+  "jeddah-to-madinah": { from: "Jeddah", to: "Madinah", fares: [f("camry", 350), f("van", 450), f("fortuner", 600), f("yukon", 1000)], note: { en: "Umrah travellers collected at Jeddah Airport: add 90 SAR for airport parking. Other travellers pay the fare shown.", ar: "لمسافري العمرة الذين نستقبلهم في مطار جدة: يُضاف 90 ريالًا رسوم موقف المطار. باقي المسافرين يدفعون السعر الظاهر." } },
   "jeddah-to-makkah": { from: "Jeddah", to: "Makkah", fares: [f("camry", 300), f("staria", 350), f("hiace", 500), f("yukon-xl", 600)] },
   "jeddah-to-riyadh": { from: "Jeddah", to: "Riyadh", fares: [f("camry", 1500), f("fortuner", 1700), f("van", 2500), f("yukon-xl", 3000)], note: { en: "Umrah travellers collected at Jeddah Airport: add 90 SAR for airport parking. Other travellers pay the fare shown.", ar: "لمسافري العمرة الذين نستقبلهم في مطار جدة: يُضاف 90 ريالًا رسوم موقف المطار. باقي المسافرين يدفعون السعر الظاهر." } },
   "jeddah-to-taif": { from: "Jeddah", to: "Taif", fares: [f("camry", 500), f("van", 500), f("fortuner", 600)] },

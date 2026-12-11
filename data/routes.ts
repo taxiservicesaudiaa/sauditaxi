@@ -236,26 +236,26 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "jeddah-to-madinah",
-    // Rendered by components/routes/JeddahMadinahRouteView.tsx (data/jeddah-to-madinah-route.ts, report 92).
-    metaTitle: "Jeddah to Madinah Private Transfer | City & Airport to Your Hotel",
-    metaDescription: "Private car from Jeddah or Jeddah Airport to your Madinah hotel near the Prophet's Mosque: about 400 km, 4–4½ hours of driving. Request a quotation.",
+    // Rendered by its rebuilt view (data/jeddah-to-madinah-route.ts, rebuilt again 11 Dec 2026 with prices and Arabic).
+    metaTitle: "Jeddah to Madinah Taxi & Private Car | Book Your Ride to the Prophet's City",
+    metaDescription: "Jeddah to Madinah by private car: about 403 km, around 4½ hours of driving, door to hotel. From SAR 350 sedan, SAR 450 van, SAR 600 SUV, SAR 1,000 GMC Yukon. Pickup in Jeddah, at the airport or in Makkah. 24/7 on WhatsApp.",
     from: "Jeddah",
     to: "Madinah",
     category: "religious",
-    distance: "≈400 km",
-    duration: "4–4½ hours",
+    distance: "≈403 km",
+    duration: "about 4½ hours + stops",
     intro:
-      "A private transfer from Jeddah or Jeddah Airport to your hotel or destination in Madinah, arranged by quotation.",
+      "A private car from anywhere in Jeddah, Jeddah Airport or your Makkah hotel to your hotel in Madinah, the whole car from SAR 350, stops whenever you ask.",
     about:
-      "A private transfer from Jeddah or Jeddah Airport to your hotel or destination in Madinah, arranged by quotation.",
+      "A private car from anywhere in Jeddah, Jeddah Airport or your Makkah hotel to your hotel in Madinah, the whole car from SAR 350, stops whenever you ask.",
     notes: [
-      "Pickup in Jeddah city or at the airport, confirmed individually",
-      "Drop-off at your Madinah hotel or address",
-      "Stops when you ask",
-      "Continuing to Makkah? See Madinah to Makkah",
+      "Pickup anywhere in Jeddah, at Jeddah Airport or at your Makkah hotel",
+      "Drop-off at your hotel in Madinah",
+      "Stops whenever you ask",
+      "Available 24/7",
     ],
     relatedCitySlugs: ["jeddah", "madinah"],
-    lastUpdated: "2026-12-01",
+    lastUpdated: "2026-12-11",
     sections: [],
     faqs: [],
     keywords: ["jeddah to madinah taxi", "jeddah airport to madinah transfer", "jeddah madinah private car", "jed to madinah taxi", "umrah jeddah madinah transfer"],
@@ -3650,27 +3650,26 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "jeddah-airport-to-madinah",
+    // Rendered by its rebuilt view (data/jeddah-airport-to-madinah-route.ts, rebuilt 11 Dec 2026).
+    metaTitle: "Jeddah Airport to Madinah Taxi & Private Car | Book Your Ride from JED",
+    metaDescription: "Jeddah Airport (JED) to Madinah by private car: about 397 km to the Prophet's Mosque, around 4½ hours. From SAR 350 sedan, SAR 450 van, SAR 600 SUV, SAR 1,000 GMC Yukon; Umrah travellers add SAR 90 airport parking. 24/7.",
     from: "Jeddah Airport",
     to: "Madinah",
     category: "airport",
-    // Corrected in report 84 (JED cluster): content in data/airport-route-content.ts.
-    distance: "400 km",
-    duration: "4–4½ hours",
-    lastUpdated: "2026-11-30",
+    distance: "≈397 km",
+    duration: "about 4½ hours + stops",
+    lastUpdated: "2026-12-11",
     intro:
-      "A private transfer from King Abdulaziz International Airport to your hotel in Madinah, arranged by quotation.",
+      "A private car from King Abdulaziz International Airport to your hotel in Madinah, the whole car from SAR 350, with the meeting point agreed before you fly.",
     about:
-      "A private transfer from King Abdulaziz International Airport to your hotel in Madinah, arranged by quotation.",
+      "A private car from King Abdulaziz International Airport to your hotel in Madinah, the whole car from SAR 350, with the meeting point agreed before you fly.",
     notes: [
       "Pickup at King Abdulaziz International Airport",
-      "Pickup point confirmed with you individually",
-      "Drop-off at your Madinah hotel",
-      "Vehicle chosen for your group and luggage",
+      "Meeting point agreed with you before you fly",
+      "Umrah travellers add SAR 90 airport parking",
+      "Available 24/7",
     ],
     relatedCitySlugs: ["madinah", "jeddah"],
-    metaTitle: "Jeddah Airport to Madinah Private Transfer | About 400 km from JED",
-    metaDescription:
-      "A private car from King Abdulaziz International Airport (JED) to your hotel in Madinah, about 400 km and 4–4½ hours. Send your flight, hotel and group size for a quotation.",
     sections: [],
     faqs: [],
     keywords: [],

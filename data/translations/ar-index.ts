@@ -249,7 +249,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-مطار-جدة-الى-المدينة",
     "enPath": "/routes/jeddah-airport-to-madinah",
     "type": "route",
-    "h1": "نقل خاص من مطار جدة إلى المدينة المنورة"
+    "h1": "من مطار جدة إلى المدينة المنورة بسيارة خاصة"
   },
   {
     "slug": "نقل-من-المدينة-الى-مطار-جدة",
@@ -1240,7 +1240,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-جدة-إلى-المدينة-المنورة",
     "enPath": "/routes/jeddah-to-madinah",
     "type": "route",
-    "h1": "خدمة تاكسي وتوصيل خاص من جدة إلى المدينة المنورة"
+    "h1": "من جدة إلى المدينة المنورة بسيارة خاصة"
   },
   {
     "slug": "تاكسي-من-المدينة-المنورة-إلى-جدة",
