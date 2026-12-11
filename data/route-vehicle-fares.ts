@@ -181,7 +181,8 @@ export const ROUTE_FARES: Record<string, RouteFareSet> = {
   // Owner, 10 Dec 2026: two options both ways: change cars at the Salwa border (from 1,500) or the same car all the way (from 2,500).
   "doha-to-riyadh": { from: "Doha", to: "Riyadh", fares: [opt(f("fortuner", 1500), ...SWITCH), opt(f("yukon", 2500), "Same car to Riyadh", "السيارة نفسها حتى الرياض")] },
   "dubai-to-dammam": { from: "Dubai", to: "Dammam", fares: [f("tahoe", 4500)] },
-  "dubai-to-jeddah": { from: "Dubai", to: "Jeddah", fares: [f("yukon", 8000)] },
+  // Owner, 11 Dec 2026: same car and driver all the way, one long day; other vehicles priced on WhatsApp.
+  "dubai-to-jeddah": { from: "Dubai", to: "Jeddah", fares: [opt(f("yukon", 8000), "Same car to Jeddah", "السيارة نفسها حتى جدة")] },
   "dubai-to-riyadh": { from: "Dubai", to: "Riyadh", fares: [f("camry", 3500, "3–4 passengers"), f("fortuner", 3800, "5–6 passengers"), f("tahoe", 4500, "6–7 passengers")] },
   "hail-to-riyadh": { from: "Hail", to: "Riyadh", fares: [f("camry", 1000)] },
   "hofuf-to-dammam": { from: "Hofuf", to: "Dammam", fares: [f("fortuner", 700)] },
@@ -194,7 +195,8 @@ export const ROUTE_FARES: Record<string, RouteFareSet> = {
   "jeddah-port-to-makkah": { from: "Jeddah Islamic Port", to: "Makkah", fares: [f("camry", 300), f("yukon", 600)] },
   "jeddah-to-abha": { from: "Jeddah", to: "Abha", fares: [f("camry", 1200)] },
   "jeddah-to-alula": { from: "Jeddah", to: "AlUla", fares: [f("camry", 1000)] },
-  "jeddah-to-dubai": { from: "Jeddah", to: "Dubai", fares: [f("yukon", 8000)] },
+  // Owner, 11 Dec 2026: same car and driver all the way, one long day; other vehicles priced on WhatsApp.
+  "jeddah-to-dubai": { from: "Jeddah", to: "Dubai", fares: [opt(f("yukon", 8000), "Same car to Dubai", "السيارة نفسها حتى دبي")] },
   "jeddah-to-madinah": { from: "Jeddah", to: "Madinah", fares: [f("camry", 350), f("van", 450), f("fortuner", 600), f("yukon", 1000)] },
   "jeddah-to-makkah": { from: "Jeddah", to: "Makkah", fares: [f("camry", 300), f("staria", 350), f("hiace", 500), f("yukon-xl", 600)] },
   "jeddah-to-riyadh": { from: "Jeddah", to: "Riyadh", fares: [f("camry", 1500), f("fortuner", 1700), f("van", 2500), f("yukon-xl", 3000)] },

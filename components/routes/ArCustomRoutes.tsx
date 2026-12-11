@@ -17,6 +17,8 @@ import { RiyadhAbuDhabiRouteView } from "@/components/routes/RiyadhAbuDhabiRoute
 import { AbuDhabiRiyadhRouteView } from "@/components/routes/AbuDhabiRiyadhRouteView";
 import { DammamKwiRouteView } from "@/components/routes/DammamKwiRouteView";
 import { DammamKuwaitCityRouteView } from "@/components/routes/DammamKuwaitCityRouteView";
+import { JeddahDubaiRouteView } from "@/components/routes/JeddahDubaiRouteView";
+import { DubaiJeddahRouteView } from "@/components/routes/DubaiJeddahRouteView";
 import { D2B_AR, D2B_FAQS_AR, D2B_PHOTOS, D2B_REVIEWED } from "@/data/dammam-to-bahrain-route";
 import { DMB_AR, DMB_FAQS_AR, DMB_PHOTOS, DMB_REVIEWED } from "@/data/dammam-airport-to-bahrain-route";
 import { R2Q_AR, R2Q_FAQS_AR, R2Q_PHOTOS, R2Q_REVIEWED } from "@/data/riyadh-to-doha-route";
@@ -31,6 +33,8 @@ import { RAD_AR, RAD_FAQS_AR, RAD_PHOTOS, RAD_REVIEWED } from "@/data/riyadh-to-
 import { ADR_AR, ADR_FAQS_AR, ADR_PHOTOS, ADR_REVIEWED } from "@/data/abu-dhabi-to-riyadh-route";
 import { DKA_AR, DKA_FAQS_AR, DKA_PHOTOS, DKA_REVIEWED } from "@/data/dammam-to-kuwait-airport-route";
 import { DKC_AR, DKC_FAQS_AR, DKC_PHOTOS, DKC_REVIEWED } from "@/data/dammam-to-kuwait-city-route";
+import { JDX_AR, JDX_FAQS_AR, JDX_PHOTOS, JDX_REVIEWED } from "@/data/jeddah-to-dubai-route";
+import { XDJ_AR, XDJ_FAQS_AR, XDJ_PHOTOS, XDJ_REVIEWED } from "@/data/dubai-to-jeddah-route";
 
 /**
  * Arabic pages that use the same rebuilt layout as their English page (owner, 10 Dec 2026:
@@ -190,6 +194,26 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Cross-border Transfer",
     areaServed: "الكويت",
     render: (p) => <DammamKuwaitCityRouteView locale="ar" {...p} />,
+  },
+  "jeddah-to-dubai": {
+    h1: JDX_AR.h1,
+    summary: JDX_AR.summary,
+    faqs: JDX_FAQS_AR,
+    reviewed: JDX_REVIEWED,
+    image: JDX_PHOTOS.jeddah.src,
+    serviceType: "Cross-border Transfer",
+    areaServed: "دبي",
+    render: (p) => <JeddahDubaiRouteView locale="ar" {...p} />,
+  },
+  "dubai-to-jeddah": {
+    h1: XDJ_AR.h1,
+    summary: XDJ_AR.summary,
+    faqs: XDJ_FAQS_AR,
+    reviewed: XDJ_REVIEWED,
+    image: XDJ_PHOTOS.hero.src,
+    serviceType: "Cross-border Transfer",
+    areaServed: "جدة",
+    render: (p) => <DubaiJeddahRouteView locale="ar" {...p} />,
   },
 };
 

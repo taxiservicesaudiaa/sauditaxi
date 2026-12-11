@@ -42,6 +42,8 @@ import { RAD, RAD_FAQS, RAD_PATH, RAD_PHOTOS, RAD_REVIEWED } from "@/data/riyadh
 import { ADR, ADR_FAQS, ADR_PATH, ADR_PHOTOS, ADR_REVIEWED } from "@/data/abu-dhabi-to-riyadh-route";
 import { DKA, DKA_FAQS, DKA_PATH, DKA_PHOTOS, DKA_REVIEWED } from "@/data/dammam-to-kuwait-airport-route";
 import { DKC, DKC_FAQS, DKC_PATH, DKC_PHOTOS, DKC_REVIEWED } from "@/data/dammam-to-kuwait-city-route";
+import { JDX, JDX_FAQS, JDX_PATH, JDX_PHOTOS, JDX_REVIEWED } from "@/data/jeddah-to-dubai-route";
+import { XDJ, XDJ_FAQS, XDJ_PATH, XDJ_PHOTOS, XDJ_REVIEWED } from "@/data/dubai-to-jeddah-route";
 import { RT, RT_FAQS, RT_PATH, RT_PHOTOS, RT_REVIEWED } from "@/data/riyadh-to-tabuk-route";
 import { RAR, RAR_FAQS, RAR_PATH, RAR_PHOTOS, RAR_REVIEWED } from "@/data/riyadh-airport-to-riyadh-route";
 import { R2A, R2A_FAQS, R2A_PATH, R2A_PHOTOS, R2A_REVIEWED } from "@/data/riyadh-to-riyadh-airport-route";
@@ -81,7 +83,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -327,6 +329,94 @@ export const longRoutePages: Record<string, LongRoutePage> = {
       { "@type": "Organization", name: "Jazeera Airways", sameAs: "https://en.wikipedia.org/wiki/Jazeera_Airways" },
     ],
     ogImage: DKA_PHOTOS.hero.src,
+  },
+  // Rebuilt 11 Dec 2026: components/routes/JeddahDubaiRouteView.tsx (data/jeddah-to-dubai-route.ts).
+  "jeddah-to-dubai": {
+    path: JDX_PATH,
+    reviewed: JDX_REVIEWED,
+    h1: JDX.h1,
+    summary: JDX.summary,
+    faqs: JDX_FAQS,
+    serviceName: "Jeddah to Dubai Private Transfer",
+    serviceType: "Cross-border Transfer",
+    areaServed: ["Jeddah", "Makkah", "Dubai"],
+    view: "jeddah-dubai",
+    offers: fareOffers("jeddah-to-dubai"),
+    image: { src: JDX_PHOTOS.jeddah.src, alt: JDX_PHOTOS.jeddah.alt, credit: JDX_PHOTOS.jeddah.credit },
+    places: [
+      { name: "Jeddah", lat: 21.5433, lon: 39.1728, region: "Makkah Province" },
+      { name: "Dubai", lat: 25.1972, lon: 55.2744, region: "Emirate of Dubai, UAE" },
+    ],
+    geo: { region: "AE-DU", placename: "Dubai, United Arab Emirates", lat: 25.1972, lon: 55.2744 },
+    mentions: [
+      { "@type": "City", name: "Jeddah", sameAs: "https://en.wikipedia.org/wiki/Jeddah" },
+      { "@type": "City", name: "Dubai", sameAs: "https://en.wikipedia.org/wiki/Dubai" },
+      { "@type": "Country", name: "Saudi Arabia", sameAs: "https://en.wikipedia.org/wiki/Saudi_Arabia" },
+      { "@type": "Country", name: "United Arab Emirates", sameAs: "https://en.wikipedia.org/wiki/United_Arab_Emirates" },
+      { "@type": "City", name: "Mecca", sameAs: "https://en.wikipedia.org/wiki/Mecca" },
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "City", name: "Al-Kharj", sameAs: "https://en.wikipedia.org/wiki/Al-Kharj" },
+      { "@type": "City", name: "Haradh", sameAs: "https://en.wikipedia.org/wiki/Haradh" },
+      { "@type": "Place", name: "Al Muwayh", sameAs: "https://en.wikipedia.org/wiki/Al_Muwayh" },
+      { "@type": "Place", name: "Highway 40 (Saudi Arabia)", sameAs: "https://en.wikipedia.org/wiki/Highway_40_(Saudi_Arabia)" },
+      { "@type": "Place", name: "Ghuwaifat border crossing", sameAs: "https://en.wikipedia.org/wiki/Ghuwaifat" },
+      { "@type": "Place", name: "E11 road", sameAs: "https://en.wikipedia.org/wiki/E_11_road_(United_Arab_Emirates)" },
+      { "@type": "City", name: "Abu Dhabi", sameAs: "https://en.wikipedia.org/wiki/Abu_Dhabi" },
+      { "@type": "Place", name: "Downtown Dubai", sameAs: "https://en.wikipedia.org/wiki/Downtown_Dubai" },
+      { "@type": "Place", name: "Dubai Marina", sameAs: "https://en.wikipedia.org/wiki/Dubai_Marina" },
+      { "@type": "Airport", name: "King Abdulaziz International Airport", iataCode: "JED", sameAs: "https://en.wikipedia.org/wiki/King_Abdulaziz_International_Airport" },
+      { "@type": "Airport", name: "Dubai International Airport", iataCode: "DXB", sameAs: "https://en.wikipedia.org/wiki/Dubai_International_Airport" },
+      { "@type": "Place", name: "Burj Khalifa", sameAs: "https://en.wikipedia.org/wiki/Burj_Khalifa" },
+      { "@type": "Place", name: "Business Bay", sameAs: "https://en.wikipedia.org/wiki/Business_Bay" },
+      { "@type": "Place", name: "Deira", sameAs: "https://en.wikipedia.org/wiki/Deira,_Dubai" },
+    ],
+    ogImage: JDX_PHOTOS.jeddah.src,
+  },
+  // Rebuilt 11 Dec 2026: components/routes/DubaiJeddahRouteView.tsx (data/dubai-to-jeddah-route.ts).
+  "dubai-to-jeddah": {
+    path: XDJ_PATH,
+    reviewed: XDJ_REVIEWED,
+    h1: XDJ.h1,
+    summary: XDJ.summary,
+    faqs: XDJ_FAQS,
+    serviceName: "Dubai to Jeddah Private Transfer",
+    serviceType: "Cross-border Transfer",
+    areaServed: ["Dubai", "Jeddah", "Makkah"],
+    view: "dubai-jeddah",
+    offers: fareOffers("dubai-to-jeddah"),
+    image: { src: XDJ_PHOTOS.hero.src, alt: XDJ_PHOTOS.hero.alt, credit: XDJ_PHOTOS.hero.credit },
+    places: [
+      { name: "Dubai", lat: 25.1972, lon: 55.2744, region: "Emirate of Dubai, UAE" },
+      { name: "Jeddah", lat: 21.5433, lon: 39.1728, region: "Makkah Province" },
+    ],
+    geo: { region: "SA-02", placename: "Jeddah, Saudi Arabia", lat: 21.5433, lon: 39.1728 },
+    mentions: [
+      { "@type": "City", name: "Jeddah", sameAs: "https://en.wikipedia.org/wiki/Jeddah" },
+      { "@type": "City", name: "Dubai", sameAs: "https://en.wikipedia.org/wiki/Dubai" },
+      { "@type": "Country", name: "Saudi Arabia", sameAs: "https://en.wikipedia.org/wiki/Saudi_Arabia" },
+      { "@type": "Country", name: "United Arab Emirates", sameAs: "https://en.wikipedia.org/wiki/United_Arab_Emirates" },
+      { "@type": "City", name: "Mecca", sameAs: "https://en.wikipedia.org/wiki/Mecca" },
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "City", name: "Al-Kharj", sameAs: "https://en.wikipedia.org/wiki/Al-Kharj" },
+      { "@type": "City", name: "Haradh", sameAs: "https://en.wikipedia.org/wiki/Haradh" },
+      { "@type": "Place", name: "Al Muwayh", sameAs: "https://en.wikipedia.org/wiki/Al_Muwayh" },
+      { "@type": "Place", name: "Highway 40 (Saudi Arabia)", sameAs: "https://en.wikipedia.org/wiki/Highway_40_(Saudi_Arabia)" },
+      { "@type": "Place", name: "Ghuwaifat border crossing", sameAs: "https://en.wikipedia.org/wiki/Ghuwaifat" },
+      { "@type": "Place", name: "E11 road", sameAs: "https://en.wikipedia.org/wiki/E_11_road_(United_Arab_Emirates)" },
+      { "@type": "City", name: "Abu Dhabi", sameAs: "https://en.wikipedia.org/wiki/Abu_Dhabi" },
+      { "@type": "Place", name: "Downtown Dubai", sameAs: "https://en.wikipedia.org/wiki/Downtown_Dubai" },
+      { "@type": "Place", name: "Dubai Marina", sameAs: "https://en.wikipedia.org/wiki/Dubai_Marina" },
+      { "@type": "Airport", name: "Dubai International Airport", iataCode: "DXB", sameAs: "https://en.wikipedia.org/wiki/Dubai_International_Airport" },
+      { "@type": "Airport", name: "King Abdulaziz International Airport", iataCode: "JED", sameAs: "https://en.wikipedia.org/wiki/King_Abdulaziz_International_Airport" },
+      { "@type": "Place", name: "As Sayl al Kabir", sameAs: "https://en.wikipedia.org/wiki/As_Sayl_al_Kabir" },
+      { "@type": "Thing", name: "Miqat", sameAs: "https://en.wikipedia.org/wiki/Miqat" },
+      { "@type": "Thing", name: "Umrah", sameAs: "https://en.wikipedia.org/wiki/Umrah" },
+      { "@type": "Place", name: "Masjid al-Haram", sameAs: "https://en.wikipedia.org/wiki/Masjid_al-Haram" },
+      { "@type": "Place", name: "Al-Balad, Jeddah", sameAs: "https://en.wikipedia.org/wiki/Al-Balad,_Jeddah" },
+      { "@type": "Place", name: "Jeddah Corniche", sameAs: "https://en.wikipedia.org/wiki/Jeddah_Corniche" },
+      { "@type": "Thing", name: "Nusuk", sameAs: "https://en.wikipedia.org/wiki/Nusuk" },
+    ],
+    ogImage: XDJ_PHOTOS.hero.src,
   },
   // Rebuilt 11 Dec 2026: components/routes/DammamKuwaitCityRouteView.tsx (data/dammam-to-kuwait-city-route.ts).
   "dammam-to-kuwait-city": {

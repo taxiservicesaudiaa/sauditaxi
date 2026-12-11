@@ -3563,124 +3563,54 @@ const baseRoutes: Route[] = [
   // ── International / cross-border — long-haul city pairs ─────────────────────
   {
     slug: "jeddah-to-dubai",
+    // Rendered by its rebuilt view (data/jeddah-to-dubai-route.ts, rebuilt 11 Dec 2026).
+    metaTitle: "Jeddah to Dubai by Private Car | Book Your Cross-Border Ride",
+    metaDescription: "Jeddah to Dubai by private car: about 1,935 km in one long day via Riyadh and the Al Batha border, same GMC Yukon and driver all the way. From SAR 8,000. Book 24/7 on WhatsApp.",
     from: "Jeddah",
     to: "Dubai",
     category: "border",
-    distance: "~1,250 km",
-    duration: "13-14 hours + border",
+    distance: "≈1,935 km",
+    duration: "about 20 hours + stops and border",
     intro:
-      "A premium long-haul private transfer from Jeddah to Dubai across the peninsula. For travellers who prefer the road to a flight, we drive you door to door with rest stops and the Al Batha crossing handled.",
+      "A private GMC Yukon from Jeddah, Makkah or Jeddah Airport to any address in Dubai, the same car and driver all the way, from SAR 8,000.",
     about:
-      "Jeddah to Dubai is one of the longest overland journeys in the region, crossing Saudi Arabia from the Red Sea coast to the UAE. Most travellers fly, but for those who prefer a private car, we offer a door-to-door service with proper rest stops and a fixed price agreed in advance, handling the Al Batha border along the way.",
+      "A private GMC Yukon from Jeddah, Makkah or Jeddah Airport to any address in Dubai, the same car and driver all the way, from SAR 8,000.",
     notes: [
-      "Door-to-door pickup anywhere in Jeddah",
-      "A very long journey, usually broken with rest or an overnight stop",
-      "Crossing at the Al Batha / Al Ghuwaifat border into the UAE",
-      "Valid passport, visa and vehicle documentation needed at the border",
+      "Pickup anywhere in Jeddah, at Jeddah Airport or at your Makkah hotel",
+      "Same car and driver all the way to your Dubai address",
+      "One long day on the road, with stops whenever you ask",
+      "Crossing at Al Batha and Al Ghuwaifat",
     ],
-    relatedCitySlugs: ["jeddah"],
-    metaTitle: "Jeddah to Dubai Border Taxi – Fixed-Price Private Car",
-    metaDescription:
-      "Travel from Jeddah to Dubai (~1,250 km, 13-14 hours) in a private vehicle, crossing via the Al Batha crossing. Fixed price, professional driver.",
-    sections: [
-      {
-        heading: "Jeddah to Dubai: an honest overview",
-        paragraphs: [
-          "The overland journey from Jeddah to Dubai is a genuine cross-country haul of around 1,250 kilometres, crossing Saudi Arabia from the Red Sea coast to the UAE via the Al Batha border. Driving time is in the region of thirteen to fourteen hours, plus border formalities, which realistically means the journey is broken with substantial rest or an overnight stop. We want to be straightforward: for most travellers, a short flight is the sensible choice, and we would always say so.",
-          "That said, some travellers genuinely prefer the road, whether for the luggage freedom, to travel as a group in one vehicle, to avoid flying, or to see the country along the way. For those travellers, we provide a comfortable, professionally driven, door-to-door private car with the whole journey planned properly. The shorter Eastern Province legs are covered by our <a href='/routes/dammam-to-dubai'>Dammam to Dubai</a> transfer, which many find a more practical starting point.",
-        ],
-      },
-      {
-        heading: "How we plan such a long journey",
-        paragraphs: [
-          "A drive of this length is not something to rush in a single stint. We plan proper rest stops for meals, prayer and sleep, and for many guests the journey is split across two days with an overnight stop, which is far safer and more comfortable than driving through. Vehicles are chosen for long-distance comfort, clean and air-conditioned, and matched to your group and luggage. Because the fare is fixed, the plan we agree is the price you pay.",
-          "Travelling this way removes airport check-in, baggage limits and onward transfers, and you leave from your own door in Jeddah and arrive at your door in Dubai. For a sense of how our long-distance service works, our <a href='/intercity-transfers'>intercity transfers</a> page covers our approach to comfort and reliability on extended routes.",
-        ],
-      },
-      {
-        heading: "The Al Batha border crossing",
-        paragraphs: [
-          "The journey crosses into the UAE at the Al Batha border, opposite Al Ghuwaifat, passing Saudi exit and Emirati entry formalities. On a route this long, the crossing is a small part of the overall time, but it still needs to be planned for. You will need a valid passport and any visa or entry permit that applies to your nationality.",
-          "This is where honesty matters most: driving a private vehicle all the way from Saudi Arabia into the UAE requires the correct border and vehicle documentation, and the rules vary by nationality and are updated from time to time. We advise on the current procedures, arrange the appropriate paperwork, and discuss the realistic options with you when you book. Our <a href='/border-transfers/uae-border'>UAE border transfers</a> page explains the crossing.",
-        ],
-      },
-      {
-        heading: "Who it suits, and booking",
-        paragraphs: [
-          "This route suits travellers with a specific reason to drive: large families or groups with a lot of luggage, those who prefer not to fly, or travellers who want to see the peninsula. It is a considered, premium choice rather than the fastest one. For the return, our <a href='/routes/dubai-to-jeddah'>Dubai to Jeddah</a> transfer mirrors this journey.",
-          "Because of the length and the documentation involved, we recommend discussing your plans with us in detail. Share your requirements and we will advise honestly on the best approach, then confirm a fixed, all-in price. Request a quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form, or start with our <a href='/taxi-service/jeddah'>Jeddah taxi service</a> for the local leg.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How long is the Jeddah to Dubai drive?", answer: "It is around 1,250 kilometres, roughly thirteen to fourteen hours of driving plus the Al Batha border. Realistically the journey is broken with substantial rest or an overnight stop rather than driven in one stint. For most travellers a short flight is more practical, and we will always say so honestly." },
-      { question: "Should I drive or fly Jeddah to Dubai?", answer: "For most people, flying is the sensible choice given the distance. Driving suits travellers with a specific reason: large groups or families with lots of luggage, a preference not to fly, or a wish to see the country. It is a premium, considered option rather than the fastest one." },
-      { question: "Is the journey done in one day?", answer: "Usually not. Given the length, we plan proper rest stops, and for many guests the drive is split across two days with an overnight stop, which is far safer and more comfortable than driving straight through." },
-      { question: "What documents are needed to drive into the UAE?", answer: "A valid passport, any visa or entry permit for your nationality, and the correct vehicle documentation for a cross-border car. These rules vary by nationality and change from time to time, so we advise on the current procedures and discuss the realistic options with you when you book." },
-      { question: "Is the price fixed for such a long trip?", answer: "Yes. Once we agree the plan, including rest stops and any overnight arrangement, the price is fixed, with no meter and no surge. Traffic or a longer border wait never changes what you pay." },
-      { question: "Would a shorter route be more practical?", answer: "Often, yes. From the Eastern Province, our Dammam to Dubai transfer is a much shorter drive of around six to seven hours, which many travellers find a more practical way to reach the UAE by road." },
-    ],
+    relatedCitySlugs: ["jeddah", "makkah"],
+    lastUpdated: "2026-12-11",
+    sections: [],
+    faqs: [],
     keywords: ["jeddah to dubai taxi", "jeddah to dubai by car", "jeddah to dubai cross border car", "jeddah to dubai road trip", "jeddah to dubai private transfer"],
   },
   {
     slug: "dubai-to-jeddah",
+    // Rendered by its rebuilt view (data/dubai-to-jeddah-route.ts, rebuilt 11 Dec 2026).
+    metaTitle: "Dubai to Jeddah by Private Car | Book Your Ride to Jeddah or Makkah",
+    metaDescription: "Dubai to Jeddah by private car: about 2,007 km in one long day via Abu Dhabi, Al Batha and Riyadh, same GMC Yukon and driver all the way, miqat stop on request. From SAR 8,000. Book on WhatsApp.",
     from: "Dubai",
     to: "Jeddah",
     category: "border",
-    distance: "~1,250 km",
-    duration: "13-14 hours + border",
+    distance: "≈2,007 km",
+    duration: "about 21 hours + stops and border",
     intro:
-      "A premium long-haul private transfer from Dubai to Jeddah across the peninsula. For travellers who prefer the road to a flight, we drive you door to door with rest stops and the Al Batha crossing handled.",
+      "A private GMC Yukon from any address in Dubai to Jeddah or your Makkah hotel, the same car and driver all the way, from SAR 8,000.",
     about:
-      "Dubai to Jeddah is one of the longest overland journeys in the region, crossing from the UAE to Saudi Arabia's Red Sea coast. Most travellers fly, but for those who prefer a private car, we offer a door-to-door service with proper rest stops and a fixed price agreed in advance, handling the Al Batha border along the way.",
+      "A private GMC Yukon from any address in Dubai to Jeddah or your Makkah hotel, the same car and driver all the way, from SAR 8,000.",
     notes: [
-      "Door-to-door pickup anywhere in Dubai",
-      "A very long journey, usually broken with rest or an overnight stop",
-      "Crossing at the Al Ghuwaifat / Al Batha border into Saudi Arabia",
-      "Valid passport, visa and vehicle documentation needed at the border",
+      "Pickup anywhere in Dubai, including Dubai International Airport",
+      "Same car and driver all the way to Jeddah or Makkah",
+      "Stop at the Qarn al-Manazil miqat on request for Umrah",
+      "Crossing at Al Ghuwaifat and Al Batha",
     ],
-    relatedCitySlugs: ["jeddah"],
-    metaTitle: "Dubai to Jeddah Taxi – Private Cross-Border Transfer",
-    metaDescription:
-      "Private taxi from Dubai to Jeddah (~1,250 km, 13-14 hours via the Al Batha crossing). Comfortable car, fixed price, WhatsApp booking.",
-    sections: [
-      {
-        heading: "Dubai to Jeddah: an honest overview",
-        paragraphs: [
-          "The overland journey from Dubai to Jeddah is a cross-country haul of around 1,250 kilometres, crossing from the UAE into Saudi Arabia and on to the Red Sea coast via the Al Batha border. Driving time is in the region of thirteen to fourteen hours, plus border formalities, which realistically means the journey is broken with substantial rest or an overnight stop. We will always be straightforward: for most travellers, a short flight is the sensible choice.",
-          "For those who genuinely prefer the road, whether for luggage freedom, to travel as a group, to avoid flying, or to see the country, we provide a comfortable, professionally driven, door-to-door private car with the whole journey planned properly. The shorter Eastern Province legs are covered by our <a href='/routes/dubai-to-dammam'>Dubai to Dammam</a> transfer, which many find a more practical starting point.",
-        ],
-      },
-      {
-        heading: "How we plan such a long journey",
-        paragraphs: [
-          "A drive of this length should not be rushed in a single stint. We plan proper rest stops for meals, prayer and sleep, and for many guests the journey is split across two days with an overnight stop, which is far safer and more comfortable. Vehicles are chosen for long-distance comfort, clean and air-conditioned, and matched to your group and luggage. Because the fare is fixed, the plan we agree is the price you pay.",
-          "Travelling this way removes airport check-in, baggage limits and onward transfers, and you leave from your Dubai door and arrive at your Jeddah door. Our <a href='/intercity-transfers'>intercity transfers</a> page covers our approach to comfort and reliability on extended routes, and once in Jeddah our <a href='/taxi-service/jeddah'>Jeddah taxi service</a> handles local legs.",
-        ],
-      },
-      {
-        heading: "The Al Batha border crossing",
-        paragraphs: [
-          "The journey crosses from the UAE into Saudi Arabia at Al Ghuwaifat and Al Batha, passing Emirati exit and Saudi entry formalities. On a route this long the crossing is a small part of the overall time, but it still needs planning. You will need a valid passport and any Saudi visa or entry permit that applies to your nationality.",
-          "Honesty matters most here: driving a private vehicle all the way from the UAE into Saudi Arabia requires the correct border and vehicle documentation, and the rules vary by nationality and are updated from time to time. We advise on the current procedures, arrange the appropriate paperwork, and discuss the realistic options with you when you book. Our <a href='/border-transfers/uae-border'>UAE border transfers</a> page explains the crossing.",
-        ],
-      },
-      {
-        heading: "Who it suits, and booking",
-        paragraphs: [
-          "This route suits travellers with a specific reason to drive: large families or groups with a lot of luggage, those who prefer not to fly, or travellers who want to see the peninsula. It is a considered, premium choice rather than the fastest one. For the return, our <a href='/routes/jeddah-to-dubai'>Jeddah to Dubai</a> transfer mirrors this journey.",
-          "Because of the length and documentation involved, we recommend discussing your plans with us in detail. Share your requirements and we will advise honestly on the best approach, then confirm a fixed, all-in price. Request a quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How long is the Dubai to Jeddah drive?", answer: "It is around 1,250 kilometres, roughly thirteen to fourteen hours of driving plus the Al Batha border. Realistically the journey is broken with substantial rest or an overnight stop rather than driven in one stint. For most travellers a short flight is more practical, and we will always say so honestly." },
-      { question: "Should I drive or fly Dubai to Jeddah?", answer: "For most people, flying is the sensible choice given the distance. Driving suits travellers with a specific reason: large groups or families with lots of luggage, a preference not to fly, or a wish to see the country. It is a premium, considered option rather than the fastest one." },
-      { question: "Is the journey done in one day?", answer: "Usually not. Given the length, we plan proper rest stops, and for many guests the drive is split across two days with an overnight stop, which is far safer and more comfortable than driving straight through." },
-      { question: "What documents are needed to drive into Saudi Arabia?", answer: "A valid passport, any Saudi visa or entry permit for your nationality, and the correct vehicle documentation for a cross-border car. These rules vary by nationality and change from time to time, so we advise on the current procedures and discuss realistic options with you when you book." },
-      { question: "Is the price fixed for such a long trip?", answer: "Yes. Once we agree the plan, including rest stops and any overnight arrangement, the price is fixed, with no meter and no surge. Traffic or a longer border wait never changes what you pay." },
-      { question: "Would a shorter route be more practical?", answer: "Often, yes. Our Dubai to Dammam transfer reaches the Eastern Province in around six to seven hours, which many travellers find a more practical way to enter Saudi Arabia by road before continuing." },
-    ],
+    relatedCitySlugs: ["jeddah", "makkah"],
+    lastUpdated: "2026-12-11",
+    sections: [],
+    faqs: [],
     keywords: ["dubai to jeddah taxi", "dubai to jeddah by car", "dubai to jeddah cross border car", "dubai to jeddah road trip", "dubai to jeddah private transfer"],
   },
   {
