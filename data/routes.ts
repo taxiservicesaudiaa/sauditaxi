@@ -440,92 +440,28 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "riyadh-to-jeddah",
-    metaTitle: "Riyadh to Jeddah Transfer – Private Chauffeur Service",
-    metaDescription: "Private Riyadh to Jeddah transfer by road (950 km, roughly 9.5–10.5 hours of driving) via Taif, with rest stops planned with you and a quotation before you confirm — one vehicle for your group and luggage.",
+    // Rendered by its rebuilt view (data/riyadh-to-jeddah-route.ts, rebuilt 11 Dec 2026).
+    metaTitle: "Riyadh to Jeddah Taxi & Private Car | Book Your Ride to the Coast",
+    metaDescription: "Riyadh to Jeddah by private car: about 950 km on Highway 40, 9½–10½ hours of driving, door to door. From SAR 1,500 sedan, SAR 1,700 SUV, SAR 2,500 van, SAR 3,000 GMC Yukon XL. Book 24/7 on WhatsApp.",
     from: "Riyadh",
     to: "Jeddah",
     category: "intercity",
-    distance: "950 km",
-    // OSRM 948 km / 10.4 h; Valhalla 960 km / 8.8 h (25 Nov 2026).
-    duration: "9.5–10.5 hours",
+    distance: "≈950 km",
+    duration: "about 9½–10½ hours + stops",
     intro:
-      "At 950 kilometres, this is one of the longest domestic routes we operate — and almost nobody chooses it by accident. Travellers who book this transfer have usually already weighed it against a two-hour domestic flight and decided the road wins anyway: a family that doesn't want to repack for security twice, a group that wants to travel together in one vehicle, or someone continuing straight on to Makkah once they reach the west and would rather skip the airport entirely.",
+      "A private car from any address in Riyadh to Jeddah or your Makkah hotel, the whole car from SAR 1,500, stops whenever you ask.",
     about:
-      "Our private Riyadh to Jeddah transfer covers the cross-country highway with comfortable vehicles and planned rest stops. While many fly this route, private road transfer suits families with luggage, groups, and those continuing to Makkah after arrival — and unlike a flight, the vehicle is yours alone for the whole journey, with no connecting shuttle needed at either end.",
+      "A private car from any address in Riyadh to Jeddah or your Makkah hotel, the whole car from SAR 1,500, stops whenever you ask.",
     notes: [
-      "Comfortable vehicles for the 950 km cross-country journey",
-      "Planned rest and fuel stops built into every booking",
-      "Onward connections to Makkah and Taif without a separate airport transfer",
-      "Best suited to groups and families with luggage who'd rather not fly",
+      "Pickup anywhere in Riyadh, including King Khalid Airport",
+      "Drop-off anywhere in Jeddah or at your Makkah hotel",
+      "Stop at the Qarn al-Manazil miqat on request",
+      "One long day with stops whenever you ask",
     ],
-    whoSuits: [
-      { title: "Families moving with a full load of luggage", description: "Everything in one vehicle, with no baggage allowance, check-in or repacking for airport security." },
-      { title: "Groups travelling together", description: "A van for six or more often compares well with buying the same number of seats on a flight, and keeps the group together door to door." },
-      { title: "Pilgrims heading for Makkah", description: "The highway approaches the west via Taif and the Makkah area, so the journey can end at a Makkah hotel instead of Jeddah." },
-    ],
-    richLayout: {
-      journeyFlow: [
-        { label: "Riyadh pickup", detail: "Early start recommended — from your home, hotel or office." },
-        { label: "West across the Najd plateau", detail: "Long desert stretches; fuel and meal stops agreed with you." },
-        { label: "Taif and the escarpment", detail: "The road reaches the western highlands around Taif before descending towards the coast." },
-        { label: "Jeddah drop-off", detail: "Or Makkah or Taif, if that's where your trip actually ends." },
-      ],
-      journeyFacts: [
-        { label: "Main road", value: "Highway 40 west, via Taif", emphasis: true },
-        { label: "Typical stops", value: "Two or three, agreed at booking" },
-        { label: "Non-Muslim passengers", value: "Routed on the Makkah bypass into Jeddah" },
-        { label: "Flight alternative", value: "Roughly 1h 45m in the air, plus airport time at both ends" },
-      ],
-      mapOrigin: "Riyadh, Saudi Arabia",
-      mapDestination: "Jeddah, Saudi Arabia",
-      mapNote: "A typical cross-country route via Taif. Non-Muslim passengers are taken on the bypass that avoids Makkah's restricted area, which changes the final approach to Jeddah.",
-      pickupPoints: [
-        "Homes, hotels and offices anywhere in Riyadh",
-        "King Khalid International Airport (RUH)",
-      ],
-      dropoffPoints: [
-        "Jeddah hotels, the Corniche and residential districts",
-        "King Abdulaziz International Airport (JED)",
-        "Makkah hotels (Muslim passengers only)",
-        "Taif, on the way west",
-      ],
-    },
     relatedCitySlugs: ["riyadh", "jeddah"],
-    lastUpdated: "2026-08-05",
-    sections: [
-      {
-        heading: "Riyadh to Jeddah: route overview and distance",
-        paragraphs: [
-          "The drive from Riyadh to Jeddah covers about 950 kilometres cross-country and typically takes about 9.5–10.5 hours of driving — one of the longest domestic routes we cover. While most travellers fly this distance, a private road transfer suits families with a full vehicle-load of luggage, groups who want to travel together, and anyone continuing on to Makkah or Taif after arriving in the west.",
-          "Your quotation sets out the price for the journey before you confirm. Given the distance, we plan the trip with rest and fuel stops built in, and can split the drive across a full day rather than rushing it — the exact pacing is worked out with you at booking, not fixed in advance.",
-        ],
-      },
-      {
-        heading: "Planning a journey of this length",
-        paragraphs: [
-          "A drive of this length is a real commitment, so we treat the planning conversation as seriously as the drive itself: how many people, how much luggage, whether you'd prefer one long push with two or three short stops or a more relaxed day with a proper meal break, and what time you actually need to arrive in Jeddah. Tell us your preferences when you request a quotation.",
-          "For pilgrims and tourists, the most common onward step is continuing straight to Makkah rather than stopping in Jeddah first — our <a href='/routes/jeddah-to-makkah'>Jeddah to Makkah route</a> covers that final 85 kilometres if you'd rather quote the whole itinerary in one booking. If Taif is your real destination, there's no need to go on to Jeddah and double back: the highway passes Taif on the way west, so it can simply be the drop-off — see our <a href='/taxi-service/taif'>Taif taxi service</a> for getting around once you're there.",
-        ],
-      },
-      {
-        heading: "Vehicle options and long-journey travel advice",
-        paragraphs: [
-          "For a journey of this length we generally recommend an SUV or van over a standard sedan, both for extra comfort on the long drive and for the additional luggage space most travellers need. Groups and families should mention their exact passenger and luggage count when booking so we assign a suitably sized vehicle.",
-          "Because of the distance, we're happy to discuss departure timing that suits you best — an early-morning start, an overnight drive, or a mid-morning departure with planned stops — rather than defaulting to a single fixed schedule.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "Is it practical to travel from Riyadh to Jeddah by private car?", answer: "It depends what you value — a domestic flight is faster, but a private car means no repacking for security, one vehicle for the whole group and its luggage, and the option to stop or continue straight to Makkah without a separate airport leg." },
-      { question: "How many rest stops are recommended for this route?", answer: "Most travellers do well with two or three short stops across the journey; if you'd rather push through with minimal stopping or split the day differently, tell us when booking and we'll plan around it." },
-      { question: "Which vehicle is best for a long journey like this?", answer: "We generally recommend an SUV or van for the extra comfort and luggage space a journey of this length calls for, though a sedan is available for lighter loads." },
-      { question: "How long does the Riyadh to Jeddah taxi take?", answer: "The drive covers about 950 kilometres and typically takes about 9.5–10.5 hours of driving; we plan rest and fuel stops into the journey given the distance." },
-      { question: "What does the quotation cover?", answer: "Your quotation sets out the price for the journey you request and what it includes. Review it before you confirm, and ask us if anything is unclear." },
-      { question: "Can I end the journey in Makkah or Taif instead of Jeddah?", answer: "Yes. The highway reaches Taif and the Makkah area before Jeddah, so a drop-off at a Makkah hotel (for Muslim passengers) or in Taif is on the way rather than an extra leg — mention it when booking and we quote that destination directly." },
-      { question: "Is this route possible for non-Muslim passengers?", answer: "Yes. Non-Muslims can't enter Makkah's restricted area, so the driver uses the designated bypass road into Jeddah. Let us know when booking so the route is planned that way from the start." },
-      { question: "Can I choose an overnight departure for this route?", answer: "Yes, we can plan an overnight or early-morning departure to suit your schedule — let us know your preference when booking." },
-      { question: "Can I book a return Jeddah to Riyadh transfer?", answer: "Yes, we cover both directions — contact us with your travel dates and we can arrange the return leg as well." },
-    ],
+    lastUpdated: "2026-12-11",
+    sections: [],
+    faqs: [],
     keywords: ["riyadh to jeddah taxi", "riyadh jeddah private transfer", "riyadh jeddah long distance taxi", "riyadh to jeddah private car", "cross country taxi saudi arabia"],
   },
   {
@@ -5192,47 +5128,28 @@ const baseRoutes: Route[] = [
 
   {
     slug: "jeddah-to-riyadh",
-    metaTitle: "Jeddah to Riyadh Transfer – Private Chauffeur Service",
-    metaDescription: "Get a private Jeddah to Riyadh transfer (950 km, roughly 9.5–10.5 hours of driving) with rest-stop flexibility and 24/7 booking. Sedan from 1,500 SAR.",
+    // Rendered by its rebuilt view (data/jeddah-to-riyadh-route.ts, rebuilt 11 Dec 2026).
+    metaTitle: "Jeddah to Riyadh Taxi & Private Car | Book Your Ride to the Capital",
+    metaDescription: "Jeddah to Riyadh by private car: about 950 km on Highway 40, from Jeddah, Jeddah Airport or your Makkah hotel. From SAR 1,500 sedan, SAR 1,700 SUV, SAR 2,500 van, SAR 3,000 GMC Yukon XL. Book 24/7 on WhatsApp.",
     from: "Jeddah",
     to: "Riyadh",
     category: "intercity",
-    distance: "950 km",
-    // OSRM 945 km / 10.4 h; Valhalla 965 km / 8.9 h (25 Nov 2026).
-    duration: "9.5–10.5 hours",
+    distance: "≈950 km",
+    duration: "about 9½–10½ hours + stops",
     intro:
-      "A private road transfer from Jeddah to Riyadh across the Kingdom, door to door, arranged by quotation.",
+      "A private car from Jeddah, Jeddah Airport or your Makkah hotel to any address in Riyadh, the whole car from SAR 1,500.",
     about:
-      "Travel comfortably between Saudi Arabia's commercial port city and the capital without airport waiting or luggage restrictions. Our private Jeddah to Riyadh transfer offers a choice of sedans, SUVs, and family vans, with rest stops built into the journey at a pace agreed with you at booking.",
+      "A private car from Jeddah, Jeddah Airport or your Makkah hotel to any address in Riyadh, the whole car from SAR 1,500.",
     notes: [
-      "Door-to-door service from any Jeddah hotel, residential address, or airport",
-      "Direct drop-off at any Riyadh district, hotel, or King Khalid International Airport",
-      "Flexible rest stops along Route 40 for dining, prayer, and stretching",
-      "Available 24/7, with the price agreed before you travel",
+      "Pickup anywhere in Jeddah, at Jeddah Airport or at your Makkah hotel",
+      "Same starting price from Jeddah, the airport and Makkah",
+      "Drop-off anywhere in Riyadh, including King Khalid Airport",
+      "One long day with stops whenever you ask",
     ],
     relatedCitySlugs: ["jeddah", "riyadh"],
-    lastUpdated: "2026-08-16",
-    sections: [
-      {
-        heading: "Jeddah to Riyadh: Journey details and highway route",
-        paragraphs: [
-          "The overland journey from Jeddah to Riyadh covers approximately 950 kilometres along Highway 40, travelling past Taif, Zalim, and the central desert plains into Riyadh. Typical driving time is roughly 9.5–10.5 hours, plus any rest breaks.",
-          "Our experienced chauffeurs are accustomed to long-distance highway driving, ensuring a smooth, air-conditioned ride in late-model vehicles equipped for family and business comfort.",
-        ],
-      },
-      {
-        heading: "Vehicle selection and executive service",
-        paragraphs: [
-          "Choose between sedans for solo travellers, SUVs for families, or vans for larger groups with more luggage. Rest-stop timing and pacing for the drive are agreed with you at booking rather than fixed in advance.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How long does a private transfer from Jeddah to Riyadh take?", answer: "The 950 km drive typically takes roughly 9.5–10.5 hours of driving, plus any rest stops along Highway 40." },
-      { question: "Can we stop for meals and prayer along the way?", answer: "Yes, your driver accommodates rest stops at major modern service stations along the route at your convenience." },
-      { question: "Is hotel or airport pickup included in Jeddah?", answer: "Yes, your driver meets you directly at your Jeddah hotel lobby, private residence, or terminal at King Abdulaziz Airport." },
-      { question: "Is the price agreed before travelling?", answer: "Yes. Fares start from 1,500 SAR for a sedan, and the price we confirm before you travel has no hidden fees, fuel surcharges or toll charges." },
-    ],
+    lastUpdated: "2026-12-11",
+    sections: [],
+    faqs: [],
     keywords: ["jeddah to riyadh taxi", "jeddah to riyadh private transfer", "chauffeur jeddah to riyadh", "car transfer jeddah riyadh"],
   },
   {

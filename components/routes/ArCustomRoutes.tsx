@@ -19,6 +19,8 @@ import { DammamKwiRouteView } from "@/components/routes/DammamKwiRouteView";
 import { DammamKuwaitCityRouteView } from "@/components/routes/DammamKuwaitCityRouteView";
 import { JeddahDubaiRouteView } from "@/components/routes/JeddahDubaiRouteView";
 import { DubaiJeddahRouteView } from "@/components/routes/DubaiJeddahRouteView";
+import { RiyadhJeddahRouteView } from "@/components/routes/RiyadhJeddahRouteView";
+import { JeddahRiyadhRouteView } from "@/components/routes/JeddahRiyadhRouteView";
 import { D2B_AR, D2B_FAQS_AR, D2B_PHOTOS, D2B_REVIEWED } from "@/data/dammam-to-bahrain-route";
 import { DMB_AR, DMB_FAQS_AR, DMB_PHOTOS, DMB_REVIEWED } from "@/data/dammam-airport-to-bahrain-route";
 import { R2Q_AR, R2Q_FAQS_AR, R2Q_PHOTOS, R2Q_REVIEWED } from "@/data/riyadh-to-doha-route";
@@ -35,6 +37,8 @@ import { DKA_AR, DKA_FAQS_AR, DKA_PHOTOS, DKA_REVIEWED } from "@/data/dammam-to-
 import { DKC_AR, DKC_FAQS_AR, DKC_PHOTOS, DKC_REVIEWED } from "@/data/dammam-to-kuwait-city-route";
 import { JDX_AR, JDX_FAQS_AR, JDX_PHOTOS, JDX_REVIEWED } from "@/data/jeddah-to-dubai-route";
 import { XDJ_AR, XDJ_FAQS_AR, XDJ_PHOTOS, XDJ_REVIEWED } from "@/data/dubai-to-jeddah-route";
+import { RJD_AR, RJD_FAQS_AR, RJD_PHOTOS, RJD_REVIEWED } from "@/data/riyadh-to-jeddah-route";
+import { JRD_AR, JRD_FAQS_AR, JRD_PHOTOS, JRD_REVIEWED } from "@/data/jeddah-to-riyadh-route";
 
 /**
  * Arabic pages that use the same rebuilt layout as their English page (owner, 10 Dec 2026:
@@ -214,6 +218,26 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Cross-border Transfer",
     areaServed: "جدة",
     render: (p) => <DubaiJeddahRouteView locale="ar" {...p} />,
+  },
+  "riyadh-to-jeddah": {
+    h1: RJD_AR.h1,
+    summary: RJD_AR.summary,
+    faqs: RJD_FAQS_AR,
+    reviewed: RJD_REVIEWED,
+    image: RJD_PHOTOS.hero.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "جدة",
+    render: (p) => <RiyadhJeddahRouteView locale="ar" {...p} />,
+  },
+  "jeddah-to-riyadh": {
+    h1: JRD_AR.h1,
+    summary: JRD_AR.summary,
+    faqs: JRD_FAQS_AR,
+    reviewed: JRD_REVIEWED,
+    image: JRD_PHOTOS.hero.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "الرياض",
+    render: (p) => <JeddahRiyadhRouteView locale="ar" {...p} />,
   },
 };
 

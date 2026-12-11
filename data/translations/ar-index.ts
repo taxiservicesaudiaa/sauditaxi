@@ -832,7 +832,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-جدة-الى-الرياض",
     "enPath": "/routes/jeddah-to-riyadh",
     "type": "route",
-    "h1": "تاكسي ونقل خاص من جدة إلى الرياض"
+    "h1": "من جدة إلى الرياض بسيارة خاصة"
   },
   {
     "slug": "نقل-من-مطار-جدة-الى-الرياض",
@@ -1270,7 +1270,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-الرياض-إلى-مدينة-جدة",
     "enPath": "/routes/riyadh-to-jeddah",
     "type": "route",
-    "h1": "خدمة تاكسي وتوصيل خاص من الرياض إلى جدة"
+    "h1": "من الرياض إلى جدة بسيارة خاصة"
   },
   {
     "slug": "تاكسي-من-الرياض-إلى-العلا",
