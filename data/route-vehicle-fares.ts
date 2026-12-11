@@ -215,7 +215,7 @@ export const ROUTE_FARES: Record<string, RouteFareSet> = {
   "kuwait-city-to-dammam": { from: "Kuwait City", to: "Dammam", fares: [f("camry", 500), f("yukon", 1200)] },
   "kuwait-city-to-riyadh": { from: "Kuwait City", to: "Riyadh", fares: [kwd("tahoe", 300)] },
   "madinah-to-alula": { from: "Madinah", to: "AlUla", fares: [f("camry", 800)] },
-  "madinah-to-jeddah": { from: "Madinah", to: "Jeddah", fares: [f("camry", 350), f("van", 450), f("fortuner", 600), f("yukon-xl", 1000)] },
+  "madinah-to-jeddah": { from: "Madinah", to: "Jeddah", fares: [f("camry", 350), f("van", 450), f("fortuner", 600), f("yukon", 1000)] },
   "madinah-to-jeddah-airport": { from: "Madinah", to: "Jeddah Airport", fares: [f("camry", 350), f("van", 450), f("fortuner", 600), f("yukon", 1000)] },
   "madinah-to-makkah": { from: "Madinah", to: "Makkah", fares: [f("camry", 350), f("van", 450), f("fortuner", 600), f("yukon", 1000)] },
   "makkah-to-abha": { from: "Makkah", to: "Abha", fares: [f("camry", 1200)] },

@@ -46,6 +46,8 @@ import { JDX, JDX_FAQS, JDX_PATH, JDX_PHOTOS, JDX_REVIEWED } from "@/data/jeddah
 import { XDJ, XDJ_FAQS, XDJ_PATH, XDJ_PHOTOS, XDJ_REVIEWED } from "@/data/dubai-to-jeddah-route";
 import { RJD, RJD_FAQS, RJD_PATH, RJD_PHOTOS, RJD_REVIEWED } from "@/data/riyadh-to-jeddah-route";
 import { JRD, JRD_FAQS, JRD_PATH, JRD_PHOTOS, JRD_REVIEWED } from "@/data/jeddah-to-riyadh-route";
+import { MDJ, MDJ_FAQS, MDJ_PATH, MDJ_PHOTOS, MDJ_REVIEWED } from "@/data/madinah-to-jeddah-route";
+import { MJA, MJA_FAQS, MJA_PATH, MJA_PHOTOS, MJA_REVIEWED } from "@/data/madinah-to-jeddah-airport-route";
 import { RT, RT_FAQS, RT_PATH, RT_PHOTOS, RT_REVIEWED } from "@/data/riyadh-to-tabuk-route";
 import { RAR, RAR_FAQS, RAR_PATH, RAR_PHOTOS, RAR_REVIEWED } from "@/data/riyadh-airport-to-riyadh-route";
 import { R2A, R2A_FAQS, R2A_PATH, R2A_PHOTOS, R2A_REVIEWED } from "@/data/riyadh-to-riyadh-airport-route";
@@ -85,7 +87,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -410,6 +412,73 @@ export const longRoutePages: Record<string, LongRoutePage> = {
       { "@type": "Thing", name: "Umrah", sameAs: "https://en.wikipedia.org/wiki/Umrah" },
     ],
     ogImage: JRD_PHOTOS.hero.src,
+  },
+  // Rebuilt 11 Dec 2026: components/routes/MadinahJeddahRouteView.tsx (data/madinah-to-jeddah-route.ts).
+  "madinah-to-jeddah": {
+    path: MDJ_PATH,
+    reviewed: MDJ_REVIEWED,
+    h1: MDJ.h1,
+    summary: MDJ.summary,
+    faqs: MDJ_FAQS,
+    serviceName: "Madinah to Jeddah Private Transfer",
+    areaServed: ["Madinah", "Jeddah", "Makkah"],
+    view: "madinah-jeddah",
+    offers: fareOffers("madinah-to-jeddah"),
+    image: { src: MDJ_PHOTOS.hero.src, alt: MDJ_PHOTOS.hero.alt, credit: MDJ_PHOTOS.hero.credit },
+    places: [
+      { name: "Madinah", lat: 24.4672, lon: 39.6112, region: "Madinah Province" },
+      { name: "Jeddah", lat: 21.5433, lon: 39.1728, region: "Makkah Province" },
+    ],
+    geo: { region: "SA-02", placename: "Jeddah, Saudi Arabia", lat: 21.5433, lon: 39.1728 },
+    mentions: [
+      { "@type": "City", name: "Medina", sameAs: "https://en.wikipedia.org/wiki/Medina" },
+      { "@type": "City", name: "Jeddah", sameAs: "https://en.wikipedia.org/wiki/Jeddah" },
+      { "@type": "Country", name: "Saudi Arabia", sameAs: "https://en.wikipedia.org/wiki/Saudi_Arabia" },
+      { "@type": "Place", name: "Prophet's Mosque", sameAs: "https://en.wikipedia.org/wiki/Prophet%27s_Mosque" },
+      { "@type": "Place", name: "Quba Mosque", sameAs: "https://en.wikipedia.org/wiki/Quba_Mosque" },
+      { "@type": "Airport", name: "King Abdulaziz International Airport", iataCode: "JED", sameAs: "https://en.wikipedia.org/wiki/King_Abdulaziz_International_Airport" },
+      { "@type": "Airport", name: "Prince Mohammad bin Abdulaziz International Airport", iataCode: "MED", sameAs: "https://en.wikipedia.org/wiki/Prince_Mohammad_bin_Abdulaziz_International_Airport" },
+      { "@type": "Place", name: "Haramain High-Speed Railway", sameAs: "https://en.wikipedia.org/wiki/Haramain_High_Speed_Railway" },
+      { "@type": "Place", name: "Miqat Dhu al-Hulayfah", sameAs: "https://en.wikipedia.org/wiki/Miqat_Dhu_al-Hulayfah" },
+      { "@type": "Thing", name: "Miqat", sameAs: "https://en.wikipedia.org/wiki/Miqat" },
+      { "@type": "Thing", name: "Umrah", sameAs: "https://en.wikipedia.org/wiki/Umrah" },
+      { "@type": "City", name: "Mecca", sameAs: "https://en.wikipedia.org/wiki/Mecca" },
+      { "@type": "Place", name: "Thuwal", sameAs: "https://en.wikipedia.org/wiki/Thuwal" },
+      { "@type": "Place", name: "Al-Balad, Jeddah", sameAs: "https://en.wikipedia.org/wiki/Al-Balad,_Jeddah" },
+      { "@type": "Place", name: "Jeddah Corniche", sameAs: "https://en.wikipedia.org/wiki/Jeddah_Corniche" },
+      { "@type": "Place", name: "King Fahd's Fountain", sameAs: "https://en.wikipedia.org/wiki/King_Fahd%27s_Fountain" },
+    ],
+    ogImage: MDJ_PHOTOS.hero.src,
+  },
+  // Rebuilt 11 Dec 2026: components/routes/MadinahJedRouteView.tsx (data/madinah-to-jeddah-airport-route.ts).
+  "madinah-to-jeddah-airport": {
+    path: MJA_PATH,
+    reviewed: MJA_REVIEWED,
+    h1: MJA.h1,
+    summary: MJA.summary,
+    faqs: MJA_FAQS,
+    serviceName: "Madinah to Jeddah Airport Transfer",
+    serviceType: "Airport Transfer",
+    areaServed: ["Madinah", "Jeddah"],
+    view: "madinah-jed",
+    offers: fareOffers("madinah-to-jeddah-airport"),
+    image: { src: MJA_PHOTOS.hero.src, alt: MJA_PHOTOS.hero.alt, credit: MJA_PHOTOS.hero.credit },
+    places: [
+      { name: "Madinah", lat: 24.4672, lon: 39.6112, region: "Madinah Province" },
+      { name: "King Abdulaziz International Airport", lat: 21.6673, lon: 39.1712, region: "Makkah Province" },
+    ],
+    geo: { region: "SA-02", placename: "King Abdulaziz International Airport, Jeddah", lat: 21.6673, lon: 39.1712 },
+    mentions: [
+      { "@type": "City", name: "Medina", sameAs: "https://en.wikipedia.org/wiki/Medina" },
+      { "@type": "City", name: "Jeddah", sameAs: "https://en.wikipedia.org/wiki/Jeddah" },
+      { "@type": "Country", name: "Saudi Arabia", sameAs: "https://en.wikipedia.org/wiki/Saudi_Arabia" },
+      { "@type": "Place", name: "Prophet's Mosque", sameAs: "https://en.wikipedia.org/wiki/Prophet%27s_Mosque" },
+      { "@type": "Place", name: "Quba Mosque", sameAs: "https://en.wikipedia.org/wiki/Quba_Mosque" },
+      { "@type": "Airport", name: "King Abdulaziz International Airport", iataCode: "JED", sameAs: "https://en.wikipedia.org/wiki/King_Abdulaziz_International_Airport" },
+      { "@type": "Airport", name: "Prince Mohammad bin Abdulaziz International Airport", iataCode: "MED", sameAs: "https://en.wikipedia.org/wiki/Prince_Mohammad_bin_Abdulaziz_International_Airport" },
+      { "@type": "Place", name: "Haramain High-Speed Railway", sameAs: "https://en.wikipedia.org/wiki/Haramain_High_Speed_Railway" },
+    ],
+    ogImage: MJA_PHOTOS.hero.src,
   },
   // Rebuilt 11 Dec 2026: components/routes/JeddahDubaiRouteView.tsx (data/jeddah-to-dubai-route.ts).
   "jeddah-to-dubai": {
@@ -1472,7 +1541,7 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     offers: fareOffers("makkah-to-madinah"),
     image: { src: MAKKAH_P.nabawi.src, alt: MAKKAH_P.nabawi.alt, credit: MAKKAH_P.nabawi.credit },
     places: [{ name: "Makkah", lat: 21.4225, lon: 39.8262, region: "Makkah Province" }, { name: "Madinah", lat: 24.4672, lon: 39.6112, region: "Madinah Province" }],
-    mentions: [{ "@type": "City", name: "Makkah", sameAs: "https://en.wikipedia.org/wiki/Mecca" }, { "@type": "City", name: "Madinah", sameAs: "https://en.wikipedia.org/wiki/Medina" }, { "@type": "Mosque", name: "Al-Masjid an-Nabawi", sameAs: "https://en.wikipedia.org/wiki/Al-Masjid_an-Nabawi" }, { "@type": "Thing", name: "Haramain High-Speed Railway", sameAs: "https://en.wikipedia.org/wiki/Haramain_high-speed_railway" }],
+    mentions: [{ "@type": "City", name: "Makkah", sameAs: "https://en.wikipedia.org/wiki/Mecca" }, { "@type": "City", name: "Madinah", sameAs: "https://en.wikipedia.org/wiki/Medina" }, { "@type": "Mosque", name: "Al-Masjid an-Nabawi", sameAs: "https://en.wikipedia.org/wiki/Al-Masjid_an-Nabawi" }, { "@type": "Thing", name: "Haramain High-Speed Railway", sameAs: "https://en.wikipedia.org/wiki/Haramain_High_Speed_Railway" }],
     ogImage: MAKKAH_P.nabawi.src,
   },
   "madinah-to-makkah": {
