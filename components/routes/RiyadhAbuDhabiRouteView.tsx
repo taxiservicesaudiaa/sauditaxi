@@ -107,7 +107,7 @@ export function RiyadhAbuDhabiRouteView({ faqs, crumbs, locale = "en", path = "/
                     {i + 1}
                   </span>
                   <p className="text-sm font-bold text-brass">
-                    <bdi dir="ltr">{r.km}</bdi> {ar ? "كم" : "km"}
+                    {ar ? r.km.replace("≈", "نحو ") : r.km} {ar ? "كم" : "km"}
                   </p>
                   <h3 className="font-bold text-ink">{r.title}</h3>
                   <p className="text-sm text-ink-soft">{r.text}</p>
@@ -182,7 +182,7 @@ export function RiyadhAbuDhabiRouteView({ faqs, crumbs, locale = "en", path = "/
               <div key={b.label}>
                 <div className="flex justify-between text-sm font-semibold text-ink">
                   <span>{b.label}</span>
-                  <span>≈{b.km} {ar ? "كم" : "km"}</span>
+                  <span>{ar ? `نحو ${b.km} كم` : `≈${b.km} km`}</span>
                 </div>
                 <div className="mt-1 h-3 rounded-full bg-offwhite">
                   <div className={`h-3 rounded-full ${b.cls}`} style={{ width: `${(b.km / 995) * 100}%` }} />

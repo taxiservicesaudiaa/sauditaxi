@@ -47,6 +47,8 @@ import { D2X_PHOTOS } from "@/data/dammam-to-dubai-route";
 import { X2D_PHOTOS } from "@/data/dubai-to-dammam-route";
 import { RAD_PHOTOS } from "@/data/riyadh-to-abu-dhabi-route";
 import { ADR_PHOTOS } from "@/data/abu-dhabi-to-riyadh-route";
+import { DKA_PHOTOS } from "@/data/dammam-to-kuwait-airport-route";
+import { DKC_PHOTOS } from "@/data/dammam-to-kuwait-city-route";
 import { RT_PHOTOS } from "@/data/riyadh-to-tabuk-route";
 import { RAR_PHOTOS } from "@/data/riyadh-airport-to-riyadh-route";
 import { R2A_PHOTOS } from "@/data/riyadh-to-riyadh-airport-route";
@@ -141,6 +143,8 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   { page: "Dubai to Dammam Private Transfer", href: "/routes/dubai-to-dammam", items: items(X2D_PHOTOS) },
   { page: "Riyadh to Abu Dhabi Private Transfer", href: "/routes/riyadh-to-abu-dhabi", items: items(RAD_PHOTOS) },
   { page: "Abu Dhabi to Riyadh Private Transfer", href: "/routes/abu-dhabi-to-riyadh", items: items(ADR_PHOTOS) },
+  { page: "Dammam to Kuwait Airport Transfer", href: "/routes/dammam-to-kuwait-airport", items: items(DKA_PHOTOS) },
+  { page: "Dammam to Kuwait City Private Transfer", href: "/routes/dammam-to-kuwait-city", items: items(DKC_PHOTOS) },
   { page: "Riyadh to Tabuk Private Transfer", href: "/routes/riyadh-to-tabuk", items: items(RT_PHOTOS) },
   { page: "Riyadh Airport to Riyadh Private Transfer", href: "/routes/riyadh-airport-to-riyadh", items: items(RAR_PHOTOS) },
   { page: "Riyadh to Riyadh Airport Private Transfer", href: "/routes/riyadh-to-riyadh-airport", items: items({ departures: R2A_PHOTOS.departures, gate: R2A_PHOTOS.gate }) },

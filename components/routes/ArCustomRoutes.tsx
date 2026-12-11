@@ -15,6 +15,8 @@ import { DammamDubaiRouteView } from "@/components/routes/DammamDubaiRouteView";
 import { DubaiDammamRouteView } from "@/components/routes/DubaiDammamRouteView";
 import { RiyadhAbuDhabiRouteView } from "@/components/routes/RiyadhAbuDhabiRouteView";
 import { AbuDhabiRiyadhRouteView } from "@/components/routes/AbuDhabiRiyadhRouteView";
+import { DammamKwiRouteView } from "@/components/routes/DammamKwiRouteView";
+import { DammamKuwaitCityRouteView } from "@/components/routes/DammamKuwaitCityRouteView";
 import { D2B_AR, D2B_FAQS_AR, D2B_PHOTOS, D2B_REVIEWED } from "@/data/dammam-to-bahrain-route";
 import { DMB_AR, DMB_FAQS_AR, DMB_PHOTOS, DMB_REVIEWED } from "@/data/dammam-airport-to-bahrain-route";
 import { R2Q_AR, R2Q_FAQS_AR, R2Q_PHOTOS, R2Q_REVIEWED } from "@/data/riyadh-to-doha-route";
@@ -27,6 +29,8 @@ import { D2X_AR, D2X_FAQS_AR, D2X_PHOTOS, D2X_REVIEWED } from "@/data/dammam-to-
 import { X2D_AR, X2D_FAQS_AR, X2D_PHOTOS, X2D_REVIEWED } from "@/data/dubai-to-dammam-route";
 import { RAD_AR, RAD_FAQS_AR, RAD_PHOTOS, RAD_REVIEWED } from "@/data/riyadh-to-abu-dhabi-route";
 import { ADR_AR, ADR_FAQS_AR, ADR_PHOTOS, ADR_REVIEWED } from "@/data/abu-dhabi-to-riyadh-route";
+import { DKA_AR, DKA_FAQS_AR, DKA_PHOTOS, DKA_REVIEWED } from "@/data/dammam-to-kuwait-airport-route";
+import { DKC_AR, DKC_FAQS_AR, DKC_PHOTOS, DKC_REVIEWED } from "@/data/dammam-to-kuwait-city-route";
 
 /**
  * Arabic pages that use the same rebuilt layout as their English page (owner, 10 Dec 2026:
@@ -166,6 +170,26 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Cross-border Transfer",
     areaServed: "الرياض",
     render: (p) => <AbuDhabiRiyadhRouteView locale="ar" {...p} />,
+  },
+  "dammam-to-kuwait-airport": {
+    h1: DKA_AR.h1,
+    summary: DKA_AR.summary,
+    faqs: DKA_FAQS_AR,
+    reviewed: DKA_REVIEWED,
+    image: DKA_PHOTOS.hero.src,
+    serviceType: "Cross-border Airport Transfer",
+    areaServed: "الكويت",
+    render: (p) => <DammamKwiRouteView locale="ar" {...p} />,
+  },
+  "dammam-to-kuwait-city": {
+    h1: DKC_AR.h1,
+    summary: DKC_AR.summary,
+    faqs: DKC_FAQS_AR,
+    reviewed: DKC_REVIEWED,
+    image: DKC_PHOTOS.hero.src,
+    serviceType: "Cross-border Transfer",
+    areaServed: "الكويت",
+    render: (p) => <DammamKuwaitCityRouteView locale="ar" {...p} />,
   },
 };
 

@@ -1372,7 +1372,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-الدمام-إلى-دولة-الكويت",
     "enPath": "/routes/dammam-to-kuwait-city",
     "type": "route",
-    "h1": "خدمة تاكسي وتوصيل خاص من الدمام إلى مدينة الكويت"
+    "h1": "نقل خاص من الدمام إلى مدينة الكويت"
   },
   {
     "slug": "المسافة-بين-جدة-ومكة",
@@ -2014,7 +2014,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "توصيل-من-الدمام-إلى-مطار-الكويت",
     "enPath": "/routes/dammam-to-kuwait-airport",
     "type": "route",
-    "h1": "توصيل خاص من الدمام إلى مطار الكويت الدولي"
+    "h1": "توصيل من الدمام إلى مطار الكويت الدولي"
   },
   {
     "slug": "توصيل-من-مطار-الدمام-إلى-الدوحة",
