@@ -208,6 +208,16 @@ body {
   85%, 100% { inset-inline-start: calc(100% - 2.5rem); }
 }
 
+/* Route pages: CSS-only tabs (radio + label + panel), e.g. "Which Jeddah?" on
+   /routes/makkah-to-jeddah. All panels stay in the HTML; only one is shown. */
+.route-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.route-tabs > input { position: absolute; opacity: 0; pointer-events: none; }
+.route-tabs > label { order: 0; cursor: pointer; }
+.route-tabs > .route-tab-panel { display: none; order: 1; width: 100%; }
+.route-tabs > input:checked + label { background: var(--midnight); color: #fff; border-color: var(--midnight); }
+.route-tabs > input:focus-visible + label { outline: 2px solid var(--brass); outline-offset: 2px; }
+.route-tabs > input:checked + label + .route-tab-panel { display: block; }
+
 @media (prefers-reduced-motion: reduce) {
   .route-marquee, .route-drive { animation: none; }
   .route-marquee-wrap { overflow-x: auto; }

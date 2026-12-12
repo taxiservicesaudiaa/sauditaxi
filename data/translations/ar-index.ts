@@ -171,7 +171,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-جدة-الى-مكة",
     "enPath": "/routes/jeddah-to-makkah",
     "type": "route",
-    "h1": "تاكسي خاص من جدة إلى مكة المكرمة"
+    "h1": "من جدة إلى مكة المكرمة بسيارة خاصة"
   },
   {
     "slug": "نقل-من-مطار-جدة-الى-فندق-هيلتون-جدة",
@@ -1252,7 +1252,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-مكة-إلى-مدينة-جدة",
     "enPath": "/routes/makkah-to-jeddah",
     "type": "route",
-    "h1": "خدمة تاكسي وتوصيل خاص من مكة المكرمة إلى جدة"
+    "h1": "من مكة المكرمة إلى جدة بسيارة خاصة"
   },
   {
     "slug": "تاكسي-من-الرياض-إلى-مدينة-الدمام",
@@ -1954,7 +1954,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-مكة-المكرمة-الى-مطار-جدة",
     "enPath": "/routes/makkah-to-jeddah-airport",
     "type": "route",
-    "h1": "نقل خاص من مكة المكرمة إلى مطار جدة"
+    "h1": "التوصيل من مكة المكرمة إلى مطار جدة"
   },
   {
     "slug": "نقل-من-الخبر-الى-مطار-الدمام",

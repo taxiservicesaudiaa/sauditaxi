@@ -155,27 +155,26 @@ export interface RouteRichLayout {
 const baseRoutes: Route[] = [
   {
     slug: "jeddah-to-makkah",
+    // Rendered by its rebuilt view (data/jeddah-to-makkah-route.ts, rebuilt 12 Dec 2026 with prices and Arabic).
+    metaTitle: "Jeddah to Makkah Taxi & Private Car | Book Your Ride to the Haram",
+    metaDescription: "Jeddah to Makkah by private car: about 85–90 km, around an hour on the expressway, from your Jeddah door to your Makkah hotel or the Haram. From SAR 300 sedan, SAR 350 Staria, SAR 500 HiAce, SAR 600 GMC Yukon XL. 24/7 on WhatsApp.",
     from: "Jeddah",
     to: "Makkah",
     category: "religious",
-    // Rendered by components/makkah/JeddahMakkahRouteViews.tsx (data/makkah-pages/jeddah-makkah-routes.ts).
-    distance: "80–90 km",
-    duration: "1–1¼ hours",
+    distance: "≈85–90 km",
+    duration: "about 1 hour",
     intro:
-      "A private transfer from your address in Jeddah to your hotel in Makkah or the Haram area, arranged by quotation.",
+      "A private car from your Jeddah home, hotel or office to your Makkah hotel or the nearest point to the Haram, the whole car from SAR 300.",
     about:
-      "A private transfer from your address in Jeddah to your hotel in Makkah or the Haram area, arranged by quotation.",
+      "A private car from your Jeddah home, hotel or office to your Makkah hotel or the nearest point to the Haram, the whole car from SAR 300.",
     notes: [
-      "Pickup from your Jeddah home, hotel or office",
-      "Drop-off at your Makkah hotel or the nearest point to the Haram",
-      "Same-day return can be quoted",
-      "Vehicle agreed for your group and luggage",
+      "Pickup anywhere in Jeddah",
+      "Drop-off at your Makkah hotel or near the Haram",
+      "Stops whenever you ask",
+      "Available 24/7",
     ],
     relatedCitySlugs: ["jeddah", "makkah"],
-    lastUpdated: "2026-11-29",
-    metaTitle: "Jeddah to Makkah Private Transfer | From Your Jeddah Address",
-    metaDescription:
-      "Private car from your home or hotel in Jeddah to Makkah: about 80–90 km, usually 1–1¼ hours. Same-day return trips for Umrah can be quoted together.",
+    lastUpdated: "2026-12-12",
     sections: [],
     faqs: [],
     keywords: [],
@@ -763,27 +762,26 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "makkah-to-jeddah",
+    // Rendered by its rebuilt view (data/makkah-to-jeddah-route.ts, rebuilt 12 Dec 2026 with prices and Arabic).
+    metaTitle: "Makkah to Jeddah Taxi & Private Car | Book Your Ride to Any Jeddah Address",
+    metaDescription: "Makkah to Jeddah by private car after Umrah: about 83–90 km to central Jeddah, around an hour, hotel to door. Al-Balad, the Corniche, the Waterfront or Obhur. From SAR 300 sedan, SAR 350 Staria, SAR 500 HiAce, SAR 600 GMC Yukon XL. 24/7.",
     from: "Makkah",
     to: "Jeddah",
     category: "religious",
-    // Rendered by components/makkah/JeddahMakkahRouteViews.tsx (data/makkah-pages/jeddah-makkah-routes.ts).
-    distance: "80–90 km",
-    duration: "1–1¼ hours",
+    distance: "≈83–90 km",
+    duration: "about 1 hour",
     intro:
-      "A private transfer from your Makkah hotel to your hotel, home or chosen place in Jeddah, arranged by quotation.",
+      "A private car from your Makkah hotel to any address in Jeddah, from Al-Balad to Obhur, the whole car from SAR 300.",
     about:
-      "A private transfer from your Makkah hotel to your hotel, home or chosen place in Jeddah, arranged by quotation.",
+      "A private car from your Makkah hotel to any address in Jeddah, from Al-Balad to Obhur, the whole car from SAR 300.",
     notes: [
-      "Pickup from your Makkah hotel",
-      "Drop-off anywhere in Jeddah",
+      "Pickup at your Makkah hotel or a nearby point",
+      "Drop-off at any Jeddah address",
       "Room for luggage and Zamzam",
-      "Flying out? See Makkah to Jeddah Airport",
+      "Available 24/7",
     ],
     relatedCitySlugs: ["makkah", "jeddah"],
-    lastUpdated: "2026-11-29",
-    metaTitle: "Makkah to Jeddah Private Transfer | Hotels, Al-Balad & Corniche",
-    metaDescription:
-      "Private car from your Makkah hotel to your Jeddah hotel, home, Al-Balad or the Corniche, about 80–90 km. Room for luggage and Zamzam. Send your Jeddah address for a quotation.",
+    lastUpdated: "2026-12-12",
     sections: [],
     faqs: [],
     keywords: [],

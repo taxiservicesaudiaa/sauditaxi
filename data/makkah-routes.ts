@@ -205,27 +205,26 @@ export const makkahRoutes: Route[] = [
   },
   {
     slug: "makkah-to-jeddah-airport",
+    // Rendered by its rebuilt view (data/makkah-to-jeddah-airport-route.ts, rebuilt 12 Dec 2026 with prices and Arabic).
+    metaTitle: "Makkah to Jeddah Airport Transfer | Book Your Ride to Your Flight",
+    metaDescription: "Makkah to Jeddah Airport (JED) by private car: about 95 km, around 1¼ hours, pickup time set back from your flight. From SAR 300 sedan, SAR 350 Staria, SAR 500 HiAce, SAR 600 GMC Yukon XL. No parking charge on drop-offs. 24/7 on WhatsApp.",
     from: "Makkah",
     to: "Jeddah Airport",
     category: "airport",
-    // Rendered by components/makkah/JeddahMakkahRouteViews.tsx (data/makkah-pages/jeddah-makkah-routes.ts).
-    distance: "90–100 km",
-    duration: "1¼–1½ hours",
+    distance: "≈95 km",
+    duration: "about 1¼ hours",
     intro:
-      "A private transfer from your Makkah hotel to King Abdulaziz International Airport, with the pickup planned back from your flight.",
+      "A private car from your Makkah hotel to King Abdulaziz International Airport, with the pickup time set back from your flight, the whole car from SAR 300.",
     about:
-      "A private transfer from your Makkah hotel to King Abdulaziz International Airport, with the pickup planned back from your flight.",
+      "A private car from your Makkah hotel to King Abdulaziz International Airport, with the pickup time set back from your flight, the whole car from SAR 300.",
     notes: [
-      "Pickup from your Makkah hotel or a nearby point",
-      "Pickup time planned back from your flight",
+      "Pickup at your Makkah hotel or a nearby point",
+      "Pickup time set back from your flight",
       "Room for luggage and Zamzam",
       "Terminal confirmed with your airline",
     ],
     relatedCitySlugs: ["makkah", "jeddah"],
-    lastUpdated: "2026-11-29",
-    metaTitle: "Makkah to Jeddah Airport Transfer | Planned Around Your Flight",
-    metaDescription:
-      "Private car from your Makkah hotel to King Abdulaziz International Airport (JED), about 90–100 km. Send your flight and departure time and we will suggest a pickup time.",
+    lastUpdated: "2026-12-12",
     sections: [],
     faqs: [],
     keywords: [],
