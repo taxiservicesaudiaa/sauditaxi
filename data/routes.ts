@@ -182,54 +182,52 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "makkah-to-madinah",
+    // Rendered by its rebuilt view (data/makkah-to-madinah-route.ts, rebuilt 12 Dec 2026 with prices and Arabic).
+    metaTitle: "Makkah to Madinah Taxi & Private Car | Book Your Hotel-to-Hotel Ride",
+    metaDescription: "Makkah to Madinah by private car after Umrah: about 436 km, around 4¾ hours of driving, hotel to hotel. From SAR 350 sedan, SAR 450 van, SAR 600 Fortuner, SAR 800 HiAce, SAR 1,000 GMC Yukon XL. Stops on request, 24/7 on WhatsApp.",
     from: "Makkah",
     to: "Madinah",
     category: "religious",
-    // Rendered by components/makkah/MakkahMadinahRouteViews.tsx (data/makkah-pages/makkah-madinah-routes.ts).
-    distance: "440 km",
-    duration: "4½–5 hours",
+    distance: "≈436 km",
+    duration: "about 4¾ hours + stops",
     intro:
-      "A private transfer from your Makkah hotel to your hotel in Madinah, arranged by quotation.",
+      "A private car from your Makkah hotel to your hotel in Madinah, the whole car from SAR 350, stops whenever you ask.",
     about:
-      "A private transfer from your Makkah hotel to your hotel in Madinah, arranged by quotation.",
+      "A private car from your Makkah hotel to your hotel in Madinah, the whole car from SAR 350, stops whenever you ask.",
     notes: [
-      "Pickup from your Makkah hotel",
+      "Pickup at your Makkah hotel",
       "Drop-off at your Madinah hotel or Madinah Airport",
-      "Rest stops when you want them",
+      "Stops whenever you ask",
       "Room for luggage and Zamzam",
     ],
     relatedCitySlugs: ["makkah", "madinah"],
-    lastUpdated: "2026-11-29",
-    metaTitle: "Makkah to Madinah Private Transfer | Hotel to Hotel, About 440 km",
-    metaDescription:
-      "After Umrah, a private car from your Makkah hotel to your hotel near the Prophet's Mosque: about 440 km, 4½–5 hours with a rest stop. Send your hotels and date for a quotation.",
+    lastUpdated: "2026-12-12",
     sections: [],
     faqs: [],
     keywords: [],
   },
   {
     slug: "madinah-to-makkah",
+    // Rendered by its rebuilt view (data/madinah-to-makkah-route.ts, rebuilt 12 Dec 2026 with prices and Arabic).
+    metaTitle: "Madinah to Makkah Taxi with Miqat Stop | Book Your Umrah Ride",
+    metaDescription: "Madinah to Makkah by private car for Umrah, stopping at Dhul Hulaifah (Abyar Ali) for ihram: about 443 km, around 5 hours of driving plus the miqat. From SAR 350 sedan, SAR 450 van, SAR 600 Fortuner, SAR 1,000 GMC Yukon. 24/7 on WhatsApp.",
     from: "Madinah",
     to: "Makkah",
     category: "religious",
-    // Rendered by components/makkah/MakkahMadinahRouteViews.tsx (data/makkah-pages/makkah-madinah-routes.ts).
-    distance: "440 km",
-    duration: "4½–5 hours",
+    distance: "≈443 km",
+    duration: "about 5 hours + miqat",
     intro:
-      "A private transfer from your Madinah hotel to your hotel in Makkah, with a stop at Dhul Hulaifah for ihram, arranged by quotation.",
+      "A private car from your Madinah hotel to your hotel in Makkah, with the Dhul Hulaifah miqat stop on request, the whole car from SAR 350.",
     about:
-      "A private transfer from your Madinah hotel to your hotel in Makkah, with a stop at Dhul Hulaifah for ihram, arranged by quotation.",
+      "A private car from your Madinah hotel to your hotel in Makkah, with the Dhul Hulaifah miqat stop on request, the whole car from SAR 350.",
     notes: [
-      "Pickup from your Madinah hotel or Madinah Airport",
+      "Pickup at your Madinah hotel or Madinah Airport",
       "Stop at the Dhul Hulaifah (Abyar Ali) miqat on request",
       "Drop-off at your Makkah hotel",
-      "Room for luggage",
+      "Stops whenever you ask",
     ],
     relatedCitySlugs: ["madinah", "makkah"],
-    lastUpdated: "2026-11-29",
-    metaTitle: "Madinah to Makkah Private Transfer | With the Dhul Hulaifah Miqat Stop",
-    metaDescription:
-      "A private car from your Madinah hotel to Makkah for Umrah, stopping at Dhul Hulaifah (Abyar Ali) to enter ihram: about 440 km, 4½–5 hours plus the miqat. Request a quotation.",
+    lastUpdated: "2026-12-12",
     sections: [],
     faqs: [],
     keywords: [],

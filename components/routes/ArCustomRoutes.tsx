@@ -27,6 +27,8 @@ import { JeddahMadinahRouteView } from "@/components/routes/JeddahMadinahRouteVi
 import { JedMadinahRouteView } from "@/components/routes/JedMadinahRouteView";
 import { KuwaitCityDammamRouteView } from "@/components/routes/KuwaitCityDammamRouteView";
 import { KwiDammamRouteView } from "@/components/routes/KwiDammamRouteView";
+import { MakkahToMadinahRouteView } from "@/components/routes/MakkahToMadinahRouteView";
+import { MadinahToMakkahRouteView } from "@/components/routes/MadinahToMakkahRouteView";
 import { D2B_AR, D2B_FAQS_AR, D2B_PHOTOS, D2B_REVIEWED } from "@/data/dammam-to-bahrain-route";
 import { DMB_AR, DMB_FAQS_AR, DMB_PHOTOS, DMB_REVIEWED } from "@/data/dammam-airport-to-bahrain-route";
 import { R2Q_AR, R2Q_FAQS_AR, R2Q_PHOTOS, R2Q_REVIEWED } from "@/data/riyadh-to-doha-route";
@@ -51,6 +53,8 @@ import { JMD_AR, JMD_FAQS_AR, JMD_PHOTOS, JMD_REVIEWED } from "@/data/jeddah-to-
 import { JAM_AR, JAM_FAQS_AR, JAM_PHOTOS, JAM_REVIEWED } from "@/data/jeddah-airport-to-madinah-route";
 import { KCD_AR, KCD_FAQS_AR, KCD_PHOTOS, KCD_REVIEWED } from "@/data/kuwait-city-to-dammam-route";
 import { KAD_AR, KAD_FAQS_AR, KAD_PHOTOS, KAD_REVIEWED } from "@/data/kuwait-airport-to-dammam-route";
+import { MKM_AR, MKM_FAQS_AR, MKM_PHOTOS, MKM_REVIEWED } from "@/data/makkah-to-madinah-route";
+import { MDM_AR, MDM_FAQS_AR, MDM_PHOTOS, MDM_REVIEWED } from "@/data/madinah-to-makkah-route";
 
 /**
  * Arabic pages that use the same rebuilt layout as their English page (owner, 10 Dec 2026:
@@ -310,6 +314,26 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Cross-border Airport Transfer",
     areaServed: "الدمام",
     render: (p) => <KwiDammamRouteView locale="ar" {...p} />,
+  },
+  "makkah-to-madinah": {
+    h1: MKM_AR.h1,
+    summary: MKM_AR.summary,
+    faqs: MKM_FAQS_AR,
+    reviewed: MKM_REVIEWED,
+    image: MKM_PHOTOS.hero.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "المدينة المنورة",
+    render: (p) => <MakkahToMadinahRouteView locale="ar" {...p} />,
+  },
+  "madinah-to-makkah": {
+    h1: MDM_AR.h1,
+    summary: MDM_AR.summary,
+    faqs: MDM_FAQS_AR,
+    reviewed: MDM_REVIEWED,
+    image: MDM_PHOTOS.hero.src,
+    serviceType: "Umrah Transfer",
+    areaServed: "مكة المكرمة",
+    render: (p) => <MadinahToMakkahRouteView locale="ar" {...p} />,
   },
 };
 
