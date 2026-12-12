@@ -19,6 +19,8 @@ import { RUH_JED, RUH_JED_FAQS, RUH_JED_PATH, RUH_JED_REVIEWED } from "@/data/ri
 import { RM, RM_FAQS, RM_PATH, RM_REVIEWED } from "@/data/riyadh-to-madinah-route";
 import { JMD, JMD_FAQS, JMD_PATH, JMD_PHOTOS, JMD_REVIEWED } from "@/data/jeddah-to-madinah-route";
 import { JAM, JAM_FAQS, JAM_PATH, JAM_PHOTOS, JAM_REVIEWED } from "@/data/jeddah-airport-to-madinah-route";
+import { KCD, KCD_FAQS, KCD_PATH, KCD_PHOTOS, KCD_REVIEWED } from "@/data/kuwait-city-to-dammam-route";
+import { KAD, KAD_FAQS, KAD_PATH, KAD_PHOTOS, KAD_REVIEWED } from "@/data/kuwait-airport-to-dammam-route";
 import { BAH, BAH_FAQS, BAH_PATH, BAH_PHOTOS, BAH_REVIEWED } from "@/data/bahrain-airport-to-dammam-route";
 import { RB, RB_FAQS, RB_PATH, RB_PHOTOS, RB_REVIEWED } from "@/data/riyadh-to-bahrain-route";
 import { B2R, B2R_FAQS, B2R_PATH, B2R_PHOTOS, B2R_REVIEWED } from "@/data/bahrain-to-riyadh-route";
@@ -88,7 +90,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed" | "jed-madinah";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed" | "jed-madinah" | "kuwait-dammam" | "kwi-dammam";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -1274,6 +1276,80 @@ export const longRoutePages: Record<string, LongRoutePage> = {
       { "@type": "Thing", name: "Umrah", sameAs: "https://en.wikipedia.org/wiki/Umrah" },
     ],
     ogImage: JAM_PHOTOS.hero.src,
+  },
+  // Rebuilt 12 Dec 2026: components/routes/KuwaitCityDammamRouteView.tsx (data/kuwait-city-to-dammam-route.ts).
+  "kuwait-city-to-dammam": {
+    path: KCD_PATH,
+    reviewed: KCD_REVIEWED,
+    h1: KCD.h1,
+    summary: KCD.summary,
+    faqs: KCD_FAQS,
+    serviceName: "Kuwait City to Dammam Private Transfer",
+    serviceType: "Cross-border Transfer",
+    areaServed: ["Kuwait City", "Kuwait", "Dammam", "Eastern Province"],
+    view: "kuwait-dammam",
+    offers: fareOffers("kuwait-city-to-dammam"),
+    image: { src: KCD_PHOTOS.hero.src, alt: KCD_PHOTOS.hero.alt, credit: KCD_PHOTOS.hero.credit },
+    places: [
+      { name: "Kuwait City", lat: 29.3759, lon: 47.9774, region: "Capital Governorate, Kuwait" },
+      { name: "Dammam", lat: 26.4344, lon: 50.1033, region: "Eastern Province" },
+    ],
+    geo: { region: "SA-04", placename: "Dammam, Saudi Arabia", lat: 26.4344, lon: 50.1033 },
+    mentions: [
+      { "@type": "City", name: "Kuwait City", sameAs: "https://en.wikipedia.org/wiki/Kuwait_City" },
+      { "@type": "City", name: "Dammam", sameAs: "https://en.wikipedia.org/wiki/Dammam" },
+      { "@type": "Country", name: "Kuwait", sameAs: "https://en.wikipedia.org/wiki/Kuwait" },
+      { "@type": "Country", name: "Saudi Arabia", sameAs: "https://en.wikipedia.org/wiki/Saudi_Arabia" },
+      { "@type": "Place", name: "Eastern Province", sameAs: "https://en.wikipedia.org/wiki/Eastern_Province,_Saudi_Arabia" },
+      { "@type": "Place", name: "Kuwait–Saudi Arabia border", sameAs: "https://en.wikipedia.org/wiki/Kuwait%E2%80%93Saudi_Arabia_border" },
+      { "@type": "City", name: "Khafji", sameAs: "https://en.wikipedia.org/wiki/Khafji" },
+      { "@type": "Place", name: "Highway 95 (Saudi Arabia)", sameAs: "https://en.wikipedia.org/wiki/Highway_95_(Saudi_Arabia)" },
+      { "@type": "City", name: "Jubail", sameAs: "https://en.wikipedia.org/wiki/Jubail" },
+      { "@type": "City", name: "Khobar", sameAs: "https://en.wikipedia.org/wiki/Khobar" },
+      { "@type": "City", name: "Dhahran", sameAs: "https://en.wikipedia.org/wiki/Dhahran" },
+      { "@type": "Airport", name: "King Fahd International Airport", iataCode: "DMM", sameAs: "https://en.wikipedia.org/wiki/King_Fahd_International_Airport" },
+      { "@type": "City", name: "Qatif", sameAs: "https://en.wikipedia.org/wiki/Qatif" },
+      { "@type": "Place", name: "Ahmadi Governorate", sameAs: "https://en.wikipedia.org/wiki/Ahmadi_Governorate" },
+      { "@type": "Place", name: "Kuwait Towers", sameAs: "https://en.wikipedia.org/wiki/Kuwait_Towers" },
+    ],
+    ogImage: KCD_PHOTOS.hero.src,
+  },
+  // Rebuilt 12 Dec 2026: components/routes/KwiDammamRouteView.tsx (data/kuwait-airport-to-dammam-route.ts).
+  "kuwait-airport-to-dammam": {
+    path: KAD_PATH,
+    reviewed: KAD_REVIEWED,
+    h1: KAD.h1,
+    summary: KAD.summary,
+    faqs: KAD_FAQS,
+    serviceName: "Kuwait Airport to Dammam Transfer",
+    serviceType: "Cross-border Airport Transfer",
+    areaServed: ["Kuwait", "Dammam", "Eastern Province"],
+    view: "kwi-dammam",
+    offers: fareOffers("kuwait-airport-to-dammam"),
+    image: { src: KAD_PHOTOS.hall.src, alt: KAD_PHOTOS.hall.alt, credit: KAD_PHOTOS.hall.credit },
+    places: [
+      { name: "Kuwait International Airport", lat: 29.2405, lon: 47.969, region: "Farwaniya Governorate, Kuwait" },
+      { name: "Dammam", lat: 26.4344, lon: 50.1033, region: "Eastern Province" },
+    ],
+    geo: { region: "SA-04", placename: "Dammam, Saudi Arabia", lat: 26.4344, lon: 50.1033 },
+    mentions: [
+      { "@type": "Airport", name: "Kuwait International Airport", iataCode: "KWI", sameAs: "https://en.wikipedia.org/wiki/Kuwait_International_Airport" },
+      { "@type": "City", name: "Dammam", sameAs: "https://en.wikipedia.org/wiki/Dammam" },
+      { "@type": "Country", name: "Kuwait", sameAs: "https://en.wikipedia.org/wiki/Kuwait" },
+      { "@type": "Country", name: "Saudi Arabia", sameAs: "https://en.wikipedia.org/wiki/Saudi_Arabia" },
+      { "@type": "Place", name: "Eastern Province", sameAs: "https://en.wikipedia.org/wiki/Eastern_Province,_Saudi_Arabia" },
+      { "@type": "Place", name: "Kuwait–Saudi Arabia border", sameAs: "https://en.wikipedia.org/wiki/Kuwait%E2%80%93Saudi_Arabia_border" },
+      { "@type": "City", name: "Khafji", sameAs: "https://en.wikipedia.org/wiki/Khafji" },
+      { "@type": "Place", name: "Highway 95 (Saudi Arabia)", sameAs: "https://en.wikipedia.org/wiki/Highway_95_(Saudi_Arabia)" },
+      { "@type": "City", name: "Jubail", sameAs: "https://en.wikipedia.org/wiki/Jubail" },
+      { "@type": "City", name: "Khobar", sameAs: "https://en.wikipedia.org/wiki/Khobar" },
+      { "@type": "City", name: "Dhahran", sameAs: "https://en.wikipedia.org/wiki/Dhahran" },
+      { "@type": "Airport", name: "King Fahd International Airport", iataCode: "DMM", sameAs: "https://en.wikipedia.org/wiki/King_Fahd_International_Airport" },
+      { "@type": "Place", name: "Farwaniya Governorate", sameAs: "https://en.wikipedia.org/wiki/Farwaniya_Governorate" },
+      { "@type": "Organization", name: "Kuwait Airways", sameAs: "https://en.wikipedia.org/wiki/Kuwait_Airways" },
+      { "@type": "Organization", name: "Jazeera Airways", sameAs: "https://en.wikipedia.org/wiki/Jazeera_Airways" },
+    ],
+    ogImage: KAD_PHOTOS.hall.src,
   },
   // Rebuilt in report 91: components/routes/RiyadhMadinahRouteView.tsx (data/riyadh-to-madinah-route.ts).
   "riyadh-to-madinah": {

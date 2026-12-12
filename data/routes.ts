@@ -1341,69 +1341,28 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "kuwait-city-to-dammam",
+    // Rendered by its rebuilt view (data/kuwait-city-to-dammam-route.ts, rebuilt 12 Dec 2026).
+    metaTitle: "Kuwait City to Dammam Private Car | Book Your Cross-Border Ride",
+    metaDescription: "Kuwait City to Dammam by private car: about 414 km via Nuwaiseeb and Al Khafji, the same car door to door. From SAR 500 sedan or SAR 1,200 GMC Yukon. Pickup anywhere in Kuwait, pay the driver in KD or SAR. 24/7 on WhatsApp.",
     from: "Kuwait City",
     to: "Dammam",
     category: "border",
-    distance: "~450 km",
-    duration: "4-5 hours + border",
+    distance: "≈414 km",
+    duration: "about 4½ hours + border",
     intro:
-      "A long private drive south from Kuwait City into Saudi Arabia's Eastern Province. We collect you anywhere in Kuwait City and drive the whole way across the Nuwaiseeb border to your Dammam destination, door to door.",
+      "A private car from any address in Kuwait to your door in Dammam via Nuwaiseeb and Al Khafji, the same car all the way, from SAR 500.",
     about:
-      "This journey starts on the Kuwaiti side — a hotel, an office, or a residence in Kuwait City — and runs south across the Nuwaiseeb/Khafji border into the Eastern Province, down Highway 95 to Dammam. We manage the crossing and the whole long drive, delivering you to a Dammam city address or King Fahd International Airport at a fixed price agreed in advance.",
+      "A private car from any address in Kuwait to your door in Dammam via Nuwaiseeb and Al Khafji, the same car all the way, from SAR 500.",
     notes: [
-      "Door-to-door pickup anywhere in Kuwait City",
-      "Southbound crossing at Nuwaiseeb (Kuwait) / Khafji (Saudi)",
-      "Long drive down Highway 95 into the Eastern Province",
-      "Drop-off in Dammam city — or King Fahd Airport, if that's your final leg",
+      "Pickup anywhere in Kuwait",
+      "Same car all the way to your Eastern Province address",
+      "Crossing at Nuwaiseeb and Al Khafji",
+      "Pay the driver in Kuwaiti dinars or Saudi riyals",
     ],
     relatedCitySlugs: ["dammam", "khobar"],
-    metaTitle: "Kuwait City to Dammam Private Transfer – Book Your Taxi",
-    metaDescription:
-      "Book a private cross-border transfer from Kuwait City to Dammam (~450 km, 4-5 hours). Door-to-door service into Kuwait, fixed fare.",
-    sections: [
-      {
-        heading: "Starting in Kuwait City",
-        paragraphs: [
-          "Kuwait City covers a wide metropolitan area, so we collect you from your specific address — a downtown hotel, a business district office, or a residential area — rather than a fixed pickup point. From there, the route heads south toward the Nuwaiseeb border crossing, the start of the long haul back into Saudi Arabia.",
-          "Confirming your exact pickup location matters more here than it might on a shorter trip, simply because the drive ahead is long enough that starting from the right point saves real time over the full journey.",
-        ],
-      },
-      {
-        heading: "Crossing at Nuwaiseeb / Khafji",
-        paragraphs: [
-          "The border crossing sits at Nuwaiseeb on the Kuwaiti side and Khafji on the Saudi side, where Highway 95 continues south into the Eastern Province. You'll need a valid passport and any Saudi visa or entry permit that applies to your nationality — requirements vary meaningfully by nationality, so check the current rules for your passport before you travel.",
-          "As with any land border, conditions vary by day and time, and we can't promise an exact processing duration. Your driver manages the crossing itself, and the fixed price you've agreed covers however long it takes.",
-        ],
-      },
-      {
-        heading: "The long drive south on Highway 95",
-        paragraphs: [
-          "Once across the border, the route follows Highway 95 south through the Eastern Province's coastal corridor — past Jubail and Qatif before reaching Dammam and Khobar. It's a genuinely long stretch of driving, and we build in rest stops for refreshments and a stretch as the journey needs them, which matters more on a route this length than on a short city hop.",
-          "Because the fare is fixed and agreed before you travel, taking the time to stop and rest never adds to what you pay.",
-        ],
-      },
-      {
-        heading: "Dammam city or King Fahd Airport — say which",
-        paragraphs: [
-          "Once you're back in the Eastern Province, your actual destination matters: a Dammam city address is a different final leg from King Fahd International Airport, which sits outside the city and is the relevant drop-off only if you're connecting onward to a flight. If your journey ends at the airport, share your flight details when booking so we can time the whole trip — the border crossing and the long drive — around your actual departure.",
-          "Telling us which applies means your driver plans the correct route once back on the Saudi side, rather than defaulting to one destination when you actually need the other.",
-        ],
-      },
-      {
-        heading: "Booking your Kuwait City to Dammam transfer",
-        paragraphs: [
-          "Share your Kuwait City pickup point, your Dammam destination or flight details, your preferred time and your group size, and we confirm a suitable long-distance vehicle and a fixed, all-in price before you travel. We operate around the clock, and no deposit is needed simply to see a fare.",
-          "Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form. For the outbound direction, see our <a href='/routes/dammam-to-kuwait-city'>Dammam to Kuwait City</a> transfer, and our <a href='/border-transfers/kuwait-border'>Kuwait border transfers</a> page covers the crossing in more detail.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "Do you collect from anywhere in Kuwait City?", answer: "Yes. We collect you from your specific address — a hotel, an office, or a residential area — rather than a fixed pickup point, before heading south toward the Nuwaiseeb border." },
-      { question: "Where is the border crossing on this route?", answer: "At Nuwaiseeb on the Kuwaiti side and Khafji on the Saudi side, where Highway 95 continues south into the Eastern Province." },
-      { question: "Can you time the trip for my flight from Dammam?", answer: "Yes. If your journey ends at King Fahd International Airport, share your flight details when booking and we plan the whole trip, including the border crossing, around your actual departure." },
-      { question: "Do you make rest stops on the way south?", answer: "Yes. Given the length of the drive down Highway 95, we build in rest stops for refreshments and a stretch as needed, at no extra cost since the fare is fixed." },
-      { question: "What documents do I need to enter Saudi Arabia?", answer: "A valid passport and any Saudi visa or entry permit for your nationality. Requirements vary considerably depending on where you're travelling from, so check the current rules before you travel." },
-    ],
+    lastUpdated: "2026-12-12",
+    sections: [],
+    faqs: [],
     keywords: ["kuwait city to dammam taxi", "kuwait to dammam by car", "nuwaiseeb border crossing taxi", "kuwait city to eastern province transfer", "kuwait to saudi arabia highway 95"],
   },
   {
@@ -1693,63 +1652,28 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "kuwait-airport-to-dammam",
+    // Rendered by its rebuilt view (data/kuwait-airport-to-dammam-route.ts, rebuilt 12 Dec 2026).
+    metaTitle: "Kuwait Airport to Dammam Transfer | Book Your Car from KWI",
+    metaDescription: "Kuwait Airport (KWI) to Dammam by private car: about 408 km via the Al Khafji border, the same car from the airport to your door. From SAR 500 sedan or SAR 1,200 GMC Yukon. Meeting point agreed on WhatsApp before you fly. 24/7.",
     from: "Kuwait Airport",
     to: "Dammam",
     category: "border",
-    distance: "~470 km",
-    duration: "5 hours + border",
+    distance: "≈408 km",
+    duration: "about 4½ hours + border",
     intro:
-      "Landing at Kuwait International Airport but heading to the Eastern Province? Our private transfer meets you at arrivals and drives you across the Khafji border to Dammam.",
+      "A private car from Kuwait International Airport to your door in the Eastern Province via Al Khafji, the same car all the way, from SAR 500.",
     about:
-      "Kuwait International Airport to Dammam is a long cross-border drive made easy by a private car. We meet you at the terminal, cross the Khafji border into Saudi Arabia, and drive you door to door to your Dammam destination, with rest stops and a fixed price agreed in advance.",
+      "A private car from Kuwait International Airport to your door in the Eastern Province via Al Khafji, the same car all the way, from SAR 500.",
     notes: [
-      "Meet-and-greet at Kuwait International Airport",
-      "Southbound crossing at the Nuwaiseeb / Khafji border",
-      "Comfortable vehicles with rest stops on the long drive",
-      "Fixed price with flight tracking, door-to-door, 24/7",
+      "Pickup at Kuwait International Airport, meeting point agreed before you fly",
+      "Same car all the way to your Eastern Province address",
+      "Crossing at Nuwaiseeb and Al Khafji",
+      "Pay the driver in Kuwaiti dinars or Saudi riyals",
     ],
     relatedCitySlugs: ["dammam", "khobar"],
-    metaTitle: "Kuwait Airport to Dammam Taxi – Private Cross-Border Transfer",
-    metaDescription:
-      "Book a private cross-border transfer from Kuwait Airport to Dammam (~470 km, 5 hours). Door-to-door service into Kuwait, fixed fare.",
-    sections: [
-      {
-        heading: "Kuwait Airport to Dammam: route overview",
-        paragraphs: [
-          "Arriving at Kuwait International Airport and continuing into Saudi Arabia's Eastern Province is a long journey of around 470 kilometres, and a private car makes it a relaxed, door-to-door trip. We meet you at the terminal, help with your luggage, and drive you south across the Khafji border to your Dammam address on a single fixed price. In free-flowing conditions the driving time is roughly five hours, with border formalities on top.",
-          "The car offers space, luggage freedom and one continuous journey with no onward transfer to arrange in the Eastern Province. Our drivers know the highway and plan sensible rest stops. Once across, our <a href='/taxi-service/dammam'>Dammam taxi service</a> and <a href='/airport-transfer/dammam-airport'>Dammam airport transfers</a> handle any final legs.",
-        ],
-      },
-      {
-        heading: "Meet and greet and the border crossing",
-        paragraphs: [
-          "We track your inbound flight, so your driver is in position whenever you actually land at Kuwait International Airport, early or delayed. You are met at arrivals by a professional who helps with your bags and walks you to the car, with free waiting time included after landing.",
-          "The journey then crosses from Kuwait into Saudi Arabia at Nuwaiseeb and Khafji, passing Kuwaiti exit and Saudi entry formalities. It is busiest at weekends and holidays. You will need a valid passport and any Saudi visa or entry permit for your nationality, and because requirements vary and change, we advise on current procedures when you book. Our <a href='/border-transfers/kuwait-border'>Kuwait border transfers</a> page covers the crossing.",
-        ],
-      },
-      {
-        heading: "Comfort on the long drive",
-        paragraphs: [
-          "A five-hour drive after a flight is only pleasant in the right vehicle, so we use clean, air-conditioned cars chosen for distance and matched to your group and luggage, with rest stops built in as needed. Because the fare is fixed, a longer break or a slower stretch never changes the cost.",
-          "Travelling by private car means you are met at the Kuwait terminal and dropped at your Dammam door, with no onward transfer to arrange. For groups and families, one vehicle for everyone is often more comfortable and more economical than separate arrangements.",
-        ],
-      },
-      {
-        heading: "Booking your Kuwait Airport to Dammam transfer",
-        paragraphs: [
-          "Booking is straightforward. Share your flight number, arrival date, your Dammam destination and your group size, and we confirm a suitable long-distance vehicle and a fixed, all-in price before you travel. We operate 24/7, so late-night and early arrivals are equally covered, and no deposit is needed to see a fare.",
-          "Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form and we will reply with a clear confirmation. For the outbound direction, our <a href='/routes/dammam-to-kuwait-airport'>Dammam to Kuwait Airport</a> transfer mirrors this journey.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How long is the Kuwait Airport to Dammam drive?", answer: "It is around 470 kilometres, about five hours of driving in free-flowing conditions, plus the Khafji border crossing. With rest stops and formalities, plan for a comfortable buffer. The fixed price does not change if the road or border runs slow." },
-      { question: "Will the driver meet me at the airport?", answer: "Yes. Your driver waits at arrivals at Kuwait International Airport with a name board, tracks your flight so timing adjusts to your landing, and helps with your luggage. Free waiting time after arrival is included." },
-      { question: "Where is the border crossing?", answer: "The crossing is at Nuwaiseeb on the Kuwaiti side and Khafji on the Saudi side, where you pass Kuwaiti exit and Saudi entry formalities. Weekends and holidays are busiest, so we recommend allowing extra time." },
-      { question: "What documents do I need to enter Saudi Arabia?", answer: "A valid passport and any Saudi visa or entry permit for your nationality. Requirements vary by nationality and are updated periodically, so we advise on the current procedures when you book and recommend allowing extra time at the crossing." },
-      { question: "Do you make rest stops on the way?", answer: "Yes. On a journey of this length we build in rest stops for refreshments and a stretch as needed, so the drive stays comfortable. Because the fare is fixed, a longer break never adds to the cost." },
-      { question: "Is the fare fixed for the whole journey?", answer: "Yes. The price is agreed before you travel and covers the full door-to-door trip, including rest stops, with no meter and no surge, so traffic or a longer border wait never changes what you pay." },
-    ],
+    lastUpdated: "2026-12-12",
+    sections: [],
+    faqs: [],
     keywords: ["kuwait airport to dammam taxi", "kuwait international airport to dammam transfer", "kuwait airport dammam cross border", "kuwait airport to eastern province taxi", "kuwait to dammam by car"],
   },
 

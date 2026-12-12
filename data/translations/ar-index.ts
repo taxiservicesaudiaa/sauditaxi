@@ -2074,7 +2074,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-الكويت-إلى-الدمام",
     "enPath": "/routes/kuwait-city-to-dammam",
     "type": "route",
-    "h1": "خدمة تاكسي وتوصيل خاص من الكويت إلى الدمام"
+    "h1": "من مدينة الكويت إلى الدمام بسيارة خاصة"
   },
   {
     "slug": "تاكسي-من-الكويت-إلى-الرياض",

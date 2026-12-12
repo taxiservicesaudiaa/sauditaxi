@@ -182,7 +182,35 @@ body {
   to { transform: scaleY(1); }
 }
 
+/* Route pages: postcards that drift from the start city to the end city
+   (Kuwait → Dammam), and a car that drives along a rail (KWI → Dammam). */
+.route-marquee {
+  animation: route-marquee 70s linear infinite;
+}
+.route-marquee-wrap:hover .route-marquee,
+.route-marquee-wrap:focus-within .route-marquee {
+  animation-play-state: paused;
+}
+@keyframes route-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+[dir="rtl"] .route-marquee { animation-name: route-marquee-rtl; }
+@keyframes route-marquee-rtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
+}
+.route-drive {
+  animation: route-drive 14s ease-in-out infinite;
+}
+@keyframes route-drive {
+  0% { inset-inline-start: 0%; }
+  85%, 100% { inset-inline-start: calc(100% - 2.5rem); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .route-marquee, .route-drive { animation: none; }
+  .route-marquee-wrap { overflow-x: auto; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .connector-grow { animation: none; }
   .tilt:hover, .lift:hover { transform: none; }

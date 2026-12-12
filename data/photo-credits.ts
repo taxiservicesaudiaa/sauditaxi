@@ -56,6 +56,8 @@ import { MDJ_PHOTOS } from "@/data/madinah-to-jeddah-route";
 import { MJA_PHOTOS } from "@/data/madinah-to-jeddah-airport-route";
 import { JMD_PHOTOS } from "@/data/jeddah-to-madinah-route";
 import { JAM_PHOTOS } from "@/data/jeddah-airport-to-madinah-route";
+import { KCD_PHOTOS } from "@/data/kuwait-city-to-dammam-route";
+import { KAD_PHOTOS } from "@/data/kuwait-airport-to-dammam-route";
 import { JRD_PHOTOS } from "@/data/jeddah-to-riyadh-route";
 import { RT_PHOTOS } from "@/data/riyadh-to-tabuk-route";
 import { RAR_PHOTOS } from "@/data/riyadh-airport-to-riyadh-route";
@@ -160,6 +162,8 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   { page: "Madinah to Jeddah Airport Transfer", href: "/routes/madinah-to-jeddah-airport", items: items(MJA_PHOTOS) },
   { page: "Jeddah to Madinah Private Transfer", href: "/routes/jeddah-to-madinah", items: items(JMD_PHOTOS) },
   { page: "Jeddah Airport to Madinah Transfer", href: "/routes/jeddah-airport-to-madinah", items: items(JAM_PHOTOS) },
+  { page: "Kuwait City to Dammam Private Transfer", href: "/routes/kuwait-city-to-dammam", items: items(KCD_PHOTOS) },
+  { page: "Kuwait Airport to Dammam Transfer", href: "/routes/kuwait-airport-to-dammam", items: items(KAD_PHOTOS) },
   { page: "Jeddah to Riyadh Private Transfer", href: "/routes/jeddah-to-riyadh", items: items(JRD_PHOTOS) },
   { page: "Riyadh to Tabuk Private Transfer", href: "/routes/riyadh-to-tabuk", items: items(RT_PHOTOS) },
   { page: "Riyadh Airport to Riyadh Private Transfer", href: "/routes/riyadh-airport-to-riyadh", items: items(RAR_PHOTOS) },
