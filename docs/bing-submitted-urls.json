@@ -1436,6 +1436,17 @@
         "https://saudiprivatetransfers.com/routes/alula-airport-to-madinah",
         "https://saudiprivatetransfers.com/ar/%D9%86%D9%82%D9%84-%D9%85%D9%86-%D9%85%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D9%84%D8%A7-%D8%A7%D9%84%D9%89-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9"
       ]
+    },
+    {
+      "submittedAt": "2026-12-13T16:09:23Z",
+      "method": "IndexNow (bing.com/indexnow)",
+      "note": "Rebuilt Dammam to Khobar and Khobar to Dammam (EN + AR)",
+      "urls": [
+        "https://saudiprivatetransfers.com/routes/dammam-to-khobar",
+        "https://saudiprivatetransfers.com/ar/%D9%86%D9%82%D9%84-%D9%85%D9%86-%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D9%89-%D8%A7%D9%84%D8%AE%D8%A8%D8%B1",
+        "https://saudiprivatetransfers.com/routes/khobar-to-dammam",
+        "https://saudiprivatetransfers.com/ar/%D9%86%D9%82%D9%84-%D9%85%D9%86-%D8%A7%D9%84%D8%AE%D8%A8%D8%B1-%D8%A7%D9%84%D9%89-%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D9%85"
+      ]
     }
   ]
 }
