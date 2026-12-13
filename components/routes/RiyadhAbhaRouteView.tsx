@@ -9,6 +9,7 @@ import { ABHA as c, ELEVATION, PHOTOS, type Photo } from "@/data/riyadh-to-abha-
 import { vehicles } from "@/data/vehicles";
 import { whatsappLink } from "@/lib/site";
 import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
+import { HeroWhatsAppCta } from "@/components/routes/HeroWhatsAppCta";
 
 /**
  * /routes/riyadh-to-abha — "the climb" layout: a full-bleed Asir photo hero
@@ -187,6 +188,7 @@ export function RiyadhAbhaRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cru
                 Explore the Journey <ArrowDown className="size-4" aria-hidden="true" />
               </a>
             </div>
+                <HeroWhatsAppCta title={c.hero.h1} fareSlug="riyadh-to-abha" />
           </div>
           <dl className="mt-12 grid max-w-2xl grid-cols-3 gap-3 border-t border-white/20 pt-6">
             {c.hero.stats.map((s) => (

@@ -26,6 +26,7 @@ import { JUBAIL_RIYADH as c, JUBAIL_RIYADH_REVIEWED } from "@/data/jubail-to-riy
 import { vehicles } from "@/data/vehicles";
 import { whatsappLink } from "@/lib/site";
 import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
+import { HeroWhatsAppCta } from "@/components/routes/HeroWhatsAppCta";
 
 /**
  * /routes/jubail-to-riyadh — "compound gate to capital". Its own layout:
@@ -80,6 +81,7 @@ export function JubailRiyadhRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
               <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl">{c.hero.h1}</h1>
               <p className="mt-4 text-lg text-brass-soft">{c.hero.lead}</p>
               <p className="mt-5 text-[15px] leading-relaxed text-white/75">{c.hero.body}</p>
+              <HeroWhatsAppCta title={c.hero.h1} fareSlug="jubail-to-riyadh" />
               <ul className="mt-6 grid gap-2 sm:grid-cols-2">
                 {c.hero.points.map((p) => (
                   <li key={p} className="flex items-start gap-2 rounded-lg bg-white/[0.06] px-3 py-2 text-sm text-white/90">

@@ -8,6 +8,7 @@ import { RouteJourneyBody } from "@/components/routes/RouteJourneyBlocks";
 import type { RouteBlock } from "@/data/routes";
 import type { Faq } from "@/data/faqs";
 import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
+import { HeroWhatsAppCta } from "@/components/routes/HeroWhatsAppCta";
 
 /**
  * New-brand shell for the Phase 3 domestic city-to-city route redesign.
@@ -121,6 +122,7 @@ export function RouteJourneyView({
           <p className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-brass">{eyebrow}</p>
           <h1 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight drop-shadow-sm sm:text-4xl">{h1}</h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/85">{dek}</p>
+          <HeroWhatsAppCta title={h1} fareSlug={fareSlug} locale={fareLocale} />
         </div>
         {facts.length > 0 && (
           <div className="relative border-t border-white/10 bg-midnight/40 backdrop-blur-sm">

@@ -23,6 +23,12 @@ import { JMD, JMD_FAQS, JMD_PATH, JMD_PHOTOS, JMD_REVIEWED } from "@/data/jeddah
 import { JAM, JAM_FAQS, JAM_PATH, JAM_PHOTOS, JAM_REVIEWED } from "@/data/jeddah-airport-to-madinah-route";
 import { KCD, KCD_FAQS, KCD_PATH, KCD_PHOTOS, KCD_REVIEWED } from "@/data/kuwait-city-to-dammam-route";
 import { KAD, KAD_FAQS, KAD_PATH, KAD_PHOTOS, KAD_REVIEWED } from "@/data/kuwait-airport-to-dammam-route";
+import { RHF, RHF_FAQS, RHF_PATH, RHF_PHOTOS, RHF_REVIEWED } from "@/data/riyadh-to-hofuf-route";
+import { HFR, HFR_FAQS, HFR_PATH, HFR_PHOTOS, HFR_REVIEWED } from "@/data/hofuf-to-riyadh-route";
+import { MAL, MAL_FAQS, MAL_PATH, MAL_PHOTOS, MAL_REVIEWED } from "@/data/madinah-to-alula-route";
+import { ALM, ALM_FAQS, ALM_PATH, ALM_PHOTOS, ALM_REVIEWED } from "@/data/alula-to-madinah-route";
+import { ULM, ULM_FAQS, ULM_PATH, ULM_PHOTOS, ULM_REVIEWED } from "@/data/alula-airport-to-madinah-route";
+import { AL_MENTIONS } from "@/data/madinah-alula-shared";
 import { BAH, BAH_FAQS, BAH_PATH, BAH_PHOTOS, BAH_REVIEWED } from "@/data/bahrain-airport-to-dammam-route";
 import { RB, RB_FAQS, RB_PATH, RB_PHOTOS, RB_REVIEWED } from "@/data/riyadh-to-bahrain-route";
 import { B2R, B2R_FAQS, B2R_PATH, B2R_PHOTOS, B2R_REVIEWED } from "@/data/bahrain-to-riyadh-route";
@@ -93,7 +99,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed" | "jed-madinah" | "kuwait-dammam" | "kwi-dammam";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed" | "jed-madinah" | "kuwait-dammam" | "kwi-dammam" | "riyadh-hofuf" | "hofuf-riyadh" | "madinah-alula" | "alula-madinah" | "ulh-madinah";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -984,7 +990,7 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     ],
     ogImage: R2D_PHOTOS.hero.src,
   },
-  // Rebuilt in report 108: components/routes/DammamRiyadhRouteView.tsx (data/dammam-to-riyadh-route.ts). Quote only, no offers.
+  // Rebuilt in report 108: components/routes/DammamRiyadhRouteView.tsx (data/dammam-to-riyadh-route.ts). Fares added 13 Dec 2026.
   "dammam-to-riyadh": {
     path: D2R_PATH,
     reviewed: D2R_REVIEWED,
@@ -995,6 +1001,7 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     serviceType: "Intercity Transfer",
     areaServed: ["Dammam", "Riyadh"],
     view: "dammam-riyadh",
+    offers: fareOffers("dammam-to-riyadh"),
     image: { src: D2R_PHOTOS.hero.src, alt: D2R_PHOTOS.hero.alt, credit: D2R_PHOTOS.hero.credit },
     places: [
       { name: "Dammam", lat: 26.4344, lon: 50.1033, region: "Eastern Province" },
@@ -1353,6 +1360,124 @@ export const longRoutePages: Record<string, LongRoutePage> = {
       { "@type": "Organization", name: "Jazeera Airways", sameAs: "https://en.wikipedia.org/wiki/Jazeera_Airways" },
     ],
     ogImage: KAD_PHOTOS.hall.src,
+  },
+  // Rebuilt 13 Dec 2026: components/routes/RiyadhHofufRouteView.tsx (data/riyadh-to-hofuf-route.ts).
+  "riyadh-to-hofuf": {
+    path: RHF_PATH,
+    reviewed: RHF_REVIEWED,
+    h1: RHF.h1,
+    summary: RHF.summary,
+    faqs: RHF_FAQS,
+    serviceName: "Riyadh to Hofuf Private Transfer",
+    serviceType: "Intercity Transfer",
+    areaServed: ["Riyadh", "Hofuf", "Al-Ahsa"],
+    view: "riyadh-hofuf",
+    offers: fareOffers("riyadh-to-hofuf"),
+    image: { src: RHF_PHOTOS.hero.src, alt: RHF_PHOTOS.hero.alt, credit: RHF_PHOTOS.hero.credit },
+    places: [{ name: "Riyadh", lat: 24.7114, lon: 46.6744, region: "Riyadh Province" }, { name: "Hofuf", lat: 25.3797, lon: 49.5865, region: "Eastern Province" }],
+    geo: { region: "SA-04", placename: "Hofuf, Al-Ahsa, Saudi Arabia", lat: 25.3797, lon: 49.5865 },
+    mentions: [
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "City", name: "Hofuf", sameAs: "https://en.wikipedia.org/wiki/Hofuf" },
+      { "@type": "Country", name: "Saudi Arabia", sameAs: "https://en.wikipedia.org/wiki/Saudi_Arabia" },
+      { "@type": "Place", name: "Al-Ahsa Oasis", sameAs: "https://en.wikipedia.org/wiki/Al-Ahsa_Oasis" },
+      { "@type": "Place", name: "Al-Ahsa Governorate", sameAs: "https://en.wikipedia.org/wiki/Al-Ahsa_Governorate" },
+      { "@type": "City", name: "Al-Mubarraz", sameAs: "https://en.wikipedia.org/wiki/Al-Mubarraz" },
+      { "@type": "Place", name: "Ad-Dahna Desert", sameAs: "https://en.wikipedia.org/wiki/Ad-Dahna_Desert" },
+      { "@type": "Place", name: "Highway 40 (Saudi Arabia)", sameAs: "https://en.wikipedia.org/wiki/Highway_40_(Saudi_Arabia)" },
+      { "@type": "Place", name: "Khurais oil field", sameAs: "https://en.wikipedia.org/wiki/Khurais_oil_field" },
+      { "@type": "Airport", name: "Al-Ahsa International Airport", sameAs: "https://en.wikipedia.org/wiki/Al-Ahsa_International_Airport", iataCode: "HOF" },
+      { "@type": "Airport", name: "King Khalid International Airport", sameAs: "https://en.wikipedia.org/wiki/King_Khalid_International_Airport", iataCode: "RUH" },
+      { "@type": "Organization", name: "Saudi Arabia Railways", sameAs: "https://en.wikipedia.org/wiki/Saudi_Arabia_Railways" },
+      { "@type": "Place", name: "Jawatha Mosque", sameAs: "https://en.wikipedia.org/wiki/Jawatha_Mosque" },
+      { "@type": "Place", name: "Al-Asfar Lake", sameAs: "https://en.wikipedia.org/wiki/Al-Asfar_Lake" },
+    ],
+    ogImage: RHF_PHOTOS.hero.src,
+  },
+  // Rebuilt 13 Dec 2026: components/routes/HofufRiyadhRouteView.tsx (data/hofuf-to-riyadh-route.ts).
+  "hofuf-to-riyadh": {
+    path: HFR_PATH,
+    reviewed: HFR_REVIEWED,
+    h1: HFR.h1,
+    summary: HFR.summary,
+    faqs: HFR_FAQS,
+    serviceName: "Hofuf to Riyadh Private Transfer",
+    serviceType: "Intercity Transfer",
+    areaServed: ["Riyadh", "Hofuf", "Al-Ahsa"],
+    view: "hofuf-riyadh",
+    offers: fareOffers("hofuf-to-riyadh"),
+    image: { src: HFR_PHOTOS.hero.src, alt: HFR_PHOTOS.hero.alt, credit: HFR_PHOTOS.hero.credit },
+    places: [{ name: "Riyadh", lat: 24.7114, lon: 46.6744, region: "Riyadh Province" }, { name: "Hofuf", lat: 25.3797, lon: 49.5865, region: "Eastern Province" }],
+    geo: { region: "SA-01", placename: "Riyadh, Saudi Arabia", lat: 24.7114, lon: 46.6744 },
+    mentions: [
+      { "@type": "City", name: "Riyadh", sameAs: "https://en.wikipedia.org/wiki/Riyadh" },
+      { "@type": "City", name: "Hofuf", sameAs: "https://en.wikipedia.org/wiki/Hofuf" },
+      { "@type": "Country", name: "Saudi Arabia", sameAs: "https://en.wikipedia.org/wiki/Saudi_Arabia" },
+      { "@type": "Place", name: "Al-Ahsa Oasis", sameAs: "https://en.wikipedia.org/wiki/Al-Ahsa_Oasis" },
+      { "@type": "Place", name: "Al-Ahsa Governorate", sameAs: "https://en.wikipedia.org/wiki/Al-Ahsa_Governorate" },
+      { "@type": "City", name: "Al-Mubarraz", sameAs: "https://en.wikipedia.org/wiki/Al-Mubarraz" },
+      { "@type": "Place", name: "Ad-Dahna Desert", sameAs: "https://en.wikipedia.org/wiki/Ad-Dahna_Desert" },
+      { "@type": "Place", name: "Highway 40 (Saudi Arabia)", sameAs: "https://en.wikipedia.org/wiki/Highway_40_(Saudi_Arabia)" },
+      { "@type": "Place", name: "Khurais oil field", sameAs: "https://en.wikipedia.org/wiki/Khurais_oil_field" },
+      { "@type": "Airport", name: "Al-Ahsa International Airport", sameAs: "https://en.wikipedia.org/wiki/Al-Ahsa_International_Airport", iataCode: "HOF" },
+      { "@type": "Airport", name: "King Khalid International Airport", sameAs: "https://en.wikipedia.org/wiki/King_Khalid_International_Airport", iataCode: "RUH" },
+      { "@type": "Organization", name: "Saudi Arabia Railways", sameAs: "https://en.wikipedia.org/wiki/Saudi_Arabia_Railways" },
+    ],
+    ogImage: HFR_PHOTOS.hero.src,
+  },
+  // Rebuilt 13 Dec 2026: components/routes/MadinahAlulaRouteView.tsx (data/madinah-to-alula-route.ts).
+  "madinah-to-alula": {
+    path: MAL_PATH,
+    reviewed: MAL_REVIEWED,
+    h1: MAL.h1,
+    summary: MAL.summary,
+    faqs: MAL_FAQS,
+    serviceName: "Madinah to AlUla Private Transfer",
+    serviceType: "Intercity Transfer",
+    areaServed: ["Madinah", "AlUla"],
+    view: "madinah-alula",
+    offers: fareOffers("madinah-to-alula"),
+    image: { src: MAL_PHOTOS.valley.src, alt: MAL_PHOTOS.valley.alt, credit: MAL_PHOTOS.valley.credit },
+    places: [{ name: "Madinah", lat: 24.4672, lon: 39.6112, region: "Madinah Province" }, { name: "AlUla", lat: 26.6151, lon: 37.9205, region: "Madinah Province" }],
+    geo: { region: "SA-03", placename: "AlUla, Saudi Arabia", lat: 26.6151, lon: 37.9205 },
+    mentions: AL_MENTIONS,
+    ogImage: MAL_PHOTOS.valley.src,
+  },
+  // Rebuilt 13 Dec 2026: components/routes/AlulaMadinahRouteView.tsx (data/alula-to-madinah-route.ts).
+  "alula-to-madinah": {
+    path: ALM_PATH,
+    reviewed: ALM_REVIEWED,
+    h1: ALM.h1,
+    summary: ALM.summary,
+    faqs: ALM_FAQS,
+    serviceName: "AlUla to Madinah Private Transfer",
+    serviceType: "Intercity Transfer",
+    areaServed: ["Madinah", "AlUla"],
+    view: "alula-madinah",
+    offers: fareOffers("alula-to-madinah"),
+    image: { src: ALM_PHOTOS.plaza.src, alt: ALM_PHOTOS.plaza.alt, credit: ALM_PHOTOS.plaza.credit },
+    places: [{ name: "AlUla", lat: 26.6151, lon: 37.9205, region: "Madinah Province" }, { name: "Madinah", lat: 24.4672, lon: 39.6112, region: "Madinah Province" }],
+    geo: { region: "SA-03", placename: "Madinah, Saudi Arabia", lat: 24.4672, lon: 39.6112 },
+    mentions: AL_MENTIONS,
+    ogImage: ALM_PHOTOS.plaza.src,
+  },
+  // Rebuilt 13 Dec 2026: components/routes/UlhMadinahRouteView.tsx (data/alula-airport-to-madinah-route.ts).
+  "alula-airport-to-madinah": {
+    path: ULM_PATH,
+    reviewed: ULM_REVIEWED,
+    h1: ULM.h1,
+    summary: ULM.summary,
+    faqs: ULM_FAQS,
+    serviceName: "AlUla Airport to Madinah Transfer",
+    serviceType: "Airport Transfer",
+    areaServed: ["Madinah", "AlUla"],
+    view: "ulh-madinah",
+    offers: fareOffers("alula-airport-to-madinah"),
+    image: { src: ULM_PHOTOS.wadi.src, alt: ULM_PHOTOS.wadi.alt, credit: ULM_PHOTOS.wadi.credit },
+    places: [{ name: "AlUla International Airport", lat: 26.4833, lon: 38.1167, region: "Madinah Province" }, { name: "Madinah", lat: 24.4672, lon: 39.6112, region: "Madinah Province" }],
+    geo: { region: "SA-03", placename: "Madinah, Saudi Arabia", lat: 24.4672, lon: 39.6112 },
+    mentions: AL_MENTIONS,
+    ogImage: ULM_PHOTOS.wadi.src,
   },
   // Rebuilt in report 91: components/routes/RiyadhMadinahRouteView.tsx (data/riyadh-to-madinah-route.ts).
   "riyadh-to-madinah": {

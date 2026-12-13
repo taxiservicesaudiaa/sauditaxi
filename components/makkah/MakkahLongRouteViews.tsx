@@ -15,6 +15,7 @@ import {
 } from "@/data/makkah-pages/makkah-long-routes";
 import { Chip, FaqList, Head, Pic, QuotePanel, lightHeroBg, LIGHT_HERO_PAD } from "@/components/makkah/kit";
 import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
+import { HeroWhatsAppCta } from "@/components/routes/HeroWhatsAppCta";
 
 /**
  * Makkah long routes and Jeddah port pages (report 85), each with its own layout:
@@ -53,6 +54,7 @@ export function MakkahToAbhaView({ faqs, crumbs }: P) {
           <a href="#quote" className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-ink transition hover:bg-brass-soft">
             <Send className="size-4" aria-hidden="true" /> Get a Makkah to Abha Quote
           </a>
+            <HeroWhatsAppCta title={AB.h1} fareSlug="makkah-to-abha" />
           <p className="mt-6 text-xs text-white/55">{MP.soudah.caption}</p>
         </div>
       </section>
@@ -120,6 +122,7 @@ export function MakkahToAlulaView({ faqs, crumbs }: P) {
             <a href="#quote" className="mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white transition hover:opacity-90" style={{ background: SANDSTONE }}>
               <Send className="size-4" aria-hidden="true" /> Get a Makkah to AlUla Quote
             </a>
+              <HeroWhatsAppCta title={AL.h1} fareSlug="makkah-to-alula" />
           </div>
           <Pic p={MP.alulaValley} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 50vw, 100vw" priority rounded="rounded-[2rem]" caption />
         </div>
@@ -183,6 +186,7 @@ export function MakkahToKaecView({ faqs, crumbs }: P) {
             <a href="#quote" className="mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white transition hover:opacity-90" style={{ background: SEA }}>
               <Send className="size-4" aria-hidden="true" /> Get a Makkah to KAEC Quote
             </a>
+              <HeroWhatsAppCta title={KC.h1} fareSlug="makkah-to-kaec" />
           </div>
           <Pic p={MP.kaec} ratio="aspect-[3/2]" sizes="(min-width: 1024px) 45vw, 100vw" priority caption />
         </div>
@@ -259,6 +263,7 @@ export function MakkahToYanbuView({ faqs, crumbs }: P) {
             </a>
             <span className="text-sm text-ink-muted">≈385 km · 4–4½ hours</span>
           </div>
+              <HeroWhatsAppCta title={YB.h1} fareSlug="makkah-to-yanbu" />
           <p className="mt-6 text-xs text-ink-muted">Photos: {MP.yanbuStreet.caption}; {MP.yanbuHouse.caption}; {MP.yanbuNight.caption}.</p>
         </div>
       </section>
@@ -309,6 +314,7 @@ export function PortToMakkahView({ faqs, crumbs }: P) {
             </a>
             <span className="text-sm text-white/80">≈80 km · 1–1¼ hours</span>
           </div>
+              <HeroWhatsAppCta title={PM.h1} fareSlug="jeddah-port-to-makkah" />
           <p className="mt-6 text-xs text-white/55">{MP.jeddahPort.caption}</p>
         </div>
       </section>
@@ -365,6 +371,7 @@ export function MakkahToPortView({ faqs, crumbs }: P) {
             <a href="#quote" className="mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white transition hover:opacity-90" style={{ background: TIDE }}>
               <Send className="size-4" aria-hidden="true" /> Get a Makkah to Port Quote
             </a>
+              <HeroWhatsAppCta title={MP_.h1} fareSlug="makkah-to-jeddah-port" />
           </div>
           <Pic p={MP.night} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 45vw, 100vw" priority caption />
         </div>
@@ -418,6 +425,7 @@ export function MakkahToDammamView({ faqs, crumbs }: P) {
           <a href="#quote" className="mt-8 inline-flex items-center gap-2 rounded-full bg-brass px-6 py-3 text-sm font-bold text-midnight transition hover:bg-white">
             <Send className="size-4" aria-hidden="true" /> Get a Makkah to Dammam Quote
           </a>
+            <HeroWhatsAppCta title={DM.h1} fareSlug="makkah-to-dammam" />
           <div className="mt-10 grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-6">
             <Pic p={MP.night} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 30vw, 40vw" priority rounded="rounded-2xl" />
             <div className="text-center">

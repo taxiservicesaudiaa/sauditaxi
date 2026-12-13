@@ -2340,6 +2340,11 @@ export default async function ArabicPage({
   }
 
   if (page.type === "serviceV2" && page.serviceV2) {
+    // Rebuilt service pages whose Arabic page shares the English layout (components/routes/ArCustomRoutes.tsx).
+    const serviceKey = page.enPath.replace(/^\//, "");
+    if (AR_CUSTOM_ROUTES[serviceKey]) {
+      return <ArCustomRoutePage enSlug={serviceKey} crumbs={page.breadcrumbs} path={arPath(page)} />;
+    }
     return (
       <>
         <SchemaScript

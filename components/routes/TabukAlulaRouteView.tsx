@@ -8,6 +8,7 @@ import { vehicles } from "@/data/vehicles";
 import { TABUK_ALULA as c, TABUK_ALULA_PHOTOS as P, type AlulaPhoto } from "@/data/tabuk-to-alula-route";
 import { whatsappLink } from "@/lib/site";
 import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
+import { HeroWhatsAppCta } from "@/components/routes/HeroWhatsAppCta";
 
 /**
  * /routes/tabuk-to-alula — "sandstone journey" layout: an AlUla valley hero
@@ -79,6 +80,7 @@ export function TabukAlulaRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cru
               Transfers in AlUla <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
+              <HeroWhatsAppCta title={c.hero.h1} fareSlug="tabuk-to-alula" />
           <dl className="mt-10 grid max-w-3xl grid-cols-1 gap-px overflow-hidden rounded-2xl bg-white/20 sm:grid-cols-3">
             {c.facts.map((f) => (
               <div key={f.k} className="bg-[#211a16]/85 px-4 py-3">

@@ -40,6 +40,9 @@ export function JeddahRiyadhRouteView({ faqs, crumbs, locale = "en", path = "/ro
               <p className={`text-xs font-bold uppercase text-brass ${track}`}>{c.kicker}</p>
               <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{c.h1}</h1>
               <p className="mt-5 text-lg leading-relaxed text-white/85">{c.intro}</p>
+              <a href={wa} className={`mt-6 ${WA_BTN}`}>
+                <MessageCircle className="size-4" aria-hidden="true" /> {u.whatsapp}
+              </a>
             </div>
           </div>
         </div>

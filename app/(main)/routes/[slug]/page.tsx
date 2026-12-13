@@ -117,6 +117,11 @@ import { MadinahJedRouteView } from "@/components/routes/MadinahJedRouteView";
 import { JedMadinahRouteView } from "@/components/routes/JedMadinahRouteView";
 import { KuwaitCityDammamRouteView } from "@/components/routes/KuwaitCityDammamRouteView";
 import { KwiDammamRouteView } from "@/components/routes/KwiDammamRouteView";
+import { RiyadhHofufRouteView } from "@/components/routes/RiyadhHofufRouteView";
+import { HofufRiyadhRouteView } from "@/components/routes/HofufRiyadhRouteView";
+import { MadinahAlulaRouteView } from "@/components/routes/MadinahAlulaRouteView";
+import { AlulaMadinahRouteView } from "@/components/routes/AlulaMadinahRouteView";
+import { UlhMadinahRouteView } from "@/components/routes/UlhMadinahRouteView";
 import { RiyadhTabukRouteView } from "@/components/routes/RiyadhTabukRouteView";
 import { RiyadhAirportCityView } from "@/components/routes/RiyadhAirportCityView";
 import { RiyadhCityAirportView } from "@/components/routes/RiyadhCityAirportView";
@@ -427,6 +432,16 @@ export default async function RoutePage({
           <KuwaitCityDammamRouteView faqs={longPage.faqs} crumbs={crumbs} />
         ) : longPage.view === "kwi-dammam" ? (
           <KwiDammamRouteView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "riyadh-hofuf" ? (
+          <RiyadhHofufRouteView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "hofuf-riyadh" ? (
+          <HofufRiyadhRouteView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "madinah-alula" ? (
+          <MadinahAlulaRouteView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "alula-madinah" ? (
+          <AlulaMadinahRouteView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "ulh-madinah" ? (
+          <UlhMadinahRouteView faqs={longPage.faqs} crumbs={crumbs} />
         ) : longPage.view === "jeddah-dubai" ? (
           <JeddahDubaiRouteView faqs={longPage.faqs} crumbs={crumbs} />
         ) : longPage.view === "dubai-jeddah" ? (

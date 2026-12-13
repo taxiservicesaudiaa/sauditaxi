@@ -10,6 +10,7 @@ import {
 } from "@/data/makkah-pages/taif-riyadh-routes";
 import { Chip, FaqList, Head, Pic, QuotePanel, lightHeroBg, LIGHT_HERO_PAD } from "@/components/makkah/kit";
 import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
+import { HeroWhatsAppCta } from "@/components/routes/HeroWhatsAppCta";
 
 /**
  * Makkah ⇄ Taif route pages (report 84), each with its own layout. The Riyadh ⇄ Makkah pages moved to
@@ -51,6 +52,7 @@ export function MakkahToTaifView({ faqs, crumbs }: P) {
             </a>
             <span className="text-sm text-white/80">≈88 km · 1¼–1½ hours</span>
           </div>
+              <HeroWhatsAppCta title={MT.h1} fareSlug="makkah-to-taif" />
           <p className="mt-6 text-xs text-white/55">{MP.hadaHero.caption}</p>
         </div>
       </section>
@@ -141,6 +143,7 @@ export function TaifToMakkahView({ faqs, crumbs }: P) {
           <a href="#quote" className="mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white" style={{ background: OLIVE }}>
             <Send className="size-4" aria-hidden="true" /> Get a Taif to Makkah Quote
           </a>
+            <HeroWhatsAppCta title={TM.h1} fareSlug="taif-to-makkah" center />
         </div>
       </section>
 
@@ -224,6 +227,7 @@ export function TifToMakkahView({ faqs, crumbs }: P) {
           <a href="#quote" className="mt-8 inline-flex items-center gap-2 rounded-full bg-brass px-6 py-3 text-sm font-bold text-midnight transition hover:bg-white">
             <Send className="size-4" aria-hidden="true" /> Get a Taif Airport Quote
           </a>
+            <HeroWhatsAppCta title={TIF.h1} fareSlug="taif-airport-to-makkah" />
           <p className="mt-6 text-xs text-white/55">{MP.qarnManazil.caption}</p>
         </div>
       </section>

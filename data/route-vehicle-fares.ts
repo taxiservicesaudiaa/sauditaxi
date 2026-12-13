@@ -165,6 +165,8 @@ export const ROUTE_FARES: Record<string, RouteFareSet> = {
   "dammam-airport-to-khafji-border": { from: "Dammam Airport", to: "Khafji Border", fares: [f("camry", 500), f("yukon", 1000)] },
   "dammam-airport-to-khobar": { from: "Dammam Airport", to: "Al Khobar", fares: [f("camry", 200), f("fortuner", 250)] },
   "dammam-airport-to-riyadh": { from: "Dammam Airport", to: "Riyadh", fares: [f("camry", 550), f("fortuner", 700), f("van", 750), f("yukon", 1000)] },
+  // 13 Dec 2026: partner sheet "Dammam → Riyadh" 550 / 700 / 1,000 / 750, confirmed for the page by the user.
+  "dammam-to-riyadh": { from: "Dammam", to: "Riyadh", fares: [f("camry", 550), f("fortuner", 700), f("van", 750), f("yukon", 1000)] },
   "dammam-to-abqaiq": { from: "Dammam", to: "Abqaiq", fares: [f("camry", 350), f("fortuner", 600)] },
   "dammam-to-bahrain": { from: "Dammam", to: "Bahrain", fares: [f("camry", 500), f("yukon-xl", 600), f("s-class", 950)] },
   "dammam-to-bahrain-airport": { from: "Dammam", to: "Bahrain Airport", fares: [f("camry", 500), f("yukon", 600)] },

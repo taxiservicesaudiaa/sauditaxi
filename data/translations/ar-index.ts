@@ -81,7 +81,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-العمرة",
     "enPath": "/umrah-taxi-service",
     "type": "serviceV2",
-    "h1": "نقل خاص لرحلات العمرة"
+    "h1": "تاكسي العمرة: كل مشاوير عمرتك"
   },
   {
     "slug": "نقل-الحج",
@@ -664,13 +664,13 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-الرياض-الى-الهفوف",
     "enPath": "/routes/riyadh-to-hofuf",
     "type": "route",
-    "h1": "تاكسي خاص من الرياض إلى الهفوف"
+    "h1": "من الرياض إلى الهفوف بسيارة خاصة"
   },
   {
     "slug": "نقل-من-الهفوف-الى-الرياض",
     "enPath": "/routes/hofuf-to-riyadh",
     "type": "route",
-    "h1": "تاكسي خاص من الهفوف إلى الرياض"
+    "h1": "من الهفوف إلى الرياض بسيارة خاصة"
   },
   {
     "slug": "نقل-من-الرياض-الى-القصيم",
@@ -898,7 +898,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-العلا-الى-المدينة-المنورة",
     "enPath": "/routes/alula-to-madinah",
     "type": "route",
-    "h1": "نقل خاص من العلا إلى المدينة المنورة"
+    "h1": "من العلا إلى المدينة المنورة بسيارة خاصة"
   },
   {
     "slug": "نقل-من-مطار-الرياض-الى-المدينة-المنورة",
@@ -1282,7 +1282,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-المدينة-المنورة-إلى-العلا",
     "enPath": "/routes/madinah-to-alula",
     "type": "route",
-    "h1": "خدمة تاكسي وتوصيل خاص من المدينة المنورة إلى العلا"
+    "h1": "من المدينة المنورة إلى العلا بسيارة خاصة"
   },
   {
     "slug": "تاكسي-من-الخبر-إلى-مملكة-البحرين",
@@ -1900,7 +1900,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-مطار-العلا-الى-المدينة-المنورة",
     "enPath": "/routes/alula-airport-to-madinah",
     "type": "route",
-    "h1": "نقل خاص من مطار العلا إلى المدينة المنورة"
+    "h1": "التوصيل من مطار العلا إلى المدينة المنورة"
   },
   {
     "slug": "نقل-من-مطار-العلا-الى-تبوك",

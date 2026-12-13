@@ -33,6 +33,12 @@ import { JeddahToMakkahRouteView } from "@/components/routes/JeddahToMakkahRoute
 import { MakkahToJeddahRouteView } from "@/components/routes/MakkahToJeddahRouteView";
 import { MakkahToJedRouteView } from "@/components/routes/MakkahToJedRouteView";
 import { JedMakkahUmrahRouteView } from "@/components/routes/JedMakkahUmrahRouteView";
+import { UmrahServiceRouteView } from "@/components/routes/UmrahServiceRouteView";
+import { RiyadhHofufRouteView } from "@/components/routes/RiyadhHofufRouteView";
+import { HofufRiyadhRouteView } from "@/components/routes/HofufRiyadhRouteView";
+import { MadinahAlulaRouteView } from "@/components/routes/MadinahAlulaRouteView";
+import { AlulaMadinahRouteView } from "@/components/routes/AlulaMadinahRouteView";
+import { UlhMadinahRouteView } from "@/components/routes/UlhMadinahRouteView";
 import { D2B_AR, D2B_FAQS_AR, D2B_PHOTOS, D2B_REVIEWED } from "@/data/dammam-to-bahrain-route";
 import { DMB_AR, DMB_FAQS_AR, DMB_PHOTOS, DMB_REVIEWED } from "@/data/dammam-airport-to-bahrain-route";
 import { R2Q_AR, R2Q_FAQS_AR, R2Q_PHOTOS, R2Q_REVIEWED } from "@/data/riyadh-to-doha-route";
@@ -63,6 +69,12 @@ import { JTM_AR, JTM_FAQS_AR, JTM_PHOTOS, JTM_REVIEWED } from "@/data/jeddah-to-
 import { MTJ_AR, MTJ_FAQS_AR, MTJ_PHOTOS, MTJ_REVIEWED } from "@/data/makkah-to-jeddah-route";
 import { MJX_AR, MJX_FAQS_AR, MJX_PHOTOS, MJX_REVIEWED } from "@/data/makkah-to-jeddah-airport-route";
 import { JAU_AR, JAU_FAQS_AR, JAU_PHOTOS, JAU_REVIEWED } from "@/data/jeddah-airport-to-makkah-umrah-route";
+import { UTS_AR, UTS_FAQS_AR, UTS_PHOTOS, UTS_REVIEWED } from "@/data/umrah-taxi-service-page";
+import { RHF_AR, RHF_FAQS_AR, RHF_PHOTOS, RHF_REVIEWED } from "@/data/riyadh-to-hofuf-route";
+import { HFR_AR, HFR_FAQS_AR, HFR_PHOTOS, HFR_REVIEWED } from "@/data/hofuf-to-riyadh-route";
+import { MAL_AR, MAL_FAQS_AR, MAL_PHOTOS, MAL_REVIEWED } from "@/data/madinah-to-alula-route";
+import { ALM_AR, ALM_FAQS_AR, ALM_PHOTOS, ALM_REVIEWED } from "@/data/alula-to-madinah-route";
+import { ULM_AR, ULM_FAQS_AR, ULM_PHOTOS, ULM_REVIEWED } from "@/data/alula-airport-to-madinah-route";
 
 /**
  * Arabic pages that use the same rebuilt layout as their English page (owner, 10 Dec 2026:
@@ -384,6 +396,68 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Umrah Airport Transfer",
     areaServed: "مكة المكرمة",
     render: (p) => <JedMakkahUmrahRouteView locale="ar" {...p} />,
+  },
+  // A service page, keyed by its English path without the leading slash (see the serviceV2 branch in
+  // app/ar/[...slug]/page.tsx).
+  "umrah-taxi-service": {
+    h1: UTS_AR.h1,
+    summary: UTS_AR.summary,
+    faqs: UTS_FAQS_AR,
+    reviewed: UTS_REVIEWED,
+    image: UTS_PHOTOS.hero.src,
+    serviceType: "Umrah Transfer",
+    areaServed: "مكة المكرمة والمدينة المنورة",
+    render: (p) => <UmrahServiceRouteView locale="ar" {...p} />,
+  },
+  "riyadh-to-hofuf": {
+    h1: RHF_AR.h1,
+    summary: RHF_AR.summary,
+    faqs: RHF_FAQS_AR,
+    reviewed: RHF_REVIEWED,
+    image: RHF_PHOTOS.hero.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "الهفوف",
+    render: (p) => <RiyadhHofufRouteView locale="ar" {...p} />,
+  },
+  "hofuf-to-riyadh": {
+    h1: HFR_AR.h1,
+    summary: HFR_AR.summary,
+    faqs: HFR_FAQS_AR,
+    reviewed: HFR_REVIEWED,
+    image: HFR_PHOTOS.hero.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "الرياض",
+    render: (p) => <HofufRiyadhRouteView locale="ar" {...p} />,
+  },
+  "madinah-to-alula": {
+    h1: MAL_AR.h1,
+    summary: MAL_AR.summary,
+    faqs: MAL_FAQS_AR,
+    reviewed: MAL_REVIEWED,
+    image: MAL_PHOTOS.valley.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "العلا",
+    render: (p) => <MadinahAlulaRouteView locale="ar" {...p} />,
+  },
+  "alula-to-madinah": {
+    h1: ALM_AR.h1,
+    summary: ALM_AR.summary,
+    faqs: ALM_FAQS_AR,
+    reviewed: ALM_REVIEWED,
+    image: ALM_PHOTOS.plaza.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "المدينة المنورة",
+    render: (p) => <AlulaMadinahRouteView locale="ar" {...p} />,
+  },
+  "alula-airport-to-madinah": {
+    h1: ULM_AR.h1,
+    summary: ULM_AR.summary,
+    faqs: ULM_FAQS_AR,
+    reviewed: ULM_REVIEWED,
+    image: ULM_PHOTOS.wadi.src,
+    serviceType: "Airport Transfer",
+    areaServed: "المدينة المنورة",
+    render: (p) => <UlhMadinahRouteView locale="ar" {...p} />,
   },
 };
 

@@ -7,6 +7,7 @@ import type { Faq } from "@/data/faqs";
 import { vehicles } from "@/data/vehicles";
 import { BATHA as c, BATHA_PHOTOS as P, BATHA_POINTS as PT } from "@/data/dammam-to-al-batha-route";
 import { whatsappLink } from "@/lib/site";
+import { HeroWhatsAppCta } from "@/components/routes/HeroWhatsAppCta";
 
 /**
  * /routes/dammam-to-al-batha-border — "service boundary" layout: a Dammam hero
@@ -73,6 +74,7 @@ export function DammamBathaRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cr
               Complete UAE journey options <ArrowRight className="size-4" aria-hidden="true" />
             </a>
           </div>
+              <HeroWhatsAppCta title={c.hero.h1} />
           <dl className="mt-10 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/20 lg:grid-cols-4">
             {c.facts.map((f) => (
               <div key={f.k} className="bg-[#0f2c3d]/85 px-4 py-3">

@@ -30,6 +30,7 @@ import { RIYADH_HAIL as c, RIYADH_HAIL_DESIGN as d } from "@/data/riyadh-to-hail
 import { vehicles } from "@/data/vehicles";
 import { whatsappLink } from "@/lib/site";
 import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
+import { HeroWhatsAppCta } from "@/components/routes/HeroWhatsAppCta";
 
 /**
  * /routes/riyadh-to-hail — "the road north". A layout of its own (not the
@@ -128,6 +129,7 @@ export function RiyadhHailRouteView({
             <h1 className="mt-6 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">{c.hero.h1}</h1>
             <p className="mt-5 text-lg font-medium text-brass-soft sm:text-xl">{c.hero.lead}</p>
             <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-white/75 sm:text-base">{c.hero.body}</p>
+            <HeroWhatsAppCta title={c.hero.h1} fareSlug="riyadh-to-hail" center />
           </div>
           <div id="quote" className="mx-auto mt-10 max-w-5xl scroll-mt-32">
             <RouteQuoteBar defaultPickup={c.panel.pickup} defaultDropoff={c.panel.dropoff} dropoffPlaceholder={c.panel.dropoffPlaceholder} />

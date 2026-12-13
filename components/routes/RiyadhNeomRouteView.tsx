@@ -9,6 +9,7 @@ import { NEOM as c, NEOM_REVIEWED } from "@/data/riyadh-to-neom-route";
 import { vehicles } from "@/data/vehicles";
 import { whatsappLink } from "@/lib/site";
 import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
+import { HeroWhatsAppCta } from "@/components/routes/HeroWhatsAppCta";
 
 /**
  * /routes/riyadh-to-neom — editorial long-read layout: full-bleed photo hero,
@@ -82,6 +83,7 @@ export function RiyadhNeomRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Cru
                 {c.hero.ctaSecondary}
               </a>
             </div>
+                <HeroWhatsAppCta title={c.hero.h1} fareSlug="riyadh-to-neom" />
           </div>
           <dl className="mt-12 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/15 backdrop-blur-md sm:grid-cols-4">
             {c.hero.facts.map((f) => (

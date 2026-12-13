@@ -348,8 +348,8 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "dammam-to-riyadh",
-    metaTitle: "Dammam to Riyadh Private Transfer & Taxi | Get a Quote",
-    metaDescription: "Private car from Dammam, Al Khobar, Dhahran or King Fahd Airport to your door in Riyadh. About 413 km and 4 hours on Highway 40. Ask for a quote 24/7.",
+    metaTitle: "Dammam to Riyadh Private Transfer & Taxi | Book Your Ride to Riyadh",
+    metaDescription: "Private car from Dammam, Al Khobar, Dhahran or King Fahd Airport to your door in Riyadh: about 413 km, 4 hours on Highway 40. From SAR 550 sedan, SAR 700 Fortuner, SAR 750 van, SAR 1,000 GMC Yukon. 24/7.",
     from: "Dammam",
     to: "Riyadh",
     category: "intercity",
@@ -520,58 +520,28 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "madinah-to-alula",
-    metaTitle: "Madinah to AlUla Taxi – Private Transfer & Chauffeur",
-    metaDescription: "Reserve a private car from Madinah to AlUla (330 km, about 3 hours 15 min). Comfortable vehicles for solo travellers, families and small groups.",
+    // Rendered by its rebuilt view (data/madinah-to-alula-route.ts, rebuilt 13 Dec 2026).
+    metaTitle: "Madinah to AlUla Taxi & Private Car | Book Your Ride to AlUla",
+    metaDescription: "Madinah to AlUla by private car: about 340 km, around 3½–4 hours, hotel to hotel or resort. From SAR 800 by sedan; larger cars on request. Old Town, Elephant Rock, valley resorts or the airport. 24/7 on WhatsApp.",
     from: "Madinah",
     to: "AlUla",
     category: "intercity",
-    distance: "330 km",
-    duration: "3 hours 15 min",
+    distance: "≈340 km",
+    duration: "about 3½–4 hours",
     intro:
-      "At just over three hours, AlUla is close enough to Madinah that many pilgrims add it to their trip almost as an afterthought once they realise the distance — a heritage detour that fits inside the same visit rather than requiring a separate journey home and back. It's a different kind of traveller from the Riyadh-to-AlUla crowd: someone already in the Kingdom for the Prophet's Mosque who's decided to extend the trip by a day or two, not someone who planned a dedicated heritage holiday from the start.",
+      "A private car from your Madinah hotel to your hotel or resort in AlUla, the whole car from SAR 800.",
     about:
-      "Many visitors combine Madinah with AlUla. Our private Madinah to AlUla transfer offers a comfortable, direct ride from your Madinah hotel or the airport to AlUla's resorts and heritage sites, with scenic desert views along the way — short enough to book once you've already decided to extend your stay, rather than something that needs planning weeks in advance.",
+      "A private car from your Madinah hotel to your hotel or resort in AlUla, the whole car from SAR 800.",
     notes: [
-      "Pickup from your Madinah hotel once your pilgrimage stay is complete",
-      "Drop-off at AlUla resorts, Old Town, or heritage-site accommodation",
-      "Scenic desert route in comfortable vehicles, about three hours",
-      "Reverse AlUla to Madinah transfers available for the return leg",
+      "Pickup at your Madinah hotel",
+      "Drop-off at AlUla hotels, resorts or the airport",
+      "Stops whenever you ask",
+      "Available 24/7",
     ],
     relatedCitySlugs: ["madinah", "alula"],
-    lastUpdated: "2026-08-05",
-    sections: [
-      {
-        heading: "Madinah to AlUla: route overview and distance",
-        paragraphs: [
-          "The drive from Madinah to AlUla covers about 330 kilometres and takes roughly three hours fifteen minutes through open desert scenery. Many visitors combine a pilgrimage stay in Madinah with a stop at AlUla's Hegra and Old Town, making this one of the more popular heritage-tourism routes out of the Prophet's Mosque — short enough to add to an existing trip without a major detour.",
-          "There are no tolls on this route, so the fixed price you agree before travelling covers the complete journey. The desert landscape changes noticeably as you approach AlUla's dramatic sandstone formations, making the drive itself part of the experience.",
-        ],
-      },
-      {
-        heading: "Extending a Madinah trip into a heritage stop",
-        paragraphs: [
-          "Because this route is usually decided partway through a pilgrimage visit rather than planned from home, we keep booking simple: once you know your Madinah hotel and roughly when you'd like to leave, we can confirm the AlUla leg without needing your full itinerary settled weeks in advance. Multi-day AlUla stays are common at this distance, so let us know if you'd also like the return leg booked in the same conversation.",
-          "For travellers combining pilgrimage and heritage sightseeing more broadly, our <a href='/ziyarat-taxi-service'>Ziyarat taxi service</a> covers local historic and religious sites around Madinah itself before you set out, and our <a href='/taxi-service/alula'>AlUla taxi service</a> handles local touring once you've arrived.",
-        ],
-      },
-      {
-        heading: "Vehicle options and desert-touring advice",
-        paragraphs: [
-          "A comfortable sedan suits most travellers on this route, while families or those planning to tour AlUla's desert sites afterward often prefer an SUV. Mention your group size and any onward touring plans when requesting a quote.",
-          "Your driver collects you directly from your Madinah hotel or the airport and delivers you to your AlUla resort, Old Town accommodation, or heritage-site entrance.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "Is this a good route to combine pilgrimage with heritage sightseeing?", answer: "Yes — at just over three hours, many visitors add AlUla to an existing Madinah pilgrimage stay rather than planning it as a separate trip." },
-      { question: "Can I book this without planning weeks in advance?", answer: "Yes, this route is often decided partway through a Madinah stay — once you know your hotel and rough departure time, we can confirm the transfer." },
-      { question: "How long does the Madinah to AlUla taxi take?", answer: "The drive covers about 330 kilometres and takes roughly three hours fifteen minutes through open desert scenery." },
-      { question: "What vehicle suits touring AlUla after arrival?", answer: "An SUV is a good choice if you're planning to tour AlUla's desert sites after arrival, though a sedan suits most travellers for the drive itself." },
-      { question: "Is this a direct hotel-to-resort transfer?", answer: "Yes, your driver collects you from your Madinah hotel or the airport and delivers you directly to your AlUla resort or accommodation." },
-      { question: "Are there tolls on the Madinah to AlUla route?", answer: "No, there are no toll roads anywhere on Saudi Arabia's highway network, so your fixed price covers the full journey." },
-      { question: "Is the price fixed for the whole journey?", answer: "Yes, we agree a fixed price before you travel that covers the complete 330 km journey." },
-      { question: "Can I book a return AlUla to Madinah transfer?", answer: "Yes, see our AlUla to Madinah route page for the reverse leg, or ask us to arrange both directions together." },
-    ],
+    lastUpdated: "2026-12-13",
+    sections: [],
+    faqs: [],
     keywords: ["madinah to alula taxi", "madinah alula private transfer", "madinah to hegra taxi", "madinah alula desert road taxi", "madinah alula private car"],
   },
   {
@@ -2944,63 +2914,28 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "alula-airport-to-madinah",
+    // Rendered by its rebuilt view (data/alula-airport-to-madinah-route.ts, rebuilt 13 Dec 2026).
+    metaTitle: "AlUla Airport to Madinah Transfer | Book Your Car from ULH",
+    metaDescription: "AlUla Airport (ULH) to Madinah by private car: about 330 km, around 3½–4 hours, from the terminal to your hotel near the Prophet's Mosque. From SAR 800 by sedan. Meeting point agreed on WhatsApp before you fly. 24/7.",
     from: "AlUla Airport",
     to: "Madinah",
     category: "airport",
-    distance: "~330 km",
-    duration: "3 hr 30 min",
+    distance: "≈330 km",
+    duration: "about 3½–4 hours",
     intro:
-      "A private transfer from AlUla Airport to Madinah. We meet you at arrivals and drive you across the scenic northwest to the Prophet's Mosque area, door to door.",
+      "A private car from AlUla International Airport to your hotel in Madinah, the whole car from SAR 800.",
     about:
-      "Many travellers combine AlUla's heritage sites with a visit to Madinah, and a private car makes the journey between them effortless. We meet you at AlUla International Airport, help with luggage, and drive you to your Madinah hotel, with a fixed price agreed before you travel.",
+      "A private car from AlUla International Airport to your hotel in Madinah, the whole car from SAR 800.",
     notes: [
-      "Meet-and-greet pickup at AlUla International Airport (ULH)",
-      "Scenic northwest drive to Madinah",
-      "Direct drop-off at Madinah hotels near the Haram",
-      "Flight tracking, fixed price, comfortable vehicles, 24/7",
+      "Pickup at AlUla International Airport, meeting point agreed before you fly",
+      "Drop-off at your Madinah hotel",
+      "Stops whenever you ask",
+      "Available 24/7",
     ],
-    relatedCitySlugs: ["madinah", "alula"],
-    metaTitle: "AlUla Airport to Madinah Transfer – Private Car",
-    metaDescription:
-      "Get a fixed-price private transfer from AlUla Airport to Madinah (~330 km, about 3 hr 30 min). Comfortable vehicles, English-speaking drivers, easy booking.",
-    sections: [
-      {
-        heading: "AlUla Airport to Madinah: route overview",
-        paragraphs: [
-          "AlUla International Airport is the gateway to Saudi Arabia's flagship heritage destination, and many visitors combine AlUla with a stay in Madinah. The drive between them covers around 330 kilometres and takes roughly three and a half hours through the scenic northwest. We meet you at arrivals, help with your luggage, and drive you directly to your Madinah hotel near the Prophet's Mosque.",
-          "A private car offers space, luggage freedom and a comfortable, door-to-door journey. Our drivers know the route well and keep it smooth. For the reverse direction and the wider heritage journey, our <a href='/routes/madinah-to-alula'>Madinah to AlUla</a> transfer covers the same corridor, and our <a href='/blog/alula-travel-guide-2026'>AlUla travel guide</a> has more on the destination.",
-        ],
-      },
-      {
-        heading: "Meet and greet and the drive to Madinah",
-        paragraphs: [
-          "We track your flight, so your driver is in position whenever you land at ULH, with free waiting time included after arrival. You are met at the terminal with a name board and helped with your luggage before the comfortable drive to Madinah in a clean, air-conditioned vehicle sized to your group.",
-          "The route runs across the northwest toward the holy city, and because the fare is fixed, traffic or a rest stop never changes what you pay. Child seats can be arranged in advance, and larger vehicles are available for families and groups travelling together with luggage.",
-        ],
-      },
-      {
-        heading: "Who it suits and onward travel",
-        paragraphs: [
-          "The route suits heritage travellers moving from AlUla to Madinah, pilgrims combining a visit to the Prophet's Mosque with the heritage valley, and families travelling together. Once in Madinah, our <a href='/taxi-service/madinah'>Madinah taxi service</a> covers local trips and Ziyarat, and our <a href='/umrah-taxi-service'>Umrah taxi service</a> handles onward journeys to Makkah.",
-          "For travellers continuing to explore the northwest instead, our <a href='/routes/alula-to-tabuk'>AlUla to Tabuk</a> transfer connects the heritage valley with the Tabuk region and NEOM gateway.",
-        ],
-      },
-      {
-        heading: "Booking your AlUla Airport to Madinah transfer",
-        paragraphs: [
-          "Booking takes only a few minutes. Share your flight number, arrival date and your Madinah hotel, and we confirm the vehicle and a fixed, all-in price before you travel. We operate 24/7, and no deposit is needed simply to see a fare.",
-          "Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form and we will reply with a clear confirmation. Whether you are a heritage traveller or a pilgrim, we make the journey from AlUla Airport to Madinah calm and comfortable.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How long is the AlUla Airport to Madinah drive?", answer: "It is around 330 kilometres and takes roughly three and a half hours through the scenic northwest. With a rest stop, plan for a comfortable buffer. The fixed price does not change if traffic runs slow." },
-      { question: "Will the driver meet me at AlUla airport?", answer: "Yes. Your driver waits at arrivals at AlUla International Airport with a name board, tracks your flight so timing adjusts to your landing, and helps with your luggage. Free waiting time after arrival is included." },
-      { question: "Can you drop me near the Prophet's Mosque?", answer: "Yes. We drive you door to door to your Madinah hotel, including addresses near the Haram, with room for luggage. Just share your hotel name when booking." },
-      { question: "Do you provide family vehicles and child seats?", answer: "Yes. We match the vehicle to your group, with space for families and luggage, and child seats can be arranged in advance. Larger vehicles are available for groups." },
-      { question: "Can I combine AlUla and Madinah in one trip?", answer: "Yes, this is a popular pairing. Many visitors see AlUla's heritage sites and then travel to Madinah, and we cover both directions door to door at fixed prices, plus onward travel to Makkah." },
-      { question: "Is the price fixed?", answer: "Yes. The fare is agreed before you travel with no meter and no surge, so traffic or a rest stop never changes what you pay." },
-    ],
+    relatedCitySlugs: ["alula", "madinah"],
+    lastUpdated: "2026-12-13",
+    sections: [],
+    faqs: [],
     keywords: ["alula airport to madinah taxi", "alula airport to madinah transfer", "ulh to madinah private car", "alula to madinah heritage taxi", "alula airport madinah drive"],
   },
   {
@@ -3843,216 +3778,54 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "riyadh-to-hofuf",
+    // Rendered by its rebuilt view (data/riyadh-to-hofuf-route.ts, rebuilt 13 Dec 2026).
+    metaTitle: "Riyadh to Hofuf Taxi & Private Car | Book Your Ride to Al-Ahsa",
+    metaDescription: "Riyadh to Hofuf by private car: about 326 km, around 3¾ hours, door to door into the Al-Ahsa Oasis. From SAR 600 sedan or SAR 1,000 GMC Yukon. Hofuf, Al-Mubarraz or Al-Ahsa Airport. 24/7 on WhatsApp.",
     from: "Riyadh",
     to: "Hofuf",
     category: "intercity",
-    // OSRM 325 km / 3.70 h; Valhalla 327 km / 3.66 h (central Riyadh → central Hofuf 25.3797, 49.5865), 25 Nov 2026.
-    distance: "325–330 km",
-    duration: "3.5–4 hours",
+    distance: "≈326 km",
+    duration: "about 3¾ hours",
     intro:
-      "The Riyadh to Hofuf taxi is a private highway transfer to the heart of Al-Ahsa, home to one of the largest oasis regions in the world and a UNESCO World Heritage site, popular with families, heritage travellers, and business visitors alike.",
+      "A private car from anywhere in Riyadh to your door in Hofuf or Al-Mubarraz, the whole car from SAR 600.",
     about:
-      "Our private Riyadh to Hofuf transfer takes the direct southeastern highway rather than routing through Dammam, delivering you door to door to Al-Ahsa's historic centre, a hotel, or a family home in roughly 3.5–4 hours — one private vehicle, with a quotation before you travel.",
+      "A private car from anywhere in Riyadh to your door in Hofuf or Al-Mubarraz, the whole car from SAR 600.",
     notes: [
-      "Door-to-door pickup anywhere in Riyadh",
-      "Direct drop-off in Hofuf and across Al-Ahsa oasis",
-      "Shorter drive than the Dammam or Khobar routes",
-      "Reverse Hofuf to Riyadh transfers available",
+      "Pickup anywhere in Riyadh",
+      "Drop-off anywhere in Al-Ahsa",
+      "Stops whenever you ask",
+      "Available 24/7",
     ],
     relatedCitySlugs: ["riyadh", "hofuf", "dammam"],
-    metaTitle: "Riyadh to Hofuf Transfer – Private Chauffeur Service",
-    metaDescription:
-      "Reserve a private car from Riyadh to Hofuf (about 325–330 km, roughly 3.5–4 hours). Comfortable vehicles for solo travellers, families and small groups.",
-    sections: [
-      {
-        heading: "Riyadh to Hofuf: route overview and distance",
-        paragraphs: [
-          "The drive from Riyadh to Hofuf, the main city of the Al-Ahsa oasis region, covers about 325–330 kilometres — notably shorter than the Dammam or Khobar runs, since Hofuf sits southeast of the main Eastern Province cities rather than requiring the full coastal highway distance. The drive itself is typically roughly 3.5–4 hours on a direct highway route.",
-          "A private transfer covers the distance door to door, taking you straight to your destination in Hofuf or elsewhere in the Al-Ahsa oasis — a family home, a hotel, or a specific heritage site — without needing to route through Dammam or arrange a second local taxi.",
-        ],
-      },
-      {
-        heading: "The fastest route: the direct southeastern highway",
-        paragraphs: [
-          "Unlike the Khobar and Jubail transfers, which run the full length of Highway 95 to the coast, the Riyadh to Hofuf route branches southeast before reaching the main Eastern Province coastal cities, taking a more direct line to Al-Ahsa. This is genuinely the shorter and faster of the Eastern Province routes from Riyadh, and it's well signed and regularly used by both private transfers and travellers visiting the oasis region specifically.",
-        ],
-      },
-      {
-        heading: "Scenic highlights along the way",
-        paragraphs: [
-          "The drive crosses open Najd desert before the landscape changes distinctly as you approach Al-Ahsa — one of the largest oasis areas in the world, with extensive date palm plantations, natural springs, and a green, agricultural character that contrasts sharply with the desert crossing that precedes it. Hofuf itself is home to the historic Qaisariya Souq, one of the oldest and most atmospheric traditional markets in the Eastern Province, along with Jawatha Mosque, among the oldest mosques in eastern Arabia, and Al-Asfar Lake.",
-        ],
-      },
-      {
-        heading: "Road conditions and driving comfort",
-        paragraphs: [
-          "The highway to Hofuf is a direct route that avoids the busier Dammam-bound corridor, a drive of roughly 3.5–4 hours. Speed cameras are present at intervals as on any Saudi highway, and the shorter overall distance means driver fatigue is less of a factor here than on the longer Eastern Province crossings.",
-        ],
-      },
-      {
-        heading: "Tolls and highway fees",
-        paragraphs: [
-          "Your quotation sets out the price for the journey before you confirm, based on your pickup, destination, date and group.",
-        ],
-      },
-      {
-        heading: "Best time to travel this route",
-        paragraphs: [
-          "Given the shorter distance, timing is less critical here than on longer routes, though summer travellers still benefit from an early-morning or evening departure to make the most of Al-Ahsa's outdoor heritage sites in cooler conditions. Winter and spring are genuinely pleasant for exploring the oasis on foot, and many families deliberately time a Hofuf visit around these cooler months.",
-        ],
-      },
-      {
-        heading: "Vehicle options for families and heritage travellers",
-        paragraphs: [
-          "A comfort sedan suits solo travellers and couples, while a family visiting Al-Ahsa's heritage sites together typically prefers an SUV for both comfort on the drive and flexibility once in Hofuf, where multiple sites are often visited across a single day. Groups touring the oasis together are well served by a minivan, keeping everyone together across a day that often includes several separate stops.",
-        ],
-      },
-      {
-        heading: "A note for business travel",
-        paragraphs: [
-          "Al-Ahsa has a growing agricultural and light-industrial business base alongside its heritage tourism profile, and business travellers making the trip from Riyadh can request the same private transfer by quotation, timed around their meetings.",
-        ],
-      },
-      {
-        heading: "Popular stops and onward connections",
-        paragraphs: [
-          "Within Hofuf and the wider Al-Ahsa oasis, the Qaisariya Souq, Jawatha Mosque, Al-Asfar Lake, and the Ibrahim Palace are the destinations most visitors want to reach, often across a single day trip. Travellers whose final destination is actually Dammam or Khobar, rather than the oasis itself, should check our dedicated <a href='/routes/riyadh-to-dammam'>Riyadh to Dammam</a> or <a href='/routes/riyadh-to-khobar'>Riyadh to Khobar</a> transfers instead.",
-        ],
-      },
-      {
-        heading: "Safety on the drive",
-        paragraphs: [
-          "As the shortest of the main Eastern Province routes from Riyadh, this drive carries less of the fatigue-management concern that applies to the longer coastal crossings, though our drivers still pace the journey sensibly and build in a short rest stop if requested.",
-        ],
-      },
-      {
-        heading: "Booking your Riyadh to Hofuf transfer",
-        paragraphs: [
-          "Share your Riyadh pickup point, your destination in Hofuf or elsewhere in Al-Ahsa, your preferred time, and your group size and luggage. We reply with a suggested vehicle and a quotation to review before you confirm. Request a quotation on WhatsApp or through our <a href='/get-quote'>get a quote</a> form.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How far is Hofuf from Riyadh, and how long does the drive take?", answer: "The distance is about 325–330 kilometres, and the drive takes roughly 3.5–4 hours via the direct highway, shorter than the Dammam or Khobar routes." },
-      { question: "What does the quotation cover?", answer: "Your quotation sets out the price for the journey you request and what it includes. Review it before you confirm, and ask us if anything is unclear." },
-      { question: "What can I visit in Hofuf and Al-Ahsa?", answer: "The historic Qaisariya Souq, Jawatha Mosque, Al-Asfar Lake, and Ibrahim Palace are the main heritage sites, alongside the oasis's extensive date palm plantations — one of the largest oasis regions in the world." },
-      { question: "Can you drop me at a specific heritage site rather than a hotel?", answer: "Yes, we drop off anywhere in Hofuf and the wider Al-Ahsa oasis, including specific heritage sites, family homes, or hotels — just share your exact destination." },
-      { question: "Is this route shorter than going to Dammam or Khobar?", answer: "Yes, noticeably. Hofuf sits southeast of the main coastal cities and is reached via a more direct highway, making it roughly 90 km shorter than the Dammam or Khobar runs." },
-      { question: "What's the best season to visit Al-Ahsa?", answer: "Winter and spring offer the most comfortable conditions for exploring the oasis's heritage sites on foot; summer is best managed with an early or evening visit to the outdoor sites." },
-      { question: "Can a family group tour multiple sites in one day?", answer: "Yes, many families use a private transfer to visit several Al-Ahsa sites across a single day — let us know your planned stops when booking so we can suggest a sensible vehicle and schedule." },
-      { question: "Are rest stops available on this shorter route?", answer: "Yes, though given the shorter overall distance, most travellers complete the journey without needing a formal rest stop, and we're happy to include one on request at no extra charge." },
-      { question: "Is there a return Hofuf to Riyadh transfer?", answer: "Yes, see our <a href='/routes/hofuf-to-riyadh'>Hofuf to Riyadh</a> page to book the return leg." },
-      { question: "What information do you need when booking?", answer: "Your Riyadh pickup point, your destination in Hofuf or Al-Ahsa, preferred date and time, passenger count, and luggage amount." },
-      { question: "Is the drive suitable for elderly travellers or young children?", answer: "Yes, at roughly 3.5–4 hours it's one of the more manageable Eastern Province routes for elderly travellers and families with young children, and we're happy to build in a short break if helpful." },
-      { question: "Do you serve business travellers heading to Al-Ahsa?", answer: "Yes, Al-Ahsa has a growing agricultural and light-industrial business base, and business travellers can request the same private transfer by quotation as heritage visitors." },
-    ],
+    lastUpdated: "2026-12-13",
+    sections: [],
+    faqs: [],
     keywords: ["riyadh to hofuf taxi", "riyadh to al-ahsa taxi", "riyadh to hofuf transfer", "riyadh al-ahsa private car", "riyadh hofuf distance"],
   },
   {
     slug: "hofuf-to-riyadh",
+    // Rendered by its rebuilt view (data/hofuf-to-riyadh-route.ts, rebuilt 13 Dec 2026).
+    metaTitle: "Hofuf to Riyadh Taxi & Private Car | Book Your Ride to the Capital",
+    metaDescription: "Hofuf to Riyadh by private car: about 327 km, around 3¾ hours, door to door or to King Khalid Airport. From SAR 600 sedan or SAR 1,000 GMC Yukon. Pickup anywhere in Al-Ahsa. 24/7 on WhatsApp.",
     from: "Hofuf",
     to: "Riyadh",
     category: "intercity",
-    // OSRM 326 km / 3.73 h; Valhalla 326 km / 3.72 h (central Hofuf 25.3797, 49.5865 → central Riyadh), 25 Nov 2026.
-    distance: "325–330 km",
-    duration: "3.5–4 hours",
+    distance: "≈327 km",
+    duration: "about 3¾ hours",
     intro:
-      "The Hofuf to Riyadh taxi is a private highway transfer from the heart of the Al-Ahsa oasis to the capital, popular with residents, heritage travellers heading home, and business visitors connecting to Riyadh's airport.",
+      "A private car from anywhere in Al-Ahsa to your door in Riyadh or King Khalid Airport, the whole car from SAR 600.",
     about:
-      "Our private Hofuf to Riyadh transfer collects you from your home, hotel, or a heritage site anywhere in Al-Ahsa and drives you the direct southeastern highway to your exact destination in Riyadh — one vehicle for your group, with a quotation before you travel, in roughly 3.5–4 hours.",
+      "A private car from anywhere in Al-Ahsa to your door in Riyadh or King Khalid Airport, the whole car from SAR 600.",
     notes: [
-      "Door-to-door pickup anywhere in Hofuf and Al-Ahsa",
-      "Direct drop-off anywhere in Riyadh, including the airport",
-      "Shorter drive than the Dammam or Khobar routes",
-      "Timed pickups available for onward Riyadh flight connections",
+      "Pickup anywhere in Al-Ahsa",
+      "Drop-off anywhere in Riyadh, including the airport",
+      "Stops whenever you ask",
+      "Available 24/7",
     ],
     relatedCitySlugs: ["hofuf", "riyadh", "dammam"],
-    metaTitle: "Hofuf to Riyadh Transfer – Private Chauffeur Service",
-    metaDescription:
-      "Travel from Hofuf to Riyadh (about 325–330 km, roughly 3.5–4 hours) in a private car for your group. No shared rides; request a quotation.",
-    sections: [
-      {
-        heading: "Hofuf to Riyadh: route overview and distance",
-        paragraphs: [
-          "The drive from Hofuf to Riyadh covers about 325–330 kilometres via the direct highway, roughly 3.5–4 hours of driving — the shortest of the main Eastern Province to Riyadh routes, since Hofuf doesn't require the longer coastal detour that Dammam, Khobar, or Jubail transfers involve.",
-          "A private transfer collects you from your exact address in Hofuf or elsewhere in Al-Ahsa and delivers you precisely where you need to be in Riyadh, including a direct run to King Khalid International Airport for onward flights.",
-        ],
-      },
-      {
-        heading: "The fastest route: the direct southeastern highway",
-        paragraphs: [
-          "This route runs the same direct southeastern highway as the outbound leg, in reverse, and remains genuinely the quickest way to reach Riyadh from Al-Ahsa without detouring through the busier Dammam corridor.",
-        ],
-      },
-      {
-        heading: "Scenic highlights along the way",
-        paragraphs: [
-          "Leaving Hofuf, the drive passes through Al-Ahsa's green, palm-lined oasis landscape before the terrain shifts back to open Najd desert for the remainder of the journey to Riyadh — a genuinely striking contrast in reverse of the outbound trip.",
-        ],
-      },
-      {
-        heading: "Road conditions and driving comfort",
-        paragraphs: [
-          "The route avoids the busier Dammam-bound corridor, making it one of the more direct Eastern Province drives to the capital. The shorter overall distance also means less concern around driver fatigue compared with the longer coastal routes.",
-        ],
-      },
-      {
-        heading: "Your quotation",
-        paragraphs: [
-          "Your quotation sets out the price for the journey before you confirm, based on your pickup, destination, date and group.",
-        ],
-      },
-      {
-        heading: "Best time to travel this route",
-        paragraphs: [
-          "If your trip connects to a Riyadh flight, allow for the 3.5–4 hour drive plus airport processing, and share your flight time when you request a quotation so the pickup time can be agreed. For general travel, the shorter distance makes timing less critical than on longer Eastern Province routes.",
-        ],
-      },
-      {
-        heading: "Vehicle options for the return journey",
-        paragraphs: [
-          "The same range applies as the outbound direction — a comfort sedan for solo travellers, an SUV for families, and a minivan for larger groups, particularly useful if you're travelling with dates, gifts, or other items picked up during an Al-Ahsa visit.",
-        ],
-      },
-      {
-        heading: "A note for business and airport-connection travel",
-        paragraphs: [
-          "Business travellers based in Al-Ahsa's agricultural or light-industrial sector making the trip to Riyadh, along with visitors connecting onward by air, can request the same private transfer by quotation.",
-        ],
-      },
-      {
-        heading: "Popular stops and onward connections",
-        paragraphs: [
-          "Most transfers from Hofuf begin at a home, hotel, or one of Al-Ahsa's heritage sites, and end at a Riyadh airport terminal or city address. Travellers whose journey actually starts in Dammam or Khobar should check our <a href='/routes/dammam-to-riyadh'>Dammam to Riyadh</a> or <a href='/routes/khobar-to-riyadh'>Khobar to Riyadh</a> transfers instead.",
-        ],
-      },
-      {
-        heading: "Safety on the drive",
-        paragraphs: [
-          "As the shortest of the main Eastern Province routes, this drive involves less fatigue-management concern than the longer coastal crossings, and our drivers still pace the journey comfortably with a rest stop available on request.",
-        ],
-      },
-      {
-        heading: "Booking your Hofuf to Riyadh transfer",
-        paragraphs: [
-          "Share your pickup point in Hofuf or Al-Ahsa, your Riyadh destination or flight details, preferred time, and group size and luggage. We reply with a suggested vehicle and a quotation to review before you confirm. Request a quotation on WhatsApp or through our <a href='/get-quote'>get a quote</a> form.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How far is Riyadh from Hofuf, and how long does the drive take?", answer: "The distance is about 325–330 kilometres, and the drive takes roughly 3.5–4 hours — the shortest of the main Eastern Province to Riyadh routes." },
-      { question: "Can you drop me directly at Riyadh airport?", answer: "Yes. Share your flight time when you request a quotation, and the pickup time is agreed with you." },
-      { question: "What does the quotation cover?", answer: "Your quotation sets out the price for the journey you request and what it includes. Review it before you confirm, and ask us if anything is unclear." },
-      { question: "Where can I be picked up in Al-Ahsa?", answer: "Anywhere — a home, hotel, or one of Al-Ahsa's heritage sites such as the Qaisariya Souq or Jawatha Mosque. Just share your exact pickup point when booking." },
-      { question: "Is this a shorter drive than from Dammam or Khobar?", answer: "Yes, noticeably. At about 325–330 kilometres and roughly 3.5–4 hours, it's genuinely the shortest of the main Eastern Province routes to Riyadh." },
-      { question: "Can I bring dates or gifts purchased in Al-Ahsa?", answer: "Yes, our vehicles have ample luggage space for items picked up during your visit — just let us know if you have an unusually large amount when booking." },
-      { question: "Are rest stops available?", answer: "Yes, on request, though given the shorter distance most travellers complete the journey without needing a formal stop." },
-      { question: "Is there a return Riyadh to Hofuf transfer?", answer: "Yes. See the Riyadh to Hofuf route page, or mention both directions in one request." },
-      { question: "What information do you need when booking?", answer: "Your pickup point in Hofuf or Al-Ahsa, your Riyadh destination or flight details, preferred date and time, passenger count, and luggage amount." },
-      { question: "Is this route suitable for elderly travellers?", answer: "Yes, at roughly 3.5–4 hours it's one of the more comfortable Eastern Province routes for elderly travellers, and we're happy to include a short break if helpful." },
-      { question: "Do you serve business travel from Al-Ahsa?", answer: "Yes. Business travellers from Al-Ahsa can request the same private transfer by quotation as heritage visitors." },
-      { question: "Can I travel early in the morning or at night?", answer: "You can request an early-morning or evening departure; availability is confirmed with your quotation." },
-    ],
+    lastUpdated: "2026-12-13",
+    sections: [],
+    faqs: [],
     keywords: ["hofuf to riyadh taxi", "al-ahsa to riyadh taxi", "hofuf to riyadh transfer", "al-ahsa riyadh private car", "hofuf to riyadh airport taxi"],
   },
   {
@@ -5340,37 +5113,28 @@ const baseRoutes: Route[] = [
   },
   {
     slug: "alula-to-madinah",
-    metaTitle: "Book a AlUla to Madinah Transfer – Private Car Service",
-    metaDescription: "Get a private AlUla to Madinah transfer (330 km, about 3 hours 30 min) with rest-stop flexibility and 24/7 booking. Reliable, on-time, fixed price.",
+    // Rendered by its rebuilt view (data/alula-to-madinah-route.ts, rebuilt 13 Dec 2026).
+    metaTitle: "AlUla to Madinah Taxi & Private Car | Book Your Ride to Madinah",
+    metaDescription: "AlUla to Madinah by private car: about 340 km, around 3½–4 hours, from your AlUla hotel or resort to your hotel near the Prophet's Mosque or Madinah Airport. From SAR 800 by sedan. 24/7 on WhatsApp.",
     from: "AlUla",
     to: "Madinah",
     category: "intercity",
-    distance: "330 km",
-    duration: "3 hours 30 min",
+    distance: "≈340 km",
+    duration: "about 3½–4 hours",
     intro:
-      "Comfortable private transfer from AlUla heritage hotels directly to Madinah, the Prophet's Mosque, and Madinah Airport (MED).",
+      "A private car from your AlUla hotel or resort to your hotel in Madinah or Madinah Airport, the whole car from SAR 800.",
     about:
-      "Seamlessly transition from the ancient wonders of AlUla to the spiritual serenity of Madinah. Our private chauffeur service provides direct pickup from your AlUla hotel or desert resort, luggage handling, and a comfortable 3.5-hour drive to your hotel near the Prophet's Mosque or Prince Mohammad Airport in Madinah.",
+      "A private car from your AlUla hotel or resort to your hotel in Madinah or Madinah Airport, the whole car from SAR 800.",
     notes: [
-      "Direct pickup from all AlUla resorts, Old Town hotels, and AlUla Airport (ULH)",
-      "Drop-off at Madinah hotels surrounding the Haram Central Area or MED airport",
-      "Scenic desert highway route with flexible refreshment breaks",
-      "Family vans, SUVs, and luxury sedans available on demand",
+      "Pickup anywhere around AlUla",
+      "Drop-off at your Madinah hotel or Madinah Airport",
+      "Stops whenever you ask",
+      "Available 24/7",
     ],
-    relatedCitySlugs: ["madinah", "jeddah"],
-    lastUpdated: "2026-08-16",
-    sections: [
-      {
-        heading: "Connecting AlUla heritage with Madinah",
-        paragraphs: [
-          "The 330 km drive south along Route 375 and Highway 15 takes roughly 3.5 hours, providing a smooth and scenic link between two of Saudi Arabia's premier cultural and spiritual destinations.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How long is the transfer from AlUla to Madinah?", answer: "The 330 km drive takes approximately 3.5 hours door-to-door." },
-      { question: "Can we be dropped off directly at our hotel near the Prophet's Mosque?", answer: "Yes, your driver drops you off at your designated hotel entrance in Madinah's Central Area." },
-    ],
+    relatedCitySlugs: ["alula", "madinah"],
+    lastUpdated: "2026-12-13",
+    sections: [],
+    faqs: [],
     keywords: ["alula to madinah taxi", "alula to madinah private transfer", "alula madinah chauffeur", "transfer alula to medina"],
   },
   {

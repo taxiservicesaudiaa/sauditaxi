@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Baby, Briefcase, Check, Luggage, Plane, Send, Users, Accessibility, Droplets } from "lucide-react";
+import { ArrowRight, Baby, Briefcase, Check, Luggage, MessageCircle, Plane, Send, Users, Accessibility, Droplets } from "lucide-react";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import type { Faq } from "@/data/faqs";
 import { vehicles } from "@/data/vehicles";
@@ -8,6 +8,9 @@ import { JED as c, JED_PHOTOS as P } from "@/data/jeddah-airport-page";
 import { MP } from "@/data/makkah-photos";
 import { JEDDAH_PHOTOS } from "@/data/jeddah-city-page";
 import { Chip, FaqList, Head, Pic, QuotePanel } from "@/components/makkah/kit";
+import { HomeBookingPanel } from "@/components/home/HomeBookingPanel";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
+import { whatsappLink } from "@/lib/site";
 
 /**
  * /airport-transfer/jeddah-airport (report 83). "Gateway" layout in the brand palette:
@@ -15,9 +18,12 @@ import { Chip, FaqList, Head, Pic, QuotePanel } from "@/components/makkah/kit";
  * "who arrives" grid, a terminal callout with a send-this list, a destination
  * ledger with links, Makkah and Madinah feature rows, city hotels with photos,
  * an Umrah / Hajj split, a family icon grid, the fleet table and four booking steps.
+ * 13 Dec 2026: the homepage booking panel in the hero (pickup prefilled), a WhatsApp button, and vehicle price
+ * bands for Jeddah Airport to Makkah and to Madinah before the fleet table. Everything else unchanged.
  */
 
 const MID = "#0b1726";
+const WA = whatsappLink("Hello! I'd like a price for a private transfer from Jeddah Airport. My flight, terminal and destination:");
 const FAMILY_ICONS = [Users, Luggage, Briefcase, Droplets, Baby, Accessibility];
 
 export function JeddahAirportView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb[] }) {
@@ -27,6 +33,8 @@ export function JeddahAirportView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb
         <Image src={P.aerial.src} alt={P.aerial.alt} fill priority sizes="100vw" className="-z-10 object-cover opacity-35" />
         <div className="mx-auto max-w-6xl px-4 pb-12 pt-28 sm:px-6 sm:pt-32 lg:px-8 lg:pt-40">
           <Breadcrumbs items={crumbs} onDark />
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_24rem] lg:items-start">
+          <div className="min-w-0">
           <p className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-brass">
             <Plane className="size-4" aria-hidden="true" /> {c.kicker}
           </p>
@@ -40,9 +48,17 @@ export function JeddahAirportView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb
             <a href="#quote" className="inline-flex items-center gap-2 rounded-full bg-brass px-6 py-3 text-sm font-bold text-midnight transition hover:bg-white">
               <Send className="size-4" aria-hidden="true" /> Get a Jeddah Airport Quote
             </a>
+            <a href={WA} className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-bold text-white transition hover:brightness-95">
+              <MessageCircle className="size-4" aria-hidden="true" /> Chat on WhatsApp
+            </a>
             <Link href="/taxi-service/jeddah" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold hover:border-brass hover:text-brass">
               Jeddah taxi service <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
+          </div>
+          </div>
+          <div className="min-w-0 lg:mt-6">
+            <HomeBookingPanel defaultPickup="King Abdulaziz International Airport (JED)" eyebrow="Jeddah Airport transfer" title="Request your airport car" />
+          </div>
           </div>
           <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/15 sm:grid-cols-4">
             {c.facts.map((f) => (
@@ -208,6 +224,9 @@ export function JeddahAirportView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb
           </ul>
         </div>
       </section>
+
+      <RouteVehicleFares slug="jeddah-airport-to-makkah" path="/airport-transfer/jeddah-airport" />
+      <RouteVehicleFares slug="jeddah-airport-to-madinah" path="/airport-transfer/jeddah-airport" schema={false} />
 
       <section aria-labelledby="veh-h" className="bg-white py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">

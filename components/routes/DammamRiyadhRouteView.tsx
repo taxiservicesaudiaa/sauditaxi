@@ -6,6 +6,8 @@ import { vehicles } from "@/data/vehicles";
 import { siteConfig, whatsappLink } from "@/lib/site";
 import { D2R as c, D2R_PHOTOS as P } from "@/data/dammam-to-riyadh-route";
 import { FaqList, Head, LIGHT_HERO_PAD, Pic, QuotePanel, lightHeroBg } from "@/components/makkah/kit";
+import { HeroWhatsAppCta } from "@/components/routes/HeroWhatsAppCta";
+import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 
 /**
  * /routes/dammam-to-riyadh (report 108). "Start where you are" layout in the brand palette, unlike the reverse
@@ -48,10 +50,8 @@ export function DammamRiyadhRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
               <a href="#quote" className="inline-flex items-center gap-2 rounded-full bg-midnight px-6 py-3 text-sm font-bold text-white transition hover:bg-brass hover:text-midnight">
                 <Send className="size-4" aria-hidden="true" /> Get a Dammam to Riyadh Quote
               </a>
-              <a href={whatsappLink(WA)} className="inline-flex items-center gap-2 rounded-full border border-midnight/20 px-6 py-3 text-sm font-semibold text-ink transition hover:border-brass hover:text-brass">
-                <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp 24/7
-              </a>
             </div>
+            <HeroWhatsAppCta title={c.h1} fareSlug="dammam-to-riyadh" />
             <ul className="mt-8 flex flex-wrap gap-2">
               {c.starts.items.map((s, i) => (
                 <li key={s.id}>
@@ -210,6 +210,8 @@ export function DammamRiyadhRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
           </div>
         </div>
       </section>
+
+      <RouteVehicleFares slug="dammam-to-riyadh" path="/routes/dammam-to-riyadh" schema={false} />
 
       {/* Travellers */}
       <section aria-labelledby="tr-h" className="bg-offwhite py-16">
