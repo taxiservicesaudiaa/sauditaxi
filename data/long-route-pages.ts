@@ -27,6 +27,7 @@ import { RHF, RHF_FAQS, RHF_PATH, RHF_PHOTOS, RHF_REVIEWED } from "@/data/riyadh
 import { DKH, DKH_FAQS, DKH_PATH, DKH_PHOTOS, DKH_REVIEWED } from "@/data/dammam-to-khobar-route";
 import { KHD, KHD_FAQS, KHD_PATH, KHD_PHOTOS, KHD_REVIEWED } from "@/data/khobar-to-dammam-route";
 import { DK_MENTIONS } from "@/data/dammam-khobar-shared";
+import { TJD, TJD_FAQS, TJD_PATH, TJD_PHOTOS, TJD_REVIEWED } from "@/data/taif-to-jeddah-route";
 import { HFR, HFR_FAQS, HFR_PATH, HFR_PHOTOS, HFR_REVIEWED } from "@/data/hofuf-to-riyadh-route";
 import { MAL, MAL_FAQS, MAL_PATH, MAL_PHOTOS, MAL_REVIEWED } from "@/data/madinah-to-alula-route";
 import { ALM, ALM_FAQS, ALM_PATH, ALM_PHOTOS, ALM_REVIEWED } from "@/data/alula-to-madinah-route";
@@ -102,7 +103,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed" | "jed-madinah" | "kuwait-dammam" | "kwi-dammam" | "riyadh-hofuf" | "hofuf-riyadh" | "madinah-alula" | "alula-madinah" | "ulh-madinah" | "dammam-khobar" | "khobar-dammam";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed" | "jed-madinah" | "kuwait-dammam" | "kwi-dammam" | "riyadh-hofuf" | "hofuf-riyadh" | "madinah-alula" | "alula-madinah" | "ulh-madinah" | "dammam-khobar" | "khobar-dammam" | "taif-jeddah";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -1363,6 +1364,36 @@ export const longRoutePages: Record<string, LongRoutePage> = {
       { "@type": "Organization", name: "Jazeera Airways", sameAs: "https://en.wikipedia.org/wiki/Jazeera_Airways" },
     ],
     ogImage: KAD_PHOTOS.hall.src,
+  },
+  // Rebuilt 13 Dec 2026: components/routes/TaifJeddahRouteView.tsx (data/taif-to-jeddah-route.ts).
+  "taif-to-jeddah": {
+    path: TJD_PATH,
+    reviewed: TJD_REVIEWED,
+    h1: TJD.h1,
+    summary: TJD.summary,
+    faqs: TJD_FAQS,
+    serviceName: "Taif to Jeddah Private Transfer",
+    serviceType: "Intercity Transfer",
+    areaServed: ["Taif", "Jeddah"],
+    view: "taif-jeddah",
+    offers: fareOffers("taif-to-jeddah"),
+    image: { src: TJD_PHOTOS.hero.src, alt: TJD_PHOTOS.hero.alt, credit: TJD_PHOTOS.hero.credit },
+    places: [{ name: "Taif", lat: 21.2703, lon: 40.4158, region: "Makkah Province" }, { name: "Jeddah", lat: 21.4858, lon: 39.1925, region: "Makkah Province" }],
+    geo: { region: "SA-02", placename: "Jeddah, Saudi Arabia", lat: 21.4858, lon: 39.1925 },
+    mentions: [
+      { "@type": "City", name: "Taif", sameAs: "https://en.wikipedia.org/wiki/Taif" },
+      { "@type": "City", name: "Jeddah", sameAs: "https://en.wikipedia.org/wiki/Jeddah" },
+      { "@type": "City", name: "Mecca", sameAs: "https://en.wikipedia.org/wiki/Mecca" },
+      { "@type": "Country", name: "Saudi Arabia", sameAs: "https://en.wikipedia.org/wiki/Saudi_Arabia" },
+      { "@type": "Place", name: "Al Hada", sameAs: "https://en.wikipedia.org/wiki/Al_Hada" },
+      { "@type": "Place", name: "Sarawat Mountains", sameAs: "https://en.wikipedia.org/wiki/Sarawat_Mountains" },
+      { "@type": "Place", name: "Al-Balad, Jeddah", sameAs: "https://en.wikipedia.org/wiki/Al-Balad,_Jeddah" },
+      { "@type": "Place", name: "King Fahd's Fountain", sameAs: "https://en.wikipedia.org/wiki/King_Fahd%27s_Fountain" },
+      { "@type": "Place", name: "Red Sea", sameAs: "https://en.wikipedia.org/wiki/Red_Sea" },
+      { "@type": "Airport", name: "King Abdulaziz International Airport", sameAs: "https://en.wikipedia.org/wiki/King_Abdulaziz_International_Airport", iataCode: "JED" },
+      { "@type": "Airport", name: "Taif International Airport", sameAs: "https://en.wikipedia.org/wiki/Taif_International_Airport", iataCode: "TIF" },
+    ],
+    ogImage: TJD_PHOTOS.hero.src,
   },
   // Rebuilt 13 Dec 2026: components/routes/DammamKhobarRouteView.tsx (data/dammam-to-khobar-route.ts).
   "dammam-to-khobar": {

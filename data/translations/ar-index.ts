@@ -1696,7 +1696,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-الطائف-الى-جدة",
     "enPath": "/routes/taif-to-jeddah",
     "type": "route",
-    "h1": "نقل خاص من الطائف إلى جدة"
+    "h1": "من الطائف إلى جدة بسيارة خاصة"
   },
   {
     "slug": "نقل-من-مكة-المكرمة-الى-الطائف",

@@ -6,6 +6,7 @@ import { NEOM_FAQS } from "./riyadh-to-neom-route";
 import { ABHA_FAQS } from "./riyadh-to-abha-route";
 import { TAIF_FAQS } from "./jeddah-to-taif-route";
 import { dammamRoutes } from "./dammam-routes";
+import { TJD, TJD_FAQS } from "./taif-to-jeddah-route";
 
 export type RouteCategory = "religious" | "intercity" | "border" | "airport";
 
@@ -782,55 +783,28 @@ const baseRoutes: Route[] = [
     faqs: [],
     keywords: [],
   },
+  // Rebuilt 13 Dec 2026: rendered by components/routes/TaifJeddahRouteView.tsx (data/taif-to-jeddah-route.ts).
   {
-    // OSRM 24 Nov 2026, central Taif → central Jeddah 168 km / 2 h 03; Valhalla 170 km /
-    // 1 h 56 (via Al Hada, consistent with /routes/jeddah-to-taif). Taif → KAIA: OSRM
-    // 184 km / 2 h 31; Valhalla 188 km / 2 h 27.
     slug: "taif-to-jeddah",
     from: "Taif",
     to: "Jeddah",
     category: "intercity",
-    distance: "165–175 km",
+    distance: "≈170 km",
     duration: "approx. 2–2.5 hours",
-    intro:
-      "A private transfer from Taif's highland plateau down to Jeddah and the Red Sea coast, about 165–175 km via the Al Hada mountain road and Makkah.",
-    about:
-      "The journey home from the mountains: collection from your Taif hotel, resort or address, the long descent from Al Hada to the coastal plain, and drop-off at your Jeddah hotel, home or the airport. The route, vehicle and price are confirmed in your quotation.",
+    intro: TJD.intro,
+    about: TJD.summary,
     notes: [
-      "About 165–175 km to central Jeddah, roughly 2–2.5 hours of driving",
-      "Pickup from Taif hotels, resorts, homes or Taif Airport",
-      "A stop at Al Hada on the way down can be requested",
-      "Drop-off anywhere in Jeddah, including King Abdulaziz International Airport",
+      "Sedan or van from SAR 500, Toyota Fortuner from SAR 600, whole car",
+      "About 170 km to Al Balad, roughly 2–2.5 hours via Al Hada",
+      "Route around Makkah on request for non-Muslim travellers",
+      "Door to door, 24 hours a day; stops on request",
     ],
     relatedCitySlugs: ["taif", "jeddah"],
-    metaTitle: "Taif to Jeddah Private Transfer | Down the Al Hada Road",
+    metaTitle: "Taif to Jeddah Taxi & Private Car | Book Your Ride to Jeddah",
     metaDescription:
-      "Request a private transfer from Taif to Jeddah, about 165–175 km down the Al Hada road. Share your Taif pickup, Jeddah destination or flight time for a quotation.",
-    lastUpdated: "2026-11-24",
-    sections: [
-      {
-        heading: "Leaving the mountains for the coast",
-        paragraphs: [
-          "From Taif's plateau at around 1,700 m, the road crosses Al Hada and then drops down the escarpment on a long series of bends before levelling out past Makkah and running across the coastal plain to Jeddah: about 165–175 km to the city centre, roughly 2–2.5 hours of driving. You don't need to plan the route; we take care of it and confirm it in your quotation.",
-          "Would you like one last look at the mountains? A stop at Al Hada on the way down can be requested; just mention it when you ask for your quotation. Travelling with someone who is not Muslim? Let us know when you enquire, as Makkah is open only to Muslims and the journey is planned around it.",
-        ],
-      },
-      {
-        heading: "Heading to Jeddah airport",
-        paragraphs: [
-          "King Abdulaziz International Airport is about 185–190 km from central Taif, roughly 2.5 hours of driving. Share your flight time when you request a quotation so the pickup time can be planned with a comfortable margin; see <a href='/routes/taif-to-jeddah-airport'>Taif to Jeddah Airport</a> for that journey in detail.",
-          "Travelling with children or anyone prone to travel sickness on bends? Mention it in your request and we'll plan a comfortable pace. Child seats can be provided on request; please tell us how many you need and the children's ages so availability can be confirmed.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How far is Jeddah from Taif?", answer: "About 165–175 km by road to central Jeddah, roughly 2–2.5 hours of driving. Jeddah airport is a little further, about 185–190 km." },
-      { question: "How is pickup timed for a flight from Jeddah?", answer: "Share your flight time when you request a quotation and the pickup is planned with a comfortable margin for the drive and airport check-in." },
-      { question: "Can we stop at Al Hada on the way down?", answer: "Yes. Mention the stop when you request your quotation and the arrangements will be confirmed with you." },
-      { question: "Is the descent comfortable for anyone prone to motion sickness?", answer: "The bends below Al Hada are the twistiest part. Tell us when you enquire and we'll plan a comfortable pace, with a short break if needed." },
-      { question: "Can I be picked up from a Taif resort rather than a hotel?", answer: "Yes. Give the resort name or address, whether it's in Taif, at Al Hada or elsewhere on the plateau." },
-      { question: "Can I book the journey up to Taif as well?", answer: "Yes. See the Jeddah to Taif route page, or include both directions in one request." },
-    ],
+      "Private car from Taif to Jeddah: about 170 km down the Al Hada road, 2–2.5 hours, door to door or to Jeddah Airport. From SAR 500 sedan or van, SAR 600 Toyota Fortuner, whole car. 24/7 on WhatsApp.",
+    lastUpdated: "2026-12-13",
+    faqs: TJD_FAQS,
   },
 
   {
