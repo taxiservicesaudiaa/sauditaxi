@@ -2464,7 +2464,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-عمرة-من-مطار-جدة-الى-مكة",
     "enPath": "/makkah/jeddah-airport-to-makkah-umrah",
     "type": "pointTransferV2",
-    "h1": "نقل عمرة من مطار جدة إلى مكة"
+    "h1": "توصيل العمرة من مطار جدة إلى مكة المكرمة"
   },
   {
     "slug": "نقل-من-فندق-مكة-الى-الحرم",

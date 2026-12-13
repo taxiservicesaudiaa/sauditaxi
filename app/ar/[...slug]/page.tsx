@@ -540,6 +540,11 @@ export default async function ArabicPage({
   }
 
   if (page.type === "pointTransferV2" && page.pointTransferV2) {
+    // Rebuilt point pages whose Arabic page shares the English layout (components/routes/ArCustomRoutes.tsx).
+    const pointKey = page.enPath.replace(/^\//, "");
+    if (AR_CUSTOM_ROUTES[pointKey]) {
+      return <ArCustomRoutePage enSlug={pointKey} crumbs={page.breadcrumbs} path={arPath(page)} />;
+    }
     const citySlug = page.pointTransferV2CitySlug ?? "";
     const cityName = pointTransferCityNameAr[citySlug] ?? citySlug;
     const isPointToPoint = page.pointTransferV2IsPointToPoint !== false;

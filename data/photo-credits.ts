@@ -63,6 +63,7 @@ import { MDM_PHOTOS } from "@/data/madinah-to-makkah-route";
 import { JTM_PHOTOS } from "@/data/jeddah-to-makkah-route";
 import { MTJ_PHOTOS } from "@/data/makkah-to-jeddah-route";
 import { MJX_PHOTOS } from "@/data/makkah-to-jeddah-airport-route";
+import { JAU_PHOTOS } from "@/data/jeddah-airport-to-makkah-umrah-route";
 import { JRD_PHOTOS } from "@/data/jeddah-to-riyadh-route";
 import { RT_PHOTOS } from "@/data/riyadh-to-tabuk-route";
 import { RAR_PHOTOS } from "@/data/riyadh-airport-to-riyadh-route";
@@ -174,6 +175,7 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   { page: "Jeddah to Makkah Private Transfer", href: "/routes/jeddah-to-makkah", items: items(JTM_PHOTOS) },
   { page: "Makkah to Jeddah Private Transfer", href: "/routes/makkah-to-jeddah", items: items(MTJ_PHOTOS) },
   { page: "Makkah to Jeddah Airport Transfer", href: "/routes/makkah-to-jeddah-airport", items: items(MJX_PHOTOS) },
+  { page: "Jeddah Airport to Makkah Umrah Transfer", href: "/makkah/jeddah-airport-to-makkah-umrah", items: items(JAU_PHOTOS) },
   { page: "Jeddah to Riyadh Private Transfer", href: "/routes/jeddah-to-riyadh", items: items(JRD_PHOTOS) },
   { page: "Riyadh to Tabuk Private Transfer", href: "/routes/riyadh-to-tabuk", items: items(RT_PHOTOS) },
   { page: "Riyadh Airport to Riyadh Private Transfer", href: "/routes/riyadh-airport-to-riyadh", items: items(RAR_PHOTOS) },

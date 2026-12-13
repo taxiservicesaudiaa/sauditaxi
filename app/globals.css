@@ -218,7 +218,26 @@ body {
 .route-tabs > input:focus-visible + label { outline: 2px solid var(--brass); outline-offset: 2px; }
 .route-tabs > input:checked + label + .route-tab-panel { display: block; }
 
+/* Route pages: a path line that fills, and steps that light up, as you scroll
+   (scroll-driven animations; browsers without support show everything lit). */
+@supports (animation-timeline: view()) {
+  .route-scrollfill {
+    transform-origin: top;
+    animation: route-fill linear both;
+    animation-timeline: view();
+    animation-range: entry 10% exit 60%;
+  }
+  .route-light {
+    animation: route-light linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 45%;
+  }
+}
+@keyframes route-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes route-light { from { opacity: 0.6; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .route-scrollfill, .route-light { animation: none; }
   .route-marquee, .route-drive { animation: none; }
   .route-marquee-wrap { overflow-x: auto; }
   .reveal { opacity: 1 !important; transform: none !important; }

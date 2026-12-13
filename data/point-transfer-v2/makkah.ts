@@ -252,24 +252,24 @@ export const makkahPointTransfersV2: PointTransferV2Page[] = [
     },
   },
   {
-    // Rendered by components/makkah/JedMakkahUmrahView.tsx (data/makkah-pages/jed-to-makkah-umrah.ts).
+    // Rendered by components/routes/JedMakkahUmrahRouteView.tsx (data/jeddah-airport-to-makkah-umrah-route.ts, rebuilt 13 Dec 2026).
     slug: "jeddah-airport-to-makkah-umrah",
     citySlug: "makkah",
     from: "Jeddah Airport",
     to: "Makkah",
     h1: "Jeddah Airport to Makkah Umrah Transfer",
-    metaTitle: "Jeddah Airport to Makkah Umrah Transfer | Private Car to Your Hotel",
+    metaTitle: "Jeddah Airport to Makkah Umrah Taxi | Book Your Car to Your Hotel",
     metaDescription:
-      "Arriving at Jeddah Airport for Umrah? A private car from King Abdulaziz International Airport to your hotel near the Haram, about 90–100 km. Send your flight and hotel for a quotation.",
-    distance: "90–100 km",
-    duration: "1¼–1½ hours",
+      "Arriving at Jeddah Airport for Umrah? A private car from King Abdulaziz International Airport to your Makkah hotel, about 95–100 km, around 1¼ hours. From SAR 300 sedan + SAR 90 airport parking for Umrah travellers. 24/7 on WhatsApp.",
+    distance: "≈95–100 km",
+    duration: "about 1¼ hours",
     content: {
       category: "service",
       eyebrow: "Arriving for Umrah",
       dek: "From Jeddah Airport to your hotel in Makkah, arranged before you fly.",
       stats: [
-        { label: "Distance", value: "90–100 km" },
-        { label: "Drive time", value: "1¼–1½ hours", emphasis: true },
+        { label: "Distance", value: "≈95–100 km" },
+        { label: "Drive time", value: "about 1¼ hours", emphasis: true },
       ],
       blocks: [],
       faqs: [],

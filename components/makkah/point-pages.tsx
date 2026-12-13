@@ -5,9 +5,10 @@ import type { Faq } from "@/data/faqs";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { MP, type MPhotoKey } from "@/data/makkah-photos";
-import { JEDU, JEDU_FAQS, JEDU_PATH, JEDU_REVIEWED } from "@/data/makkah-pages/jed-to-makkah-umrah";
+import { JAU, JAU_FAQS, JAU_PATH, JAU_PHOTOS, JAU_REVIEWED } from "@/data/jeddah-airport-to-makkah-umrah-route";
+import { fareOffers } from "@/data/route-vehicle-fares";
 import { H2H, H2H_FAQS, H2H_PATH, H2H_REVIEWED } from "@/data/makkah-pages/hotel-to-haram";
-import { JedMakkahUmrahView } from "@/components/makkah/JedMakkahUmrahView";
+import { JedMakkahUmrahRouteView } from "@/components/routes/JedMakkahUmrahRouteView";
 import { HotelToHaramView } from "@/components/makkah/HotelToHaramView";
 import { STN, STN_FAQS, STN_PATH, STN_REVIEWED } from "@/data/makkah-pages/station-to-haram";
 import { StationToHaramView } from "@/components/makkah/StationToHaramView";
@@ -27,6 +28,10 @@ type Entry = {
   serviceType: string;
   description: string;
   image: MPhotoKey;
+  /** Overrides `image` when the page's hero photo isn't in the Makkah photo set. */
+  photo?: { src: string; alt: string; credit: { author: string; licenceUrl?: string; source: string } };
+  /** Starting fares, emitted as Service.offers (Offer nodes with minPrice). */
+  offers?: { price: string; priceCurrency: string; description: string }[];
   mentions: Record<string, unknown>[];
   render: (faqs: Faq[], crumbs: Crumb[]) => ReactNode;
 };
@@ -36,15 +41,28 @@ const MAKKAH = { "@type": "City", name: "Makkah", sameAs: "https://en.wikipedia.
 const JED = { "@type": "Airport", name: "King Abdulaziz International Airport", iataCode: "JED", icaoCode: "OEJN", sameAs: "https://en.wikipedia.org/wiki/King_Abdulaziz_International_Airport" };
 
 export const MAKKAH_POINT_PAGES: Record<string, Entry> = {
-  [JEDU_PATH]: {
-    reviewed: JEDU_REVIEWED,
-    faqs: JEDU_FAQS,
+  // Rebuilt 13 Dec 2026: components/routes/JedMakkahUmrahRouteView.tsx (data/jeddah-airport-to-makkah-umrah-route.ts).
+  [JAU_PATH]: {
+    reviewed: JAU_REVIEWED,
+    faqs: JAU_FAQS,
     serviceName: "Jeddah Airport to Makkah Umrah Transfer",
-    serviceType: "Airport transfer",
-    description: JEDU.intro,
+    serviceType: "Umrah Airport Transfer",
+    description: JAU.summary,
     image: "gate",
-    mentions: [JED, MAKKAH, HARAM],
-    render: (faqs, crumbs) => <JedMakkahUmrahView faqs={faqs} crumbs={crumbs} />,
+    photo: JAU_PHOTOS.hero,
+    offers: fareOffers("jeddah-airport-to-makkah"),
+    mentions: [
+      JED,
+      MAKKAH,
+      { "@type": "Place", name: "Masjid al-Haram", sameAs: "https://en.wikipedia.org/wiki/Masjid_al-Haram" },
+      { "@type": "City", name: "Jeddah", sameAs: "https://en.wikipedia.org/wiki/Jeddah" },
+      { "@type": "Thing", name: "Umrah", sameAs: "https://en.wikipedia.org/wiki/Umrah" },
+      { "@type": "Thing", name: "Ihram", sameAs: "https://en.wikipedia.org/wiki/Ihram" },
+      { "@type": "Thing", name: "Miqat", sameAs: "https://en.wikipedia.org/wiki/Miqat" },
+      { "@type": "Place", name: "Highway 40 (Saudi Arabia)", sameAs: "https://en.wikipedia.org/wiki/Highway_40_(Saudi_Arabia)" },
+      { "@type": "Place", name: "Qur'an Gate", sameAs: "https://en.wikipedia.org/wiki/Qur%27an_Gate" },
+    ],
+    render: (faqs, crumbs) => <JedMakkahUmrahRouteView faqs={faqs} crumbs={crumbs} />,
   },
   [H2H_PATH]: {
     reviewed: H2H_REVIEWED,
@@ -132,7 +150,7 @@ export function renderMakkahPoint(path: string, crumbs: Crumb[], meta: { title: 
   const e = MAKKAH_POINT_PAGES[path];
   if (!e) return null;
   const pageUrl = absoluteUrl(path);
-  const img = MP[e.image];
+  const img = e.photo ?? MP[e.image];
   const credit = img.credit as { author: string; licenceUrl?: string; source: string };
   return (
     <>
@@ -170,6 +188,20 @@ export function renderMakkahPoint(path: string, crumbs: Crumb[], meta: { title: 
               dateModified: e.reviewed,
             }),
             "@id": `${pageUrl}#service`,
+            ...(e.offers?.length
+              ? {
+                  offers: e.offers.map((o) => ({
+                    "@type": "Offer",
+                    price: o.price,
+                    priceCurrency: o.priceCurrency,
+                    // Owner fares are starting prices ("from"), not fixed prices.
+                    priceSpecification: { "@type": "PriceSpecification", minPrice: o.price, priceCurrency: o.priceCurrency },
+                    description: o.description,
+                    url: pageUrl,
+                    seller: { "@id": `${siteConfig.url}/#organization` },
+                  })),
+                }
+              : {}),
           },
           faqSchema(e.faqs),
         ]}

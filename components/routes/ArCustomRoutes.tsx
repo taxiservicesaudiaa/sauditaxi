@@ -32,6 +32,7 @@ import { MadinahToMakkahRouteView } from "@/components/routes/MadinahToMakkahRou
 import { JeddahToMakkahRouteView } from "@/components/routes/JeddahToMakkahRouteView";
 import { MakkahToJeddahRouteView } from "@/components/routes/MakkahToJeddahRouteView";
 import { MakkahToJedRouteView } from "@/components/routes/MakkahToJedRouteView";
+import { JedMakkahUmrahRouteView } from "@/components/routes/JedMakkahUmrahRouteView";
 import { D2B_AR, D2B_FAQS_AR, D2B_PHOTOS, D2B_REVIEWED } from "@/data/dammam-to-bahrain-route";
 import { DMB_AR, DMB_FAQS_AR, DMB_PHOTOS, DMB_REVIEWED } from "@/data/dammam-airport-to-bahrain-route";
 import { R2Q_AR, R2Q_FAQS_AR, R2Q_PHOTOS, R2Q_REVIEWED } from "@/data/riyadh-to-doha-route";
@@ -61,6 +62,7 @@ import { MDM_AR, MDM_FAQS_AR, MDM_PHOTOS, MDM_REVIEWED } from "@/data/madinah-to
 import { JTM_AR, JTM_FAQS_AR, JTM_PHOTOS, JTM_REVIEWED } from "@/data/jeddah-to-makkah-route";
 import { MTJ_AR, MTJ_FAQS_AR, MTJ_PHOTOS, MTJ_REVIEWED } from "@/data/makkah-to-jeddah-route";
 import { MJX_AR, MJX_FAQS_AR, MJX_PHOTOS, MJX_REVIEWED } from "@/data/makkah-to-jeddah-airport-route";
+import { JAU_AR, JAU_FAQS_AR, JAU_PHOTOS, JAU_REVIEWED } from "@/data/jeddah-airport-to-makkah-umrah-route";
 
 /**
  * Arabic pages that use the same rebuilt layout as their English page (owner, 10 Dec 2026:
@@ -370,6 +372,18 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Airport Transfer",
     areaServed: "جدة",
     render: (p) => <MakkahToJedRouteView locale="ar" {...p} />,
+  },
+  // A /makkah point page, keyed by its English path without the leading slash (see the pointTransferV2 branch in
+  // app/ar/[...slug]/page.tsx).
+  "makkah/jeddah-airport-to-makkah-umrah": {
+    h1: JAU_AR.h1,
+    summary: JAU_AR.summary,
+    faqs: JAU_FAQS_AR,
+    reviewed: JAU_REVIEWED,
+    image: JAU_PHOTOS.hero.src,
+    serviceType: "Umrah Airport Transfer",
+    areaServed: "مكة المكرمة",
+    render: (p) => <JedMakkahUmrahRouteView locale="ar" {...p} />,
   },
 };
 
