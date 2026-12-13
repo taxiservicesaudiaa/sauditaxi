@@ -1,6 +1,8 @@
 import type { Route } from "./routes";
 import { DAMMAM_KHAFJI_FAQS } from "./dammam-to-al-khafji-route";
 import { DMM_ABQAIQ_FAQS } from "./dammam-airport-to-abqaiq-route";
+import { DKH, DKH_FAQS } from "./dammam-to-khobar-route";
+import { KHD, KHD_FAQS } from "./khobar-to-dammam-route";
 
 /**
  * Dammam ↔ nearby-city and King Fahd Airport ↔ nearby-city route pages.
@@ -12,71 +14,51 @@ import { DMM_ABQAIQ_FAQS } from "./dammam-airport-to-abqaiq-route";
  */
 export const dammamRoutes: Route[] = [
   // ── Dammam city ↔ nearby cities (Phase 4) ────────────────────────────────
+  // Rebuilt 13 Dec 2026: rendered by components/routes/DammamKhobarRouteView.tsx (data/dammam-to-khobar-route.ts).
   {
     slug: "dammam-to-khobar",
     from: "Dammam",
     to: "Al Khobar",
     category: "intercity",
-    distance: "15 km",
+    distance: "22 km",
     duration: "20 min",
-    lastUpdated: "2026-08-05",
-    intro:
-      "The Dammam to Al Khobar taxi is a quick private transfer between the Eastern Province's twin cities, popular with business travellers and families heading to the waterfront.",
-    about:
-      "Dammam and Al Khobar sit almost side by side on the Gulf coast, and our private transfer connects the two in around 20 minutes. Whether you are moving between offices, heading to a Khobar Corniche hotel, or continuing on to the Bahrain Causeway, the ride is door-to-door with a fixed price agreed before you travel.",
+    lastUpdated: "2026-12-13",
+    intro: DKH.intro,
+    about: DKH.summary,
     notes: [
-      "Door-to-door private transfer, no shared rides",
-      "Popular for business meetings between the two cities",
-      "Onward connections to the Bahrain Causeway from Khobar",
-      "Reverse Al Khobar to Dammam transfers available",
+      "Sedan from SAR 200, Toyota Fortuner from SAR 250, whole car",
+      "About 22 km, 18–20 minutes in light traffic",
+      "Door to door, 24 hours a day",
+      "Drivers speak Arabic and Urdu",
     ],
     relatedCitySlugs: ["dammam", "khobar"],
-    metaTitle: "Private Car from Dammam to Al Khobar – Book Your Ride",
+    metaTitle: "Dammam to Al Khobar Taxi & Private Car | Book Your Ride to Khobar",
     metaDescription:
-      "Book a private taxi from Dammam to Al Khobar (15 km, about 20 min). Professional driver, comfortable vehicle, fixed price agreed before you travel.",
-    faqs: [
-      { question: "How long does the Dammam to Al Khobar taxi take?", answer: "The two cities are only about 15 kilometres apart, and the drive normally takes around 20 minutes. Traffic on the connecting roads at peak hours can add a few minutes, though your fixed price never changes." },
-      { question: "Can you pick me up from anywhere in Dammam?", answer: "Yes. This is a door-to-door service from any hotel, office or home address in Dammam, with drop-off anywhere in Al Khobar, including the Corniche and business districts." },
-      { question: "Is this transfer useful for reaching the Bahrain Causeway?", answer: "Yes. Many travellers use Al Khobar as the last stop before the King Fahd Causeway, and we can continue your journey onward to Bahrain in the same booking if needed." },
-      { question: "Do you offer the return trip from Khobar to Dammam?", answer: "Yes, at the same fixed price and door-to-door standard, available any time of day or night." },
-      { question: "Can I book the Dammam to Al Khobar transfer for early morning or late night?", answer: "Yes, this route is available 24/7 with the same fixed-price, door-to-door standard at any hour." },
-      { question: "Is this a shared ride or a private taxi from Dammam to Al Khobar?", answer: "It's a fully private transfer for your booking only — no shared rides and no stops for other passengers." },
-      { question: "Do you offer this transfer for business travel between Dammam and Al Khobar?", answer: "Yes, this short hop is popular with business travellers moving between offices or meetings — we can also set up a regular booking arrangement for frequent trips." },
-      { question: "How far in advance should I book the Dammam to Al Khobar taxi?", answer: "Same-day booking is usually available for this short route, though booking a little ahead gives more vehicle choice at busy times." },
-    ],
+      "Private car from Dammam to Al Khobar: about 22 km, 18–20 minutes, door to door to your hotel, office or the Corniche. From SAR 200 sedan, SAR 250 Toyota Fortuner, whole car. 24/7 on WhatsApp.",
+    faqs: DKH_FAQS,
   },
+  // Rebuilt 13 Dec 2026: rendered by components/routes/KhobarDammamRouteView.tsx (data/khobar-to-dammam-route.ts).
   {
     slug: "khobar-to-dammam",
     from: "Al Khobar",
     to: "Dammam",
     category: "intercity",
-    distance: "15 km",
+    distance: "21 km",
     duration: "20 min",
-    lastUpdated: "2026-08-05",
-    intro:
-      "The Al Khobar to Dammam taxi is a fast, private transfer for business travellers and families moving between the Eastern Province's twin coastal cities.",
-    about:
-      "Our private Al Khobar to Dammam transfer covers the short 15-kilometre hop in around 20 minutes, connecting Khobar's Corniche hotels and business towers with Dammam's city centre, Corniche and government offices, all at a fixed price with no surge pricing.",
+    lastUpdated: "2026-12-13",
+    intro: KHD.intro,
+    about: KHD.summary,
     notes: [
-      "Door-to-door pickup from any Khobar hotel or office",
-      "Fast, direct route into central Dammam",
-      "Comfortable vehicles for business and family travel",
-      "Reverse Dammam to Al Khobar transfers available",
+      "Sedan from SAR 200, Toyota Fortuner from SAR 250, whole car",
+      "About 21 km, 17–20 minutes in light traffic",
+      "To any address in Dammam or the railway station",
+      "Door to door, 24 hours a day",
     ],
     relatedCitySlugs: ["khobar", "dammam"],
-    metaTitle: "Private Car from Al Khobar to Dammam – Book Your Ride",
+    metaTitle: "Al Khobar to Dammam Taxi & Private Car | Book Your Ride to Dammam",
     metaDescription:
-      "Private transfer from Al Khobar to Dammam (15 km, about 20 min) with a fixed fare and door-to-door service. Reserve online or via WhatsApp.",
-    faqs: [
-      { question: "How far is Al Khobar from Dammam?", answer: "The two cities are about 15 kilometres apart, a drive of roughly 20 minutes under normal traffic conditions." },
-      { question: "Can I book a same-day transfer for a business meeting?", answer: "Yes. Most bookings are confirmed within minutes on WhatsApp, and we can accommodate short-notice requests between the two cities." },
-      { question: "Do you serve both the Khobar Corniche and business towers?", answer: "Yes, pickup is available anywhere in Al Khobar, including the Corniche hotels and the King Fahd Road business corridor." },
-      { question: "Is the price fixed regardless of traffic?", answer: "Yes, the fare is agreed before you travel with no meter and no surge pricing, whatever the traffic conditions on the day." },
-      { question: "Can I book the Al Khobar to Dammam transfer for early morning or late night?", answer: "Yes, this route is available 24/7 with the same fixed-price, door-to-door standard at any hour." },
-      { question: "Is this a shared ride or a private taxi from Al Khobar to Dammam?", answer: "It's a fully private transfer for your booking only — no shared rides and no stops for other passengers." },
-      { question: "Do you offer this transfer for business travel between Al Khobar and Dammam?", answer: "Yes, this short hop is popular with business travellers moving between offices or meetings — we can also set up a regular booking arrangement for frequent trips." },
-      { question: "How far in advance should I book the Al Khobar to Dammam taxi?", answer: "Same-day booking is usually available for this short route, though booking a little ahead gives more vehicle choice at busy times." },
-    ],
+      "Private car from Al Khobar to Dammam: about 21 km, 17–20 minutes, door to door or to Dammam railway station. From SAR 200 sedan, SAR 250 Toyota Fortuner, whole car. 24/7 on WhatsApp.",
+    faqs: KHD_FAQS,
   },
   {
     slug: "dammam-to-dhahran",

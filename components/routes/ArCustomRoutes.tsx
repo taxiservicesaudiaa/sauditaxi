@@ -35,6 +35,8 @@ import { MakkahToJedRouteView } from "@/components/routes/MakkahToJedRouteView";
 import { JedMakkahUmrahRouteView } from "@/components/routes/JedMakkahUmrahRouteView";
 import { UmrahServiceRouteView } from "@/components/routes/UmrahServiceRouteView";
 import { RiyadhHofufRouteView } from "@/components/routes/RiyadhHofufRouteView";
+import { DammamKhobarRouteView } from "@/components/routes/DammamKhobarRouteView";
+import { KhobarDammamRouteView } from "@/components/routes/KhobarDammamRouteView";
 import { HofufRiyadhRouteView } from "@/components/routes/HofufRiyadhRouteView";
 import { MadinahAlulaRouteView } from "@/components/routes/MadinahAlulaRouteView";
 import { AlulaMadinahRouteView } from "@/components/routes/AlulaMadinahRouteView";
@@ -71,6 +73,8 @@ import { MJX_AR, MJX_FAQS_AR, MJX_PHOTOS, MJX_REVIEWED } from "@/data/makkah-to-
 import { JAU_AR, JAU_FAQS_AR, JAU_PHOTOS, JAU_REVIEWED } from "@/data/jeddah-airport-to-makkah-umrah-route";
 import { UTS_AR, UTS_FAQS_AR, UTS_PHOTOS, UTS_REVIEWED } from "@/data/umrah-taxi-service-page";
 import { RHF_AR, RHF_FAQS_AR, RHF_PHOTOS, RHF_REVIEWED } from "@/data/riyadh-to-hofuf-route";
+import { DKH_AR, DKH_FAQS_AR, DKH_PHOTOS, DKH_REVIEWED } from "@/data/dammam-to-khobar-route";
+import { KHD_AR, KHD_FAQS_AR, KHD_PHOTOS, KHD_REVIEWED } from "@/data/khobar-to-dammam-route";
 import { HFR_AR, HFR_FAQS_AR, HFR_PHOTOS, HFR_REVIEWED } from "@/data/hofuf-to-riyadh-route";
 import { MAL_AR, MAL_FAQS_AR, MAL_PHOTOS, MAL_REVIEWED } from "@/data/madinah-to-alula-route";
 import { ALM_AR, ALM_FAQS_AR, ALM_PHOTOS, ALM_REVIEWED } from "@/data/alula-to-madinah-route";
@@ -408,6 +412,26 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Umrah Transfer",
     areaServed: "مكة المكرمة والمدينة المنورة",
     render: (p) => <UmrahServiceRouteView locale="ar" {...p} />,
+  },
+  "dammam-to-khobar": {
+    h1: DKH_AR.h1,
+    summary: DKH_AR.summary,
+    faqs: DKH_FAQS_AR,
+    reviewed: DKH_REVIEWED,
+    image: DKH_PHOTOS.waterTower.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "الخبر",
+    render: (p) => <DammamKhobarRouteView locale="ar" {...p} />,
+  },
+  "khobar-to-dammam": {
+    h1: KHD_AR.h1,
+    summary: KHD_AR.summary,
+    faqs: KHD_FAQS_AR,
+    reviewed: KHD_REVIEWED,
+    image: KHD_PHOTOS.marjan.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "الدمام",
+    render: (p) => <KhobarDammamRouteView locale="ar" {...p} />,
   },
   "riyadh-to-hofuf": {
     h1: RHF_AR.h1,

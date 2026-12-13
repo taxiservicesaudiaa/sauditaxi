@@ -1744,13 +1744,13 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-الدمام-الى-الخبر",
     "enPath": "/routes/dammam-to-khobar",
     "type": "route",
-    "h1": "نقل خاص من الدمام إلى الخبر"
+    "h1": "من الدمام إلى الخبر بسيارة خاصة"
   },
   {
     "slug": "نقل-من-الخبر-الى-الدمام",
     "enPath": "/routes/khobar-to-dammam",
     "type": "route",
-    "h1": "نقل خاص من الخبر إلى الدمام"
+    "h1": "من الخبر إلى الدمام بسيارة خاصة"
   },
   {
     "slug": "نقل-من-الدمام-الى-الظهران",
