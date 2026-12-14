@@ -111,5 +111,12 @@
   "languageSwitcher": {
     "en": "EN",
     "ar": "عربي"
+  },
+  "quoteSteps": {
+    "step": "Step {n} of 2",
+    "detailsTitle": "Your contact details",
+    "edit": "Edit trip",
+    "passengers": "passengers",
+    "whatsappNote": "We reply on WhatsApp with your car and price."
   }
 }

@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
+import { QuoteStepTwo, readTrip, type QuickTrip } from "@/components/quote/QuoteStepTwo";
 import { ArrowRight, MapPin } from "lucide-react";
 
 const passengerOptions = ["1", "2", "3", "4", "5", "6", "7+"];
@@ -14,7 +14,7 @@ const label = "text-xs font-semibold text-ink-soft";
  * destination" isn't one place (e.g. Qassim → Buraidah, Unaizah, a farm…).
  * Chips fill the drop-off field; open-ended chips ("Farm in Qassim – ")
  * leave the cursor at the end so the visitor adds the name or address.
- * Hands off to /get-quote prefilled; the full QuoteForm submits to /api/leads.
+ * Step 2 (contact details) opens in the same card: components/quote/QuoteStepTwo.tsx → /api/leads.
  */
 export function DestinationQuoteCard({
   title,
@@ -27,7 +27,6 @@ export function DestinationQuoteCard({
   chips: { label: string; value: string }[];
   placeholder: string;
 }) {
-  const router = useRouter();
   const dropoffRef = useRef<HTMLInputElement>(null);
 
   function pick(value: string) {
@@ -38,19 +37,16 @@ export function DestinationQuoteCard({
     el.setSelectionRange(value.length, value.length);
   }
 
+  const [trip, setTrip] = useState<QuickTrip | null>(null);
+
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const params = new URLSearchParams();
-    for (const key of ["pickup", "dropoff", "date", "time", "passengers"]) {
-      const value = (data.get(key) as string | null)?.trim();
-      if (value) params.set(key, value);
-    }
-    router.push(`/get-quote?${params.toString()}`);
+    setTrip(readTrip(e.currentTarget));
   }
 
   return (
-    <form onSubmit={handleSubmit} aria-label="Quick quote form" className="rounded-3xl bg-white p-5 text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.55)] sm:p-7">
+    <>
+    <form hidden={!!trip} onSubmit={handleSubmit} aria-label="Quick quote form" className="rounded-3xl bg-white p-5 text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.55)] sm:p-7">
       <p className="flex items-center gap-2 text-lg font-bold">
         <MapPin className="size-5 text-brass" aria-hidden="true" />
         {title}
@@ -98,5 +94,7 @@ export function DestinationQuoteCard({
         <ArrowRight className="size-4 text-brass rtl:rotate-180" />
       </button>
     </form>
+    {trip && <QuoteStepTwo trip={trip} onBack={() => setTrip(null)} className="rounded-3xl bg-white p-5 text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.55)] sm:p-7" />}
+    </>
   );
 }

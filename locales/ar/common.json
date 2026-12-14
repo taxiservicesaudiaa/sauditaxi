@@ -111,5 +111,12 @@
   "languageSwitcher": {
     "en": "EN",
     "ar": "عربي"
+  },
+  "quoteSteps": {
+    "step": "الخطوة {n} من 2",
+    "detailsTitle": "بيانات التواصل",
+    "edit": "تعديل الرحلة",
+    "passengers": "ركاب",
+    "whatsappNote": "نرد عليك عبر واتساب بالسيارة والسعر."
   }
 }

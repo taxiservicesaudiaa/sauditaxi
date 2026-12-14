@@ -1,6 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { QuoteStepTwo, readTrip, type QuickTrip } from "@/components/quote/QuoteStepTwo";
 import { ArrowRight } from "lucide-react";
 
 const passengerOptions = ["1", "2", "3", "4", "5", "6", "7+"];
@@ -9,9 +10,8 @@ const field =
 const label = "text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60";
 
 /**
- * Compact dark "glass" quick form for a dark hero. Same hand-off as
- * HomeBookingPanel / RouteQuoteBar: opens /get-quote prefilled, where the full
- * QuoteForm submits to /api/leads.
+ * Compact dark "glass" quick form for a dark hero.
+ * Step 2 (contact details) opens in the same card: components/quote/QuoteStepTwo.tsx → /api/leads.
  */
 export function GlassQuoteForm({
   defaultPickup,
@@ -24,21 +24,17 @@ export function GlassQuoteForm({
   dropoffPlaceholder: string;
   title: string;
 }) {
-  const router = useRouter();
+  const [trip, setTrip] = useState<QuickTrip | null>(null);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const params = new URLSearchParams();
-    for (const key of ["pickup", "dropoff", "date", "time", "passengers"]) {
-      const value = (data.get(key) as string | null)?.trim();
-      if (value) params.set(key, value);
-    }
-    router.push(`/get-quote?${params.toString()}`);
+    setTrip(readTrip(e.currentTarget));
   }
 
   return (
+    <>
     <form
+      hidden={!!trip}
       onSubmit={handleSubmit}
       aria-label="Quick quote form"
       className="rounded-2xl border border-white/15 bg-white/[0.04] p-5 backdrop-blur-md sm:p-6"
@@ -80,5 +76,7 @@ export function GlassQuoteForm({
         <ArrowRight className="size-4 rtl:rotate-180" />
       </button>
     </form>
+    {trip && <QuoteStepTwo trip={trip} onBack={() => setTrip(null)} tone="dark" className="rounded-2xl border border-white/15 bg-white/[0.04] p-5 backdrop-blur-md sm:p-6" />}
+    </>
   );
 }

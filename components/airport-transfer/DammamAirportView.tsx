@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { QuoteForm } from "@/components/QuoteForm";
+import { DammamQuickBar } from "@/components/airport-transfer/DammamQuickBar";
 import type { Faq } from "@/data/faqs";
 import { DMM_PAGE as c } from "@/data/dammam-airport-page";
 import { vehicles } from "@/data/vehicles";
@@ -165,39 +166,8 @@ export function DammamAirportView({ faqs, crumbs, liveRoutes }: { faqs: Faq[]; c
             </div>
           </div>
 
-          {/* Quick hand-off: a plain GET form to /get-quote (no lead is created here). */}
-          <form action="/get-quote" method="get" className="mt-10 grid gap-3 rounded-2xl bg-white p-4 text-ink shadow-xl sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_0.8fr_auto] lg:items-end">
-            <input type="hidden" name="pickup" value={c.airport} />
-            <div className="sm:col-span-2 lg:col-span-1">
-              <p className="text-sm font-bold">{c.hero.quick.title}</p>
-              <p className="mt-0.5 text-xs text-ink-muted">{c.hero.quick.text}</p>
-            </div>
-            <label className="block text-xs font-semibold text-ink-soft">
-              Destination
-              <select name="dropoff" className="mt-1 block h-11 w-full rounded-lg border border-hairline bg-white px-3 text-sm text-ink" defaultValue="Al Khobar">
-                {c.hero.quick.destinations.map((d) => (
-                  <option key={d} value={d === "Other" ? "" : d}>
-                    {d}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="block text-xs font-semibold text-ink-soft">
-              Arrival date
-              <input type="date" name="date" className="mt-1 block h-11 w-full rounded-lg border border-hairline bg-white px-3 text-sm text-ink" />
-            </label>
-            <label className="block text-xs font-semibold text-ink-soft">
-              Passengers
-              <select name="passengers" className="mt-1 block h-11 w-full rounded-lg border border-hairline bg-white px-3 text-sm text-ink" defaultValue="2">
-                {["1", "2", "3", "4", "5", "6", "7+"].map((n) => (
-                  <option key={n}>{n}</option>
-                ))}
-              </select>
-            </label>
-            <button type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-midnight px-5 text-sm font-bold text-white transition hover:bg-brass hover:text-midnight sm:col-span-2 lg:col-span-1">
-              Continue <ArrowRight className="size-4" aria-hidden="true" />
-            </button>
-          </form>
+          {/* Quick quote in two steps on the same card (step 2 submits to /api/leads). */}
+          <DammamQuickBar airport={c.airport} title={c.hero.quick.title} text={c.hero.quick.text} destinations={c.hero.quick.destinations} />
         </div>
       </section>
 

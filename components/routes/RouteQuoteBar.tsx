@@ -1,6 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { QuoteStepTwo, readTrip, type QuickTrip } from "@/components/quote/QuoteStepTwo";
 import { ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,9 +12,8 @@ const fieldClass =
   "h-11 rounded-lg border-hairline bg-white text-ink placeholder:text-ink-muted shadow-none focus-visible:ring-brass/40 focus-visible:border-brass";
 
 /**
- * Horizontal, single-row quote bar (stacks on mobile). Same hand-off as
- * HomeBookingPanel: collects the essentials and opens /get-quote prefilled,
- * where the full QuoteForm submits to /api/leads.
+ * Horizontal, single-row quote bar (stacks on mobile).
+ * Step 2 (contact details) opens in the same card: components/quote/QuoteStepTwo.tsx → /api/leads.
  */
 export function RouteQuoteBar({
   defaultPickup,
@@ -26,21 +26,17 @@ export function RouteQuoteBar({
   dropoffPlaceholder: string;
   submitLabel?: string;
 }) {
-  const router = useRouter();
+  const [trip, setTrip] = useState<QuickTrip | null>(null);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const params = new URLSearchParams();
-    for (const key of ["pickup", "dropoff", "date", "time", "passengers"]) {
-      const value = (data.get(key) as string | null)?.trim();
-      if (value) params.set(key, value);
-    }
-    router.push(`/get-quote?${params.toString()}`);
+    setTrip(readTrip(e.currentTarget));
   }
 
   return (
+    <>
     <form
+      hidden={!!trip}
       onSubmit={handleSubmit}
       aria-label="Quick quote form"
       className="grid gap-3 rounded-2xl bg-white p-4 text-left shadow-[0_30px_70px_-30px_rgba(0,0,0,0.6)] sm:grid-cols-2 sm:p-5 lg:grid-cols-[1.25fr_1.25fr_1fr_0.85fr_0.7fr_auto] lg:items-end"
@@ -77,5 +73,7 @@ export function RouteQuoteBar({
         <ArrowRight className="size-4 rtl:rotate-180" />
       </button>
     </form>
+    {trip && <QuoteStepTwo trip={trip} onBack={() => setTrip(null)} layout="bar" className="rounded-2xl bg-white p-4 text-left shadow-[0_30px_70px_-30px_rgba(0,0,0,0.6)] sm:p-5 text-ink" />}
+    </>
   );
 }

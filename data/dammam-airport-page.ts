@@ -56,7 +56,7 @@ export const DMM_PAGE = {
     ],
     quick: {
       title: "Start a quotation",
-      text: "Pick a destination and date. You'll add your flight details on the next page.",
+      text: "Pick a destination and date. You'll add your contact and flight details on the next step.",
       destinations: ["Dammam", "Al Khobar", "Dhahran", "Jubail", "Abqaiq", "Bahrain (Manama)", "Riyadh", "Other"],
     },
   },

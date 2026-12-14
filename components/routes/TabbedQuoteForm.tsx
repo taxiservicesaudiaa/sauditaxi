@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { QuoteStepTwo, readTrip, type QuickTrip } from "@/components/quote/QuoteStepTwo";
 import { ArrowRight, Building, Plane } from "lucide-react";
 
 const passengerOptions = ["1", "2", "3", "4", "5", "6", "7+"];
@@ -12,8 +12,8 @@ const label = "text-xs font-semibold text-ink-soft";
 /**
  * Quick quote with two destination modes: a city address, or an airport.
  * The airport tab prefills the drop-off and asks for the pickup time with a
- * reminder to share the flight time on the next step. Hands off to
- * /get-quote prefilled; the full QuoteForm there submits to /api/leads.
+ * reminder to share the flight time on the next step.
+ * Step 2 (contact details) opens in the same card: components/quote/QuoteStepTwo.tsx → /api/leads.
  */
 export function TabbedQuoteForm({
   defaultPickup,
@@ -24,19 +24,14 @@ export function TabbedQuoteForm({
   cityTab: { label: string; dropoff: string; placeholder: string };
   airportTab: { label: string; dropoff: string; hint: string };
 }) {
-  const router = useRouter();
   const [mode, setMode] = useState<"city" | "airport">("city");
   const airport = mode === "airport";
 
+  const [trip, setTrip] = useState<QuickTrip | null>(null);
+
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const params = new URLSearchParams();
-    for (const key of ["pickup", "dropoff", "date", "time", "passengers"]) {
-      const value = (data.get(key) as string | null)?.trim();
-      if (value) params.set(key, value);
-    }
-    router.push(`/get-quote?${params.toString()}`);
+    setTrip(readTrip(e.currentTarget));
   }
 
   const tabCls = (active: boolean) =>
@@ -46,6 +41,7 @@ export function TabbedQuoteForm({
 
   return (
     <div className="rounded-2xl bg-white p-4 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] sm:p-6">
+      <div hidden={!!trip}>
       <div role="tablist" aria-label="Where are you going in Riyadh?" className="flex gap-1 rounded-xl bg-sand/60 p-1">
         <button type="button" role="tab" aria-selected={!airport} onClick={() => setMode("city")} className={tabCls(!airport)}>
           <Building className="size-4" aria-hidden="true" />
@@ -98,6 +94,8 @@ export function TabbedQuoteForm({
           <ArrowRight className="size-4 rtl:rotate-180" />
         </button>
       </form>
+      </div>
+      {trip && <QuoteStepTwo trip={trip} onBack={() => setTrip(null)} />}
     </div>
   );
 }

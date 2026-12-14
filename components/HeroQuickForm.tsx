@@ -1,6 +1,8 @@
 "use client";
 
-import { useRouter, usePathname } from "next/navigation";
+import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { QuoteStepTwo, readTrip, type QuickTrip } from "@/components/quote/QuoteStepTwo";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,30 +14,25 @@ import { WhatsAppQuickQuote } from "@/components/WhatsAppQuickQuote";
 const passengerOptions = ["1", "2", "3", "4", "5", "6", "7+"];
 
 /**
- * Compact quote form for the homepage hero. Collects only the essentials, then
- * hands off to /get-quote with the values as query params so the full form can
- * pre-fill and the user completes the remaining fields there.
+ * Compact quote form for the homepage hero, in two steps on the same card: the
+ * trip (step 1), then contact details (step 2, components/quote/QuoteStepTwo.tsx),
+ * which submits to /api/leads. No hand-off to /get-quote.
  */
 export function HeroQuickForm() {
-  const router = useRouter();
   const locale = localeFromPathname(usePathname());
   const dict = getDictionary(locale);
   const t = dict.heroQuickForm;
 
+  const [trip, setTrip] = useState<QuickTrip | null>(null);
+
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const params = new URLSearchParams();
-    for (const key of ["pickup", "dropoff", "date", "time", "passengers"]) {
-      const value = (data.get(key) as string | null)?.trim();
-      if (value) params.set(key, value);
-    }
-    const quotePath = locale === "ar" ? "/ar/اطلب-عرض-سعر" : "/get-quote";
-    router.push(`${quotePath}?${params.toString()}`);
+    setTrip(readTrip(e.currentTarget));
   }
 
   return (
     <div className="rounded-2xl border border-black/5 bg-white p-5 text-start shadow-2xl sm:p-6">
+      <div hidden={!!trip}>
       <h2 className="text-xl font-bold text-navy">{t.heading}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{t.subheading}</p>
 
@@ -73,6 +70,8 @@ export function HeroQuickForm() {
         </Button>
         <WhatsAppQuickQuote locale={locale === "ar" ? "ar" : "en"} />
       </form>
+      </div>
+      {trip && <QuoteStepTwo trip={trip} onBack={() => setTrip(null)} />}
     </div>
   );
 }

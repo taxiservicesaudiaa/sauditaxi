@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { QuoteStepTwo, readTrip, type QuickTrip } from "@/components/quote/QuoteStepTwo";
 import { ArrowRight, ArrowUpDown } from "lucide-react";
 
 const passengerOptions = ["1", "2", "3", "4", "5", "6", "7+"];
@@ -11,11 +11,10 @@ const label = "text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted"
 
 /**
  * From/To quick quote with a swap button — the same panel serves arrivals
- * (airport → address) and departures (address → airport). Hands off to
- * /get-quote prefilled; the full QuoteForm there submits to /api/leads.
+ * (airport → address) and departures (address → airport).
+ * Step 2 (contact details) opens in the same card: components/quote/QuoteStepTwo.tsx → /api/leads.
  */
 export function SwapQuotePanel({ title, airportLabel, note }: { title: string; airportLabel: string; note: string }) {
-  const router = useRouter();
   const [from, setFrom] = useState(airportLabel);
   const [to, setTo] = useState("");
   const toAirport = to === airportLabel;
@@ -25,21 +24,16 @@ export function SwapQuotePanel({ title, airportLabel, note }: { title: string; a
     setTo(from);
   }
 
+  const [trip, setTrip] = useState<QuickTrip | null>(null);
+
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const params = new URLSearchParams();
-    params.set("pickup", from.trim());
-    params.set("dropoff", to.trim());
-    for (const key of ["date", "time", "passengers"]) {
-      const value = (data.get(key) as string | null)?.trim();
-      if (value) params.set(key, value);
-    }
-    router.push(`/get-quote?${params.toString()}`);
+    setTrip(readTrip(e.currentTarget, { pickup: from.trim(), dropoff: to.trim() }));
   }
 
   return (
-    <form onSubmit={handleSubmit} aria-label="Quick quote form" className="rounded-2xl bg-offwhite p-5 text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] sm:p-6">
+    <>
+    <form hidden={!!trip} onSubmit={handleSubmit} aria-label="Quick quote form" className="rounded-2xl bg-offwhite p-5 text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] sm:p-6">
       <p className="text-lg font-bold">{title}</p>
       <div className="mt-4 space-y-3">
         <div>
@@ -86,5 +80,7 @@ export function SwapQuotePanel({ title, airportLabel, note }: { title: string; a
       </button>
       <p className="mt-3 text-center text-xs text-ink-muted">{note}</p>
     </form>
+    {trip && <QuoteStepTwo trip={trip} onBack={() => setTrip(null)} className="rounded-2xl bg-offwhite p-5 text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] sm:p-6" />}
+    </>
   );
 }

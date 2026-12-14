@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { QuoteStepTwo, readTrip, type QuickTrip } from "@/components/quote/QuoteStepTwo";
 import { ArrowRight, PlaneLanding } from "lucide-react";
 
 const passengerOptions = ["1", "2", "3", "4", "5", "6", "7+"];
@@ -12,9 +12,8 @@ const label = "text-[11px] font-semibold uppercase tracking-[0.14em] text-white/
 /**
  * Airport-arrival quick form: flight number, arrival date/time, passengers and
  * a destination type. The flight number is carried in the pickup value
- * ("Airport – flight XX123") so it reaches the lead through the existing
- * /get-quote prefill (no CRM or API change). Hands off to /get-quote, where the
- * full QuoteForm submits to /api/leads.
+ * ("Airport – flight XX123") so it reaches the lead with no CRM or API change.
+ * Step 2 (contact details) opens in the same card: components/quote/QuoteStepTwo.tsx → /api/leads.
  */
 export function ArrivalQuoteCard({
   title,
@@ -27,24 +26,19 @@ export function ArrivalQuoteCard({
   destinations: { label: string; value: string }[];
   note: string;
 }) {
-  const router = useRouter();
   const [dest, setDest] = useState(destinations[0]?.value ?? "");
+
+  const [trip, setTrip] = useState<QuickTrip | null>(null);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const flight = (data.get("flight") as string | null)?.trim();
-    const params = new URLSearchParams();
-    params.set("pickup", flight ? `${airportLabel} – flight ${flight}` : airportLabel);
-    for (const key of ["dropoff", "date", "time", "passengers"]) {
-      const value = (data.get(key) as string | null)?.trim();
-      if (value) params.set(key, value);
-    }
-    router.push(`/get-quote?${params.toString()}`);
+    const flight = ((new FormData(e.currentTarget).get("flight") as string | null) ?? "").trim();
+    setTrip(readTrip(e.currentTarget, { pickup: flight ? `${airportLabel} – flight ${flight}` : airportLabel }));
   }
 
   return (
-    <form onSubmit={handleSubmit} aria-label="Quick quote form" className="rounded-2xl border border-white/10 bg-midnight-soft p-5 sm:p-6">
+    <>
+    <form hidden={!!trip} onSubmit={handleSubmit} aria-label="Quick quote form" className="rounded-2xl border border-white/10 bg-midnight-soft p-5 sm:p-6">
       <div className="flex items-center justify-between">
         <p className="flex items-center gap-2 font-bold text-white">
           <PlaneLanding className="size-5 text-brass" aria-hidden="true" />
@@ -104,5 +98,7 @@ export function ArrivalQuoteCard({
       </button>
       <p className="mt-3 text-center text-xs text-white/50">{note}</p>
     </form>
+    {trip && <QuoteStepTwo trip={trip} onBack={() => setTrip(null)} tone="dark" className="rounded-2xl border border-white/10 bg-midnight-soft p-5 sm:p-6" />}
+    </>
   );
 }

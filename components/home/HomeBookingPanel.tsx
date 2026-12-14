@@ -1,6 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { QuoteStepTwo, readTrip, type QuickTrip } from "@/components/quote/QuoteStepTwo";
 import { ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,11 +14,9 @@ const fieldClass =
   "rounded-xl border-hairline bg-white text-ink placeholder:text-ink-muted shadow-none focus-visible:ring-brass/40 focus-visible:border-brass";
 
 /**
- * The hero's booking widget. Same functional pattern as the previous
- * HeroQuickForm (collects the essentials, hands off to /get-quote with the
- * values pre-filled as query params so the full QuoteForm → /api/leads flow
- * completes the booking) — entirely new presentation only. HeroQuickForm
- * itself is untouched (still used by the Arabic homepage, app/ar/page.tsx).
+ * The hero's booking widget, in two steps on the same card: the trip, then
+ * contact details (components/quote/QuoteStepTwo.tsx → /api/leads). No hand-off
+ * to /get-quote.
  */
 export function HomeBookingPanel({
   defaultPickup = "",
@@ -34,21 +33,16 @@ export function HomeBookingPanel({
   title?: string;
   dropoffPlaceholder?: string;
 } = {}) {
-  const router = useRouter();
+  const [trip, setTrip] = useState<QuickTrip | null>(null);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const params = new URLSearchParams();
-    for (const key of ["pickup", "dropoff", "date", "time", "passengers"]) {
-      const value = (data.get(key) as string | null)?.trim();
-      if (value) params.set(key, value);
-    }
-    router.push(`/get-quote?${params.toString()}`);
+    setTrip(readTrip(e.currentTarget));
   }
 
   return (
     <div className="rounded-2xl border border-hairline bg-offwhite/95 p-6 shadow-[0_24px_60px_-24px_rgba(11,23,38,0.35)] backdrop-blur-sm sm:p-7">
+      <div hidden={!!trip}>
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brass">{eyebrow}</p>
       <p className="mt-1.5 text-xl font-bold text-ink">{title}</p>
 
@@ -90,6 +84,8 @@ export function HomeBookingPanel({
         <WhatsAppQuickQuote />
         <p className="text-center text-xs text-ink-muted">Fill in what you know and we reply on WhatsApp, 24/7.</p>
       </form>
+      </div>
+      {trip && <QuoteStepTwo trip={trip} onBack={() => setTrip(null)} />}
     </div>
   );
 }
