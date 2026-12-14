@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Car, Mail, MapPin } from "lucide-react";
-import { FacebookIcon, InstagramIcon, PinterestIcon, RedditIcon, WhatsAppIcon } from "@/components/icons/SocialIcons";
+import { FacebookIcon, InstagramIcon, LinkedInIcon, PinterestIcon, RedditIcon, WhatsAppIcon } from "@/components/icons/SocialIcons";
 import { siteConfig, whatsappLink } from "@/lib/site";
 import { cities } from "@/data/cities";
 import { services } from "@/data/services";
@@ -79,13 +79,13 @@ export function Footer() {
                 ? "تواصل معنا عبر واتساب على مدار الساعة، وراسلنا بالبريد الإلكتروني لأي استفسار."
                 : "Chat with us on WhatsApp 24/7, and email us about anything."}
             </p>
-            <div className="mt-5 flex items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href={siteConfig.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={isAr ? "تابعنا على فيسبوك" : "Follow us on Facebook"}
-                className="flex size-9 items-center justify-center rounded-full bg-white/10 text-white/70 transition-colors hover:bg-brass hover:text-navy"
+                className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/70 transition-colors hover:bg-brass hover:text-navy"
               >
                 <FacebookIcon className="size-4" />
               </a>
@@ -94,7 +94,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={isAr ? "تابعنا على انستغرام" : "Follow us on Instagram"}
-                className="flex size-9 items-center justify-center rounded-full bg-white/10 text-white/70 transition-colors hover:bg-brass hover:text-navy"
+                className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/70 transition-colors hover:bg-brass hover:text-navy"
               >
                 <InstagramIcon className="size-4" />
               </a>
@@ -103,7 +103,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={isAr ? "تابعنا على بينترست" : "Follow us on Pinterest"}
-                className="flex size-9 items-center justify-center rounded-full bg-white/10 text-white/70 transition-colors hover:bg-brass hover:text-navy"
+                className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/70 transition-colors hover:bg-brass hover:text-navy"
               >
                 <PinterestIcon className="size-4" />
               </a>
@@ -112,9 +112,18 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={isAr ? "تابعنا على ريديت" : "Follow us on Reddit"}
-                className="flex size-9 items-center justify-center rounded-full bg-white/10 text-white/70 transition-colors hover:bg-brass hover:text-navy"
+                className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/70 transition-colors hover:bg-brass hover:text-navy"
               >
                 <RedditIcon className="size-4" />
+              </a>
+              <a
+                href={siteConfig.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={isAr ? "تابعنا على لينكدإن" : "Follow us on LinkedIn"}
+                className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/70 transition-colors hover:bg-brass hover:text-navy"
+              >
+                <LinkedInIcon className="size-4" />
               </a>
             </div>
           </div>

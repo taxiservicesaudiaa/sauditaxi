@@ -33,6 +33,7 @@ export const siteConfig = {
     facebook: "https://www.facebook.com/profile.php?id=61588795481731",
     instagram: "https://www.instagram.com/saudiprivatetransfer/",
     reddit: "https://www.reddit.com/user/SaudiPrivateTransfer/",
+    linkedin: "https://www.linkedin.com/in/saudi-private-transfer-015533456/",
   },
   // No street address here. There used to be one ("King Fahd Road, Riyadh,
   // Riyadh Province, 11564, SA") asserted unconditionally in LocalBusiness
