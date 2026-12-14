@@ -9,6 +9,7 @@ import { dammamRoutes } from "./dammam-routes";
 import { TJD, TJD_FAQS } from "./taif-to-jeddah-route";
 import { QRY, QRY_FAQS } from "./qassim-to-riyadh-route";
 import { RJB, RJB_FAQS } from "./riyadh-to-jubail-route";
+import { DKB, DKB_FAQS } from "./dammam-airport-to-khobar-route";
 
 export type RouteCategory = "religious" | "intercity" | "border" | "airport";
 
@@ -684,54 +685,28 @@ const baseRoutes: Route[] = [
     ],
     keywords: ["riyadh to qatar border taxi", "riyadh salwa crossing transfer", "riyadh to qatar taxi", "riyadh qatar border private car", "salwa border taxi from riyadh"],
   },
+  // Rebuilt 14 Dec 2026: rendered by components/routes/DmmKhobarRouteView.tsx (data/dammam-airport-to-khobar-route.ts).
   {
     slug: "dammam-airport-to-khobar",
     from: "Dammam Airport",
     to: "Al Khobar",
     category: "airport",
-    distance: "35 km",
-    duration: "30 min",
-    intro:
-      "At about 30 minutes, this is one of the shortest airport transfers in our network — short enough that it's used less as a standalone trip and more as the first leg of something else: a business visitor heading straight to a Khobar office, a hotel guest starting a Corniche stay, or a traveller continuing on to Bahrain the same day without stopping in Khobar city at all.",
-    about:
-      "King Fahd International Airport (DMM) sits north of the Dammam–Khobar metro area, and a private transfer is the fastest, most comfortable way into Al Khobar. We meet you in the arrivals hall, help with your luggage, and drive directly to your hotel along the Corniche, a business address, or the King Fahd Causeway for onward travel to Bahrain — at a fixed price agreed before you land.",
+    distance: "≈57 km",
+    duration: "approx. 45 min",
+    intro: DKB.intro,
+    about: DKB.summary,
     notes: [
-      "Meet-and-greet pickup at King Fahd Airport (DMM)",
-      "Direct drop-off at Al Khobar hotels and the Corniche",
-      "Onward connections to the Bahrain Causeway for same-day Bahrain travel",
-      "Flight-tracked pickup with free wait time",
+      "Sedan from SAR 200, Toyota Fortuner from SAR 250, whole car",
+      "About 57 km from King Fahd International Airport to central Khobar, roughly 45 minutes",
+      "Drop-off anywhere in Al Khobar or Dhahran",
+      "24 hours a day; drivers speak Arabic and Urdu",
     ],
-    relatedCitySlugs: ["khobar", "dammam"],
-    metaTitle: "Private Taxi: Dammam Airport to Al Khobar",
+    relatedCitySlugs: ["dammam", "khobar"],
+    metaTitle: "Dammam Airport to Khobar Taxi & Private Car | Book Your Ride to Khobar",
     metaDescription:
-      "Travel from Dammam Airport to Al Khobar (35 km, about 30 min) in a comfortable private vehicle with a professional driver. No shared rides, sedan from 200 SAR.",
-    lastUpdated: "2026-08-05",
-    sections: [
-      {
-        heading: "Airport meet-and-greet at King Fahd International",
-        paragraphs: [
-          "King Fahd International Airport (DMM) sits about 35 kilometres north of Al Khobar, and the transfer takes roughly 30 minutes under normal traffic. Your driver meets you in the arrivals hall with a name board, helps with luggage, and drives you directly to your hotel, office, or the King Fahd Causeway for onward travel to Bahrain.",
-          "There are no tolls on this route, and the price you agree before travelling covers the complete transfer. We track your flight so pickup timing adjusts automatically if your arrival time changes — a delayed landing or a slow immigration queue is covered by the free waiting time included on every airport pickup.",
-        ],
-      },
-      {
-        heading: "Business district arrivals, and continuing on to Bahrain",
-        paragraphs: [
-          "Business visitors landing at DMM for meetings in Khobar's commercial districts are one of the largest groups using this transfer, alongside hotel guests heading to the Corniche waterfront. Because the drive is short, telling us your exact business address or hotel in advance means your driver can route directly there rather than needing directions on arrival.",
-          "A meaningful number of travellers use this as the first leg of a same-day Bahrain trip — landing at DMM and continuing straight to the King Fahd Causeway without an overnight stop in Khobar. For the full crossing details from Khobar, see our <a href='/routes/khobar-to-bahrain'>Khobar to Bahrain route</a>.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "Where will the driver meet me?", answer: "Your driver waits in the arrivals hall at King Fahd International Airport with a name board, ready as soon as you clear customs." },
-      { question: "What happens if my flight is delayed?", answer: "We track your flight in real time and adjust pickup timing automatically, with free waiting time included, so a delayed landing doesn't cost you anything extra." },
-      { question: "Can I continue toward Bahrain from here?", answer: "Yes — many travellers land at DMM and continue the same day straight to the King Fahd Causeway without stopping overnight in Khobar; mention this when booking and we'll quote the full journey." },
-      { question: "How long does the Dammam Airport to Al Khobar taxi take?", answer: "The transfer is about 35 kilometres and takes roughly 30 minutes under normal traffic conditions." },
-      { question: "Is free waiting time included?", answer: "Yes, free waiting time is included on airport pickups, so immigration queues or delayed baggage don't add to your cost." },
-      { question: "What vehicle suits a family arriving with luggage?", answer: "An SUV or van is a good choice for families with more luggage; a standard sedan suits solo or business travellers." },
-      { question: "Does the price change if my flight is delayed?", answer: "No. The fare is agreed before you travel and doesn't change if your flight is delayed." },
-      { question: "Can I book a return Al Khobar to Dammam Airport transfer?", answer: "Yes, return airport transfers from Al Khobar are available on the same terms." },
-    ],
+      "Private car from King Fahd International Airport (DMM) to Al Khobar: about 57 km, 45 minutes, to your hotel, home or office in Khobar or Dhahran. From SAR 200 sedan, SAR 250 Toyota Fortuner, whole car. 24/7 on WhatsApp.",
+    lastUpdated: "2026-12-14",
+    faqs: DKB_FAQS,
   },
   {
     slug: "makkah-to-jeddah",
