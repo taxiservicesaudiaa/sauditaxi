@@ -3,6 +3,8 @@ import { DAMMAM_KHAFJI_FAQS } from "./dammam-to-al-khafji-route";
 import { DMM_ABQAIQ_FAQS } from "./dammam-airport-to-abqaiq-route";
 import { DKH, DKH_FAQS } from "./dammam-to-khobar-route";
 import { KHD, KHD_FAQS } from "./khobar-to-dammam-route";
+import { DHF, DHF_FAQS } from "./dammam-to-hofuf-route";
+import { HFD, HFD_FAQS } from "./hofuf-to-dammam-route";
 
 /**
  * Dammam ↔ nearby-city and King Fahd Airport ↔ nearby-city route pages.
@@ -497,71 +499,51 @@ export const dammamRoutes: Route[] = [
       { question: "Is the 2 hours journey time from Al Khafji to Dammam accurate at busy times?", answer: "2 hours reflects normal traffic conditions; peak commuting hours can add a few minutes, though your fixed price agreed before travel never changes." },
     ],
   },
+  // Rebuilt 14 Dec 2026: rendered by components/routes/DammamHofufRouteView.tsx (data/dammam-to-hofuf-route.ts).
   {
     slug: "dammam-to-hofuf",
     from: "Dammam",
     to: "Hofuf",
     category: "intercity",
-    distance: "160 km",
-    duration: "1 hour 45 min",
-    lastUpdated: "2026-08-05",
-    intro:
-      "The Dammam to Hofuf taxi is a private transfer to the UNESCO-listed Al-Ahsa Oasis, ideal for day-trip sightseeing or business travel to the region's largest inland city.",
-    about:
-      "Hofuf, the principal city of the Al-Ahsa Oasis, sits about 160 kilometres southwest of Dammam. Our private transfer takes roughly 1 hour 45 minutes, taking you directly to the Qaisariah Souq, Ibrahim Palace, or the palm groves of the world's largest oasis, with a fixed price and comfortable vehicles for the inland drive.",
+    distance: "151 km",
+    duration: "about 1 h 45 min",
+    lastUpdated: "2026-12-14",
+    intro: DHF.intro,
+    about: DHF.summary,
     notes: [
-      "Direct route to the UNESCO-listed Al-Ahsa Oasis",
-      "Popular for day-trip sightseeing and heritage tours",
-      "Comfortable vehicles for the inland highway drive",
-      "Reverse Hofuf to Dammam transfers available",
+      "Toyota Fortuner from SAR 700, whole car; other cars on request",
+      "About 151 km, roughly 1¾ hours via Route 615 and Abqaiq",
+      "Door to door, 24 hours a day",
+      "Drivers speak Arabic and Urdu",
     ],
     relatedCitySlugs: ["dammam", "hofuf"],
-    metaTitle: "Dammam to Hofuf Taxi Service – Reliable Private Transfer",
+    metaTitle: "Dammam to Hofuf Taxi & Private Car | Book Your Ride to Al-Ahsa",
     metaDescription:
-      "Travel from Dammam to Hofuf (160 km, about 1 hour 45 min) in a comfortable private car with an English-speaking driver. No shared rides, fixed price.",
-    faqs: [
-      { question: "How long is the drive from Dammam to Hofuf?", answer: "It is about 160 kilometres, typically taking 1 hour 45 minutes along the inland highway." },
-      { question: "Can you take me to the Qaisariah Souq or Ibrahim Palace?", answer: "Yes, drivers regularly take visitors directly to the historic heritage sites in Hofuf's old town." },
-      { question: "Is this a suitable day trip from Dammam?", answer: "Yes, many guests book a return transfer for a full-day visit to the oasis, with the driver waiting or returning at an agreed time." },
-      { question: "Is the price fixed for the full journey?", answer: "Yes, the fare is agreed before you travel with no meter or surge pricing." },
-      { question: "Is the 1 hour 45 min journey time from Dammam to Hofuf accurate at busy times?", answer: "1 hour 45 min reflects normal traffic conditions; peak commuting hours can add a few minutes, though your fixed price agreed before travel never changes." },
-      { question: "Can I book the Dammam to Hofuf transfer for early morning or late night?", answer: "Yes, this route is available 24/7 with the same fixed-price, door-to-door standard at any hour." },
-      { question: "Is this a shared ride or a private taxi from Dammam to Hofuf?", answer: "It's a fully private transfer for your booking only — no shared rides and no stops for other passengers." },
-      { question: "Do you offer this transfer for business travel between Dammam and Hofuf?", answer: "Yes, this short hop is popular with business travellers moving between offices or meetings — if you travel often, mention it when you request a quotation." },
-    ],
+      "Private car from Dammam to Hofuf: about 151 km, 1¾ hours, door to door to Hofuf, Al-Mubarraz or Al-Ahsa Airport. From SAR 700 for a Toyota Fortuner, whole car; other cars on request. 24/7 on WhatsApp.",
+    faqs: DHF_FAQS,
   },
+  // Rebuilt 14 Dec 2026: rendered by components/routes/HofufDammamRouteView.tsx (data/hofuf-to-dammam-route.ts).
   {
     slug: "hofuf-to-dammam",
     from: "Hofuf",
     to: "Dammam",
     category: "intercity",
-    distance: "160 km",
-    duration: "1 hour 45 min",
-    lastUpdated: "2026-08-05",
-    intro:
-      "The Hofuf to Dammam taxi is a comfortable private transfer from the Al-Ahsa Oasis back to the Eastern Province capital.",
-    about:
-      "Our private Hofuf to Dammam transfer covers the roughly 160-kilometre inland route in about 1 hour 45 minutes, taking you from the oasis city directly into Dammam, arranged by quotation before you travel.",
+    distance: "151 km",
+    duration: "about 1 h 45 min",
+    lastUpdated: "2026-12-14",
+    intro: HFD.intro,
+    about: HFD.summary,
     notes: [
-      "Pickup from anywhere in Hofuf or the Al-Ahsa Oasis",
-      "Comfortable vehicles for the inland highway drive",
-      "Onward connections to Dammam Airport and Riyadh",
-      "Reverse Dammam to Hofuf transfers available",
+      "Toyota Fortuner from SAR 700, whole car; other cars on request",
+      "About 151 km to central Dammam; Dammam Airport about 169 km",
+      "Drop-off in Dammam, Khobar, Dhahran or at the airport",
+      "Door to door, 24 hours a day",
     ],
     relatedCitySlugs: ["hofuf", "dammam"],
-    metaTitle: "Hofuf to Dammam Taxi Service – Reliable Private Transfer",
+    metaTitle: "Hofuf to Dammam Taxi & Private Car | Book Your Ride to Dammam",
     metaDescription:
-      "Book a private taxi from Hofuf to Dammam (160 km, about 1 hour 45 min). Private vehicle for your group, with a quotation before you travel.",
-    faqs: [
-      { question: "How far is Hofuf from Dammam?", answer: "It is around 160 kilometres, about a 1 hour 45 minute drive along the inland highway." },
-      { question: "Can you continue to Dammam Airport from Hofuf?", answer: "Yes, we can route your Hofuf to Dammam transfer directly to King Fahd International Airport if you are flying onward." },
-      { question: "Is this route suitable for families and elders?", answer: "Yes, comfortable vehicles and rest-stop flexibility make it a relaxed option for the inland drive." },
-      { question: "What does the quotation cover?", answer: "Your quotation sets out the price for the journey you request and what it includes. Review it before you confirm, and ask us if anything is unclear." },
-      { question: "Is the 1 hour 45 min journey time from Hofuf to Dammam accurate at busy times?", answer: "1 hour 45 min reflects normal traffic conditions; peak commuting hours can add time, so allow for traffic if you have a fixed arrival time." },
-      { question: "Can I book the Hofuf to Dammam transfer for early morning or late night?", answer: "You can request early-morning or late-night pickups; availability is confirmed with your quotation." },
-      { question: "Is this a shared ride or a private taxi from Hofuf to Dammam?", answer: "It's a fully private transfer for your booking only — no shared rides and no stops for other passengers." },
-      { question: "Do you offer this transfer for business travel between Hofuf and Dammam?", answer: "Yes, this short hop is popular with business travellers moving between offices or meetings — if you travel often, mention it when you request a quotation." },
-    ],
+      "Private car from Hofuf to Dammam: about 151 km, 1¾ hours, door to door to Dammam, Khobar, Dhahran or Dammam Airport. From SAR 700 for a Toyota Fortuner, whole car; other cars on request. 24/7 on WhatsApp.",
+    faqs: HFD_FAQS,
   },
   {
     // Corrected 2026-11-21 (report 47): OSRM Dammam centre → Abqaiq ≈82 km /

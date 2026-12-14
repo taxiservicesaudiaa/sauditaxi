@@ -28,6 +28,10 @@ import { DKH, DKH_FAQS, DKH_PATH, DKH_PHOTOS, DKH_REVIEWED } from "@/data/dammam
 import { KHD, KHD_FAQS, KHD_PATH, KHD_PHOTOS, KHD_REVIEWED } from "@/data/khobar-to-dammam-route";
 import { DK_MENTIONS } from "@/data/dammam-khobar-shared";
 import { TJD, TJD_FAQS, TJD_PATH, TJD_PHOTOS, TJD_REVIEWED } from "@/data/taif-to-jeddah-route";
+import { DHF, DHF_FAQS, DHF_PATH, DHF_PHOTOS, DHF_REVIEWED } from "@/data/dammam-to-hofuf-route";
+import { HFD, HFD_FAQS, HFD_PATH, HFD_PHOTOS, HFD_REVIEWED } from "@/data/hofuf-to-dammam-route";
+import { DH_MENTIONS } from "@/data/dammam-hofuf-shared";
+import { QRY, QRY_FAQS, QRY_MENTIONS, QRY_PATH, QRY_PHOTOS, QRY_REVIEWED } from "@/data/qassim-to-riyadh-route";
 import { HFR, HFR_FAQS, HFR_PATH, HFR_PHOTOS, HFR_REVIEWED } from "@/data/hofuf-to-riyadh-route";
 import { MAL, MAL_FAQS, MAL_PATH, MAL_PHOTOS, MAL_REVIEWED } from "@/data/madinah-to-alula-route";
 import { ALM, ALM_FAQS, ALM_PATH, ALM_PHOTOS, ALM_REVIEWED } from "@/data/alula-to-madinah-route";
@@ -103,7 +107,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed" | "jed-madinah" | "kuwait-dammam" | "kwi-dammam" | "riyadh-hofuf" | "hofuf-riyadh" | "madinah-alula" | "alula-madinah" | "ulh-madinah" | "dammam-khobar" | "khobar-dammam" | "taif-jeddah";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed" | "jed-madinah" | "kuwait-dammam" | "kwi-dammam" | "riyadh-hofuf" | "hofuf-riyadh" | "madinah-alula" | "alula-madinah" | "ulh-madinah" | "dammam-khobar" | "khobar-dammam" | "taif-jeddah" | "dammam-hofuf" | "hofuf-dammam" | "qassim-riyadh";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -1364,6 +1368,60 @@ export const longRoutePages: Record<string, LongRoutePage> = {
       { "@type": "Organization", name: "Jazeera Airways", sameAs: "https://en.wikipedia.org/wiki/Jazeera_Airways" },
     ],
     ogImage: KAD_PHOTOS.hall.src,
+  },
+  // Rebuilt 14 Dec 2026: components/routes/QassimRiyadhRouteView.tsx (data/qassim-to-riyadh-route.ts).
+  "qassim-to-riyadh": {
+    path: QRY_PATH,
+    reviewed: QRY_REVIEWED,
+    h1: QRY.h1,
+    summary: QRY.summary,
+    faqs: QRY_FAQS,
+    serviceName: "Qassim to Riyadh Private Transfer",
+    serviceType: "Intercity Transfer",
+    areaServed: ["Buraidah", "Unaizah", "Ar Rass", "Riyadh"],
+    view: "qassim-riyadh",
+    offers: fareOffers("qassim-to-riyadh"),
+    image: { src: QRY_PHOTOS.highway.src, alt: QRY_PHOTOS.highway.alt, credit: QRY_PHOTOS.highway.credit },
+    places: [{ name: "Buraidah", lat: 26.3317, lon: 43.9717, region: "Al-Qassim Province" }, { name: "Riyadh", lat: 24.7114, lon: 46.6744, region: "Riyadh Province" }],
+    geo: { region: "SA-01", placename: "Riyadh, Saudi Arabia", lat: 24.7114, lon: 46.6744 },
+    mentions: QRY_MENTIONS,
+    ogImage: QRY_PHOTOS.highway.src,
+  },
+  // Rebuilt 14 Dec 2026: components/routes/DammamHofufRouteView.tsx (data/dammam-to-hofuf-route.ts).
+  "dammam-to-hofuf": {
+    path: DHF_PATH,
+    reviewed: DHF_REVIEWED,
+    h1: DHF.h1,
+    summary: DHF.summary,
+    faqs: DHF_FAQS,
+    serviceName: "Dammam to Hofuf Private Transfer",
+    serviceType: "Intercity Transfer",
+    areaServed: ["Dammam", "Hofuf", "Al-Ahsa"],
+    view: "dammam-hofuf",
+    offers: fareOffers("dammam-to-hofuf"),
+    image: { src: DHF_PHOTOS.palms.src, alt: DHF_PHOTOS.palms.alt, credit: DHF_PHOTOS.palms.credit },
+    places: [{ name: "Dammam", lat: 26.4327, lon: 50.1017, region: "Eastern Province" }, { name: "Hofuf", lat: 25.3789, lon: 49.5868, region: "Eastern Province" }],
+    geo: { region: "SA-04", placename: "Hofuf, Al-Ahsa, Saudi Arabia", lat: 25.3789, lon: 49.5868 },
+    mentions: DH_MENTIONS,
+    ogImage: DHF_PHOTOS.palms.src,
+  },
+  // Rebuilt 14 Dec 2026: components/routes/HofufDammamRouteView.tsx (data/hofuf-to-dammam-route.ts).
+  "hofuf-to-dammam": {
+    path: HFD_PATH,
+    reviewed: HFD_REVIEWED,
+    h1: HFD.h1,
+    summary: HFD.summary,
+    faqs: HFD_FAQS,
+    serviceName: "Hofuf to Dammam Private Transfer",
+    serviceType: "Intercity Transfer",
+    areaServed: ["Hofuf", "Al-Ahsa", "Dammam", "Al Khobar"],
+    view: "hofuf-dammam",
+    offers: fareOffers("hofuf-to-dammam"),
+    image: { src: HFD_PHOTOS.marjan.src, alt: HFD_PHOTOS.marjan.alt, credit: HFD_PHOTOS.marjan.credit },
+    places: [{ name: "Hofuf", lat: 25.3789, lon: 49.5868, region: "Eastern Province" }, { name: "Dammam", lat: 26.4327, lon: 50.1017, region: "Eastern Province" }],
+    geo: { region: "SA-04", placename: "Dammam, Saudi Arabia", lat: 26.4327, lon: 50.1017 },
+    mentions: DH_MENTIONS,
+    ogImage: HFD_PHOTOS.marjan.src,
   },
   // Rebuilt 13 Dec 2026: components/routes/TaifJeddahRouteView.tsx (data/taif-to-jeddah-route.ts).
   "taif-to-jeddah": {

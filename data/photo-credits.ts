@@ -68,6 +68,8 @@ import { UTS_PHOTOS } from "@/data/umrah-taxi-service-page";
 import { RHF_PHOTOS } from "@/data/riyadh-to-hofuf-route";
 import { DK_PHOTOS } from "@/data/dammam-khobar-shared";
 import { TJD_PHOTOS } from "@/data/taif-to-jeddah-route";
+import { DH_PHOTOS } from "@/data/dammam-hofuf-shared";
+import { QRY_PHOTOS } from "@/data/qassim-to-riyadh-route";
 import { HFR_PHOTOS } from "@/data/hofuf-to-riyadh-route";
 import { AL_PHOTOS } from "@/data/madinah-alula-shared";
 import { JRD_PHOTOS } from "@/data/jeddah-to-riyadh-route";
@@ -186,6 +188,8 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   { page: "Riyadh to Hofuf Private Transfer", href: "/routes/riyadh-to-hofuf", items: items(RHF_PHOTOS) },
   { page: "Dammam to Al Khobar and Al Khobar to Dammam", href: "/routes/dammam-to-khobar", items: items(DK_PHOTOS) },
   { page: "Taif to Jeddah Private Transfer", href: "/routes/taif-to-jeddah", items: items(TJD_PHOTOS) },
+  { page: "Dammam to Hofuf and Hofuf to Dammam", href: "/routes/dammam-to-hofuf", items: items(DH_PHOTOS) },
+  { page: "Qassim to Riyadh Private Transfer", href: "/routes/qassim-to-riyadh", items: items(QRY_PHOTOS) },
   { page: "Hofuf to Riyadh Private Transfer", href: "/routes/hofuf-to-riyadh", items: items(HFR_PHOTOS) },
   { page: "Madinah to AlUla, AlUla to Madinah and AlUla Airport to Madinah", href: "/routes/madinah-to-alula", items: items(AL_PHOTOS) },
   { page: "Jeddah to Riyadh Private Transfer", href: "/routes/jeddah-to-riyadh", items: items(JRD_PHOTOS) },

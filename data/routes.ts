@@ -7,6 +7,7 @@ import { ABHA_FAQS } from "./riyadh-to-abha-route";
 import { TAIF_FAQS } from "./jeddah-to-taif-route";
 import { dammamRoutes } from "./dammam-routes";
 import { TJD, TJD_FAQS } from "./taif-to-jeddah-route";
+import { QRY, QRY_FAQS } from "./qassim-to-riyadh-route";
 
 export type RouteCategory = "religious" | "intercity" | "border" | "airport";
 
@@ -3831,117 +3832,28 @@ const baseRoutes: Route[] = [
     faqs: RIYADH_QASSIM_FAQS,
     keywords: ["riyadh to qassim private transfer", "riyadh to qassim taxi", "riyadh to buraidah private transfer", "riyadh to unaizah taxi", "riyadh to qassim distance"],
   },
+  // Rebuilt 14 Dec 2026: rendered by components/routes/QassimRiyadhRouteView.tsx (data/qassim-to-riyadh-route.ts).
   {
     slug: "qassim-to-riyadh",
     from: "Qassim",
     to: "Riyadh",
     category: "intercity",
-    distance: "~345 km",
-    duration: "About 3 hours 30 min",
-    intro:
-      "The Qassim to Riyadh taxi is a private highway transfer from Buraidah and the Qassim region south to the capital, popular with residents, farm and market visitors heading home, and business travellers heading to Riyadh.",
-    about:
-      "Our private Qassim to Riyadh transfer collects you from your home, hotel, or farm anywhere in Buraidah, Unaizah, or the wider region and drives you south to your exact destination in Riyadh — one vehicle for your whole group, priced in a quotation you confirm before you travel.",
+    distance: "≈350 km",
+    duration: "approx. 3¼–3½ hours",
+    intro: QRY.intro,
+    about: QRY.summary,
     notes: [
-      "Door-to-door pickup anywhere in Qassim, including Buraidah, Unaizah and Qassim's Prince Naif bin Abdulaziz International Airport",
-      "Direct drop-off at your address in Riyadh",
-      "Vehicle matched to your passenger and luggage count",
-      "Pickup time planned around your flight if you share its details",
+      "Sedan from SAR 600, Toyota Fortuner from SAR 700, GMC Yukon from SAR 1,200, whole car",
+      "About 349 km from Buraidah to central Riyadh, almost all on Highway 65",
+      "Pickup in Buraidah, Unaizah, Ar Rass, Qassim airport or a farm",
+      "Door to door, 24 hours a day; stops on request",
     ],
     relatedCitySlugs: ["buraidah", "riyadh"],
-    richLayout: {
-      journeyFlow: [],
-      journeyFacts: [],
-      mapOrigin: "",
-      mapDestination: "",
-      mapNote: "",
-      pickupPoints: ["Home address", "Hotel", "Farm or other address", "Business location", "Qassim airport (Prince Naif bin Abdulaziz International)"],
-      dropoffPoints: ["Home address", "Hotel", "Business location"],
-    },
-    lastUpdated: "2026-10-18",
-    metaTitle: "Qassim to Riyadh Taxi – Private Transfer & Chauffeur",
+    metaTitle: "Qassim to Riyadh Taxi & Private Car | Book Your Ride to Riyadh",
     metaDescription:
-      "Private transfer from Buraidah, Unaizah or anywhere in Qassim to Riyadh. Send pickup, passengers and luggage — your confirmed quotation sets the price.",
-    sections: [
-      {
-        heading: "Qassim to Riyadh: route overview and distance",
-        paragraphs: [
-          "The drive from Qassim to Riyadh heads south on the main Riyadh–Qassim highway. Your door-to-door time depends on your exact pickup and drop-off addresses, traffic on the day and any stops you ask for. Many travellers making this leg are heading home after a market or farm visit, or connecting onward from Riyadh by air.",
-          "A private transfer collects you from your exact address in Qassim and delivers you to your address in Riyadh.",
-        ],
-      },
-      {
-        heading: "The main route south",
-        paragraphs: [
-          "The usual road route is the main Riyadh–Qassim highway — the same corridor as the Riyadh to Qassim journey, in reverse.",
-        ],
-      },
-      {
-        heading: "Scenic highlights along the way",
-        paragraphs: [
-          "Leaving Qassim, the drive passes through the region's characteristic farmland and centre-pivot irrigation fields before the landscape reverts to open desert on the approach to Riyadh — a clear visual shift in reverse of the outbound journey.",
-        ],
-      },
-      {
-        heading: "Rest stops and comfort",
-        paragraphs: [
-          "If you would like a rest stop on the way, or you are travelling with young children or older relatives, mention it when you request your quote so it can be agreed in advance.",
-        ],
-      },
-      {
-        heading: "Price and what your quotation covers",
-        paragraphs: [
-          "You receive a quotation for your specific journey before you travel. The confirmed quotation sets the price and shows what it covers — if your plans include extra stops, waiting time or a change of address, mention it when you request the quote so it can be reflected in the quotation.",
-        ],
-      },
-      {
-        heading: "Best time to travel this route",
-        paragraphs: [
-          "If your trip connects to a flight from Riyadh, share the flight number and departure time when you request your quote. Drop-offs at King Khalid International Airport can be requested; each is confirmed in your quotation. Check your flight's status and terminal with your airline before you set off. Otherwise, choose the departure time that suits you.",
-        ],
-      },
-      {
-        heading: "Vehicle options for the return journey",
-        paragraphs: [
-          "The same range applies as the outbound direction — a comfort sedan or SUV for most travellers, and a minivan for families or groups, particularly useful if returning with farm produce, dates, or other purchases from the region.",
-        ],
-      },
-      {
-        heading: "A note for business and airport-connection travel",
-        paragraphs: [
-          "Business travellers connected to Qassim's agricultural and livestock trade sector making the trip to Riyadh, along with those connecting onward by air, book the same way: share your pickup point, timing and any flight details, and the price is set in a quotation you confirm before you travel.",
-        ],
-      },
-      {
-        heading: "Popular stops and onward connections",
-        paragraphs: [
-          "Most transfers from Qassim begin in Buraidah or Unaizah and end at a home, hotel or business address in Riyadh. Travellers whose journey started further north in Hail can extend the same trip — see our <a href='/routes/hail-to-riyadh'>Hail to Riyadh transfer</a> for that longer route.",
-        ],
-      },
-      {
-        heading: "Booking your Qassim to Riyadh transfer",
-        paragraphs: [
-          "Share your pickup point in Buraidah, Unaizah, or elsewhere in Qassim, your Riyadh destination or flight details, preferred time, and group size and luggage. We reply with a quotation for a suitable vehicle, and the confirmed quotation sets the price. Support is available 24/7 and no payment is needed to receive a quote. If you also need the return journey, add its date in the message field. Request your quote on WhatsApp or through our <a href='/get-quote?pickup=Qassim&dropoff=Riyadh'>Qassim to Riyadh quote form</a>.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How long does the Qassim to Riyadh journey take?", answer: "It depends on your exact addresses in Qassim and Riyadh, traffic on the day and any rest stops you ask for. If you need to reach Riyadh by a set time — for example, for a flight — share that time when you request a quote so the pickup can be planned around it." },
-      { question: "Can you drop me directly at Riyadh airport?", answer: "You can request a drop-off at King Khalid International Airport. Each drop-off is confirmed individually — share your flight number, terminal and departure time when you request a quote." },
-      { question: "How is the price for this transfer set?", answer: "You receive a quotation for your journey before you travel. The confirmed quotation sets the price and shows what it covers, so check it includes anything you need, such as extra stops or waiting time." },
-      { question: "Where can I be picked up in Qassim?", answer: "Anywhere — a home, hotel, farm, or a location in Buraidah or Unaizah. Just share your exact pickup point when booking." },
-      { question: "Can I bring farm produce or dates purchased in Qassim?", answer: "Yes. Enter your luggage in the quote form and mention any large items or produce in the message, so a vehicle with enough space can be offered in your quotation." },
-      { question: "Can we stop for a break on the way?", answer: "Ask for a rest stop when you request your quote, so it can be agreed in advance." },
-      { question: "Is there a return Riyadh to Qassim transfer?", answer: "Yes. The Riyadh to Qassim transfer covers that direction — you can add your return date in the message field when you request a quote." },
-      { question: "What information do you need when booking?", answer: "Your pickup point in Qassim, your Riyadh destination or flight details, preferred date and time, passenger count, and luggage amount." },
-      { question: "Do you serve business travel connected to agriculture and livestock trade?", answer: "Yes. Business trips are booked the same way as any other transfer — share your pickup point, destination and timing, and the price is set in the quotation you confirm." },
-      { question: "Is this transfer suitable for older travellers and children?", answer: "Tell us about any needs when you request your quote — for example, a rest stop on the way. If you are travelling with young children, ask about child seats before you confirm." },
-      { question: "Can I connect this trip from Hail?", answer: "Yes. Travellers starting further north can use the Hail to Riyadh transfer, which covers that longer journey through Qassim." },
-      { question: "Can I travel at night?", answer: "Yes, you can request a night-time departure — share your preferred pickup time when you request a quote. Support is available 24/7." },
-      { question: "Which vehicle types can I request?", answer: "The quote form lets you choose Economy, Comfort, Business, SUV, Van or Minibus. The vehicle offered for your journey is confirmed in your quotation." },
-      { question: "Can you pick me up at Qassim airport?", answer: "Yes. Pickup at Prince Naif bin Abdulaziz International Airport (Qassim) is available. Share your flight number and expected arrival time when you request a quote; the pickup time and meeting arrangements are confirmed in your quotation." },
-    ],
-    keywords: ["qassim to riyadh taxi", "buraidah to riyadh taxi", "qassim to riyadh transfer", "buraidah riyadh private car", "qassim to riyadh airport taxi"],
+      "Private car from Buraidah, Unaizah or anywhere in Qassim to Riyadh: about 350 km on Highway 65, 3¼–3½ hours, door to door or to King Khalid Airport. From SAR 600 sedan, SAR 700 Fortuner, SAR 1,200 Yukon. 24/7 on WhatsApp.",
+    lastUpdated: "2026-12-14",
+    faqs: QRY_FAQS,
   },
   {
     // Rendered by components/routes/LongDistanceRouteView.tsx; page copy lives
