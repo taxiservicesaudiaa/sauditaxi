@@ -652,7 +652,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-الرياض-الى-الجبيل",
     "enPath": "/routes/riyadh-to-jubail",
     "type": "route",
-    "h1": "تاكسي خاص من الرياض إلى الجبيل"
+    "h1": "من الرياض إلى الجبيل بسيارة خاصة"
   },
   {
     "slug": "نقل-من-الجبيل-الى-الرياض",

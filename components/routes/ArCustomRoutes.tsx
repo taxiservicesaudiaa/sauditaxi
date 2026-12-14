@@ -40,6 +40,7 @@ import { TaifJeddahRouteView } from "@/components/routes/TaifJeddahRouteView";
 import { DammamHofufRouteView } from "@/components/routes/DammamHofufRouteView";
 import { HofufDammamRouteView } from "@/components/routes/HofufDammamRouteView";
 import { QassimRiyadhRouteView } from "@/components/routes/QassimRiyadhRouteView";
+import { RiyadhJubailRouteView } from "@/components/routes/RiyadhJubailRouteView";
 import { KhobarDammamRouteView } from "@/components/routes/KhobarDammamRouteView";
 import { HofufRiyadhRouteView } from "@/components/routes/HofufRiyadhRouteView";
 import { MadinahAlulaRouteView } from "@/components/routes/MadinahAlulaRouteView";
@@ -82,6 +83,7 @@ import { TJD_AR, TJD_FAQS_AR, TJD_PHOTOS, TJD_REVIEWED } from "@/data/taif-to-je
 import { DHF_AR, DHF_FAQS_AR, DHF_PHOTOS, DHF_REVIEWED } from "@/data/dammam-to-hofuf-route";
 import { HFD_AR, HFD_FAQS_AR, HFD_PHOTOS, HFD_REVIEWED } from "@/data/hofuf-to-dammam-route";
 import { QRY_AR, QRY_FAQS_AR, QRY_PHOTOS, QRY_REVIEWED } from "@/data/qassim-to-riyadh-route";
+import { RJB_AR, RJB_FAQS_AR, RJB_PHOTOS, RJB_REVIEWED } from "@/data/riyadh-to-jubail-route";
 import { KHD_AR, KHD_FAQS_AR, KHD_PHOTOS, KHD_REVIEWED } from "@/data/khobar-to-dammam-route";
 import { HFR_AR, HFR_FAQS_AR, HFR_PHOTOS, HFR_REVIEWED } from "@/data/hofuf-to-riyadh-route";
 import { MAL_AR, MAL_FAQS_AR, MAL_PHOTOS, MAL_REVIEWED } from "@/data/madinah-to-alula-route";
@@ -420,6 +422,16 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Umrah Transfer",
     areaServed: "مكة المكرمة والمدينة المنورة",
     render: (p) => <UmrahServiceRouteView locale="ar" {...p} />,
+  },
+  "riyadh-to-jubail": {
+    h1: RJB_AR.h1,
+    summary: RJB_AR.summary,
+    faqs: RJB_FAQS_AR,
+    reviewed: RJB_REVIEWED,
+    image: RJB_PHOTOS.marina.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "الجبيل",
+    render: (p) => <RiyadhJubailRouteView locale="ar" {...p} />,
   },
   "qassim-to-riyadh": {
     h1: QRY_AR.h1,

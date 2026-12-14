@@ -8,6 +8,7 @@ import { TAIF_FAQS } from "./jeddah-to-taif-route";
 import { dammamRoutes } from "./dammam-routes";
 import { TJD, TJD_FAQS } from "./taif-to-jeddah-route";
 import { QRY, QRY_FAQS } from "./qassim-to-riyadh-route";
+import { RJB, RJB_FAQS } from "./riyadh-to-jubail-route";
 
 export type RouteCategory = "religious" | "intercity" | "border" | "airport";
 
@@ -3582,145 +3583,28 @@ const baseRoutes: Route[] = [
     faqs: [],
     keywords: ["khobar to riyadh taxi", "khobar to riyadh transfer", "khobar riyadh private car", "khobar to riyadh airport taxi", "eastern province to riyadh taxi"],
   },
+  // Rebuilt 14 Dec 2026: rendered by components/routes/RiyadhJubailRouteView.tsx (data/riyadh-to-jubail-route.ts).
   {
     slug: "riyadh-to-jubail",
     from: "Riyadh",
     to: "Jubail",
     category: "intercity",
-    // Card fields corrected 2026-11-21 (report 48): OSRM ≈457 km / ≈4.6 h.
-    distance: "450–470 km",
-    duration: "approx. 4.5 hours",
-    intro:
-      "The Riyadh to Jubail taxi is a private highway transfer from the capital to Jubail and Jubail Industrial City, one of the Kingdom's main industrial centres, used by engineers, contractors and families.",
-    about:
-      "Our private Riyadh to Jubail transfer runs east on the Riyadh–Dammam expressway (Highway 40) towards the Eastern Province before turning north up the Gulf coast to Jubail, delivering you door to door to a compound gate, office or hotel — one vehicle and a quotation you confirm before you travel.",
+    distance: "≈457 km",
+    duration: "approx. 4½ hours",
+    intro: RJB.intro,
+    about: RJB.summary,
     notes: [
-      "Door-to-door pickup anywhere in Riyadh",
-      "Direct drop-off in Jubail, including the industrial city and residential compounds",
-      "Comfortable vehicles for the roughly five-hour drive",
-      "Drop-off at the compound or facility gate you specify",
+      "Sedan from SAR 700, Toyota Fortuner from SAR 800, GMC Yukon from SAR 1,500, whole car",
+      "About 457 km to old Jubail, 471–487 km to Jubail Industrial City",
+      "Pickup anywhere in Riyadh or at King Khalid International Airport",
+      "Door to door, 24 hours a day; stops on request",
     ],
-    whoSuits: [
-      {
-        title: "Engineers and contractors starting a project",
-        description: "Door to door from Riyadh to the facility gate or contractor office, with room for tools and equipment."
-      },
-      {
-        title: "Companies moving small teams",
-        description: "One minivan, or several vehicles on one schedule, so a crew arrives together for a rotation."
-      },
-      {
-        title: "Families relocating to a Jubail compound",
-        description: "A large SUV or minivan for a full load of luggage, ending at your compound gate rather than a hotel."
-      }
-    ],
-    richLayout: {
-      journeyFlow: [
-        {
-          label: "Riyadh pickup",
-          detail: "Home, hotel, office or King Khalid Airport (RUH)."
-        },
-        {
-          label: "East on Highway 40",
-          detail: "The Riyadh–Dammam expressway across the Ad-Dahna sands."
-        },
-        {
-          label: "North up the Gulf coast",
-          detail: "Turning off before Dammam onto the busy industrial corridor."
-        },
-        {
-          label: "Jubail drop-off",
-          detail: "Town, compound gate, or the facility gate you specify."
-        }
-      ],
-      journeyFacts: [
-        {
-          label: "Route",
-          value: "Highway 40 east, then north along the Gulf coast",
-          emphasis: true
-        },
-        {
-          label: "Two Jubails",
-          value: "The older town, and Jubail Industrial City to the north"
-        },
-        {
-          label: "Site access",
-          value: "Visitor passes arranged by your employer or host"
-        },
-        {
-          label: "Busiest times",
-          value: "Industrial shift changes, early morning and late afternoon"
-        }
-      ],
-      mapOrigin: "Riyadh, Saudi Arabia",
-      mapDestination: "Jubail, Saudi Arabia",
-      mapNote: "Shown to Jubail town. Destinations inside Jubail Industrial City lie further north along the coast and depend on the facility or compound gate.",
-      pickupPoints: [
-        "Homes, hotels and offices anywhere in Riyadh",
-        "King Khalid International Airport (RUH)"
-      ],
-      dropoffPoints: [
-        "Jubail town hotels, the Corniche and Fanateer Beach area",
-        "Residential compound gates",
-        "Facility and contractor-office gates in Jubail Industrial City"
-      ]
-    },
-    relatedCitySlugs: ["riyadh", "jubail", "dammam"],
-    metaTitle: "Riyadh to Jubail Taxi Service – Reliable Private Transfer",
+    relatedCitySlugs: ["riyadh", "jubail"],
+    metaTitle: "Riyadh to Jubail Taxi & Private Car | Book Your Ride to Jubail",
     metaDescription:
-      "Private transfer from Riyadh to Jubail (~480 km, about 4 hours 45 min) with a fixed fare and door-to-door service. Reserve online or via WhatsApp.",
-    sections: [
-      {
-        heading: "Riyadh to Jubail: route overview and distance",
-        paragraphs: [
-          "The drive from Riyadh to Jubail covers approximately 480 kilometres and takes around four hours forty-five minutes in free-flowing traffic — the longest of the main Eastern Province runs from the capital, because Jubail sits roughly 100 kilometres north of Dammam along the Gulf coast. The route follows the Riyadh–Dammam expressway (Highway 40) east across the Ad-Dahna sands, then turns north up the coast instead of continuing into Dammam.",
-          "There are no toll roads on the way, so the fixed price you agree covers the whole trip. The coastal stretch towards Jubail carries much more heavy freight than the roads into Dammam or Khobar, which is where most of the variation in journey time comes from.",
-        ],
-      },
-      {
-        heading: "Jubail town or Jubail Industrial City?",
-        paragraphs: [
-          "'Jubail' covers two quite different places. The older town, with its Corniche and Fanateer Beach, is where many hotels and family homes are; Jubail Industrial City, run by the Royal Commission, stretches north along the coast and contains the plants, contractor offices and many of the residential compounds. A precise address — facility name, gate number or compound — matters far more here than in most cities.",
-          "Industrial sites and compounds control their own entry. The driver takes you to the gate you specify and follows its visitor procedure, but any site pass or visitor clearance has to be arranged by your employer or host beforehand — we can't obtain it on your behalf.",
-        ],
-      },
-      {
-        heading: "Timing around shift changes",
-        paragraphs: [
-          "Traffic on the final approach follows the industrial shift pattern: the roads into and around the plants are busiest at the main shift changes, typically early morning and late afternoon. Arriving outside those windows usually makes the last part of the drive noticeably smoother, even though it makes little difference to the desert highway.",
-          "Winter mornings can bring patchy fog on the coastal approach, so very early arrivals are worth an extra allowance in the plan.",
-        ],
-      },
-      {
-        heading: "Work teams, equipment and family moves",
-        paragraphs: [
-          "Individual engineers and contractors usually choose a comfort sedan or SUV, while companies moving a small team often book a minivan so everyone arrives at the same gate together. For larger crew rotations, several vehicles can be arranged to leave together on one schedule.",
-          "If you're carrying tools, samples or bulky equipment, mention it when booking so we send a vehicle with enough luggage space. Families relocating to or from a Jubail compound with a lot of luggage are best served by a full-size SUV or minivan. If your base is actually Dammam or Khobar, see our <a href='/routes/riyadh-to-dammam'>Riyadh to Dammam</a> or <a href='/routes/riyadh-to-khobar'>Riyadh to Khobar</a> transfers instead — both are about an hour shorter.",
-        ],
-      },
-      {
-        heading: "Booking your Riyadh to Jubail transfer",
-        paragraphs: [
-          "Send your Riyadh pickup address, your Jubail destination (including the compound name or facility gate), the date and time you want to leave, and how many passengers and bags are travelling. We reply with a fixed price for the whole journey and a suggested vehicle.",
-          "No payment is needed to receive a quote. The payment method and any deposit are confirmed when you book, and cancellation terms for your booking are shared at the same time — see our <a href='/terms-and-conditions'>terms and conditions</a>. Request your quote on WhatsApp or through the <a href='/get-quote'>get a quote</a> form.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How far is Jubail from Riyadh, and how long does the drive take?", answer: "The distance is approximately 480 kilometres, and the drive takes about four hours forty-five minutes in free-flowing traffic — slightly longer than the Riyadh–Dammam or Riyadh–Khobar runs, since Jubail sits roughly 100 kilometres further north along the coast." },
-      { question: "Can you drop me at a specific gate inside Jubail Industrial City?", answer: "Yes. Yes — give the facility name and gate number when booking and the driver takes you to that gate. Entry beyond it depends on the site's own security, so any visitor pass needs to be arranged by your employer or host in advance." },
-      { question: "Is the fare fixed regardless of the industrial traffic near Jubail?", answer: "Yes. The price is agreed before you travel and covers the complete journey, including any delay from heavier freight traffic on the final approach, with no meter, no surge, and no toll charges." },
-      { question: "Do you handle residential compound access procedures?", answer: "Each compound runs its own gate procedure — usually a visitor registration by the resident or the compound office. Share the compound name and any instructions you've been given, and the driver follows them on arrival." },
-      { question: "What's the best time of day to arrive in Jubail?", answer: "Avoiding the immediate shift-change windows at the major industrial facilities — typically early morning and late afternoon — tends to make the final approach into the city smoother, though it doesn't meaningfully affect the desert-highway portion of the drive." },
-      { question: "Can a small work team travel together in one vehicle?", answer: "Yes, a minivan comfortably seats a small team together with luggage, and for larger crew moves we can coordinate multiple vehicles departing on the same schedule." },
-      { question: "Are rest stops included on this longer route?", answer: "Yes, given the near-five-hour distance we build in a rest stop as needed, at no extra cost since the fare is fixed." },
-      { question: "Is coastal fog a concern near Jubail?", answer: "Winter mornings occasionally bring patchy fog on the coastal approach specifically, slightly more often than further south near Dammam, which we factor into early-morning scheduling but which doesn't meaningfully affect an air-conditioned private vehicle." },
-      { question: "How does this differ from a Riyadh to Dammam or Khobar transfer?", answer: "Jubail is roughly an hour further north along the coast from both Dammam and Khobar, so it's a genuinely longer drive with its own final-approach considerations around industrial traffic. Book based on your actual destination city." },
-      { question: "What information do you need when booking?", answer: "Your Riyadh pickup point, your exact Jubail destination including compound or facility gate name, preferred date and time, passenger count, and luggage amount." },
-      { question: "Is a return Jubail to Riyadh transfer available?", answer: "Yes, we cover both directions — see our <a href='/routes/jubail-to-riyadh'>Jubail to Riyadh</a> page to book the return leg." },
-      { question: "Are vehicles suitable for engineers travelling with equipment or tools?", answer: "Yes, our SUVs and minivans have ample luggage space for work equipment in addition to personal bags — let us know at booking if you're carrying anything unusually bulky so we assign the right vehicle." },
-    ],
-    keywords: ["riyadh to jubail taxi", "riyadh to jubail transfer", "riyadh jubail private car", "riyadh to jubail industrial city taxi", "riyadh eastern province jubail transfer"],
+      "Private car from Riyadh to Jubail: about 457 km on Highway 40, 4½ hours, door to door to old Jubail or Jubail Industrial City. From SAR 700 sedan, SAR 800 Fortuner, SAR 1,500 Yukon, whole car. 24/7 on WhatsApp.",
+    lastUpdated: "2026-12-14",
+    faqs: RJB_FAQS,
   },
   {
     // Rendered by components/routes/JubailRiyadhRouteView.tsx; page copy lives
