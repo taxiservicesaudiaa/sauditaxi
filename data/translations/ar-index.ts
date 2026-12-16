@@ -1960,7 +1960,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-الخبر-الى-مطار-الدمام",
     "enPath": "/routes/khobar-to-dammam-airport",
     "type": "route",
-    "h1": "نقل خاص من الخبر إلى مطار الدمام"
+    "h1": "من الخبر إلى مطار الدمام بسيارة خاصة"
   },
   {
     "slug": "نقل-من-الجبيل-الى-مطار-الدمام",

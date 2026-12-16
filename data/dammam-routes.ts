@@ -4,6 +4,7 @@ import { DMM_ABQAIQ_FAQS } from "./dammam-airport-to-abqaiq-route";
 import { DKH, DKH_FAQS } from "./dammam-to-khobar-route";
 import { KHD, KHD_FAQS } from "./khobar-to-dammam-route";
 import { DHF, DHF_FAQS } from "./dammam-to-hofuf-route";
+import { KDB, KDB_FAQS } from "./khobar-to-dammam-airport-route";
 import { HFD, HFD_FAQS } from "./hofuf-to-dammam-route";
 
 /**
@@ -682,38 +683,28 @@ export const dammamRoutes: Route[] = [
   },
 
   // ── King Fahd Airport (DMM) ↔ nearby cities (Phase 5) ────────────────────
+  // Rebuilt 16 Dec 2026: rendered by components/routes/KhobarDmmRouteView.tsx (data/khobar-to-dammam-airport-route.ts).
   {
     slug: "khobar-to-dammam-airport",
     from: "Al Khobar",
     to: "Dammam Airport",
     category: "airport",
-    distance: "35 km",
-    duration: "30 min",
-    lastUpdated: "2026-08-05",
-    intro:
-      "The Al Khobar to King Fahd Airport taxi is a quick, reliable private transfer from the waterfront city to Dammam's airport, timed to your flight.",
-    about:
-      "Our private Al Khobar to King Fahd International Airport transfer covers the 35-kilometre run in about 30 minutes, with pickup from your hotel or office in Khobar and a price agreed before you travel that stays the same whatever the traffic on the day. Given the airport's large land area, we build in extra time for the walk to check-in.",
+    distance: "≈58 km",
+    duration: "approx. 45 min",
+    lastUpdated: "2026-12-16",
+    intro: KDB.intro,
+    about: KDB.summary,
     notes: [
-      "Door-to-door pickup from any Al Khobar hotel or office",
-      "Pickup timed to your flight departure",
-      "Price agreed before you travel, with no surge pricing",
-      "Reverse King Fahd Airport to Al Khobar transfers available",
+      "Sedan from SAR 200, Toyota Fortuner from SAR 250, whole car",
+      "About 58 km from central Khobar to King Fahd International Airport, roughly 45 minutes",
+      "Pickup anywhere in Al Khobar or Dhahran, 24 hours a day",
+      "Drivers speak Arabic and Urdu",
     ],
     relatedCitySlugs: ["khobar", "dammam"],
-    metaTitle: "Private Taxi: Al Khobar to Dammam Airport (DMM)",
+    metaTitle: "Khobar to Dammam Airport Taxi & Private Car | Book Your Airport Ride",
     metaDescription:
-      "Travel from Al Khobar to Dammam Airport (35 km, about 30 min) in a comfortable private vehicle with a professional driver. No shared rides, sedan from 200 SAR.",
-    faqs: [
-      { question: "How long does the drive from Al Khobar to King Fahd Airport take?", answer: "It is about 35 kilometres, typically a 30-minute drive, though we add extra buffer time given the airport's large size." },
-      { question: "How early should I leave my Khobar hotel for my flight?", answer: "Aim to reach the terminal about three hours before an international flight and two hours before a domestic one, then add the drive time and a traffic buffer." },
-      { question: "Will the driver collect me from my hotel lobby?", answer: "Yes, this is a door-to-door pickup from any Al Khobar hotel or office entrance." },
-      { question: "Does the fare change with traffic?", answer: "No. The price is agreed before you travel with no meter or surge pricing." },
-      { question: "What vehicle should I choose for Al Khobar to Dammam Airport?", answer: "A standard sedan suits most solo and business travellers on this short hop; for families or groups with extra luggage, a larger SUV or van is available — mention your group size when requesting a quote." },
-      { question: "Is the 30 min journey time from Al Khobar to Dammam Airport accurate at busy times?", answer: "30 min reflects normal traffic conditions; peak commuting hours can add a few minutes, though the price agreed before travel stays the same." },
-      { question: "Can I book the Al Khobar to Dammam Airport transfer for early morning or late night?", answer: "Yes, this route is available 24/7 with the same door-to-door service at any hour." },
-      { question: "Is this a shared ride or a private taxi from Al Khobar to Dammam Airport?", answer: "It's a fully private transfer for your booking only — no shared rides and no stops for other passengers." },
-    ],
+      "Private car from Al Khobar or Dhahran to King Fahd International Airport (DMM): about 58 km, 45 minutes, door to the terminal, with a leave-by guide for your flight. From SAR 200 sedan, SAR 250 Toyota Fortuner. 24/7 on WhatsApp.",
+    faqs: KDB_FAQS,
   },
   {
     slug: "dammam-airport-to-dhahran",
