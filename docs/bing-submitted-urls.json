@@ -1506,5 +1506,24 @@
         "https://saudiprivatetransfers.com/ar/%D8%AA%D8%A7%D9%83%D8%B3%D9%8A-%D9%85%D9%86-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%B9%D9%84%D8%A7"
       ]
     }
+  ],
+  "submissions": [
+    {
+      "submittedAt": "2026-12-16T16:49:11Z",
+      "method": "IndexNow (bing.com/indexnow)",
+      "note": "Rebuilt AlUla to Riyadh, Dammam to Jubail, Dammam to Qatar border, Dammam Airport to Jubail (EN + AR); Riyadh to Dammam fare update (EN + AR)",
+      "urls": [
+        "https://saudiprivatetransfers.com/routes/alula-to-riyadh",
+        "https://saudiprivatetransfers.com/ar/%D9%86%D9%82%D9%84-%D9%85%D9%86-%D8%A7%D9%84%D8%B9%D9%84%D8%A7-%D8%A7%D9%84%D9%89-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6",
+        "https://saudiprivatetransfers.com/routes/dammam-to-jubail",
+        "https://saudiprivatetransfers.com/ar/%D9%86%D9%82%D9%84-%D9%85%D9%86-%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D9%89-%D8%A7%D9%84%D8%AC%D8%A8%D9%8A%D9%84",
+        "https://saudiprivatetransfers.com/routes/dammam-to-qatar-border",
+        "https://saudiprivatetransfers.com/ar/%D9%86%D9%82%D9%84-%D9%85%D9%86-%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D9%89-%D9%85%D9%86%D9%81%D8%B0-%D8%B3%D9%84%D9%88%D9%89-%D9%82%D8%B7%D8%B1",
+        "https://saudiprivatetransfers.com/routes/riyadh-to-dammam",
+        "https://saudiprivatetransfers.com/ar/%D8%AA%D8%A7%D9%83%D8%B3%D9%8A-%D9%85%D9%86-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D8%A5%D9%84%D9%89-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D9%85",
+        "https://saudiprivatetransfers.com/routes/dammam-airport-to-jubail",
+        "https://saudiprivatetransfers.com/ar/%D9%86%D9%82%D9%84-%D9%85%D9%86-%D9%85%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D9%89-%D8%A7%D9%84%D8%AC%D8%A8%D9%8A%D9%84"
+      ]
+    }
   ]
 }
