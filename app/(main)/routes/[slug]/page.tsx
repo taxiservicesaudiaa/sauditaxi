@@ -127,6 +127,10 @@ import { RiyadhJubailRouteView } from "@/components/routes/RiyadhJubailRouteView
 import { DmmKhobarRouteView } from "@/components/routes/DmmKhobarRouteView";
 import { KhobarDmmRouteView } from "@/components/routes/KhobarDmmRouteView";
 import { RiyadhAlulaRouteView } from "@/components/routes/RiyadhAlulaRouteView";
+import { AlulaRiyadhRouteView } from "@/components/routes/AlulaRiyadhRouteView";
+import { DammamJubailRouteView } from "@/components/routes/DammamJubailRouteView";
+import { DammamQatarBorderRouteView } from "@/components/routes/DammamQatarBorderRouteView";
+import { DmmJubailRouteView } from "@/components/routes/DmmJubailRouteView";
 import { KhobarDammamRouteView } from "@/components/routes/KhobarDammamRouteView";
 import { HofufRiyadhRouteView } from "@/components/routes/HofufRiyadhRouteView";
 import { MadinahAlulaRouteView } from "@/components/routes/MadinahAlulaRouteView";
@@ -442,6 +446,14 @@ export default async function RoutePage({
           <KuwaitCityDammamRouteView faqs={longPage.faqs} crumbs={crumbs} />
         ) : longPage.view === "kwi-dammam" ? (
           <KwiDammamRouteView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "dmm-jubail" ? (
+          <DmmJubailRouteView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "dammam-qatar-border" ? (
+          <DammamQatarBorderRouteView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "dammam-jubail" ? (
+          <DammamJubailRouteView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "alula-riyadh" ? (
+          <AlulaRiyadhRouteView faqs={longPage.faqs} crumbs={crumbs} />
         ) : longPage.view === "riyadh-alula" ? (
           <RiyadhAlulaRouteView faqs={longPage.faqs} crumbs={crumbs} />
         ) : longPage.view === "khobar-dmm" ? (

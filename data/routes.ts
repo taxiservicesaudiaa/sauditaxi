@@ -11,6 +11,8 @@ import { QRY, QRY_FAQS } from "./qassim-to-riyadh-route";
 import { RJB, RJB_FAQS } from "./riyadh-to-jubail-route";
 import { DKB, DKB_FAQS } from "./dammam-airport-to-khobar-route";
 import { RAL, RAL_FAQS } from "./riyadh-to-alula-route";
+import { ALR, ALR_FAQS } from "./alula-to-riyadh-route";
+import { DQB, DQB_FAQS } from "./dammam-to-qatar-border-route";
 
 export type RouteCategory = "religious" | "intercity" | "border" | "airport";
 
@@ -265,7 +267,7 @@ const baseRoutes: Route[] = [
   {
     slug: "riyadh-to-dammam",
     metaTitle: "Riyadh to Dammam Taxi & Private Transfer | Book Now",
-    metaDescription: "Private car from your Riyadh door to Dammam: sedan from 700 SAR, SUV from 1,000 SAR one way for the whole car. About 4 hours on Highway 40. Book 24/7 on WhatsApp.",
+    metaDescription: "Private car from your Riyadh door to Dammam: sedan from 550 SAR, Fortuner from 700, van from 750, Yukon from 1,000 SAR one way for the whole car. About 4 hours on Highway 40. Book 24/7 on WhatsApp.",
     from: "Riyadh",
     to: "Dammam",
     category: "intercity",
@@ -4661,40 +4663,30 @@ const baseRoutes: Route[] = [
     ],
     keywords: ["jeddah to alula taxi", "jeddah to alula private transfer", "luxury transfer jeddah to alula", "jeddah alula car service"],
   },
+  // Rebuilt 16 Dec 2026: rendered by components/routes/AlulaRiyadhRouteView.tsx (data/alula-to-riyadh-route.ts).
   {
     slug: "alula-to-riyadh",
-    metaTitle: "AlUla to Riyadh Transfer – Private Chauffeur Service",
-    metaDescription: "Reserve a private car from AlUla to Riyadh (about 1,030–1,040 km, roughly 10.5–11 hours of driving). Comfortable vehicles for solo travellers, families and small groups.",
     from: "AlUla",
     to: "Riyadh",
     category: "intercity",
-    // OSRM 1,032–1,033 km / 10.9–11.0 h; Valhalla 1,038–1,039 km / 10.3–10.4 h (25 Nov 2026).
+    // OSRM 1,032.5 km / 10.9 h (16 Dec 2026); Valhalla 1,038–1,039 km / 10.3–10.4 h (25 Nov 2026).
     distance: "1,030–1,040 km",
     duration: "10.5–11 hours",
-    intro:
-      "Private long-distance chauffeur service from AlUla heritage resorts to Riyadh city center, business districts, and King Khalid Airport.",
-    about:
-      "Conclude your AlUla holiday or cultural tour with a private, stress-free overland transfer to Riyadh. Our experienced drivers collect you directly from your AlUla villa or hotel and transport you across the heart of the Kingdom to any Riyadh address, offering spacious seating, climate control, and flexible stops.",
+    intro: ALR.intro,
+    about: ALR.summary,
     notes: [
-      "Door-to-door pickup from all AlUla resorts and Old Town properties",
-      "Direct drop-off at any Riyadh hotel, corporate headquarters, or RUH airport",
-      "Comfortable long-distance vehicles with large luggage capacity",
-      "Available for single travellers, private groups, and families",
+      "Sedan from SAR 1,700 for the whole car; larger cars on request",
+      "About 1,033 km: Highway 70 to Hail, then Highway 65 through Qassim",
+      "Pickup at any AlUla hotel or resort; drop-off anywhere in Riyadh or at King Khalid Airport",
+      "One long day, 24/7, with stops whenever you ask",
     ],
-    relatedCitySlugs: ["riyadh", "madinah"],
-    lastUpdated: "2026-08-16",
-    sections: [
-      {
-        heading: "AlUla to Riyadh: Crossing the historic central plains",
-        paragraphs: [
-          "The highway route of about 1,030–1,040 km connects AlUla through Hail and Qassim into Riyadh, with roughly 10.5–11 hours of driving. Relax in a spacious cabin with personalized stops at modern highway facilities.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How long does the transfer from AlUla to Riyadh take?", answer: "The journey covers about 1,030–1,040 km and typically takes roughly 10.5–11 hours of driving, plus rest and meal stops." },
-      { question: "Can we request stops in Hail or Qassim along the way?", answer: "Yes, route stops for meals and sightseeing can be arranged when booking your private transfer." },
-    ],
+    relatedCitySlugs: ["alula", "riyadh"],
+    metaTitle: "AlUla to Riyadh Taxi & Private Car | Book Your Ride Home to Riyadh",
+    metaDescription:
+      "AlUla to Riyadh by private car: about 1,033 km, 10½–11 hours via Hail and Qassim, from your AlUla hotel or resort to your door in Riyadh or King Khalid Airport. From SAR 1,700 for the whole car. 24/7 on WhatsApp.",
+    lastUpdated: "2026-12-16",
+    sections: [],
+    faqs: ALR_FAQS,
     keywords: ["alula to riyadh taxi", "alula to riyadh private transfer", "chauffeur alula to riyadh", "car service alula riyadh"],
   },
   {
@@ -5742,59 +5734,31 @@ const baseRoutes: Route[] = [
     keywords: ["jizan to riyadh taxi", "jazan to riyadh private transfer", "jizan to riyadh by road", "jizan riyadh distance"],
   },
 
+  // Rebuilt 16 Dec 2026: rendered by components/routes/DammamQatarBorderRouteView.tsx (data/dammam-to-qatar-border-route.ts).
   {
     slug: "dammam-to-qatar-border",
-    metaTitle: "Dammam to Qatar Border Taxi – Private Cross-Border Transfer",
-    metaDescription: "Travel from Dammam to Qatar Border (300 km, 3 hours) in a private vehicle, crossing via the Salwa border crossing. Fixed price, professional driver.",
     from: "Dammam",
     to: "Qatar Border",
     category: "border",
-    distance: "300 km",
-    duration: "3 hours",
-    intro:
-      "This page is specifically for travellers who need a private car to the Salwa border crossing itself — not a taxi that continues on into Qatar, since Salwa is a land border with its own separate immigration, customs, and vehicle checks on each side.",
-    about:
-      "Our private Dammam to Qatar border transfer collects you from your hotel, residence, or King Fahd Airport in the Eastern Province and drives you directly to the Salwa border crossing (Abu Samra on the Qatari side). We're upfront that the service ends at the crossing — onward transport into Qatar is a separate arrangement.",
+    // OSRM 233.1 km / 167 min to the Saudi side of Salwa (16 Dec 2026); Valhalla 232.4 km / 151 min (30 Nov 2026).
+    distance: "≈233 km",
+    duration: "2.5–3 hours",
+    intro: DQB.intro,
+    about: DQB.summary,
     notes: [
-      "Door-to-door pickup across Dammam, Khobar, Dhahran, and King Fahd Airport",
-      "Drop-off at the Saudi-side Salwa crossing point only",
-      "The crossing operates 24 hours a day, seven days a week",
-      "Onward Qatar transport arranged separately — this transfer ends at the crossing",
+      "Sedan from SAR 500, Toyota Fortuner from SAR 1,000, GMC Yukon from SAR 2,000, whole car",
+      "About 233 km from central Dammam on Highway 95, the Khobar–Salwa coastal road",
+      "Drop-off on the Saudi side of Salwa; Qatar-side transport is separate",
+      "Pickups across Dammam, Khobar, Dhahran, Qatif and King Fahd Airport, 24/7",
     ],
     relatedCitySlugs: ["dammam", "khobar", "hofuf"],
-    lastUpdated: "2026-08-16",
-    sections: [
-      {
-        heading: "A border-only transfer from the Eastern Province",
-        paragraphs: [
-          "It's worth being precise about what this route covers: this is a private transfer from Dammam to the Salwa crossing itself, not a through-service into Doha. Land border crossings between Saudi Arabia and Qatar involve separate immigration and vehicle checks on each side, so this transfer brings you to the crossing and stops there, with a Qatar-side vehicle needed for the onward journey.",
-          "The drive covers about 300 kilometres south via Hofuf and takes roughly three hours in free-flowing traffic. There are no tolls on Saudi highways, so the fixed price you agree before travelling covers the full journey to the crossing.",
-        ],
-      },
-      {
-        heading: "What to expect at the Salwa crossing",
-        paragraphs: [
-          "Salwa is Saudi Arabia's only land border with Qatar, and it operates 24 hours a day, seven days a week. Crossing typically involves biometric checks (fingerprints, an eye scan, and a photo) at the Saudi immigration building, followed by a separate vehicle-documentation and insurance check.",
-          "For full detail on passports, visas, and current entry requirements on the Qatari side, see our <a href='/border-transfers/qatar-border'>Qatar border transfer guide</a> before you travel — requirements at land borders can change.",
-        ],
-      },
-      {
-        heading: "Vehicle options and pickup across the Eastern Province",
-        paragraphs: [
-          "We collect from any hotel, residence, or office in Dammam, Khobar, or Dhahran, and can also start from King Fahd International Airport if you're arriving by air first. A comfortable sedan suits solo or paired travellers; an SUV or van suits families or groups with more luggage for the drive.",
-          "If you have a specific Doha meeting time, build in a realistic buffer for the border process itself beyond the three-hour drive — biometric and vehicle checks add time, and it varies by how busy the crossing is when you arrive.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "Does this service continue into Doha?", answer: "No — this transfer takes you to the Salwa crossing itself; onward travel into Qatar needs a separate Qatar-side arrangement, since land border crossings require a vehicle change on each side." },
-      { question: "How far is the Qatar border from Dammam?", answer: "The Salwa border crossing is approximately 300 km from Dammam via Hofuf, taking around 3 hours by private car in free-flowing conditions." },
-      { question: "Do you pick up from Khobar and Dhahran for the Qatar border?", answer: "Yes, we provide door-to-door collection across all Eastern Province cities including Khobar, Dhahran, and Dammam, and can also start from King Fahd Airport." },
-      { question: "What happens after drop-off at Salwa?", answer: "You'll go through Saudi exit immigration and vehicle/customs checks at the crossing, then continue on the Qatari side (Abu Samra) into Qatar — tell us your onward plans when booking and we can advise on arranging that connection." },
-      { question: "Is the Salwa crossing open 24 hours?", answer: "Yes, it operates 24 hours a day, seven days a week, so there's no fixed window you need to arrive within." },
-      { question: "What documents do I need to cross to Qatar?", answer: "A valid passport and the appropriate Qatar entry permission; the crossing process also includes biometric checks on the Saudi side. See our Qatar border transfer guide for full current requirements before you travel." },
-    ],
-    keywords: ["dammam to qatar border taxi", "dammam to salwa border transfer", "dammam to abu samra taxi"],
+    metaTitle: "Dammam to Qatar Border Taxi & Private Car | Book Your Ride to Salwa",
+    metaDescription:
+      "Dammam to the Qatar border by private car: about 233 km, 2½–3 hours on the Khobar–Salwa coastal road to the Saudi side of Salwa. From SAR 500 for the whole car. Pickups in Dammam, Khobar and Dhahran, 24/7 on WhatsApp.",
+    lastUpdated: "2026-12-16",
+    sections: [],
+    faqs: DQB_FAQS,
+    keywords: ["dammam to qatar border taxi", "dammam to salwa border transfer", "dammam to abu samra taxi", "dammam salwa distance"],
   },
 
   // ── Phase 1 Expansion Routes ─────────────────────────────────────────────

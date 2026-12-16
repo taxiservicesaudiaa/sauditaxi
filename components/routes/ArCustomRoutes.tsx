@@ -44,6 +44,10 @@ import { RiyadhJubailRouteView } from "@/components/routes/RiyadhJubailRouteView
 import { DmmKhobarRouteView } from "@/components/routes/DmmKhobarRouteView";
 import { KhobarDmmRouteView } from "@/components/routes/KhobarDmmRouteView";
 import { RiyadhAlulaRouteView } from "@/components/routes/RiyadhAlulaRouteView";
+import { AlulaRiyadhRouteView } from "@/components/routes/AlulaRiyadhRouteView";
+import { DammamJubailRouteView } from "@/components/routes/DammamJubailRouteView";
+import { DammamQatarBorderRouteView } from "@/components/routes/DammamQatarBorderRouteView";
+import { DmmJubailRouteView } from "@/components/routes/DmmJubailRouteView";
 import { KhobarDammamRouteView } from "@/components/routes/KhobarDammamRouteView";
 import { HofufRiyadhRouteView } from "@/components/routes/HofufRiyadhRouteView";
 import { MadinahAlulaRouteView } from "@/components/routes/MadinahAlulaRouteView";
@@ -90,6 +94,10 @@ import { RJB_AR, RJB_FAQS_AR, RJB_PHOTOS, RJB_REVIEWED } from "@/data/riyadh-to-
 import { DKB_AR, DKB_FAQS_AR, DKB_PHOTOS, DKB_REVIEWED } from "@/data/dammam-airport-to-khobar-route";
 import { KDB_AR, KDB_FAQS_AR, KDB_PHOTOS, KDB_REVIEWED } from "@/data/khobar-to-dammam-airport-route";
 import { RAL_AR, RAL_FAQS_AR, RAL_PHOTOS, RAL_REVIEWED } from "@/data/riyadh-to-alula-route";
+import { ALR_AR, ALR_FAQS_AR, ALR_PHOTOS, ALR_REVIEWED } from "@/data/alula-to-riyadh-route";
+import { DJB_AR, DJB_FAQS_AR, DJB_PHOTOS, DJB_REVIEWED } from "@/data/dammam-to-jubail-route";
+import { DQB_AR, DQB_FAQS_AR, DQB_PHOTOS, DQB_REVIEWED } from "@/data/dammam-to-qatar-border-route";
+import { DMJ_AR, DMJ_FAQS_AR, DMJ_PHOTOS, DMJ_REVIEWED } from "@/data/dammam-airport-to-jubail-route";
 import { KHD_AR, KHD_FAQS_AR, KHD_PHOTOS, KHD_REVIEWED } from "@/data/khobar-to-dammam-route";
 import { HFR_AR, HFR_FAQS_AR, HFR_PHOTOS, HFR_REVIEWED } from "@/data/hofuf-to-riyadh-route";
 import { MAL_AR, MAL_FAQS_AR, MAL_PHOTOS, MAL_REVIEWED } from "@/data/madinah-to-alula-route";
@@ -428,6 +436,46 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Umrah Transfer",
     areaServed: "مكة المكرمة والمدينة المنورة",
     render: (p) => <UmrahServiceRouteView locale="ar" {...p} />,
+  },
+  "dammam-airport-to-jubail": {
+    h1: DMJ_AR.h1,
+    summary: DMJ_AR.summary,
+    faqs: DMJ_FAQS_AR,
+    reviewed: DMJ_REVIEWED,
+    image: DMJ_PHOTOS.apron.src,
+    serviceType: "Airport Transfer",
+    areaServed: "مطار الملك فهد الدولي والجبيل",
+    render: (p) => <DmmJubailRouteView locale="ar" {...p} />,
+  },
+  "dammam-to-qatar-border": {
+    h1: DQB_AR.h1,
+    summary: DQB_AR.summary,
+    faqs: DQB_FAQS_AR,
+    reviewed: DQB_REVIEWED,
+    image: DQB_PHOTOS.road.src,
+    serviceType: "Border Transfer",
+    areaServed: "الدمام والخبر والظهران وسلوى",
+    render: (p) => <DammamQatarBorderRouteView locale="ar" {...p} />,
+  },
+  "dammam-to-jubail": {
+    h1: DJB_AR.h1,
+    summary: DJB_AR.summary,
+    faqs: DJB_FAQS_AR,
+    reviewed: DJB_REVIEWED,
+    image: DJB_PHOTOS.aerial.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "الدمام والجبيل",
+    render: (p) => <DammamJubailRouteView locale="ar" {...p} />,
+  },
+  "alula-to-riyadh": {
+    h1: ALR_AR.h1,
+    summary: ALR_AR.summary,
+    faqs: ALR_FAQS_AR,
+    reviewed: ALR_REVIEWED,
+    image: ALR_PHOTOS.oldTown.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "العلا والرياض",
+    render: (p) => <AlulaRiyadhRouteView locale="ar" {...p} />,
   },
   "riyadh-to-alula": {
     h1: RAL_AR.h1,

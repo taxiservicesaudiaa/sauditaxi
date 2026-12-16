@@ -6,6 +6,8 @@ import { KHD, KHD_FAQS } from "./khobar-to-dammam-route";
 import { DHF, DHF_FAQS } from "./dammam-to-hofuf-route";
 import { KDB, KDB_FAQS } from "./khobar-to-dammam-airport-route";
 import { HFD, HFD_FAQS } from "./hofuf-to-dammam-route";
+import { DJB, DJB_FAQS } from "./dammam-to-jubail-route";
+import { DMJ, DMJ_FAQS } from "./dammam-airport-to-jubail-route";
 
 /**
  * Dammam ↔ nearby-city and King Fahd Airport ↔ nearby-city route pages.
@@ -129,38 +131,30 @@ export const dammamRoutes: Route[] = [
       { question: "Can I book the Dhahran to Dammam transfer for early morning or late night?", answer: "Yes, this route is available 24/7 with the same fixed-price, door-to-door standard at any hour." },
     ],
   },
+  // Rebuilt 16 Dec 2026: rendered by components/routes/DammamJubailRouteView.tsx (data/dammam-to-jubail-route.ts).
   {
     slug: "dammam-to-jubail",
     from: "Dammam",
     to: "Jubail",
     category: "intercity",
-    distance: "85–110 km",
-    duration: "1–1.5 hours",
-    lastUpdated: "2026-08-05",
-    intro:
-      "The Dammam to Jubail taxi is a comfortable private transfer to the Kingdom's largest industrial city, popular with engineers, contractors and petrochemical-sector visitors.",
-    about:
-      "Jubail lies about 85–110 kilometres north of Dammam along the Gulf coast highway, depending on whether you are going to old Jubail or Jubail Industrial City. The drive typically takes about 1–1.5 hours and is regularly used by contractors, project staff and business visitors travelling to the Royal Commission area, Jubail Industrial City, or Fanateer Beach, with fixed pricing and no shift-schedule surprises.",
+    // OSRM 16 Dec 2026: central Dammam → old Jubail 84.0 km / 59 min; → Royal Commission 100.2 km / 69 min.
+    distance: "84–100 km",
+    duration: "about 1–1¼ hours",
+    lastUpdated: "2026-12-16",
+    intro: DJB.intro,
+    about: DJB.summary,
     notes: [
-      "Popular with contractors and project-site staff",
-      "Fixed pricing for shift-schedule and on-call travel",
-      "Comfortable vehicles for the highway drive north",
-      "Reverse Jubail to Dammam transfers available",
+      "Sedan from SAR 450, van from SAR 700, Toyota Fortuner from SAR 800, whole car",
+      "About 84 km to old Jubail, about 100 km to Jubail Industrial City",
+      "Dhahran–Jubail Expressway past Saihat, Qatif and Safwa",
+      "Door to door, 24 hours a day; stops on request",
     ],
     relatedCitySlugs: ["dammam", "jubail"],
-    metaTitle: "Dammam to Jubail Taxi Service – Reliable Private Transfer",
+    metaTitle: "Dammam to Jubail Taxi & Private Car | Book Your Ride to Jubail",
     metaDescription:
-      "Book a private taxi from Dammam to Jubail (about 85–110 km, typically 1–1.5 hours). Professional driver, comfortable vehicle, fixed price agreed before you travel.",
-    faqs: [
-      { question: "How long does the drive from Dammam to Jubail take?", answer: "It is about 85–110 kilometres north along the Gulf coast highway, depending on your destination in Jubail, typically about 1–1.5 hours with ordinary traffic." },
-      { question: "Do you serve Jubail Industrial City and the Royal Commission area?", answer: "Yes, drivers regularly take business and project visitors directly to offices and facilities within Jubail Industrial City and the Royal Commission district." },
-      { question: "Can I book a transfer for an early shift start?", answer: "Yes. We operate 24/7 and are used to early-morning and late-night pickups tied to project and shift schedules." },
-      { question: "Is the price fixed for the full journey?", answer: "Yes, the fare is agreed before you travel with no meter, regardless of traffic on the highway." },
-      { question: "Can I book the Dammam to Jubail transfer for early morning or late night?", answer: "Yes, this route is available 24/7 with the same fixed-price, door-to-door standard at any hour." },
-      { question: "Is this a shared ride or a private taxi from Dammam to Jubail?", answer: "It's a fully private transfer for your booking only — no shared rides and no stops for other passengers." },
-      { question: "Do you offer this transfer for business travel between Dammam and Jubail?", answer: "Yes, this short hop is popular with business travellers moving between offices or meetings — we can also set up a regular booking arrangement for frequent trips." },
-      { question: "How far in advance should I book the Dammam to Jubail taxi?", answer: "Same-day booking is usually available for this short route, though booking a little ahead gives more vehicle choice at busy times." },
-    ],
+      "Dammam to Jubail by private car: about 84 km to old Jubail and 100 km to Jubail Industrial City, about an hour on the Dhahran–Jubail Expressway. From SAR 450 sedan, SAR 700 van, SAR 800 Fortuner. 24/7 on WhatsApp.",
+    sections: [],
+    faqs: DJB_FAQS,
   },
   {
     slug: "jubail-to-dammam",
@@ -772,38 +766,30 @@ export const dammamRoutes: Route[] = [
       { question: "Do you offer this transfer for business travel between Dhahran and Dammam Airport?", answer: "Yes, this short hop is popular with business travellers moving between offices or meetings — we can also set up a regular booking arrangement for frequent trips." },
     ],
   },
+  // Rebuilt 16 Dec 2026: rendered by components/routes/DmmJubailRouteView.tsx (data/dammam-airport-to-jubail-route.ts).
   {
     slug: "dammam-airport-to-jubail",
     from: "Dammam Airport",
     to: "Jubail",
     category: "airport",
-    distance: "70 km",
-    duration: "50 min",
-    lastUpdated: "2026-08-05",
-    intro:
-      "The King Fahd Airport to Jubail taxi is a private transfer from arrivals directly to the Kingdom's largest industrial city, popular with contractors and project staff.",
-    about:
-      "From King Fahd International Airport to Jubail Industrial City is about 70 kilometres, and our private transfer takes roughly 50 minutes, with meet and greet, flight tracking, and a fixed price agreed before you travel — ideal for fly-in project staff and business visitors.",
+    // OSRM 16 Dec 2026: King Fahd International Airport → old Jubail 79.3 km / 60 min; → Royal Commission 95.5 km / 70 min.
+    distance: "79–96 km",
+    duration: "about 1–1¼ hours",
+    lastUpdated: "2026-12-16",
+    intro: DMJ.intro,
+    about: DMJ.summary,
     notes: [
-      "Meet-and-greet pickup at King Fahd Airport (DMM)",
-      "Direct drop-off at Jubail Industrial City or the Royal Commission area",
-      "Flight-tracked pickup with free wait time",
-      "Reverse Jubail to King Fahd Airport transfers available",
+      "Sedan from SAR 450, van from SAR 700, Toyota Fortuner from SAR 800, whole car",
+      "About 79 km to old Jubail, about 93–96 km to Jubail Industrial City",
+      "Airport road east, then the Dhahran–Jubail Expressway north",
+      "Pickup at King Fahd International Airport, 24 hours a day; stops on request",
     ],
     relatedCitySlugs: ["dammam", "jubail"],
-    metaTitle: "Private Taxi: Dammam Airport to Jubail",
+    metaTitle: "Dammam Airport to Jubail Taxi & Private Car | Book Your Airport Ride",
     metaDescription:
-      "Travel from Dammam Airport to Jubail (70 km, about 50 min) in a comfortable private vehicle with a professional driver. No shared rides, fixed price.",
-    faqs: [
-      { question: "How long does the transfer from the airport to Jubail take?", answer: "It is about 70 kilometres, typically a 50-minute drive along the Gulf coast highway." },
-      { question: "Can you drop me at a specific Jubail project site?", answer: "Yes, share your exact destination within Jubail Industrial City or the Royal Commission area when you book." },
-      { question: "Do you track my flight for this transfer?", answer: "Yes, every airport pickup includes flight tracking, so a delayed arrival never means a missed connection." },
-      { question: "Is the price fixed for the full 70 km journey?", answer: "Yes, the fare is agreed before you travel with no meter, regardless of highway traffic." },
-      { question: "Can I book the Dammam Airport to Jubail transfer for early morning or late night?", answer: "Yes, this route is available 24/7 with the same fixed-price, door-to-door standard at any hour." },
-      { question: "Is this a shared ride or a private taxi from Dammam Airport to Jubail?", answer: "It's a fully private transfer for your booking only — no shared rides and no stops for other passengers." },
-      { question: "Do you offer this transfer for business travel between Dammam Airport and Jubail?", answer: "Yes, this short hop is popular with business travellers moving between offices or meetings — we can also set up a regular booking arrangement for frequent trips." },
-      { question: "How far in advance should I book the Dammam Airport to Jubail taxi?", answer: "Same-day booking is usually available for this short route, though booking a little ahead gives more vehicle choice at busy times." },
-    ],
+      "Dammam Airport to Jubail by private car: about 79 km to old Jubail and 93–96 km to Jubail Industrial City, about an hour from King Fahd International Airport. From SAR 450 sedan, SAR 700 van, SAR 800 Fortuner. 24/7 on WhatsApp.",
+    sections: [],
+    faqs: DMJ_FAQS,
   },
   {
     slug: "jubail-to-dammam-airport",

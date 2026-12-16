@@ -868,7 +868,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-العلا-الى-الرياض",
     "enPath": "/routes/alula-to-riyadh",
     "type": "route",
-    "h1": "نقل خاص من العلا إلى الرياض"
+    "h1": "من العلا إلى الرياض بسيارة خاصة"
   },
   {
     "slug": "نقل-من-العلا-الى-جدة",
@@ -1054,7 +1054,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-الدمام-الى-منفذ-سلوى-قطر",
     "enPath": "/routes/dammam-to-qatar-border",
     "type": "route",
-    "h1": "نقل خاص من الدمام إلى منفذ سلوى الحدودي مع قطر"
+    "h1": "من الدمام إلى حدود قطر بسيارة خاصة"
   },
   {
     "slug": "نقل-مطار-البحر-الأحمر-الدولي",
@@ -1768,7 +1768,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-الدمام-الى-الجبيل",
     "enPath": "/routes/dammam-to-jubail",
     "type": "route",
-    "h1": "نقل خاص من الدمام إلى الجبيل"
+    "h1": "من الدمام إلى الجبيل بسيارة خاصة"
   },
   {
     "slug": "نقل-من-الجبيل-الى-الدمام",
@@ -1918,7 +1918,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-مطار-الدمام-الى-الجبيل",
     "enPath": "/routes/dammam-airport-to-jubail",
     "type": "route",
-    "h1": "نقل خاص من مطار الدمام إلى الجبيل"
+    "h1": "من مطار الدمام إلى الجبيل بسيارة خاصة"
   },
   {
     "slug": "نقل-من-مطار-الدمام-الى-القطيف",

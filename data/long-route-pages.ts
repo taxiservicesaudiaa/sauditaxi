@@ -36,6 +36,10 @@ import { RJB, RJB_FAQS, RJB_MENTIONS, RJB_PATH, RJB_PHOTOS, RJB_REVIEWED } from 
 import { DKB, DKB_FAQS, DKB_MENTIONS, DKB_PATH, DKB_PHOTOS, DKB_REVIEWED } from "@/data/dammam-airport-to-khobar-route";
 import { KDB, KDB_FAQS, KDB_MENTIONS, KDB_PATH, KDB_PHOTOS, KDB_REVIEWED } from "@/data/khobar-to-dammam-airport-route";
 import { RAL, RAL_FAQS, RAL_MENTIONS, RAL_PATH, RAL_PHOTOS, RAL_REVIEWED } from "@/data/riyadh-to-alula-route";
+import { ALR, ALR_FAQS, ALR_MENTIONS, ALR_PATH, ALR_PHOTOS, ALR_REVIEWED } from "@/data/alula-to-riyadh-route";
+import { DJB, DJB_FAQS, DJB_MENTIONS, DJB_PATH, DJB_PHOTOS, DJB_REVIEWED } from "@/data/dammam-to-jubail-route";
+import { DQB, DQB_FAQS, DQB_MENTIONS, DQB_PATH, DQB_PHOTOS, DQB_REVIEWED } from "@/data/dammam-to-qatar-border-route";
+import { DMJ, DMJ_FAQS, DMJ_MENTIONS, DMJ_PATH, DMJ_PHOTOS, DMJ_REVIEWED } from "@/data/dammam-airport-to-jubail-route";
 import { HFR, HFR_FAQS, HFR_PATH, HFR_PHOTOS, HFR_REVIEWED } from "@/data/hofuf-to-riyadh-route";
 import { MAL, MAL_FAQS, MAL_PATH, MAL_PHOTOS, MAL_REVIEWED } from "@/data/madinah-to-alula-route";
 import { ALM, ALM_FAQS, ALM_PATH, ALM_PHOTOS, ALM_REVIEWED } from "@/data/alula-to-madinah-route";
@@ -111,7 +115,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed" | "jed-madinah" | "kuwait-dammam" | "kwi-dammam" | "riyadh-hofuf" | "hofuf-riyadh" | "madinah-alula" | "alula-madinah" | "ulh-madinah" | "dammam-khobar" | "khobar-dammam" | "taif-jeddah" | "dammam-hofuf" | "hofuf-dammam" | "qassim-riyadh" | "riyadh-jubail" | "dmm-khobar" | "khobar-dmm" | "riyadh-alula";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed" | "jed-madinah" | "kuwait-dammam" | "kwi-dammam" | "riyadh-hofuf" | "hofuf-riyadh" | "madinah-alula" | "alula-madinah" | "ulh-madinah" | "dammam-khobar" | "khobar-dammam" | "taif-jeddah" | "dammam-hofuf" | "hofuf-dammam" | "qassim-riyadh" | "riyadh-jubail" | "dmm-khobar" | "khobar-dmm" | "riyadh-alula" | "alula-riyadh" | "dammam-jubail" | "dammam-qatar-border" | "dmm-jubail";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -1372,6 +1376,78 @@ export const longRoutePages: Record<string, LongRoutePage> = {
       { "@type": "Organization", name: "Jazeera Airways", sameAs: "https://en.wikipedia.org/wiki/Jazeera_Airways" },
     ],
     ogImage: KAD_PHOTOS.hall.src,
+  },
+  // Rebuilt 16 Dec 2026: components/routes/DmmJubailRouteView.tsx (data/dammam-airport-to-jubail-route.ts).
+  "dammam-airport-to-jubail": {
+    path: DMJ_PATH,
+    reviewed: DMJ_REVIEWED,
+    h1: DMJ.h1,
+    summary: DMJ.summary,
+    faqs: DMJ_FAQS,
+    serviceName: "Dammam Airport to Jubail Private Transfer",
+    serviceType: "Airport Transfer",
+    areaServed: ["King Fahd International Airport", "Jubail", "Jubail Industrial City"],
+    view: "dmm-jubail",
+    offers: fareOffers("dammam-airport-to-jubail"),
+    image: { src: DMJ_PHOTOS.apron.src, alt: DMJ_PHOTOS.apron.alt, credit: DMJ_PHOTOS.apron.credit },
+    places: [{ name: "King Fahd International Airport", lat: 26.4689, lon: 49.7968, region: "Eastern Province" }, { name: "Jubail", lat: 27.0007, lon: 49.6532, region: "Eastern Province" }],
+    geo: { region: "SA-04", placename: "Jubail, Saudi Arabia", lat: 27.0007, lon: 49.6532 },
+    mentions: DMJ_MENTIONS,
+    ogImage: DMJ_PHOTOS.apron.src,
+  },
+  // Rebuilt 16 Dec 2026: components/routes/DammamQatarBorderRouteView.tsx (data/dammam-to-qatar-border-route.ts).
+  "dammam-to-qatar-border": {
+    path: DQB_PATH,
+    reviewed: DQB_REVIEWED,
+    h1: DQB.h1,
+    summary: DQB.summary,
+    faqs: DQB_FAQS,
+    serviceName: "Dammam to Qatar Border Private Transfer",
+    serviceType: "Border Transfer",
+    areaServed: ["Dammam", "Khobar", "Dhahran", "Salwa"],
+    view: "dammam-qatar-border",
+    offers: fareOffers("dammam-to-qatar-border"),
+    image: { src: DQB_PHOTOS.road.src, alt: DQB_PHOTOS.road.alt, credit: DQB_PHOTOS.road.credit },
+    places: [{ name: "Dammam", lat: 26.4367, lon: 50.1039, region: "Eastern Province" }, { name: "Salwa", lat: 24.7408, lon: 50.7583, region: "Eastern Province" }],
+    geo: { region: "SA-04", placename: "Salwa, Saudi Arabia", lat: 24.7408, lon: 50.7583 },
+    mentions: DQB_MENTIONS,
+    ogImage: DQB_PHOTOS.road.src,
+  },
+  // Rebuilt 16 Dec 2026: components/routes/DammamJubailRouteView.tsx (data/dammam-to-jubail-route.ts).
+  "dammam-to-jubail": {
+    path: DJB_PATH,
+    reviewed: DJB_REVIEWED,
+    h1: DJB.h1,
+    summary: DJB.summary,
+    faqs: DJB_FAQS,
+    serviceName: "Dammam to Jubail Private Transfer",
+    serviceType: "Intercity Transfer",
+    areaServed: ["Dammam", "Jubail", "Jubail Industrial City"],
+    view: "dammam-jubail",
+    offers: fareOffers("dammam-to-jubail"),
+    image: { src: DJB_PHOTOS.aerial.src, alt: DJB_PHOTOS.aerial.alt, credit: DJB_PHOTOS.aerial.credit },
+    places: [{ name: "Dammam", lat: 26.4367, lon: 50.1039, region: "Eastern Province" }, { name: "Jubail", lat: 27.0007, lon: 49.6532, region: "Eastern Province" }],
+    geo: { region: "SA-04", placename: "Jubail, Saudi Arabia", lat: 27.0007, lon: 49.6532 },
+    mentions: DJB_MENTIONS,
+    ogImage: DJB_PHOTOS.aerial.src,
+  },
+  // Rebuilt 16 Dec 2026: components/routes/AlulaRiyadhRouteView.tsx (data/alula-to-riyadh-route.ts).
+  "alula-to-riyadh": {
+    path: ALR_PATH,
+    reviewed: ALR_REVIEWED,
+    h1: ALR.h1,
+    summary: ALR.summary,
+    faqs: ALR_FAQS,
+    serviceName: "AlUla to Riyadh Private Transfer",
+    serviceType: "Intercity Transfer",
+    areaServed: ["AlUla", "Riyadh"],
+    view: "alula-riyadh",
+    offers: fareOffers("alula-to-riyadh"),
+    image: { src: ALR_PHOTOS.oldTown.src, alt: ALR_PHOTOS.oldTown.alt, credit: ALR_PHOTOS.oldTown.credit },
+    places: [{ name: "AlUla", lat: 26.6151, lon: 37.9205, region: "Madinah Province" }, { name: "Riyadh", lat: 24.7114, lon: 46.6744, region: "Riyadh Province" }],
+    geo: { region: "SA-01", placename: "Riyadh, Saudi Arabia", lat: 24.7114, lon: 46.6744 },
+    mentions: ALR_MENTIONS,
+    ogImage: ALR_PHOTOS.oldTown.src,
   },
   // Rebuilt 16 Dec 2026: components/routes/RiyadhAlulaRouteView.tsx (data/riyadh-to-alula-route.ts).
   "riyadh-to-alula": {

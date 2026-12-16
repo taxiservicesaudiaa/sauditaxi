@@ -135,7 +135,7 @@ export function seatsText(x: RouteFare): string {
 export const ROUTE_FARES: Record<string, RouteFareSet> = {
   // Owner price list, 10 Dec 2026 (docs/route-price-list). Airport = city price; Jeddah = Makkah; reverse direction = same
   // unless the owner priced both directions.
-  // dammam-to-riyadh stays quote-only (owner, 3 Dec 2026) until the owner says otherwise. Extras (HiAce, S-Class) and the Kuwait KWD fares are from earlier owner approvals.
+  // Extras (HiAce, S-Class) and the Kuwait KWD fares are from earlier owner approvals.
   "abha-airport-to-jeddah": { from: "Abha Airport", to: "Jeddah", fares: [f("camry", 1200)] },
   "abha-airport-to-riyadh": { from: "Abha Airport", to: "Riyadh", fares: [f("camry", 1500)] },
   "abha-to-jeddah": { from: "Abha", to: "Jeddah", fares: [f("camry", 1200)] },
@@ -242,7 +242,8 @@ export const ROUTE_FARES: Record<string, RouteFareSet> = {
   "riyadh-to-abu-dhabi": { from: "Riyadh", to: "Abu Dhabi", fares: [opt(f("tahoe", 3700), "Same car to Abu Dhabi", "السيارة نفسها حتى أبوظبي")] },
   "riyadh-to-alula": { from: "Riyadh", to: "AlUla", fares: [f("camry", 1700)] },
   "riyadh-to-bahrain": { from: "Riyadh", to: "Bahrain", fares: [f("yukon", 2000)] },
-  "riyadh-to-dammam": { from: "Riyadh", to: "Dammam", fares: [f("camry", 700), f("yukon", 1000, "Up to 5 passengers")] },
+  // Owner rule "reverse = same" (16 Dec 2026): matches dammam-to-riyadh.
+  "riyadh-to-dammam": { from: "Riyadh", to: "Dammam", fares: [f("camry", 550), f("fortuner", 700), f("van", 750), f("yukon", 1000)] },
   "riyadh-to-doha": { from: "Riyadh", to: "Doha", fares: [opt(f("fortuner", 1500), ...SWITCH), opt(f("yukon", 2500), "Same car to Doha", "السيارة نفسها حتى الدوحة")] },
   "riyadh-to-dubai": { from: "Riyadh", to: "Dubai", fares: [f("camry", 3500, "3–4 passengers"), f("fortuner", 3800, "5–6 passengers"), f("tahoe", 4500, "6–7 passengers")] },
   "riyadh-to-hail": { from: "Riyadh", to: "Hail", fares: [f("camry", 1000)] },

@@ -224,7 +224,7 @@ export function RiyadhDammamRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
           <Head id="pr-h" kicker="Price" title={c.price.heading} intro={c.price.intro} />
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {c.price.fares.map((f, i) => (
-              <div key={f.vehicle} className={`rounded-3xl p-7 ${i === 0 ? "bg-white ring-1 ring-hairline" : ""}`} style={i === 1 ? { background: BRASS } : undefined}>
+              <div key={f.vehicle} className={`rounded-3xl p-7 ${i % 2 === 0 ? "bg-white ring-1 ring-hairline" : ""}`} style={i % 2 === 1 ? { background: BRASS } : undefined}>
                 <p className="text-sm font-bold uppercase tracking-wider text-midnight/70">{f.vehicle}</p>
                 <p className="mt-2 text-sm font-bold uppercase tracking-widest text-midnight/60">From</p>
                 <p className="text-5xl font-bold tracking-tight text-midnight">{f.price}</p>
@@ -236,7 +236,7 @@ export function RiyadhDammamRouteView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
           </div>
           <div className="mt-6 grid gap-6 rounded-3xl bg-white p-7 ring-1 ring-hairline md:grid-cols-[1.2fr_1fr]">
             <div>
-              <h3 className="font-bold text-ink">Both fares include</h3>
+              <h3 className="font-bold text-ink">Every fare includes</h3>
               <ul className="mt-3 space-y-3">
                 {c.price.covers.map((it) => <li key={it} className="flex gap-3 text-ink-soft"><Check className="mt-0.5 size-5 shrink-0 text-brass" aria-hidden="true" /> {it}</li>)}
               </ul>
