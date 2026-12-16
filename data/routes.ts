@@ -10,6 +10,7 @@ import { TJD, TJD_FAQS } from "./taif-to-jeddah-route";
 import { QRY, QRY_FAQS } from "./qassim-to-riyadh-route";
 import { RJB, RJB_FAQS } from "./riyadh-to-jubail-route";
 import { DKB, DKB_FAQS } from "./dammam-airport-to-khobar-route";
+import { RAL, RAL_FAQS } from "./riyadh-to-alula-route";
 
 export type RouteCategory = "religious" | "intercity" | "border" | "airport";
 
@@ -465,61 +466,30 @@ const baseRoutes: Route[] = [
     faqs: [],
     keywords: ["riyadh to jeddah taxi", "riyadh jeddah private transfer", "riyadh jeddah long distance taxi", "riyadh to jeddah private car", "cross country taxi saudi arabia"],
   },
+  // Rebuilt 16 Dec 2026: rendered by components/routes/RiyadhAlulaRouteView.tsx (data/riyadh-to-alula-route.ts).
   {
     slug: "riyadh-to-alula",
-    metaTitle: "Riyadh to AlUla Private Transfer – Desert Road by Quotation",
-    metaDescription: "Book a private taxi from Riyadh to AlUla (about 1,035–1,045 km, roughly 10.5–11 hours of driving). Private vehicle for your group, with a quotation before you travel.",
     from: "Riyadh",
     to: "AlUla",
     category: "intercity",
-    // OSRM 1,034–1,035 km / 10.9–11.0 h; Valhalla 1,040–1,042 km / 10.3–10.4 h (25 Nov 2026).
+    // OSRM 1,034.9 km / 10.9 h (16 Dec 2026); Valhalla 1,040–1,042 km / 10.3–10.4 h (25 Nov 2026).
     distance: "1,035–1,045 km",
     duration: "10.5–11 hours",
-    intro:
-      "Travellers booking this route are almost always going somewhere specific for its own sake, not passing through — AlUla's resorts, Hegra's UNESCO-listed tombs, and the restored Old Town draw a heritage-tourism crowd distinct from the pilgrim traffic on most of our other long routes. A private car for the long desert crossing suits travellers who want the desert landscape to be part of the trip, not just an obstacle between two airports.",
-    about:
-      "Our private Riyadh to AlUla transfer is designed for travellers heading to Hegra and the AlUla resorts who prefer a private vehicle for the scenic desert journey. Comfortable SUVs and vans make the long drive relaxed, with flexible rest stops — and because AlUla's own attractions are spread across a wide desert site, the same style of vehicle that gets you there comfortably is often what you'll want once you arrive too.",
+    intro: RAL.intro,
+    about: RAL.summary,
     notes: [
-      "Comfortable SUVs and vans for the desert crossing and AlUla touring alike",
-      "Rest stops planned with you on the 10.5–11 hour drive",
-      "Drop-off at AlUla resorts, Old Town, and heritage-site accommodation",
-      "Often combined with Madinah or Hail as a multi-stop itinerary",
+      "Sedan from SAR 1,700 for the whole car; larger cars on request",
+      "About 1,035 km on Highway 65 through Qassim and Hail, then Highway 70 west",
+      "Pickup anywhere in Riyadh or at King Khalid Airport, same starting price",
+      "One long day, 24/7, with stops whenever you ask",
     ],
     relatedCitySlugs: ["riyadh", "alula"],
-    lastUpdated: "2026-08-05",
-    sections: [
-      {
-        heading: "Riyadh to AlUla: route overview and distance",
-        paragraphs: [
-          "The drive from Riyadh to AlUla covers about 1,035–1,045 kilometres across open desert and typically takes about 10.5–11 hours of driving — the longest domestic route we operate. It's popular with travellers heading to Hegra and the AlUla resorts who prefer a private vehicle for the scenic desert crossing over flying, or who want to combine the trip with stops in Hail or Madinah.",
-          "Your quotation sets out the price for the journey before you confirm. Given the distance, we plan fuel and rest stops throughout, and the trip can be split across a full day rather than driven straight through.",
-        ],
-      },
-      {
-        heading: "AlUla as a destination: what to plan for",
-        paragraphs: [
-          "Unlike our religious and business corridors, this route exists because of where it ends: AlUla's sandstone landscapes, the Hegra tombs, and the restored Old Town are the reason for the trip, not a stop along the way to somewhere else. Resorts and heritage-site accommodation in AlUla are spread across a genuinely large area, so tell us your specific hotel or resort when booking rather than just \"AlUla\" — drop-off points vary significantly across the site.",
-          "Families planning a multi-day stay often pair this with a stop in <a href='/taxi-service/alula'>AlUla itself</a> for local touring once they've arrived, and some extend the trip with a detour through Madinah — see our <a href='/routes/madinah-to-alula'>Madinah to AlUla route</a> if a pilgrimage stop is part of your itinerary too.",
-        ],
-      },
-      {
-        heading: "Vehicle options and desert-touring advice",
-        paragraphs: [
-          "For a journey of this length we recommend a comfortable SUV or van, both for the extra space needed on the long drive and for AlUla's own desert-touring roads once you arrive. Families and groups should mention their exact passenger and luggage count when booking.",
-          "Many travellers combine this route with a stop in Hail or a detour via Madinah — let us know if you'd like to plan a multi-city itinerary and we'll quote each leg.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "Is AlUla worth the long drive from Riyadh, or should I fly?", answer: "That depends on what you value — flying is faster, but a private car lets you treat the desert crossing as part of the trip, carry as much luggage as you need, and arrive already set up with a vehicle for AlUla's own spread-out attractions." },
-      { question: "How long does the Riyadh to AlUla taxi take?", answer: "The drive covers about 1,035–1,045 kilometres and typically takes about 10.5–11 hours of driving, with rest and fuel stops planned into the journey." },
-      { question: "What vehicle is best for this long desert route?", answer: "We recommend a comfortable SUV or van for the extra space and comfort a journey of this length calls for, which also suits AlUla's own desert-touring roads on arrival." },
-      { question: "Do I need to specify which AlUla resort or hotel for drop-off?", answer: "Yes — accommodation in AlUla is spread across a large area, so tell us your exact resort, Old Town stay, or heritage-site hotel when booking rather than just the general destination." },
-      { question: "Can I stop in Hail or Madinah along the way?", answer: "Yes, Hail sits roughly on this route and Madinah is a common detour for travellers combining pilgrimage with heritage sightseeing — mention this when booking and we'll plan the itinerary." },
-      { question: "What does the quotation cover?", answer: "Your quotation sets out the price for the journey you request and what it includes. Review it before you confirm, and ask us if anything is unclear." },
-      { question: "Can I stop along the way?", answer: "Yes. Given the length of the drive, fuel and rest stops are planned with you; mention any stops you would like when you request your quotation." },
-      { question: "Can I book a return AlUla to Riyadh transfer?", answer: "Yes, we cover both directions — contact us with your travel dates and we can arrange the return leg." },
-    ],
+    metaTitle: "Riyadh to AlUla Taxi & Private Car | Book Your Road Trip to AlUla",
+    metaDescription:
+      "Riyadh to AlUla by private car: about 1,035 km, 10½–11 hours via Qassim and Hail, door to your AlUla hotel or resort. From SAR 1,700 for the whole car. Pickup in Riyadh or at RUH. 24/7 on WhatsApp.",
+    lastUpdated: "2026-12-16",
+    sections: [],
+    faqs: RAL_FAQS,
     keywords: ["riyadh to alula taxi", "riyadh alula private transfer", "riyadh to hegra taxi", "riyadh alula long distance car", "riyadh alula desert road trip taxi"],
   },
   {

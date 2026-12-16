@@ -73,6 +73,7 @@ import { QRY_PHOTOS } from "@/data/qassim-to-riyadh-route";
 import { RJB_PHOTOS } from "@/data/riyadh-to-jubail-route";
 import { DKB_PHOTOS } from "@/data/dammam-airport-to-khobar-route";
 import { KDB_PHOTOS } from "@/data/khobar-to-dammam-airport-route";
+import { RAL_PHOTOS } from "@/data/riyadh-to-alula-route";
 import { HFR_PHOTOS } from "@/data/hofuf-to-riyadh-route";
 import { AL_PHOTOS } from "@/data/madinah-alula-shared";
 import { JRD_PHOTOS } from "@/data/jeddah-to-riyadh-route";
@@ -196,6 +197,7 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   { page: "Riyadh to Jubail Private Transfer", href: "/routes/riyadh-to-jubail", items: items(RJB_PHOTOS) },
   { page: "Dammam Airport to Khobar Private Transfer", href: "/routes/dammam-airport-to-khobar", items: items(DKB_PHOTOS) },
   { page: "Khobar to Dammam Airport Private Transfer", href: "/routes/khobar-to-dammam-airport", items: items(KDB_PHOTOS) },
+  { page: "Riyadh to AlUla Private Transfer", href: "/routes/riyadh-to-alula", items: items(RAL_PHOTOS) },
   { page: "Hofuf to Riyadh Private Transfer", href: "/routes/hofuf-to-riyadh", items: items(HFR_PHOTOS) },
   { page: "Madinah to AlUla, AlUla to Madinah and AlUla Airport to Madinah", href: "/routes/madinah-to-alula", items: items(AL_PHOTOS) },
   { page: "Jeddah to Riyadh Private Transfer", href: "/routes/jeddah-to-riyadh", items: items(JRD_PHOTOS) },

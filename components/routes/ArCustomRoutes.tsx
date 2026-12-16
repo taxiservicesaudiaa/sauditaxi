@@ -43,6 +43,7 @@ import { QassimRiyadhRouteView } from "@/components/routes/QassimRiyadhRouteView
 import { RiyadhJubailRouteView } from "@/components/routes/RiyadhJubailRouteView";
 import { DmmKhobarRouteView } from "@/components/routes/DmmKhobarRouteView";
 import { KhobarDmmRouteView } from "@/components/routes/KhobarDmmRouteView";
+import { RiyadhAlulaRouteView } from "@/components/routes/RiyadhAlulaRouteView";
 import { KhobarDammamRouteView } from "@/components/routes/KhobarDammamRouteView";
 import { HofufRiyadhRouteView } from "@/components/routes/HofufRiyadhRouteView";
 import { MadinahAlulaRouteView } from "@/components/routes/MadinahAlulaRouteView";
@@ -88,6 +89,7 @@ import { QRY_AR, QRY_FAQS_AR, QRY_PHOTOS, QRY_REVIEWED } from "@/data/qassim-to-
 import { RJB_AR, RJB_FAQS_AR, RJB_PHOTOS, RJB_REVIEWED } from "@/data/riyadh-to-jubail-route";
 import { DKB_AR, DKB_FAQS_AR, DKB_PHOTOS, DKB_REVIEWED } from "@/data/dammam-airport-to-khobar-route";
 import { KDB_AR, KDB_FAQS_AR, KDB_PHOTOS, KDB_REVIEWED } from "@/data/khobar-to-dammam-airport-route";
+import { RAL_AR, RAL_FAQS_AR, RAL_PHOTOS, RAL_REVIEWED } from "@/data/riyadh-to-alula-route";
 import { KHD_AR, KHD_FAQS_AR, KHD_PHOTOS, KHD_REVIEWED } from "@/data/khobar-to-dammam-route";
 import { HFR_AR, HFR_FAQS_AR, HFR_PHOTOS, HFR_REVIEWED } from "@/data/hofuf-to-riyadh-route";
 import { MAL_AR, MAL_FAQS_AR, MAL_PHOTOS, MAL_REVIEWED } from "@/data/madinah-to-alula-route";
@@ -426,6 +428,16 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Umrah Transfer",
     areaServed: "مكة المكرمة والمدينة المنورة",
     render: (p) => <UmrahServiceRouteView locale="ar" {...p} />,
+  },
+  "riyadh-to-alula": {
+    h1: RAL_AR.h1,
+    summary: RAL_AR.summary,
+    faqs: RAL_FAQS_AR,
+    reviewed: RAL_REVIEWED,
+    image: RAL_PHOTOS.hegra.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "الرياض والعلا",
+    render: (p) => <RiyadhAlulaRouteView locale="ar" {...p} />,
   },
   "khobar-to-dammam-airport": {
     h1: KDB_AR.h1,

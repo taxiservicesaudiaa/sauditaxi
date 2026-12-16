@@ -35,6 +35,7 @@ import { QRY, QRY_FAQS, QRY_MENTIONS, QRY_PATH, QRY_PHOTOS, QRY_REVIEWED } from 
 import { RJB, RJB_FAQS, RJB_MENTIONS, RJB_PATH, RJB_PHOTOS, RJB_REVIEWED } from "@/data/riyadh-to-jubail-route";
 import { DKB, DKB_FAQS, DKB_MENTIONS, DKB_PATH, DKB_PHOTOS, DKB_REVIEWED } from "@/data/dammam-airport-to-khobar-route";
 import { KDB, KDB_FAQS, KDB_MENTIONS, KDB_PATH, KDB_PHOTOS, KDB_REVIEWED } from "@/data/khobar-to-dammam-airport-route";
+import { RAL, RAL_FAQS, RAL_MENTIONS, RAL_PATH, RAL_PHOTOS, RAL_REVIEWED } from "@/data/riyadh-to-alula-route";
 import { HFR, HFR_FAQS, HFR_PATH, HFR_PHOTOS, HFR_REVIEWED } from "@/data/hofuf-to-riyadh-route";
 import { MAL, MAL_FAQS, MAL_PATH, MAL_PHOTOS, MAL_REVIEWED } from "@/data/madinah-to-alula-route";
 import { ALM, ALM_FAQS, ALM_PATH, ALM_PHOTOS, ALM_REVIEWED } from "@/data/alula-to-madinah-route";
@@ -110,7 +111,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed" | "jed-madinah" | "kuwait-dammam" | "kwi-dammam" | "riyadh-hofuf" | "hofuf-riyadh" | "madinah-alula" | "alula-madinah" | "ulh-madinah" | "dammam-khobar" | "khobar-dammam" | "taif-jeddah" | "dammam-hofuf" | "hofuf-dammam" | "qassim-riyadh" | "riyadh-jubail" | "dmm-khobar" | "khobar-dmm";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed" | "jed-madinah" | "kuwait-dammam" | "kwi-dammam" | "riyadh-hofuf" | "hofuf-riyadh" | "madinah-alula" | "alula-madinah" | "ulh-madinah" | "dammam-khobar" | "khobar-dammam" | "taif-jeddah" | "dammam-hofuf" | "hofuf-dammam" | "qassim-riyadh" | "riyadh-jubail" | "dmm-khobar" | "khobar-dmm" | "riyadh-alula";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -1371,6 +1372,24 @@ export const longRoutePages: Record<string, LongRoutePage> = {
       { "@type": "Organization", name: "Jazeera Airways", sameAs: "https://en.wikipedia.org/wiki/Jazeera_Airways" },
     ],
     ogImage: KAD_PHOTOS.hall.src,
+  },
+  // Rebuilt 16 Dec 2026: components/routes/RiyadhAlulaRouteView.tsx (data/riyadh-to-alula-route.ts).
+  "riyadh-to-alula": {
+    path: RAL_PATH,
+    reviewed: RAL_REVIEWED,
+    h1: RAL.h1,
+    summary: RAL.summary,
+    faqs: RAL_FAQS,
+    serviceName: "Riyadh to AlUla Private Transfer",
+    serviceType: "Intercity Transfer",
+    areaServed: ["Riyadh", "AlUla"],
+    view: "riyadh-alula",
+    offers: fareOffers("riyadh-to-alula"),
+    image: { src: RAL_PHOTOS.hegra.src, alt: RAL_PHOTOS.hegra.alt, credit: RAL_PHOTOS.hegra.credit },
+    places: [{ name: "Riyadh", lat: 24.7114, lon: 46.6744, region: "Riyadh Province" }, { name: "AlUla", lat: 26.6151, lon: 37.9205, region: "Madinah Province" }],
+    geo: { region: "SA-03", placename: "AlUla, Saudi Arabia", lat: 26.6151, lon: 37.9205 },
+    mentions: RAL_MENTIONS,
+    ogImage: RAL_PHOTOS.hegra.src,
   },
   // Rebuilt 16 Dec 2026: components/routes/KhobarDmmRouteView.tsx (data/khobar-to-dammam-airport-route.ts).
   "khobar-to-dammam-airport": {

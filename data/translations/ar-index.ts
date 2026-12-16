@@ -1276,7 +1276,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-الرياض-إلى-العلا",
     "enPath": "/routes/riyadh-to-alula",
     "type": "route",
-    "h1": "خدمة تاكسي وتوصيل خاص من الرياض إلى العلا"
+    "h1": "من الرياض إلى العلا بسيارة خاصة"
   },
   {
     "slug": "تاكسي-من-المدينة-المنورة-إلى-العلا",
