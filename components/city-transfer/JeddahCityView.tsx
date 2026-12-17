@@ -7,6 +7,8 @@ import { QuoteForm } from "@/components/QuoteForm";
 import type { Faq } from "@/data/faqs";
 import { JEDDAH as c, JEDDAH_PHOTOS, type JeddahPhoto } from "@/data/jeddah-city-page";
 import { whatsappLink } from "@/lib/site";
+import { CityToday } from "@/components/city-transfer/CityToday";
+import { CityEmergency } from "@/components/city-transfer/CityEmergency";
 
 /**
  * /taxi-service/jeddah — "gateway city" layout: split hero with the waterfront
@@ -87,8 +89,8 @@ export function JeddahCityView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb[] 
               <a href="#request" className="inline-flex items-center gap-2 rounded-full bg-brass px-6 py-3 text-sm font-bold text-midnight transition hover:bg-white">
                 Request a Quotation <ArrowRight className="size-4" aria-hidden="true" />
               </a>
-              <a href={whatsappLink(WA)} className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm font-semibold transition hover:border-sand hover:text-sand">
-                <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
+              <a href={whatsappLink(WA)} className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-bold text-white transition hover:brightness-95">
+                <MessageCircle className="size-4" aria-hidden="true" /> Chat on WhatsApp
               </a>
             </div>
           </div>
@@ -129,6 +131,15 @@ export function JeddahCityView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb[] 
             </div>
           </div>
           <Pic p={P.balad} ratio="aspect-[16/10]" sizes="(min-width: 1024px) 40vw, 100vw" />
+        </div>
+      </section>
+
+      {/* ── Jeddah today: prayer times + weather ── */}
+      <section aria-labelledby="today-h" className="bg-sand py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <Head id="today" kicker="Jeddah today" title="Prayer times and weather in Jeddah" />
+          <p className="mt-4 max-w-3xl text-[17px] leading-relaxed text-ink-soft">Handy when you plan a pickup: today&apos;s prayer times and the weather right now, updated each time you open the page.</p>
+          <CityToday city="Jeddah" lat={21.5433} lon={39.1728} climate="Jeddah is hot and humid for much of the year, with summer highs near 40°C, and winters are mild. Heavy rain is rare but can flood roads quickly." />
         </div>
       </section>
 
@@ -318,6 +329,9 @@ export function JeddahCityView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb[] 
           </div>
         </div>
       </section>
+
+      {/* ── Emergency numbers ── */}
+      <CityEmergency city="Jeddah" dark={RED_SEA} wa={WA} Head={<Head id="sos" kicker="Keep these handy" title="Emergency numbers in Jeddah" />} />
 
       {/* ── FAQ + guides ── */}
       <section aria-labelledby="faq-h" className="bg-offwhite py-16 sm:py-20">

@@ -48,6 +48,10 @@ import { AlulaRiyadhRouteView } from "@/components/routes/AlulaRiyadhRouteView";
 import { DammamJubailRouteView } from "@/components/routes/DammamJubailRouteView";
 import { DammamQatarBorderRouteView } from "@/components/routes/DammamQatarBorderRouteView";
 import { DmmJubailRouteView } from "@/components/routes/DmmJubailRouteView";
+import { TaifMakkahRouteView } from "@/components/routes/TaifMakkahRouteView";
+import { MakkahTaifRouteView } from "@/components/routes/MakkahTaifRouteView";
+import { TifMakkahRouteView } from "@/components/routes/TifMakkahRouteView";
+import { UlhTabukRouteView } from "@/components/routes/UlhTabukRouteView";
 import { KhobarDammamRouteView } from "@/components/routes/KhobarDammamRouteView";
 import { HofufRiyadhRouteView } from "@/components/routes/HofufRiyadhRouteView";
 import { MadinahAlulaRouteView } from "@/components/routes/MadinahAlulaRouteView";
@@ -98,6 +102,10 @@ import { ALR_AR, ALR_FAQS_AR, ALR_PHOTOS, ALR_REVIEWED } from "@/data/alula-to-r
 import { DJB_AR, DJB_FAQS_AR, DJB_PHOTOS, DJB_REVIEWED } from "@/data/dammam-to-jubail-route";
 import { DQB_AR, DQB_FAQS_AR, DQB_PHOTOS, DQB_REVIEWED } from "@/data/dammam-to-qatar-border-route";
 import { DMJ_AR, DMJ_FAQS_AR, DMJ_PHOTOS, DMJ_REVIEWED } from "@/data/dammam-airport-to-jubail-route";
+import { TFM_AR, TFM_FAQS_AR, TFM_PHOTOS, TFM_REVIEWED } from "@/data/taif-to-makkah-route";
+import { MKT_AR, MKT_FAQS_AR, MKT_PHOTOS, MKT_REVIEWED } from "@/data/makkah-to-taif-route";
+import { TAM_AR, TAM_FAQS_AR, TAM_PHOTOS, TAM_REVIEWED } from "@/data/taif-airport-to-makkah-route";
+import { UTB_AR, UTB_FAQS_AR, UTB_PHOTOS, UTB_REVIEWED } from "@/data/alula-airport-to-tabuk-route";
 import { KHD_AR, KHD_FAQS_AR, KHD_PHOTOS, KHD_REVIEWED } from "@/data/khobar-to-dammam-route";
 import { HFR_AR, HFR_FAQS_AR, HFR_PHOTOS, HFR_REVIEWED } from "@/data/hofuf-to-riyadh-route";
 import { MAL_AR, MAL_FAQS_AR, MAL_PHOTOS, MAL_REVIEWED } from "@/data/madinah-to-alula-route";
@@ -546,6 +554,46 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Intercity Transfer",
     areaServed: "الدمام",
     render: (p) => <HofufDammamRouteView locale="ar" {...p} />,
+  },
+  "taif-airport-to-makkah": {
+    h1: TAM_AR.h1,
+    summary: TAM_AR.summary,
+    faqs: TAM_FAQS_AR,
+    reviewed: TAM_REVIEWED,
+    image: TAM_PHOTOS.pilgrims.src,
+    serviceType: "Airport Transfer",
+    areaServed: "مطار الطائف الدولي ومكة المكرمة",
+    render: (p) => <TifMakkahRouteView locale="ar" {...p} />,
+  },
+  "alula-airport-to-tabuk": {
+    h1: UTB_AR.h1,
+    summary: UTB_AR.summary,
+    faqs: UTB_FAQS_AR,
+    reviewed: UTB_REVIEWED,
+    image: UTB_PHOTOS.castle.src,
+    serviceType: "Airport Transfer",
+    areaServed: "مطار العلا الدولي وتبوك",
+    render: (p) => <UlhTabukRouteView locale="ar" {...p} />,
+  },
+  "makkah-to-taif": {
+    h1: MKT_AR.h1,
+    summary: MKT_AR.summary,
+    faqs: MKT_FAQS_AR,
+    reviewed: MKT_REVIEWED,
+    image: MKT_PHOTOS.dakka.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "مكة المكرمة والطائف",
+    render: (p) => <MakkahTaifRouteView locale="ar" {...p} />,
+  },
+  "taif-to-makkah": {
+    h1: TFM_AR.h1,
+    summary: TFM_AR.summary,
+    faqs: TFM_FAQS_AR,
+    reviewed: TFM_REVIEWED,
+    image: TFM_PHOTOS.hada.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "الطائف ومكة المكرمة",
+    render: (p) => <TaifMakkahRouteView locale="ar" {...p} />,
   },
   "taif-to-jeddah": {
     h1: TJD_AR.h1,

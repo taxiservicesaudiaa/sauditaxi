@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AlertCircle, ArrowRight, Baby, Building2, ChevronDown, Compass, Hotel, MapPin, MessageCircle, Plane, Send, Users } from "lucide-react";
+import { CityToday } from "@/components/city-transfer/CityToday";
+import { CityEmergency } from "@/components/city-transfer/CityEmergency";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { QuoteForm } from "@/components/QuoteForm";
 import type { Faq } from "@/data/faqs";
@@ -58,9 +60,9 @@ export function RiyadhCityView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb[] 
             <a href="#quote" className="inline-flex items-center gap-2 rounded-full bg-brass px-6 py-3 text-sm font-bold text-midnight transition hover:bg-white">
               <Send className="size-4" aria-hidden="true" /> Get a Riyadh Quote
             </a>
-            <Link href="/city-transfers" className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm font-semibold transition hover:border-brass hover:text-brass">
-              City transfers overview <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
+            <a href={whatsappLink(WA)} className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-bold text-white transition hover:brightness-95">
+              <MessageCircle className="size-4" aria-hidden="true" /> Chat on WhatsApp
+            </a>
           </div>
           <dl className="mt-10 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/20 lg:grid-cols-4">
             {c.facts.map((f) => (
@@ -85,6 +87,14 @@ export function RiyadhCityView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb[] 
               </p>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ── Riyadh today: prayer times + weather ── */}
+      <section aria-labelledby="today-h" className="bg-sand py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <Head id="today-h" kicker="Riyadh today" title="Prayer times and weather in Riyadh" intro="Handy when you plan a pickup: today's prayer times and the weather right now, updated each time you open the page." />
+          <CityToday city="Riyadh" lat={24.7136} lon={46.6753} climate="Summers are very hot, often above 40°C from June to August, and winter evenings can be cool. Dust storms can cut visibility on the roads." />
         </div>
       </section>
 
@@ -298,6 +308,9 @@ export function RiyadhCityView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb[] 
           </div>
         </div>
       </section>
+
+      {/* ── Emergency numbers ── */}
+      <CityEmergency city="Riyadh" dark={NIGHT} wa={WA} Head={<Head id="sos-h" kicker="Keep these handy" title="Emergency numbers in Riyadh" />} />
 
       {/* ── FAQ ── */}
       <section aria-labelledby="faq-h" className="bg-white py-16">

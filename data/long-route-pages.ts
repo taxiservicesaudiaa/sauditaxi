@@ -40,6 +40,10 @@ import { ALR, ALR_FAQS, ALR_MENTIONS, ALR_PATH, ALR_PHOTOS, ALR_REVIEWED } from 
 import { DJB, DJB_FAQS, DJB_MENTIONS, DJB_PATH, DJB_PHOTOS, DJB_REVIEWED } from "@/data/dammam-to-jubail-route";
 import { DQB, DQB_FAQS, DQB_MENTIONS, DQB_PATH, DQB_PHOTOS, DQB_REVIEWED } from "@/data/dammam-to-qatar-border-route";
 import { DMJ, DMJ_FAQS, DMJ_MENTIONS, DMJ_PATH, DMJ_PHOTOS, DMJ_REVIEWED } from "@/data/dammam-airport-to-jubail-route";
+import { TFM, TFM_FAQS, TFM_MENTIONS, TFM_PATH, TFM_PHOTOS, TFM_REVIEWED } from "@/data/taif-to-makkah-route";
+import { MKT, MKT_FAQS, MKT_MENTIONS, MKT_PATH, MKT_PHOTOS, MKT_REVIEWED } from "@/data/makkah-to-taif-route";
+import { TAM, TAM_FAQS, TAM_MENTIONS, TAM_PATH, TAM_PHOTOS, TAM_REVIEWED } from "@/data/taif-airport-to-makkah-route";
+import { UTB, UTB_FAQS, UTB_MENTIONS, UTB_PATH, UTB_PHOTOS, UTB_REVIEWED } from "@/data/alula-airport-to-tabuk-route";
 import { HFR, HFR_FAQS, HFR_PATH, HFR_PHOTOS, HFR_REVIEWED } from "@/data/hofuf-to-riyadh-route";
 import { MAL, MAL_FAQS, MAL_PATH, MAL_PHOTOS, MAL_REVIEWED } from "@/data/madinah-to-alula-route";
 import { ALM, ALM_FAQS, ALM_PATH, ALM_PHOTOS, ALM_REVIEWED } from "@/data/alula-to-madinah-route";
@@ -81,7 +85,6 @@ import { R2A, R2A_FAQS, R2A_PATH, R2A_PHOTOS, R2A_REVIEWED } from "@/data/riyadh
 import { MED_PHOTOS } from "@/data/madinah-city-hub";
 import { MKM, MKM_FAQS, MKM_PATH, MKM_PHOTOS, MKM_REVIEWED } from "@/data/makkah-to-madinah-route";
 import { MDM, MDM_FAQS, MDM_PATH, MDM_PHOTOS, MDM_REVIEWED } from "@/data/madinah-to-makkah-route";
-import { MAKKAH_TO_TAIF, MAKKAH_TO_TAIF_FAQS, TAIF_TO_MAKKAH, TAIF_TO_MAKKAH_FAQS, TIF_TO_MAKKAH, TIF_TO_MAKKAH_FAQS, TR_REVIEWED } from "@/data/makkah-pages/taif-riyadh-routes";
 import { RMC_PHOTOS, RMC_REVIEWED } from "@/data/riyadh-makkah/shared";
 import { RMK, RMK_FAQS, RMK_PATH } from "@/data/riyadh-makkah/riyadh-to-makkah";
 import { RAM, RAM_FAQS, RAM_PATH } from "@/data/riyadh-makkah/riyadh-airport-to-makkah";
@@ -115,7 +118,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed" | "jed-madinah" | "kuwait-dammam" | "kwi-dammam" | "riyadh-hofuf" | "hofuf-riyadh" | "madinah-alula" | "alula-madinah" | "ulh-madinah" | "dammam-khobar" | "khobar-dammam" | "taif-jeddah" | "dammam-hofuf" | "hofuf-dammam" | "qassim-riyadh" | "riyadh-jubail" | "dmm-khobar" | "khobar-dmm" | "riyadh-alula" | "alula-riyadh" | "dammam-jubail" | "dammam-qatar-border" | "dmm-jubail";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed" | "jed-madinah" | "kuwait-dammam" | "kwi-dammam" | "riyadh-hofuf" | "hofuf-riyadh" | "madinah-alula" | "alula-madinah" | "ulh-madinah" | "dammam-khobar" | "khobar-dammam" | "taif-jeddah" | "dammam-hofuf" | "hofuf-dammam" | "qassim-riyadh" | "riyadh-jubail" | "dmm-khobar" | "khobar-dmm" | "riyadh-alula" | "alula-riyadh" | "dammam-jubail" | "dammam-qatar-border" | "dmm-jubail" | "ulh-tabuk";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -1741,6 +1744,24 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     mentions: AL_MENTIONS,
     ogImage: ALM_PHOTOS.plaza.src,
   },
+  // Rebuilt 17 Dec 2026: components/routes/UlhTabukRouteView.tsx (data/alula-airport-to-tabuk-route.ts).
+  "alula-airport-to-tabuk": {
+    path: UTB_PATH,
+    reviewed: UTB_REVIEWED,
+    h1: UTB.h1,
+    summary: UTB.summary,
+    faqs: UTB_FAQS,
+    serviceName: "AlUla Airport to Tabuk Private Transfer",
+    serviceType: "Airport Transfer",
+    areaServed: ["AlUla International Airport", "Tabuk"],
+    view: "ulh-tabuk",
+    offers: fareOffers("alula-airport-to-tabuk"),
+    image: { src: UTB_PHOTOS.castle.src, alt: UTB_PHOTOS.castle.alt, credit: UTB_PHOTOS.castle.credit },
+    places: [{ name: "AlUla International Airport", lat: 26.4833, lon: 38.1167, region: "Madinah Province" }, { name: "Tayma", lat: 27.6226, lon: 38.5393, region: "Tabuk Province" }, { name: "Tabuk", lat: 28.4013, lon: 36.567, region: "Tabuk Province" }],
+    geo: { region: "SA-07", placename: "Tabuk, Saudi Arabia", lat: 28.4013, lon: 36.567 },
+    mentions: UTB_MENTIONS,
+    ogImage: UTB_PHOTOS.castle.src,
+  },
   // Rebuilt 13 Dec 2026: components/routes/UlhMadinahRouteView.tsx (data/alula-airport-to-madinah-route.ts).
   "alula-airport-to-madinah": {
     path: ULM_PATH,
@@ -2144,48 +2165,59 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     ],
     ogImage: MDM_PHOTOS.hero.src,
   },
+  // Rebuilt 17 Dec 2026: components/routes/MakkahTaifRouteView.tsx (data/makkah-to-taif-route.ts).
   "makkah-to-taif": {
-    path: MAKKAH_TO_TAIF.path,
-    reviewed: TR_REVIEWED,
-    h1: MAKKAH_TO_TAIF.h1,
-    summary: MAKKAH_TO_TAIF.summary,
-    faqs: MAKKAH_TO_TAIF_FAQS,
+    path: MKT_PATH,
+    reviewed: MKT_REVIEWED,
+    h1: MKT.h1,
+    summary: MKT.summary,
+    faqs: MKT_FAQS,
     serviceName: "Makkah to Taif Private Transfer",
-    areaServed: ["Makkah","Taif"],
+    serviceType: "Intercity Transfer",
+    areaServed: ["Makkah", "Taif", "Al Hada", "Al Shafa"],
     view: "makkah-taif",
-    image: { src: MAKKAH_P.hadaHero.src, alt: MAKKAH_P.hadaHero.alt, credit: MAKKAH_P.hadaHero.credit },
-    places: [{ name: "Makkah", lat: 21.4225, lon: 39.8262, region: "Makkah Province" }, { name: "Taif", lat: 21.2859, lon: 40.4151, region: "Makkah Province" }],
-    mentions: [{ "@type": "City", name: "Makkah", sameAs: "https://en.wikipedia.org/wiki/Mecca" }, { "@type": "City", name: "Taif", sameAs: "https://en.wikipedia.org/wiki/Taif" }, { "@type": "Place", name: "Al-Hada" }],
-    ogImage: MAKKAH_P.hadaHero.src,
+    offers: fareOffers("makkah-to-taif"),
+    image: { src: MKT_PHOTOS.dakka.src, alt: MKT_PHOTOS.dakka.alt, credit: MKT_PHOTOS.dakka.credit },
+    places: [{ name: "Makkah", lat: 21.4225, lon: 39.8262, region: "Makkah Province" }, { name: "Al Hada", lat: 21.3686, lon: 40.2847, region: "Makkah Province" }, { name: "Taif", lat: 21.2703, lon: 40.4158, region: "Makkah Province" }],
+    geo: { region: "SA-02", placename: "Taif, Saudi Arabia", lat: 21.2703, lon: 40.4158 },
+    mentions: MKT_MENTIONS,
+    ogImage: MKT_PHOTOS.dakka.src,
   },
+  // Rebuilt 17 Dec 2026: components/routes/TaifMakkahRouteView.tsx (data/taif-to-makkah-route.ts).
   "taif-to-makkah": {
-    path: TAIF_TO_MAKKAH.path,
-    reviewed: TR_REVIEWED,
-    h1: TAIF_TO_MAKKAH.h1,
-    summary: TAIF_TO_MAKKAH.summary,
-    faqs: TAIF_TO_MAKKAH_FAQS,
+    path: TFM_PATH,
+    reviewed: TFM_REVIEWED,
+    h1: TFM.h1,
+    summary: TFM.summary,
+    faqs: TFM_FAQS,
     serviceName: "Taif to Makkah Private Transfer",
-    areaServed: ["Taif","Makkah"],
+    serviceType: "Intercity Transfer",
+    areaServed: ["Taif", "Makkah"],
     view: "taif-makkah",
-    image: { src: MAKKAH_P.wadiMuharram.src, alt: MAKKAH_P.wadiMuharram.alt, credit: MAKKAH_P.wadiMuharram.credit },
-    places: [{ name: "Taif", lat: 21.2859, lon: 40.4151, region: "Makkah Province" }, { name: "Makkah", lat: 21.4225, lon: 39.8262, region: "Makkah Province" }],
-    mentions: [{ "@type": "City", name: "Taif", sameAs: "https://en.wikipedia.org/wiki/Taif" }, { "@type": "Place", name: "Wadi Muharram" }, { "@type": "Place", name: "Qarn al-Manazil (As-Sail al-Kabir)" }, { "@type": "City", name: "Makkah", sameAs: "https://en.wikipedia.org/wiki/Mecca" }, { "@type": "Mosque", name: "Al-Masjid al-Haram", sameAs: "https://en.wikipedia.org/wiki/Great_Mosque_of_Mecca" }],
-    ogImage: MAKKAH_P.wadiMuharram.src,
+    offers: fareOffers("taif-to-makkah"),
+    image: { src: TFM_PHOTOS.hada.src, alt: TFM_PHOTOS.hada.alt, credit: TFM_PHOTOS.hada.credit },
+    places: [{ name: "Taif", lat: 21.2703, lon: 40.4158, region: "Makkah Province" }, { name: "Wadi Muharram miqat", lat: 21.3463, lon: 40.3272, region: "Makkah Province" }, { name: "Makkah", lat: 21.4225, lon: 39.8262, region: "Makkah Province" }],
+    geo: { region: "SA-02", placename: "Makkah, Saudi Arabia", lat: 21.4225, lon: 39.8262 },
+    mentions: TFM_MENTIONS,
+    ogImage: TFM_PHOTOS.hada.src,
   },
+  // Rebuilt 17 Dec 2026: components/routes/TifMakkahRouteView.tsx (data/taif-airport-to-makkah-route.ts).
   "taif-airport-to-makkah": {
-    path: TIF_TO_MAKKAH.path,
-    reviewed: TR_REVIEWED,
-    h1: TIF_TO_MAKKAH.h1,
-    summary: TIF_TO_MAKKAH.summary,
-    faqs: TIF_TO_MAKKAH_FAQS,
+    path: TAM_PATH,
+    reviewed: TAM_REVIEWED,
+    h1: TAM.h1,
+    summary: TAM.summary,
+    faqs: TAM_FAQS,
     serviceName: "Taif Airport to Makkah Private Transfer",
-    areaServed: ["Taif","Makkah"],
+    serviceType: "Airport Transfer",
+    areaServed: ["Taif International Airport", "Makkah"],
     view: "tif-makkah",
-    serviceType: "Airport transfer",
-    image: { src: MAKKAH_P.qarnManazil.src, alt: MAKKAH_P.qarnManazil.alt, credit: MAKKAH_P.qarnManazil.credit },
-    places: [{ name: "Taif", lat: 21.2859, lon: 40.4151, region: "Makkah Province" }, { name: "Makkah", lat: 21.4225, lon: 39.8262, region: "Makkah Province" }],
-    mentions: [{ "@type": "Airport", name: "Taif International Airport", iataCode: "TIF", sameAs: "https://en.wikipedia.org/wiki/Taif_International_Airport" }, { "@type": "Place", name: "Qarn al-Manazil (As-Sail al-Kabir)" }, { "@type": "City", name: "Makkah", sameAs: "https://en.wikipedia.org/wiki/Mecca" }, { "@type": "Mosque", name: "Al-Masjid al-Haram", sameAs: "https://en.wikipedia.org/wiki/Great_Mosque_of_Mecca" }],
-    ogImage: MAKKAH_P.qarnManazil.src,
+    offers: fareOffers("taif-airport-to-makkah"),
+    image: { src: TAM_PHOTOS.pilgrims.src, alt: TAM_PHOTOS.pilgrims.alt, credit: TAM_PHOTOS.pilgrims.credit },
+    places: [{ name: "Taif International Airport", lat: 21.4855, lon: 40.5394, region: "Makkah Province" }, { name: "Qarn al-Manazil miqat", lat: 21.6335, lon: 40.427, region: "Makkah Province" }, { name: "Makkah", lat: 21.4225, lon: 39.8262, region: "Makkah Province" }],
+    geo: { region: "SA-02", placename: "Makkah, Saudi Arabia", lat: 21.4225, lon: 39.8262 },
+    mentions: TAM_MENTIONS,
+    ogImage: TAM_PHOTOS.pilgrims.src,
   },
   // Rebuilt in report 104 (Riyadh–Makkah cluster): components/routes/riyadh-makkah/*, data/riyadh-makkah/*.
   "riyadh-to-makkah": {

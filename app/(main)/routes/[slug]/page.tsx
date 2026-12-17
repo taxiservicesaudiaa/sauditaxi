@@ -77,7 +77,10 @@ import { MakkahToJeddahRouteView } from "@/components/routes/MakkahToJeddahRoute
 import { MakkahToJedRouteView } from "@/components/routes/MakkahToJedRouteView";
 import { MakkahToMadinahRouteView } from "@/components/routes/MakkahToMadinahRouteView";
 import { MadinahToMakkahRouteView } from "@/components/routes/MadinahToMakkahRouteView";
-import { MakkahToTaifView, TaifToMakkahView, TifToMakkahView } from "@/components/makkah/TaifRiyadhRouteViews";
+import { TifMakkahRouteView } from "@/components/routes/TifMakkahRouteView";
+import { UlhTabukRouteView } from "@/components/routes/UlhTabukRouteView";
+import { MakkahTaifRouteView } from "@/components/routes/MakkahTaifRouteView";
+import { TaifMakkahRouteView } from "@/components/routes/TaifMakkahRouteView";
 import { RiyadhMakkahRoadView } from "@/components/routes/riyadh-makkah/RiyadhMakkahRoadView";
 import { RuhMakkahArrivalView } from "@/components/routes/riyadh-makkah/RuhMakkahArrivalView";
 import { MakkahRiyadhHomeView } from "@/components/routes/riyadh-makkah/MakkahRiyadhHomeView";
@@ -529,11 +532,13 @@ export default async function RoutePage({
         ) : longPage.view === "makkah-port" ? (
           <MakkahToPortView faqs={longPage.faqs} crumbs={crumbs} />
         ) : longPage.view === "makkah-taif" ? (
-          <MakkahToTaifView faqs={longPage.faqs} crumbs={crumbs} />
+          <MakkahTaifRouteView faqs={longPage.faqs} crumbs={crumbs} />
         ) : longPage.view === "taif-makkah" ? (
-          <TaifToMakkahView faqs={longPage.faqs} crumbs={crumbs} />
+          <TaifMakkahRouteView faqs={longPage.faqs} crumbs={crumbs} />
         ) : longPage.view === "tif-makkah" ? (
-          <TifToMakkahView faqs={longPage.faqs} crumbs={crumbs} />
+          <TifMakkahRouteView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "ulh-tabuk" ? (
+          <UlhTabukRouteView faqs={longPage.faqs} crumbs={crumbs} />
         ) : longPage.view === "riyadh-makkah" ? (
           <RiyadhMakkahRoadView faqs={longPage.faqs} crumbs={crumbs} />
         ) : longPage.view === "ruh-makkah" ? (

@@ -1702,13 +1702,13 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-مكة-المكرمة-الى-الطائف",
     "enPath": "/routes/makkah-to-taif",
     "type": "route",
-    "h1": "نقل خاص من مكة المكرمة إلى الطائف"
+    "h1": "من مكة المكرمة إلى الطائف بسيارة خاصة"
   },
   {
     "slug": "نقل-من-الطائف-الى-مكة-المكرمة",
     "enPath": "/routes/taif-to-makkah",
     "type": "route",
-    "h1": "نقل خاص من الطائف إلى مكة المكرمة"
+    "h1": "من الطائف إلى مكة المكرمة بسيارة خاصة"
   },
   {
     "slug": "نقل-من-العلا-الى-تبوك",
@@ -1888,7 +1888,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-مطار-الطائف-الى-مكة-المكرمة",
     "enPath": "/routes/taif-airport-to-makkah",
     "type": "route",
-    "h1": "نقل خاص من مطار الطائف إلى مكة المكرمة"
+    "h1": "من مطار الطائف إلى مكة المكرمة بسيارة خاصة"
   },
   {
     "slug": "نقل-من-مطار-الطائف-الى-المدينة-المنورة",
@@ -1906,7 +1906,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-مطار-العلا-الى-تبوك",
     "enPath": "/routes/alula-airport-to-tabuk",
     "type": "route",
-    "h1": "نقل خاص من مطار العلا إلى تبوك"
+    "h1": "من مطار العلا إلى تبوك بسيارة خاصة"
   },
   {
     "slug": "نقل-من-مطار-العلا-الى-نيوم",

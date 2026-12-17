@@ -13,6 +13,10 @@ import { DKB, DKB_FAQS } from "./dammam-airport-to-khobar-route";
 import { RAL, RAL_FAQS } from "./riyadh-to-alula-route";
 import { ALR, ALR_FAQS } from "./alula-to-riyadh-route";
 import { DQB, DQB_FAQS } from "./dammam-to-qatar-border-route";
+import { TFM, TFM_FAQS } from "./taif-to-makkah-route";
+import { MKT, MKT_FAQS } from "./makkah-to-taif-route";
+import { TAM, TAM_FAQS } from "./taif-airport-to-makkah-route";
+import { UTB, UTB_FAQS } from "./alula-airport-to-tabuk-route";
 
 export type RouteCategory = "religious" | "intercity" | "border" | "airport";
 
@@ -2781,31 +2785,29 @@ const baseRoutes: Route[] = [
   },
 
   // ── Domestic airport & city links (Taif, AlUla, NEOM, Makkah) ───────────────
+  // Rebuilt 17 Dec 2026: rendered by components/routes/TifMakkahRouteView.tsx (data/taif-airport-to-makkah-route.ts).
   {
     slug: "taif-airport-to-makkah",
     from: "Taif Airport",
     to: "Makkah",
     category: "airport",
-    // Rendered by components/makkah/TaifRiyadhRouteViews.tsx (data/makkah-pages/taif-riyadh-routes.ts).
     distance: "111 km",
-    duration: "About 1½ hours",
-    intro:
-      "A private transfer from Taif International Airport to your Makkah hotel, with the Qarn al-Manazil miqat on the way, arranged by quotation.",
-    about:
-      "A private transfer from Taif International Airport to your Makkah hotel, with the Qarn al-Manazil miqat on the way, arranged by quotation.",
+    duration: "1½ hours plus the miqat stop",
+    intro: TAM.intro,
+    about: TAM.summary,
     notes: [
-      "Pickup at Taif International Airport",
-      "Qarn al-Manazil miqat on the road",
+      "Pickup at Taif International Airport (TIF)",
+      "Stop at the Qarn al-Manazil miqat, about 29 km from the airport",
       "Drop-off at your Makkah hotel",
-      "Send your flight number when you book",
+      "Sedan or van from SAR 500, Fortuner from SAR 600",
     ],
     relatedCitySlugs: ["makkah", "taif"],
-    lastUpdated: "2026-11-29",
-    metaTitle: "Taif Airport to Makkah Transfer | Via Qarn al-Manazil, About 111 km",
+    lastUpdated: "2026-12-17",
+    metaTitle: "Taif Airport to Makkah Taxi & Private Car | Book Your Airport Ride",
     metaDescription:
-      "From Taif International Airport to your Makkah hotel: about 111 km, around 1½ hours, with a stop at the Qarn al-Manazil miqat. Send your flight for a quotation.",
+      "Taif Airport to Makkah by private car: about 111 km to the Haram, roughly 1½ hours, with a stop at the Qarn al-Manazil miqat on the way. Sedan or van from SAR 500, Fortuner from SAR 600. 24/7.",
     sections: [],
-    faqs: [],
+    faqs: TAM_FAQS,
     keywords: [],
   },
   {
@@ -2861,66 +2863,30 @@ const baseRoutes: Route[] = [
     faqs: [],
     keywords: ["alula airport to madinah taxi", "alula airport to madinah transfer", "ulh to madinah private car", "alula to madinah heritage taxi", "alula airport madinah drive"],
   },
+  // Rebuilt 17 Dec 2026: rendered by components/routes/UlhTabukRouteView.tsx (data/alula-airport-to-tabuk-route.ts).
   {
     slug: "alula-airport-to-tabuk",
     from: "AlUla Airport",
     to: "Tabuk",
     category: "airport",
-    distance: "~330 km",
-    duration: "3 hr 30 min",
-    intro:
-      "A private transfer from AlUla Airport to Tabuk. We meet you at arrivals and drive you north across the desert to Tabuk city, door to door.",
-    about:
-      "For travellers linking AlUla with the Tabuk region and the northwest, a private car is the comfortable way to travel. We meet you at AlUla International Airport, help with luggage, and drive you to your Tabuk destination, with a fixed price agreed before you travel.",
+    distance: "370–460 km",
+    duration: "4½–6 hours plus stops",
+    intro: UTB.intro,
+    about: UTB.summary,
     notes: [
-      "Meet-and-greet pickup at AlUla International Airport (ULH)",
-      "Scenic desert drive north to Tabuk",
-      "Door-to-door drop-off in Tabuk city",
-      "Flight tracking, fixed price, comfortable vehicles, 24/7",
+      "Pickup at AlUla International Airport (ULH)",
+      "About 370 km on the western road, or 460 km through Tayma",
+      "Drop-off at your address in Tabuk",
+      "Sedan from SAR 500; larger cars on request",
     ],
     relatedCitySlugs: ["tabuk", "alula"],
-    metaTitle: "AlUla Airport Taxi to Tabuk – Fixed-Price Transfer",
+    lastUpdated: "2026-12-17",
+    metaTitle: "AlUla Airport to Tabuk Taxi & Private Car | Book Your Airport Ride",
     metaDescription:
-      "Travel from AlUla Airport to Tabuk (~330 km, about 3 hr 30 min) in a comfortable private vehicle with a professional driver. No shared rides, fixed price.",
-    sections: [
-      {
-        heading: "AlUla Airport to Tabuk: route overview",
-        paragraphs: [
-          "AlUla and Tabuk are two of the highlights of Saudi Arabia's northwest, and the drive between them is a scenic one. From AlUla International Airport to Tabuk city is around 330 kilometres, roughly three and a half hours across desert and mountain landscapes. We meet you at arrivals, help with your luggage, and drive you directly to your Tabuk destination.",
-          "A private car offers comfort, space and door-to-door convenience on a route where public transport is limited. Our drivers know the northern roads well. For the reverse direction, our <a href='/routes/tabuk-to-alula'>Tabuk to AlUla</a> transfer covers the same corridor, and our <a href='/taxi-service/tabuk'>Tabuk taxi service</a> handles onward local trips.",
-        ],
-      },
-      {
-        heading: "Meet and greet and the drive north",
-        paragraphs: [
-          "We track your flight, so your driver is in position whenever you land at ULH, with free waiting time included after arrival. You are met at the terminal with a name board and helped with your luggage before the comfortable drive north in a clean, air-conditioned vehicle sized to your group.",
-          "The route crosses scenic desert country toward Tabuk, the gateway to NEOM and the historic northwest. Because the fare is fixed, traffic or a rest stop never changes what you pay, and child seats and larger vehicles can be arranged for families and groups.",
-        ],
-      },
-      {
-        heading: "Who it suits and onward travel",
-        paragraphs: [
-          "The route suits travellers exploring the northwest, those connecting from AlUla's heritage sites to Tabuk and NEOM, and visitors combining several destinations in one trip. From Tabuk, our <a href='/routes/alula-to-neom'>AlUla to NEOM</a> and onward transfers extend the journey toward the Red Sea coast and the NEOM development.",
-          "For travellers heading instead toward the holy cities, our <a href='/routes/alula-airport-to-madinah'>AlUla Airport to Madinah</a> transfer connects the heritage valley with Madinah. Whatever your itinerary, one trusted operator can handle the whole northwest journey.",
-        ],
-      },
-      {
-        heading: "Booking your AlUla Airport to Tabuk transfer",
-        paragraphs: [
-          "Booking takes only a few minutes. Share your flight number, arrival date and your Tabuk destination, and we confirm the vehicle and a fixed, all-in price before you travel. We operate 24/7, and no deposit is needed simply to see a fare.",
-          "Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form and we will reply with a clear confirmation. We make the scenic journey from AlUla Airport to Tabuk comfortable and completely predictable.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How long is the AlUla Airport to Tabuk drive?", answer: "It is around 330 kilometres and takes roughly three and a half hours across scenic desert and mountain landscapes. With a rest stop, plan for a comfortable buffer. The fixed price does not change if traffic runs slow." },
-      { question: "Will the driver meet me at AlUla airport?", answer: "Yes. Your driver waits at arrivals at AlUla International Airport with a name board, tracks your flight so timing adjusts to your landing, and helps with your luggage. Free waiting time after arrival is included." },
-      { question: "Is a private car necessary for this route?", answer: "Public transport between AlUla and Tabuk is limited, so a private car is the most comfortable and reliable option, offering door-to-door service across a scenic but remote route." },
-      { question: "Can you continue to NEOM from Tabuk?", answer: "Yes. Tabuk is the gateway to NEOM, and we offer onward transfers toward the NEOM development and the Red Sea coast, so the whole northwest journey can be handled by one operator." },
-      { question: "Do you provide family vehicles and child seats?", answer: "Yes. We match the vehicle to your group, with space for families and luggage, and child seats can be arranged in advance. Larger vehicles are available for groups." },
-      { question: "Is the price fixed?", answer: "Yes. The fare is agreed before you travel with no meter and no surge, so traffic or a rest stop never changes what you pay." },
-    ],
-    keywords: ["alula airport to tabuk taxi", "alula airport to tabuk transfer", "ulh to tabuk private car", "alula to tabuk northwest taxi", "alula airport tabuk drive"],
+      "AlUla Airport to Tabuk by private car: about 370 km on the western road or 460 km through Tayma, roughly 4½–6 hours plus stops. Sedan from SAR 500 for the whole car. 24/7.",
+    sections: [],
+    faqs: UTB_FAQS,
+    keywords: [],
   },
   {
     slug: "alula-airport-to-neom",
@@ -2983,58 +2949,54 @@ const baseRoutes: Route[] = [
     ],
     keywords: ["alula airport to neom taxi", "alula airport to neom transfer", "ulh to neom private car", "alula to neom northwest taxi", "alula airport neom drive"],
   },
+  // Rebuilt 17 Dec 2026: rendered by components/routes/MakkahTaifRouteView.tsx (data/makkah-to-taif-route.ts).
   {
     slug: "makkah-to-taif",
     from: "Makkah",
     to: "Taif",
     category: "intercity",
-    // Rendered by components/makkah/TaifRiyadhRouteViews.tsx (data/makkah-pages/taif-riyadh-routes.ts).
     distance: "88 km",
-    duration: "1¼–1½ hours",
-    intro:
-      "A private transfer from your Makkah hotel up the Al-Hada road to Taif, arranged by quotation.",
-    about:
-      "A private transfer from your Makkah hotel up the Al-Hada road to Taif, arranged by quotation.",
+    duration: "1¼ hours",
+    intro: MKT.intro,
+    about: MKT.summary,
     notes: [
-      "Pickup from your Makkah hotel",
-      "Via the Al-Hada mountain road",
-      "Day trips and returns quoted together",
-      "Drop-off anywhere in Taif",
+      "Pickup at your Makkah hotel",
+      "Up the Al Hada road to Taif, Al Hada or Al Shafa",
+      "One way, or a day out back the same evening",
+      "Sedan or van from SAR 500, Fortuner from SAR 600",
     ],
     relatedCitySlugs: ["makkah", "taif"],
-    lastUpdated: "2026-11-29",
-    metaTitle: "Makkah to Taif Private Transfer | Up the Al-Hada Road, About 88 km",
+    lastUpdated: "2026-12-17",
+    metaTitle: "Makkah to Taif Taxi & Private Car | Book Your Ride Up to Taif",
     metaDescription:
-      "From your Makkah hotel to the cool Taif plateau: about 88 km via the Al-Hada mountain road, 1¼–1½ hours. Day trips and returns quoted together. Request a quotation.",
+      "Makkah to Taif by private car: about 88 km up the Al Hada road, roughly 1¼ hours, to Taif, Al Hada or Al Shafa. One way or a day out. Sedan or van from SAR 500, Fortuner from SAR 600. 24/7.",
     sections: [],
-    faqs: [],
+    faqs: MKT_FAQS,
     keywords: [],
   },
+  // Rebuilt 17 Dec 2026: rendered by components/routes/TaifMakkahRouteView.tsx (data/taif-to-makkah-route.ts).
   {
     slug: "taif-to-makkah",
     from: "Taif",
     to: "Makkah",
     category: "intercity",
-    // Rendered by components/makkah/TaifRiyadhRouteViews.tsx (data/makkah-pages/taif-riyadh-routes.ts).
     distance: "88 km",
-    duration: "1¼–1½ hours",
-    intro:
-      "A private transfer from Taif to your Makkah hotel, with a stop at the miqat on the road you choose, arranged by quotation.",
-    about:
-      "A private transfer from Taif to your Makkah hotel, with a stop at the miqat on the road you choose, arranged by quotation.",
+    duration: "1¼ hours plus the miqat stop",
+    intro: TFM.intro,
+    about: TFM.summary,
     notes: [
-      "Pickup from your Taif address",
-      "Stop at Wadi Muharram or Qarn al-Manazil",
+      "Pickup at your door anywhere in Taif",
+      "Stop at Wadi Muharram or Qarn al-Manazil to enter ihram",
       "Drop-off at your Makkah hotel",
-      "Returns quoted together",
+      "Sedan or van from SAR 500, Fortuner from SAR 600",
     ],
     relatedCitySlugs: ["makkah", "taif"],
-    lastUpdated: "2026-11-29",
-    metaTitle: "Taif to Makkah Private Transfer | With the Miqat Stop",
+    lastUpdated: "2026-12-17",
+    metaTitle: "Taif to Makkah Taxi & Private Car | Book Your Umrah Ride",
     metaDescription:
-      "Taif to Makkah for Umrah: about 88 km via Al-Hada with the Wadi Muharram miqat, or 130 km via Qarn al-Manazil. A private car to your hotel. Request a quotation.",
+      "Taif to Makkah by private car: about 88 km on the Al Hada road with a stop at the Wadi Muharram miqat, roughly 1¼ hours. Sedan or van from SAR 500, Fortuner from SAR 600. 24/7 on WhatsApp.",
     sections: [],
-    faqs: [],
+    faqs: TFM_FAQS,
     keywords: [],
   },
   {
