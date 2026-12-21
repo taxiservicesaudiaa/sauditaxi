@@ -1,5 +1,8 @@
 import Image from "next/image";
-import { ArrowRight, Check, Send, Users } from "lucide-react";
+import { Ambulance, ArrowRight, Check, Flame, Headset, MessageCircle, Send, ShieldAlert, Siren, Stethoscope, Users } from "lucide-react";
+import { whatsappLink } from "@/lib/site";
+import { MakkahHeat, MakkahPrayerDay } from "@/components/makkah/MakkahToday";
+import { CityEmergency, type EmergencyItem } from "@/components/city-transfer/CityEmergency";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import type { Faq } from "@/data/faqs";
 import { vehicles } from "@/data/vehicles";
@@ -12,6 +15,19 @@ import { Chip, FaqList, Head, Pic, QuotePanel } from "@/components/makkah/kit";
 
 const MAROON = "#0b1726";
 const SAND = "#f3ede3";
+const WA = "Hello! I'd like a quotation for a private transfer in Makkah.";
+
+/** Pilgrim-focused emergency numbers (checked 20 Dec 2026): 911 unified in the Makkah region; 997 Saudi Red Crescent;
+ * 937 Ministry of Health call centre, 24/7, multilingual (moh.gov.sa); 1966 Ministry of Hajj and Umrah pilgrim care
+ * centre, 24/7 in 11 languages, inside the Kingdom (haj.gov.sa); 999 police; 998 Civil Defense (cst.gov.sa). */
+const MAKKAH_SOS: EmergencyItem[] = [
+  { num: "911", name: "Unified emergency number", note: "Police, ambulance and fire in Makkah", icon: Siren, main: true },
+  { num: "997", name: "Ambulance", note: "Saudi Red Crescent", icon: Ambulance },
+  { num: "937", name: "Health line", note: "Ministry of Health, medical advice 24/7", icon: Stethoscope },
+  { num: "1966", name: "Pilgrim care", note: "Ministry of Hajj and Umrah, 11 languages", icon: Headset },
+  { num: "999", name: "Police", icon: ShieldAlert },
+  { num: "998", name: "Civil Defense", note: "Fire and rescue", icon: Flame },
+];
 
 export function MakkahTaxiView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb[] }) {
   return (
@@ -27,6 +43,9 @@ export function MakkahTaxiView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb[] 
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#quote" className="inline-flex items-center gap-2 rounded-full bg-brass px-6 py-3 text-sm font-bold text-midnight transition hover:bg-white">
                 <Send className="size-4" aria-hidden="true" /> Get a Makkah Quote
+              </a>
+              <a href={whatsappLink(WA)} className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-bold text-white transition hover:brightness-95">
+                <MessageCircle className="size-4" aria-hidden="true" /> Chat on WhatsApp
               </a>
               <a href="#journeys" className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm font-semibold transition hover:border-brass hover:text-brass">
                 Common journeys <ArrowRight className="size-4" aria-hidden="true" />
@@ -96,6 +115,10 @@ export function MakkahTaxiView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb[] 
         </div>
       </section>
 
+      {/* The day at the Haram (prayer times) + heat (weather) */}
+      <MakkahPrayerDay />
+      <MakkahHeat />
+
       {/* Checklist + vehicles */}
       <section aria-labelledby="check-h" className="bg-white py-16">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
@@ -125,6 +148,17 @@ export function MakkahTaxiView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb[] 
         </div>
       </section>
 
+      {/* Emergency numbers for pilgrims */}
+      <CityEmergency
+        city="Makkah"
+        dark={MAROON}
+        wa={WA}
+        items={MAKKAH_SOS}
+        Head={<Head id="sos-h" kicker="For pilgrims and visitors" title="Emergency and help numbers in Makkah" />}
+        intro="Free to call from any phone in Saudi Arabia. Tap a number to call it. For an emergency, call 911. For health questions or help with your Umrah, the 937 and 1966 lines answer around the clock in several languages."
+        footnote="Lost someone in the crowds at the Haram? Agree a meeting point before you go in, such as a numbered gate, and keep your hotel's name and address on your phone."
+      />
+
       {/* More + quote */}
       <section aria-labelledby="more-h" className="bg-offwhite py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -139,7 +173,7 @@ export function MakkahTaxiView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb[] 
               title="Request your Makkah quotation"
               text="Pickup, destination, date and passengers are enough to start."
               bg={MAROON}
-              wa="Hello! I'd like a quotation for a private transfer in Makkah."
+              wa={WA}
               form={{ serviceType: "Makkah transfer", city: "Makkah", pickup: "Makkah", dropoffPlaceholder: "e.g. Haram area, Masjid Aisha, Jeddah", messagePlaceholder: "Stops, a return trip, luggage, child seats" }}
             />
           </div>

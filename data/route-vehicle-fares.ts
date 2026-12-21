@@ -236,6 +236,8 @@ export const ROUTE_FARES: Record<string, RouteFareSet> = {
   "neom-to-riyadh": { from: "NEOM", to: "Riyadh", fares: [f("camry", 2500), f("yukon", 5000)] },
   "qassim-to-riyadh": { from: "Qassim", to: "Riyadh", fares: [f("camry", 600), f("fortuner", 700), f("yukon", 1200)] },
   "riyadh-airport-to-jeddah": { from: "Riyadh Airport", to: "Jeddah", fares: [f("camry", 1500), f("fortuner", 1700), f("van", 2500), f("yukon", 3000)] },
+  // 21 Dec 2026: airport = city, same as Riyadh → Dammam.
+  "riyadh-airport-to-dammam": { from: "Riyadh Airport", to: "Dammam", fares: [f("camry", 550), f("fortuner", 700), f("van", 750), f("yukon", 1000)] },
   "riyadh-airport-to-makkah": { from: "Riyadh Airport", to: "Makkah", fares: [f("camry", 1500), f("fortuner", 1700), f("van", 2500), f("yukon", 3000)] },
   "riyadh-to-abha": { from: "Riyadh", to: "Abha", fares: [f("camry", 1500)] },
   // Owner, 11 Dec 2026: from SAR 3,700 for an SUV all the way; car change at the border (sedans) on request.

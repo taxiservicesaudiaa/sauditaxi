@@ -20,7 +20,7 @@ const TZ = 3;
 
 const rad = (d: number) => (d * Math.PI) / 180;
 const deg = (r: number) => (r * 180) / Math.PI;
-const fix = (a: number, b: number) => {
+export const fix = (a: number, b: number) => {
   const x = a - b * Math.floor(a / b);
   return x < 0 ? x + b : x;
 };
@@ -74,7 +74,7 @@ export function prayerTimes(LAT: number, LON: number, y: number, m: number, d: n
   return { ...out, isha: out.maghrib + (ramadan ? 2 : 1.5) };
 }
 
-const PRAYERS = [
+export const PRAYERS = [
   { key: "fajr", name: "Fajr", ar: "الفجر" },
   { key: "sunrise", name: "Sunrise", ar: "الشروق" },
   { key: "dhuhr", name: "Dhuhr", ar: "الظهر" },
@@ -83,7 +83,7 @@ const PRAYERS = [
   { key: "isha", name: "Isha", ar: "العشاء" },
 ] as const;
 
-function hhmm(h: number) {
+export function hhmm(h: number) {
   const mins = Math.round(fix(h, 24) * 60) % 1440;
   const H = Math.floor(mins / 60);
   const M = mins % 60;
@@ -91,20 +91,20 @@ function hhmm(h: number) {
   return `${h12}:${String(M).padStart(2, "0")} ${H < 12 ? "AM" : "PM"}`;
 }
 
-function saudiNow() {
+export function saudiNow() {
   const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Riyadh", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date());
   const get = (t: string) => Number(parts.find((p) => p.type === t)?.value);
   return { y: get("year"), m: get("month"), d: get("day"), hours: get("hour") + get("minute") / 60 };
 }
 
 /** Is this Gregorian date (a Saudi calendar day) in Ramadan on the Umm al-Qura calendar? */
-function isRamadan(y: number, m: number, d: number) {
+export function isRamadan(y: number, m: number, d: number) {
   const month = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { timeZone: "UTC", month: "numeric" }).format(new Date(Date.UTC(y, m - 1, d, 12)));
   return Number(month) === 9;
 }
 
 /** Short 12-hour time without AM/PM, for the weekly table. */
-function short(h: number) {
+export function short(h: number) {
   const mins = Math.round(fix(h, 24) * 60) % 1440;
   const H = Math.floor(mins / 60);
   return `${H % 12 === 0 ? 12 : H % 12}:${String(mins % 60).padStart(2, "0")}`;
@@ -117,7 +117,7 @@ const WMO: Record<number, string> = {
   51: "Light drizzle", 53: "Drizzle", 55: "Heavy drizzle", 61: "Light rain", 63: "Rain", 65: "Heavy rain",
   80: "Rain showers", 81: "Rain showers", 82: "Heavy showers", 95: "Thunderstorm", 96: "Thunderstorm with hail", 99: "Thunderstorm with hail",
 };
-const wmo = (c: number) => WMO[c] ?? (c >= 71 && c <= 77 ? "Snow" : "Mixed");
+export const wmo = (c: number) => WMO[c] ?? (c >= 71 && c <= 77 ? "Snow" : "Mixed");
 
 type Weather = {
   now: { temp: number; hum: number; wind: number; code: number };

@@ -8,26 +8,28 @@ import { whatsappLink } from "@/lib/site";
  * Madinah and Eastern Province regions. Numbers are tap-to-call (tel:); the business stays WhatsApp-only.
  */
 
-const EMERGENCY = [
+export type EmergencyItem = { num: string; name: string; note?: string; icon: React.ComponentType<{ className?: string }>; main?: boolean };
+
+const EMERGENCY: EmergencyItem[] = [
   { num: "911", name: "Unified emergency number", icon: Siren, main: true },
-  { num: "999", name: "Police", note: "", icon: ShieldAlert },
+  { num: "999", name: "Police", icon: ShieldAlert },
   { num: "997", name: "Ambulance", note: "Saudi Red Crescent", icon: Ambulance },
   { num: "998", name: "Civil Defense", note: "Fire and rescue", icon: Flame },
-  { num: "993", name: "Traffic police", note: "", icon: TrafficCone },
+  { num: "993", name: "Traffic police", icon: TrafficCone },
   { num: "996", name: "Road security", note: "Highways between cities", icon: Route },
 ];
 
-export function CityEmergency({ city, dark, wa, Head }: { city: string; dark: string; wa: string; Head: React.ReactNode }) {
+export function CityEmergency({ city, dark, wa, Head, items = EMERGENCY, intro, footnote }: { city: string; dark: string; wa: string; Head: React.ReactNode; items?: EmergencyItem[]; intro?: string; footnote?: string }) {
   return (
     <section aria-labelledby="sos-h" className="bg-sand py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {Head}
         <p className="mt-3 max-w-3xl text-[17px] leading-relaxed text-ink-soft">
-          Free to call from any phone in Saudi Arabia. Tap a number to call it. In {city}, 911 is the unified emergency number and connects you to police, ambulance or fire.
+          {intro ?? `Free to call from any phone in Saudi Arabia. Tap a number to call it. In ${city}, 911 is the unified emergency number and connects you to police, ambulance or fire.`}
         </p>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {EMERGENCY.map((e) => {
-            const note = e.main ? `Police, ambulance and fire in ${city}` : e.note;
+          {items.map((e) => {
+            const note = e.note ?? (e.main ? `Police, ambulance and fire in ${city}` : "");
             return (
               <li key={e.num} className="min-w-0">
                 <a href={`tel:${e.num}`} aria-label={`Call ${e.num}, ${e.name}`} className={`flex h-full items-center gap-4 rounded-2xl p-5 transition hover:ring-2 hover:ring-brass ${e.main ? "text-white" : "bg-white ring-1 ring-hairline"}`} style={e.main ? { background: dark } : undefined}>
@@ -45,6 +47,7 @@ export function CityEmergency({ city, dark, wa, Head }: { city: string; dark: st
             );
           })}
         </ul>
+        {footnote ? <p className="mt-5 max-w-3xl text-sm leading-relaxed text-ink-soft">{footnote}</p> : null}
         <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-white p-4 text-sm text-ink">
           <MessageCircle className="size-5 shrink-0 text-[#128C7E]" aria-hidden="true" />
           Something about your booking or your driver? Message us on WhatsApp, 24 hours a day.

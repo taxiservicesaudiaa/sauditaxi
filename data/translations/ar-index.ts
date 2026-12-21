@@ -63,7 +63,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "النقل-بين-المدن",
     "enPath": "/intercity-transfers",
     "type": "serviceV2",
-    "h1": "نقل خاص بين المدن السعودية"
+    "h1": "النقل الخاص بين المدن في السعودية"
   },
   {
     "slug": "النقل-عبر-الحدود",
@@ -928,7 +928,13 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-مطار-الدمام-الى-الرياض",
     "enPath": "/routes/dammam-airport-to-riyadh",
     "type": "route",
-    "h1": "نقل خاص من مطار الملك فهد بالدمام إلى الرياض"
+    "h1": "من مطار الدمام إلى الرياض بسيارة خاصة"
+  },
+  {
+    "slug": "نقل-من-مطار-الرياض-الى-الدمام",
+    "enPath": "/routes/riyadh-airport-to-dammam",
+    "type": "route",
+    "h1": "من مطار الرياض إلى الدمام بسيارة خاصة"
   },
   {
     "slug": "نقل-من-مطار-المدينة-الى-الرياض",

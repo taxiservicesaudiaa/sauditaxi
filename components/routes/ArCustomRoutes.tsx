@@ -52,6 +52,8 @@ import { TaifMakkahRouteView } from "@/components/routes/TaifMakkahRouteView";
 import { MakkahTaifRouteView } from "@/components/routes/MakkahTaifRouteView";
 import { TifMakkahRouteView } from "@/components/routes/TifMakkahRouteView";
 import { UlhTabukRouteView } from "@/components/routes/UlhTabukRouteView";
+import { DmmRiyadhRouteView } from "@/components/routes/DmmRiyadhRouteView";
+import { RuhDammamRouteView } from "@/components/routes/RuhDammamRouteView";
 import { KhobarDammamRouteView } from "@/components/routes/KhobarDammamRouteView";
 import { HofufRiyadhRouteView } from "@/components/routes/HofufRiyadhRouteView";
 import { MadinahAlulaRouteView } from "@/components/routes/MadinahAlulaRouteView";
@@ -106,11 +108,15 @@ import { TFM_AR, TFM_FAQS_AR, TFM_PHOTOS, TFM_REVIEWED } from "@/data/taif-to-ma
 import { MKT_AR, MKT_FAQS_AR, MKT_PHOTOS, MKT_REVIEWED } from "@/data/makkah-to-taif-route";
 import { TAM_AR, TAM_FAQS_AR, TAM_PHOTOS, TAM_REVIEWED } from "@/data/taif-airport-to-makkah-route";
 import { UTB_AR, UTB_FAQS_AR, UTB_PHOTOS, UTB_REVIEWED } from "@/data/alula-airport-to-tabuk-route";
+import { DMR_AR, DMR_FAQS_AR, DMR_PHOTOS, DMR_REVIEWED } from "@/data/dammam-airport-to-riyadh-route";
+import { RDM_AR, RDM_FAQS_AR, RDM_PHOTOS, RDM_REVIEWED } from "@/data/riyadh-airport-to-dammam-route";
 import { KHD_AR, KHD_FAQS_AR, KHD_PHOTOS, KHD_REVIEWED } from "@/data/khobar-to-dammam-route";
 import { HFR_AR, HFR_FAQS_AR, HFR_PHOTOS, HFR_REVIEWED } from "@/data/hofuf-to-riyadh-route";
 import { MAL_AR, MAL_FAQS_AR, MAL_PHOTOS, MAL_REVIEWED } from "@/data/madinah-to-alula-route";
 import { ALM_AR, ALM_FAQS_AR, ALM_PHOTOS, ALM_REVIEWED } from "@/data/alula-to-madinah-route";
 import { ULM_AR, ULM_FAQS_AR, ULM_PHOTOS, ULM_REVIEWED } from "@/data/alula-airport-to-madinah-route";
+import { IC_AR, IC_PHOTOS, IC_REVIEWED } from "@/data/intercity-hub";
+import { IntercityHubView } from "@/components/services/IntercityHubView";
 
 /**
  * Arabic pages that use the same rebuilt layout as their English page (owner, 10 Dec 2026:
@@ -435,6 +441,16 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
   },
   // A service page, keyed by its English path without the leading slash (see the serviceV2 branch in
   // app/ar/[...slug]/page.tsx).
+  "intercity-transfers": {
+    h1: IC_AR.h1,
+    summary: IC_AR.intro,
+    faqs: IC_AR.faqs,
+    reviewed: IC_REVIEWED,
+    image: IC_PHOTOS.hero.src,
+    serviceType: "Intercity Transfer",
+    areaServed: "المملكة العربية السعودية",
+    render: (p) => <IntercityHubView locale="ar" {...p} />,
+  },
   "umrah-taxi-service": {
     h1: UTS_AR.h1,
     summary: UTS_AR.summary,
@@ -574,6 +590,26 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Airport Transfer",
     areaServed: "مطار العلا الدولي وتبوك",
     render: (p) => <UlhTabukRouteView locale="ar" {...p} />,
+  },
+  "dammam-airport-to-riyadh": {
+    h1: DMR_AR.h1,
+    summary: DMR_AR.summary,
+    faqs: DMR_FAQS_AR,
+    reviewed: DMR_REVIEWED,
+    image: DMR_PHOTOS.night.src,
+    serviceType: "Airport Transfer",
+    areaServed: "مطار الملك فهد الدولي والرياض",
+    render: (p) => <DmmRiyadhRouteView locale="ar" {...p} />,
+  },
+  "riyadh-airport-to-dammam": {
+    h1: RDM_AR.h1,
+    summary: RDM_AR.summary,
+    faqs: RDM_FAQS_AR,
+    reviewed: RDM_REVIEWED,
+    image: RDM_PHOTOS.marjan.src,
+    serviceType: "Airport Transfer",
+    areaServed: "مطار الملك خالد الدولي والدمام",
+    render: (p) => <RuhDammamRouteView locale="ar" {...p} />,
   },
   "makkah-to-taif": {
     h1: MKT_AR.h1,

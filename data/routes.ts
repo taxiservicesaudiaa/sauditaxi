@@ -17,6 +17,8 @@ import { TFM, TFM_FAQS } from "./taif-to-makkah-route";
 import { MKT, MKT_FAQS } from "./makkah-to-taif-route";
 import { TAM, TAM_FAQS } from "./taif-airport-to-makkah-route";
 import { UTB, UTB_FAQS } from "./alula-airport-to-tabuk-route";
+import { DMR, DMR_FAQS } from "./dammam-airport-to-riyadh-route";
+import { RDM, RDM_FAQS } from "./riyadh-airport-to-dammam-route";
 
 export type RouteCategory = "religious" | "intercity" | "border" | "airport";
 
@@ -4952,40 +4954,55 @@ const baseRoutes: Route[] = [
     ],
     keywords: ["madinah to tabuk taxi", "madinah to tabuk private transfer", "chauffeur madinah to tabuk"],
   },
+  // Rebuilt 21 Dec 2026: rendered by components/routes/DmmRiyadhRouteView.tsx (data/dammam-airport-to-riyadh-route.ts).
   {
     slug: "dammam-airport-to-riyadh",
-    metaTitle: "Private Taxi: Dammam Airport to Riyadh",
-    metaDescription: "Private transfer from King Fahd Airport (DMM) to Riyadh, about 400 km by road. Flight tracking included; your confirmed quotation sets the price.",
     from: "Dammam Airport",
     to: "Riyadh",
     category: "airport",
-    distance: "400 km",
-    duration: "4 hours",
-    intro:
-      "Private airport transfer from King Fahd International Airport (DMM) in Dammam directly to any location in Riyadh, with flight tracking.",
-    about:
-      "Arriving at King Fahd International Airport (DMM) with an onward destination in Riyadh? Skip train and flight connection schedules with our direct private airport transfer. We track your flight, your driver meets you at the confirmed meeting point at DMM, and delivers you directly to your hotel, office, or residence in Riyadh.",
+    distance: "≈397 km",
+    duration: "3¾–4 hours",
+    intro: DMR.intro,
+    about: DMR.summary,
     notes: [
-      "Pickup at King Fahd Airport (DMM) at the meeting point confirmed in your booking",
-      "Direct highway transfer of about 400 km to all Riyadh districts and corporate parks",
-      "We track your flight from the moment you book",
-      "Sedans, SUVs, vans and minibuses, chosen by passengers and luggage",
+      "Pickup at King Fahd International Airport (DMM)",
+      "About 397 km on Highway 40 to central Riyadh",
+      "Drop-off at your address anywhere in Riyadh",
+      "Sedan from SAR 550, Fortuner 700, van 750, GMC Yukon 1,000",
     ],
     relatedCitySlugs: ["dammam", "riyadh"],
-    lastUpdated: "2026-10-22",
-    sections: [
-      {
-        heading: "Direct airport transfer from King Fahd International (DMM)",
-        paragraphs: [
-          "The drive of about 400 km along the Dammam–Riyadh Expressway takes roughly four hours without stops, offering an efficient, private link between Eastern Province arrivals and the capital.",
-        ],
-      },
+    lastUpdated: "2026-12-21",
+    metaTitle: "Dammam Airport to Riyadh Taxi & Private Car | Book Your Airport Ride",
+    metaDescription:
+      "Dammam Airport (DMM) to Riyadh by private car: about 397 km, 3¾–4 hours on Highway 40. Sedan from SAR 550 for the whole car. Plan your arrival. 24/7.",
+    sections: [],
+    faqs: DMR_FAQS,
+    keywords: [],
+  },
+  // New 21 Dec 2026: rendered by components/routes/RuhDammamRouteView.tsx (data/riyadh-airport-to-dammam-route.ts).
+  {
+    slug: "riyadh-airport-to-dammam",
+    from: "Riyadh Airport",
+    to: "Dammam",
+    category: "airport",
+    distance: "≈418 km",
+    duration: "About 4 hours",
+    intro: RDM.intro,
+    about: RDM.summary,
+    notes: [
+      "Pickup at King Khalid International Airport (RUH), confirmed with your terminal",
+      "About 418 km on Highway 40 to central Dammam, without crossing Riyadh",
+      "Drop-off in Dammam; Khobar, Dhahran and Jubail on request",
+      "Sedan from SAR 550, Fortuner 700, van 750, GMC Yukon 1,000",
     ],
-    faqs: [
-      { question: "Where will my driver meet me at Dammam Airport?", answer: "Your driver meets you at the meeting point confirmed in your booking after you clear baggage claim." },
-      { question: "How long is the transfer from Dammam Airport to Riyadh?", answer: "The journey is about 400 km, roughly four hours of driving in normal highway conditions, plus any stops." },
-    ],
-    keywords: ["dammam airport to riyadh taxi", "dmm to riyadh transfer", "king fahd airport to riyadh private car"],
+    relatedCitySlugs: ["riyadh", "dammam"],
+    lastUpdated: "2026-12-21",
+    metaTitle: "Riyadh Airport to Dammam Private Car & Taxi | Book Your Transfer",
+    metaDescription:
+      "King Khalid Airport (RUH) to Dammam by private car: about 418 km, around 4 hours on Highway 40. Sedan from SAR 550 for the whole car. Journey planner, 24/7.",
+    sections: [],
+    faqs: RDM_FAQS,
+    keywords: [],
   },
   {
     slug: "madinah-airport-to-riyadh",

@@ -79,6 +79,8 @@ import { MakkahToMadinahRouteView } from "@/components/routes/MakkahToMadinahRou
 import { MadinahToMakkahRouteView } from "@/components/routes/MadinahToMakkahRouteView";
 import { TifMakkahRouteView } from "@/components/routes/TifMakkahRouteView";
 import { UlhTabukRouteView } from "@/components/routes/UlhTabukRouteView";
+import { DmmRiyadhRouteView } from "@/components/routes/DmmRiyadhRouteView";
+import { RuhDammamRouteView } from "@/components/routes/RuhDammamRouteView";
 import { MakkahTaifRouteView } from "@/components/routes/MakkahTaifRouteView";
 import { TaifMakkahRouteView } from "@/components/routes/TaifMakkahRouteView";
 import { RiyadhMakkahRoadView } from "@/components/routes/riyadh-makkah/RiyadhMakkahRoadView";
@@ -539,6 +541,10 @@ export default async function RoutePage({
           <TifMakkahRouteView faqs={longPage.faqs} crumbs={crumbs} />
         ) : longPage.view === "ulh-tabuk" ? (
           <UlhTabukRouteView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "dmm-riyadh" ? (
+          <DmmRiyadhRouteView faqs={longPage.faqs} crumbs={crumbs} />
+        ) : longPage.view === "ruh-dammam" ? (
+          <RuhDammamRouteView faqs={longPage.faqs} crumbs={crumbs} />
         ) : longPage.view === "riyadh-makkah" ? (
           <RiyadhMakkahRoadView faqs={longPage.faqs} crumbs={crumbs} />
         ) : longPage.view === "ruh-makkah" ? (

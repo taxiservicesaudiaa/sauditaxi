@@ -44,6 +44,8 @@ import { TFM, TFM_FAQS, TFM_MENTIONS, TFM_PATH, TFM_PHOTOS, TFM_REVIEWED } from 
 import { MKT, MKT_FAQS, MKT_MENTIONS, MKT_PATH, MKT_PHOTOS, MKT_REVIEWED } from "@/data/makkah-to-taif-route";
 import { TAM, TAM_FAQS, TAM_MENTIONS, TAM_PATH, TAM_PHOTOS, TAM_REVIEWED } from "@/data/taif-airport-to-makkah-route";
 import { UTB, UTB_FAQS, UTB_MENTIONS, UTB_PATH, UTB_PHOTOS, UTB_REVIEWED } from "@/data/alula-airport-to-tabuk-route";
+import { DMR, DMR_FAQS, DMR_MENTIONS, DMR_PATH, DMR_PHOTOS, DMR_REVIEWED } from "@/data/dammam-airport-to-riyadh-route";
+import { RDM, RDM_FAQS, RDM_MENTIONS, RDM_PATH, RDM_PHOTOS, RDM_REVIEWED } from "@/data/riyadh-airport-to-dammam-route";
 import { HFR, HFR_FAQS, HFR_PATH, HFR_PHOTOS, HFR_REVIEWED } from "@/data/hofuf-to-riyadh-route";
 import { MAL, MAL_FAQS, MAL_PATH, MAL_PHOTOS, MAL_REVIEWED } from "@/data/madinah-to-alula-route";
 import { ALM, ALM_FAQS, ALM_PATH, ALM_PHOTOS, ALM_REVIEWED } from "@/data/alula-to-madinah-route";
@@ -118,7 +120,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed" | "jed-madinah" | "kuwait-dammam" | "kwi-dammam" | "riyadh-hofuf" | "hofuf-riyadh" | "madinah-alula" | "alula-madinah" | "ulh-madinah" | "dammam-khobar" | "khobar-dammam" | "taif-jeddah" | "dammam-hofuf" | "hofuf-dammam" | "qassim-riyadh" | "riyadh-jubail" | "dmm-khobar" | "khobar-dmm" | "riyadh-alula" | "alula-riyadh" | "dammam-jubail" | "dammam-qatar-border" | "dmm-jubail" | "ulh-tabuk";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed" | "jed-madinah" | "kuwait-dammam" | "kwi-dammam" | "riyadh-hofuf" | "hofuf-riyadh" | "madinah-alula" | "alula-madinah" | "ulh-madinah" | "dammam-khobar" | "khobar-dammam" | "taif-jeddah" | "dammam-hofuf" | "hofuf-dammam" | "qassim-riyadh" | "riyadh-jubail" | "dmm-khobar" | "khobar-dmm" | "riyadh-alula" | "alula-riyadh" | "dammam-jubail" | "dammam-qatar-border" | "dmm-jubail" | "ulh-tabuk" | "dmm-riyadh" | "ruh-dammam";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -1743,6 +1745,42 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     geo: { region: "SA-03", placename: "Madinah, Saudi Arabia", lat: 24.4672, lon: 39.6112 },
     mentions: AL_MENTIONS,
     ogImage: ALM_PHOTOS.plaza.src,
+  },
+  // New 21 Dec 2026: components/routes/RuhDammamRouteView.tsx (data/riyadh-airport-to-dammam-route.ts).
+  "riyadh-airport-to-dammam": {
+    path: RDM_PATH,
+    reviewed: RDM_REVIEWED,
+    h1: RDM.h1,
+    summary: RDM.summary,
+    faqs: RDM_FAQS,
+    serviceName: "Riyadh Airport to Dammam Private Transfer",
+    serviceType: "Airport Transfer",
+    areaServed: ["King Khalid International Airport", "Dammam"],
+    view: "ruh-dammam",
+    offers: fareOffers("riyadh-airport-to-dammam"),
+    image: { src: RDM_PHOTOS.marjan.src, alt: RDM_PHOTOS.marjan.alt, credit: RDM_PHOTOS.marjan.credit },
+    places: [{ name: "King Khalid International Airport", lat: 24.961, lon: 46.7024, region: "Riyadh Province" }, { name: "Ad-Dahna desert", lat: 25.33, lon: 47.9, region: "Riyadh Province" }, { name: "Dammam", lat: 26.4207, lon: 50.0888, region: "Eastern Province" }],
+    geo: { region: "SA-04", placename: "Dammam, Saudi Arabia", lat: 26.4207, lon: 50.0888 },
+    mentions: RDM_MENTIONS,
+    ogImage: RDM_PHOTOS.marjan.src,
+  },
+  // Rebuilt 21 Dec 2026: components/routes/DmmRiyadhRouteView.tsx (data/dammam-airport-to-riyadh-route.ts).
+  "dammam-airport-to-riyadh": {
+    path: DMR_PATH,
+    reviewed: DMR_REVIEWED,
+    h1: DMR.h1,
+    summary: DMR.summary,
+    faqs: DMR_FAQS,
+    serviceName: "Dammam Airport to Riyadh Private Transfer",
+    serviceType: "Airport Transfer",
+    areaServed: ["King Fahd International Airport", "Riyadh"],
+    view: "dmm-riyadh",
+    offers: fareOffers("dammam-airport-to-riyadh"),
+    image: { src: DMR_PHOTOS.night.src, alt: DMR_PHOTOS.night.alt, credit: DMR_PHOTOS.night.credit },
+    places: [{ name: "King Fahd International Airport", lat: 26.4689, lon: 49.7968, region: "Eastern Province" }, { name: "Ad-Dahna desert", lat: 25.33, lon: 47.9, region: "Riyadh Province" }, { name: "Riyadh", lat: 24.7136, lon: 46.6753, region: "Riyadh Province" }],
+    geo: { region: "SA-01", placename: "Riyadh, Saudi Arabia", lat: 24.7136, lon: 46.6753 },
+    mentions: DMR_MENTIONS,
+    ogImage: DMR_PHOTOS.night.src,
   },
   // Rebuilt 17 Dec 2026: components/routes/UlhTabukRouteView.tsx (data/alula-airport-to-tabuk-route.ts).
   "alula-airport-to-tabuk": {
