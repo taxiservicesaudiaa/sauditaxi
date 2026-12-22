@@ -54,6 +54,8 @@ import { TifMakkahRouteView } from "@/components/routes/TifMakkahRouteView";
 import { UlhTabukRouteView } from "@/components/routes/UlhTabukRouteView";
 import { DmmRiyadhRouteView } from "@/components/routes/DmmRiyadhRouteView";
 import { RuhDammamRouteView } from "@/components/routes/RuhDammamRouteView";
+import { BahKhobarRouteView } from "@/components/routes/BahKhobarRouteView";
+import { KhobarBahrainRouteView } from "@/components/routes/KhobarBahrainRouteView";
 import { KhobarDammamRouteView } from "@/components/routes/KhobarDammamRouteView";
 import { HofufRiyadhRouteView } from "@/components/routes/HofufRiyadhRouteView";
 import { MadinahAlulaRouteView } from "@/components/routes/MadinahAlulaRouteView";
@@ -110,6 +112,8 @@ import { TAM_AR, TAM_FAQS_AR, TAM_PHOTOS, TAM_REVIEWED } from "@/data/taif-airpo
 import { UTB_AR, UTB_FAQS_AR, UTB_PHOTOS, UTB_REVIEWED } from "@/data/alula-airport-to-tabuk-route";
 import { DMR_AR, DMR_FAQS_AR, DMR_PHOTOS, DMR_REVIEWED } from "@/data/dammam-airport-to-riyadh-route";
 import { RDM_AR, RDM_FAQS_AR, RDM_PHOTOS, RDM_REVIEWED } from "@/data/riyadh-airport-to-dammam-route";
+import { BKH_AR, BKH_FAQS_AR, BKH_PHOTOS, BKH_REVIEWED } from "@/data/bahrain-to-khobar-route";
+import { KB_AR, KB_FAQS_AR, KB_PHOTOS, KB_REVIEWED } from "@/data/khobar-to-bahrain-route";
 import { KHD_AR, KHD_FAQS_AR, KHD_PHOTOS, KHD_REVIEWED } from "@/data/khobar-to-dammam-route";
 import { HFR_AR, HFR_FAQS_AR, HFR_PHOTOS, HFR_REVIEWED } from "@/data/hofuf-to-riyadh-route";
 import { MAL_AR, MAL_FAQS_AR, MAL_PHOTOS, MAL_REVIEWED } from "@/data/madinah-to-alula-route";
@@ -117,6 +121,8 @@ import { ALM_AR, ALM_FAQS_AR, ALM_PHOTOS, ALM_REVIEWED } from "@/data/alula-to-m
 import { ULM_AR, ULM_FAQS_AR, ULM_PHOTOS, ULM_REVIEWED } from "@/data/alula-airport-to-madinah-route";
 import { IC_AR, IC_PHOTOS, IC_REVIEWED } from "@/data/intercity-hub";
 import { IntercityHubView } from "@/components/services/IntercityHubView";
+import { DammamCityView } from "@/components/city-transfer/DammamCityView";
+import { DMC_AR, DMC_FAQS_AR, DMC_PHOTOS, DMC_REVIEWED } from "@/data/dammam-city-page";
 
 /**
  * Arabic pages that use the same rebuilt layout as their English page (owner, 10 Dec 2026:
@@ -610,6 +616,36 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Airport Transfer",
     areaServed: "مطار الملك خالد الدولي والدمام",
     render: (p) => <RuhDammamRouteView locale="ar" {...p} />,
+  },
+  "bahrain-to-khobar": {
+    h1: BKH_AR.h1,
+    summary: BKH_AR.summary,
+    faqs: BKH_FAQS_AR,
+    reviewed: BKH_REVIEWED,
+    image: BKH_PHOTOS.causeway.src,
+    serviceType: "Cross-border Transfer",
+    areaServed: "البحرين والخبر",
+    render: (p) => <BahKhobarRouteView locale="ar" {...p} />,
+  },
+  "taxi-service/dammam": {
+    h1: DMC_AR.h1,
+    summary: DMC_AR.summary,
+    faqs: DMC_FAQS_AR,
+    reviewed: DMC_REVIEWED,
+    image: DMC_PHOTOS.marjan.src,
+    serviceType: "City Taxi Service",
+    areaServed: "الدمام",
+    render: (p) => <DammamCityView locale="ar" {...p} />,
+  },
+  "khobar-to-bahrain": {
+    h1: KB_AR.h1,
+    summary: KB_AR.summary,
+    faqs: KB_FAQS_AR,
+    reviewed: KB_REVIEWED,
+    image: KB_PHOTOS.hero.src,
+    serviceType: "Cross-border Transfer",
+    areaServed: "الخبر والبحرين",
+    render: (p) => <KhobarBahrainRouteView locale="ar" {...p} />,
   },
   "makkah-to-taif": {
     h1: MKT_AR.h1,

@@ -224,9 +224,9 @@ const baseCities: City[] = [
       "dammam-to-qatar-border",
     ],
     nearestAirportSlug: "dammam-airport",
-    metaTitle: "Dammam Taxi Service – Private Airport & Bahrain Transfers",
+    metaTitle: "Taxi in Dammam: Private Car & Driver | Book Your Ride 24/7",
     metaDescription:
-      "Private taxi service in Dammam covering King Fahd Airport pickups, Bahrain Causeway crossings, and business travel across Khobar and Dhahran.",
+      "Private taxi in Dammam, Khobar and Dhahran, and from King Fahd Airport. Khobar from SAR 200, Bahrain from SAR 500 for the whole car. Book on WhatsApp 24/7.",
   },
   {
     slug: "khobar",

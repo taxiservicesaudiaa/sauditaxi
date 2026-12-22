@@ -19,6 +19,8 @@ import { TAM, TAM_FAQS } from "./taif-airport-to-makkah-route";
 import { UTB, UTB_FAQS } from "./alula-airport-to-tabuk-route";
 import { DMR, DMR_FAQS } from "./dammam-airport-to-riyadh-route";
 import { RDM, RDM_FAQS } from "./riyadh-airport-to-dammam-route";
+import { BKH, BKH_FAQS } from "./bahrain-to-khobar-route";
+import { KB, KB_FAQS } from "./khobar-to-bahrain-route";
 
 export type RouteCategory = "religious" | "intercity" | "border" | "airport";
 
@@ -557,28 +559,26 @@ const baseRoutes: Route[] = [
 
   {
     slug: "khobar-to-bahrain",
-    // Rendered by components/routes/KhobarBahrainRouteView.tsx (data/khobar-to-bahrain-route.ts, report 100).
-    metaTitle: "Khobar to Bahrain Private Transfer | One Car Across the Causeway",
-    metaDescription: "Private car from Al Khobar to your address in Bahrain, same driver across the King Fahd Causeway: about 49 km to Manama, 40 min plus border. 24/7.",
+    // Rebuilt 22 Dec 2026: rendered by components/routes/KhobarBahrainRouteView.tsx (data/khobar-to-bahrain-route.ts).
+    metaTitle: "Khobar to Bahrain Taxi & Private Car | Book Your Causeway Ride",
+    metaDescription: "Al Khobar to Bahrain by private car over the King Fahd Causeway: about 50 km to Manama, 40 min plus border. Sedan from SAR 350, same driver door to door, 24/7.",
     from: "Khobar",
     to: "Bahrain",
     category: "border",
-    distance: "≈49 km",
-    duration: "about 40 min + border",
-    intro:
-      "A private car from Al Khobar across the King Fahd Causeway to your address in Bahrain, with the same driver the whole way, arranged by quotation.",
-    about:
-      "A private car from Al Khobar across the King Fahd Causeway to your address in Bahrain, with the same driver the whole way, arranged by quotation.",
+    distance: "≈50 km",
+    duration: "About 40 minutes + border",
+    intro: KB.intro,
+    about: KB.summary,
     notes: [
-      "Pickup anywhere in Al Khobar",
-      "The same driver and car cross the King Fahd Causeway",
-      "Drop-off at your address in Bahrain",
-      "Time at the border varies",
+      "Pickup anywhere in Al Khobar, Dhahran or Dammam",
+      "About 50 km from the Khobar Corniche to central Manama, 25 km of it on the King Fahd Causeway",
+      "Same driver and car all the way; causeway toll, insurance and permits included in your quotation",
+      "Sedan from SAR 350 for the whole car; larger vehicles on request",
     ],
     relatedCitySlugs: ["khobar", "dammam"],
-    lastUpdated: "2026-12-01",
+    lastUpdated: "2026-12-22",
     sections: [],
-    faqs: [],
+    faqs: KB_FAQS,
     keywords: ["khobar to bahrain taxi", "khobar causeway transfer", "khobar to manama taxi", "king fahd causeway taxi khobar", "khobar bahrain private car"],
   },
   {
@@ -1020,72 +1020,30 @@ const baseRoutes: Route[] = [
     faqs: [],
     keywords: ["bahrain airport to dammam taxi", "muharraq airport to dammam transfer", "bahrain international airport to saudi arabia", "bahrain airport causeway crossing", "bahrain airport to king fahd airport"],
   },
+  // Rebuilt 22 Dec 2026: rendered by components/routes/BahKhobarRouteView.tsx (data/bahrain-to-khobar-route.ts).
   {
     slug: "bahrain-to-khobar",
     from: "Bahrain",
     to: "Al Khobar",
     category: "border",
-    distance: "~55 km",
-    duration: "1 hr + border",
-    intro:
-      "The shortest hop between the two countries. Our private Bahrain to Al Khobar transfer collects you from wherever you're staying in Bahrain and crosses the King Fahd Causeway directly to the Khobar Corniche or your specific address, door to door.",
-    about:
-      "Al Khobar sits at the Saudi end of the King Fahd Causeway, closer to Bahrain than any other Eastern Province city, which makes this the quickest of the Bahrain-Saudi crossings. We collect you from your Manama hotel, a Seef District office, or wherever else in Bahrain you're starting from, and drive you directly to Al Khobar at a fixed price, handling the border crossing along the way.",
+    distance: "≈48 km",
+    duration: "About 40 minutes + border",
+    intro: BKH.intro,
+    about: BKH.summary,
     notes: [
-      "Pickup from Manama, Seef, or anywhere else in Bahrain — tell us where",
-      "The shortest of the Bahrain-Saudi Causeway crossings",
-      "Direct drop-off at the Khobar Corniche, a hotel, or a business address",
-      "Valid passport and any required Saudi visa needed at the border",
+      "Pickup anywhere in Bahrain: Manama, Seef, Juffair, Riffa, the airport or Amwaj",
+      "About 48 km from Manama to the Khobar Corniche, 25 km of it on the King Fahd Causeway",
+      "Same driver and car all the way; causeway toll, insurance and permits included in your quotation",
+      "Sedan from SAR 350 for the whole car; larger vehicles on request",
     ],
     relatedCitySlugs: ["khobar", "dammam"],
-    metaTitle: "Bahrain to Al Khobar Taxi – Private Cross-Border Transfer",
+    lastUpdated: "2026-12-22",
+    metaTitle: "Bahrain to Khobar Taxi & Private Car | Book Your Causeway Ride",
     metaDescription:
-      "Private cross-border taxi transfer from Bahrain to Al Khobar across the King Fahd Causeway. Request a quote — your confirmed quotation sets the price.",
-    sections: [
-      {
-        heading: "The shortest crossing between Bahrain and Saudi Arabia",
-        paragraphs: [
-          "Of the Eastern Province destinations reachable from Bahrain, Al Khobar is the closest. The city sits right at the Saudi end of the King Fahd Causeway, which runs 25 kilometres in total, so once you're across the crossing itself you're effectively already in Khobar rather than facing a further drive inland the way a Dammam or Riyadh-bound traveller would. That makes it the quickest realistic option for a same-day trip in either direction.",
-          "A private transfer collects you from wherever you're staying in Bahrain — a Manama hotel, a Seef District office, the Diplomatic Area, or elsewhere — and takes you door to door to Khobar, without changing vehicles at the border or negotiating a fare once you've crossed.",
-        ],
-      },
-      {
-        heading: "Where in Bahrain are you starting from?",
-        paragraphs: [
-          "Because Bahrain is compact, the difference in distance between a Seef hotel and a Diplomatic Area office is small, but it isn't nothing — and telling us your exact pickup address means your driver plans the most direct route to the causeway rather than defaulting to a generic Manama starting point. This matters more on a short journey like this one than it would on a longer route, where a few extra kilometres barely register against the total.",
-          "Business travellers based in Seef's offices and hotels, and those staying in the Diplomatic Area near the embassies and Bahrain National Museum, both use this route regularly — just confirm your specific pickup point when you book.",
-        ],
-      },
-      {
-        heading: "Crossing the causeway",
-        paragraphs: [
-          "The journey crosses the King Fahd Causeway via Passport Island, the artificial island roughly midway across that has housed a combined, one-stop border facility since 2017 — Bahraini exit formalities, Saudi entry formalities, vehicle clearance and customs are all handled at the same stop. Because the route itself is short, time spent at this crossing is the main variable in your total journey, more so than on longer routes where driving time dominates.",
-          "You'll need a valid passport and any Saudi visa or entry permit that applies to your nationality; requirements vary by nationality, so check the current rules for your passport in advance. Weekend evenings, when leisure traffic returns from Bahrain, tend to be busiest — we can't promise an exact crossing time, but your driver manages the process either way.",
-        ],
-      },
-      {
-        heading: "Arriving at the Khobar Corniche or a specific address",
-        paragraphs: [
-          "Al Khobar's Corniche — the waterfront promenade along the Gulf, with walking paths, green space and a run of restaurants — is a common destination for weekend visitors and a recognisable landmark if you're describing your drop-off point. But we also take you directly to a specific hotel, business address or residential building; the Corniche is a reference point, not the only place we go.",
-          "If your actual destination is further inland — Dammam, or King Fahd International Airport for an onward flight — that's a different, longer leg than this one, and we cover it too; just tell us your real endpoint when you book so the fixed price reflects the journey you're actually taking rather than assuming Khobar by default.",
-        ],
-      },
-      {
-        heading: "Booking your Bahrain to Al Khobar transfer",
-        paragraphs: [
-          "Share your exact Bahrain pickup point, your Khobar destination, and your preferred time, and we confirm the vehicle and a fixed, all-in price before you travel. We operate 24/7, so early departures and late-evening crossings back from Bahrain are equally straightforward.",
-          "Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form. For the outbound leg, see our <a href='/routes/khobar-to-bahrain'>Al Khobar to Bahrain</a> transfer, and if your journey actually continues to Dammam, our <a href='/routes/manama-to-dammam'>Manama to Dammam</a> service covers that longer route.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How far is Khobar from Bahrain?", answer: "Al Khobar sits at the Saudi end of the King Fahd Causeway, which is 25 kilometres long in total, making this the shortest of the Bahrain-Saudi crossings — noticeably quicker than continuing on to Dammam." },
-      { question: "How long does the Causeway journey take?", answer: "Driving time is short given the distance, but time spent at the Passport Island border facility is the main variable, and it varies with how busy the crossing is — weekend evenings tend to be busiest. We can't promise an exact crossing time." },
-      { question: "Does travel time vary depending on the pickup point in Bahrain?", answer: "Slightly. Bahrain is compact, so the difference between a Seef District hotel and a Diplomatic Area office is small, but confirming your exact pickup address helps your driver plan the most direct route to the causeway." },
-      { question: "Can you continue on to Dammam instead of stopping in Khobar?", answer: "Yes, but that's a different, longer route than this one. Tell us your real final destination when booking — Khobar, Dammam, or King Fahd Airport — so the fixed price matches the actual journey." },
-      { question: "Is the fare fixed for this short crossing?", answer: "Yes. The price is agreed before you travel and covers the full door-to-door trip from your Bahrain pickup to your Khobar destination, regardless of how long the border takes on the day." },
-    ],
-    keywords: ["bahrain to al khobar taxi", "bahrain to khobar transfer", "manama to khobar private car", "bahrain khobar corniche taxi", "seef to khobar transfer"],
+      "Bahrain to Al Khobar by private car over the King Fahd Causeway: about 48 km, 40 min plus border time. Sedan from SAR 350, same driver door to door, 24/7.",
+    sections: [],
+    faqs: BKH_FAQS,
+    keywords: [],
   },
   {
     slug: "manama-to-dammam",

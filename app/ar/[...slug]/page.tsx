@@ -655,6 +655,11 @@ export default async function ArabicPage({
   }
 
   if (page.type === "city") {
+    // Rebuilt city pages whose Arabic page shares the English layout (components/routes/ArCustomRoutes.tsx).
+    const cityKey = page.enPath.replace(/^\//, "");
+    if (AR_CUSTOM_ROUTES[cityKey]) {
+      return <ArCustomRoutePage enSlug={cityKey} crumbs={page.breadcrumbs} path={arPath(page)} />;
+    }
     const enCity = getCity(page.enPath.replace("/taxi-service/", ""));
     const eyebrow = page.breadcrumbs[1]?.name ?? "دليل المدينة";
 

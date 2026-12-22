@@ -28,10 +28,13 @@ import { JUBAIL, JUBAIL_FAQS, JUBAIL_PHOTOS, JUBAIL_REVIEWED } from "@/data/juba
 import { KHOBAR, KHOBAR_FAQS, KHOBAR_PHOTOS, KHOBAR_REVIEWED } from "@/data/khobar-city-page";
 import { RIYADH, RIYADH_FAQS, RIYADH_PHOTOS, RIYADH_REVIEWED } from "@/data/riyadh-city-page";
 import { KHAMIS, KHAMIS_FAQS, KHAMIS_PHOTOS, KHAMIS_REVIEWED } from "@/data/khamis-mushait-city-page";
+import { DammamCityView } from "@/components/city-transfer/DammamCityView";
+import { DMC, DMC_FAQS, DMC_MENTIONS, DMC_PHOTOS, DMC_POINT, DMC_REVIEWED } from "@/data/dammam-city-page";
 
 /** Destination geo meta for cities with a dedicated, fact-checked layout. */
 const CITY_GEO: Record<string, { region: string; placename: string; lat: number; lon: number; image: string }> = {
   abha: { region: "SA-14", placename: "Abha, Asir Region, Saudi Arabia", lat: 18.2164, lon: 42.5053, image: CITY_PHOTOS.greenMountain.src },
+  dammam: { region: "SA-04", placename: "Dammam, Eastern Province, Saudi Arabia", lat: DMC_POINT.lat, lon: DMC_POINT.lon, image: DMC_PHOTOS.marjan.src },
   jazan: { region: "SA-09", placename: "Jazan, Jazan Province, Saudi Arabia", lat: 16.8892, lon: 42.5611, image: JAZAN_PHOTOS.sunset.src },
 };
 
@@ -364,6 +367,61 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
           ]}
         />
         <KhobarCityView faqs={KHOBAR_FAQS} crumbs={crumbs} />
+      </>
+    );
+  }
+
+  // Dammam has its own "Eastern Province hub" layout (data/dammam-city-page.ts).
+  if (city.slug === "dammam") {
+    const pageUrl = absoluteUrl(path);
+    const img = DMC_PHOTOS.marjan;
+    return (
+      <>
+        <SchemaScript
+          schema={[
+            breadcrumbSchema(crumbs),
+            {
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              "@id": `${pageUrl}#webpage`,
+              url: pageUrl,
+              name: city.metaTitle,
+              description: city.metaDescription,
+              inLanguage: "en",
+              isPartOf: { "@id": `${siteConfig.url}/#website` },
+              about: { "@id": `${pageUrl}#service` },
+              mentions: DMC_MENTIONS,
+              dateModified: DMC_REVIEWED,
+              primaryImageOfPage: {
+                "@type": "ImageObject",
+                url: absoluteUrl(img.src),
+                caption: img.alt,
+                creditText: img.credit.author,
+                ...(img.credit.licenceUrl ? { license: img.credit.licenceUrl } : {}),
+                acquireLicensePage: img.credit.source,
+              },
+            },
+            {
+              ...serviceSchema({
+                name: "Taxi in Dammam",
+                description: DMC.summary,
+                path,
+                serviceType: "City Taxi Service",
+                dateModified: DMC_REVIEWED,
+              }),
+              "@id": `${pageUrl}#service`,
+              areaServed: {
+                "@type": "City",
+                name: "Dammam",
+                containedInPlace: { "@type": "AdministrativeArea", name: "Eastern Province" },
+                geo: { "@type": "GeoCoordinates", latitude: DMC_POINT.lat, longitude: DMC_POINT.lon },
+              },
+              hasOfferCatalog: { "@id": `${pageUrl}#fares` },
+            },
+            faqSchema(DMC_FAQS),
+          ]}
+        />
+        <DammamCityView faqs={DMC_FAQS} crumbs={crumbs} />
       </>
     );
   }

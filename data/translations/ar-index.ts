@@ -1294,7 +1294,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-الخبر-إلى-مملكة-البحرين",
     "enPath": "/routes/khobar-to-bahrain",
     "type": "route",
-    "h1": "خدمة تاكسي وتوصيل خاص من الخبر إلى البحرين"
+    "h1": "من الخبر إلى البحرين بسيارة خاصة"
   },
   {
     "slug": "تاكسي-من-الدمام-إلى-مملكة-البحرين",
@@ -1306,7 +1306,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-البحرين-إلى-مدينة-الخبر",
     "enPath": "/routes/bahrain-to-khobar",
     "type": "route",
-    "h1": "خدمة تاكسي وتوصيل خاص من البحرين إلى الخبر"
+    "h1": "من البحرين إلى الخبر بسيارة خاصة"
   },
   {
     "slug": "توصيل-من-مطار-الدمام-إلى-مدينة-الخبر",
@@ -2482,7 +2482,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-الدمام",
     "enPath": "/taxi-service/dammam",
     "type": "city",
-    "h1": "تاكسي خاص للتنقل داخل الدمام"
+    "h1": "تاكسي في الدمام: سيارة خاصة مع سائق"
   },
   {
     "slug": "تاكسي-الخبر",
