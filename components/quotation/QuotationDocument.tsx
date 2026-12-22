@@ -45,7 +45,9 @@ export const QuotationDocument = forwardRef<HTMLDivElement, { quotation: Quotati
           />
           <div>
             <p className="text-sm text-white/70 print:text-xs">Private Taxi &amp; Transfer Services</p>
-            <p className="text-sm text-white/70 print:text-xs">{siteConfig.bookingEmail}</p>
+            <p className="text-sm text-white/70 print:text-xs">Bookings: {siteConfig.bookingEmail}</p>
+            <p className="text-sm text-white/70 print:text-xs">Information: {siteConfig.infoEmail}</p>
+            <p className="text-sm text-white/70 print:text-xs">WhatsApp 24/7: {siteConfig.phoneDisplay}</p>
           </div>
         </div>
         <div className="text-right">
@@ -194,6 +196,10 @@ export const QuotationDocument = forwardRef<HTMLDivElement, { quotation: Quotati
           <span>{siteConfig.url.replace(/^https?:\/\//, "")}</span>
           <span aria-hidden="true">·</span>
           <span>{siteConfig.bookingEmail}</span>
+          <span aria-hidden="true">·</span>
+          <span>{siteConfig.infoEmail}</span>
+          <span aria-hidden="true">·</span>
+          <span>WhatsApp {siteConfig.phoneDisplay}</span>
         </div>
         <div className="flex items-center gap-3 text-ink-muted print:gap-2">
           <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:text-brass">

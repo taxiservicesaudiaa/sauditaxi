@@ -136,6 +136,19 @@ export function detailRows(lead: Lead, { includeSource = true }: { includeSource
 // scale it down, forcing pinch-zoom. The fluid table + media query below
 // keep the layout — and the two-column detail table specifically — usable
 // down to narrow phone widths.
+/**
+ * Business contact lines for every client-facing email (owner, 22 Dec 2026): booking@ for bookings, info@ for
+ * general questions, and the business number on WhatsApp. One place, so all templates stay the same.
+ */
+function contactLinesHtml(color: string, linkColor: string): string {
+  const link = (href: string, text: string) => `<a href="${esc(href)}" style="color:${linkColor};text-decoration:none">${esc(text)}</a>`;
+  return `<p style="margin:0;font-size:12px;line-height:1.7;color:${color}">
+      Bookings: ${link(`mailto:${siteConfig.bookingEmail}`, siteConfig.bookingEmail)}<br/>
+      Information: ${link(`mailto:${siteConfig.infoEmail}`, siteConfig.infoEmail)}<br/>
+      WhatsApp 24/7: ${link(`https://wa.me/${siteConfig.whatsappNumber}`, siteConfig.phoneDisplay)}
+    </p>`;
+}
+
 function shell(title: string, bodyHtml: string): string {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -172,7 +185,8 @@ function shell(title: string, bodyHtml: string): string {
           </tr>
           <tr>
             <td style="padding:16px 24px;background:#f3ede3;color:#777;font-size:12px">
-              ${esc(siteConfig.name)} · Taxi &amp; transfer service across Saudi Arabia
+              <p style="margin:0 0 8px;font-weight:700;color:#555">${esc(siteConfig.name)} · Taxi &amp; transfer service across Saudi Arabia</p>
+              ${contactLinesHtml("#777", "#0b1726")}
             </td>
           </tr>
         </table>
@@ -580,8 +594,12 @@ export function bookingConfirmationEmail(
             <td class="email-padding" style="padding:0 24px 24px">
               <div style="background:#f3ede3;border-radius:12px;padding:18px 20px">
                 <p style="margin:0 0 10px;font-size:14px;font-weight:700;color:#17202b">Need Help?</p>
-                <p style="margin:0;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#8a929c">Email</p>
-                <p style="margin:2px 0 12px;font-size:14px;font-weight:700;color:#17202b">${esc(siteConfig.bookingEmail)}</p>
+                <p style="margin:0;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#8a929c">Bookings</p>
+                <p style="margin:2px 0 10px;font-size:14px;font-weight:700;color:#17202b">${esc(siteConfig.bookingEmail)}</p>
+                <p style="margin:0;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#8a929c">Information</p>
+                <p style="margin:2px 0 10px;font-size:14px;font-weight:700;color:#17202b">${esc(siteConfig.infoEmail)}</p>
+                <p style="margin:0;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#8a929c">WhatsApp 24/7</p>
+                <p style="margin:2px 0 12px;font-size:14px;font-weight:700;color:#17202b">${esc(siteConfig.phoneDisplay)}</p>
                 <a href="${esc(whatsappUrl)}"
                    style="display:inline-block;background:#25d366;color:#ffffff;font-weight:700;font-size:13px;
                           padding:10px 22px;border-radius:9999px;text-decoration:none">
@@ -597,6 +615,7 @@ export function bookingConfirmationEmail(
             <td style="background:#0b1726;padding:24px;text-align:center">
               <p style="margin:0 0 2px;font-size:14px;font-weight:700;color:#ffffff">${esc(siteConfig.name)}</p>
               <p style="margin:0 0 12px;font-size:12px;color:rgba(255,255,255,0.55)">Private Transfers Across Saudi Arabia</p>
+              <div style="margin:0 0 12px">${contactLinesHtml("rgba(255,255,255,0.7)", "#c8a96b")}</div>
               <p style="margin:0;font-size:12px">
                 <a href="${esc(siteConfig.url)}" style="color:#c8a96b;text-decoration:none">Website</a>
                 <span style="color:rgba(255,255,255,0.3)">&nbsp;&middot;&nbsp;</span>

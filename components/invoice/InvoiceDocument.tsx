@@ -59,7 +59,9 @@ export const InvoiceDocument = forwardRef<HTMLDivElement, { invoice: Invoice }>(
           />
           <div>
             <p className="text-sm text-white/70 print:text-xs">Private Taxi &amp; Transfer Services</p>
-            <p className="text-sm text-white/70 print:text-xs">{siteConfig.bookingEmail}</p>
+            <p className="text-sm text-white/70 print:text-xs">Bookings: {siteConfig.bookingEmail}</p>
+            <p className="text-sm text-white/70 print:text-xs">Information: {siteConfig.infoEmail}</p>
+            <p className="text-sm text-white/70 print:text-xs">WhatsApp 24/7: {siteConfig.phoneDisplay}</p>
           </div>
         </div>
         <div className="text-right">
@@ -148,7 +150,9 @@ export const InvoiceDocument = forwardRef<HTMLDivElement, { invoice: Invoice }>(
       {/* Footer */}
       <div className="border-t-2 border-brass px-6 py-5 text-center text-xs text-ink-muted sm:px-8 print:px-6 print:py-3">
         <p>Thank you for choosing {siteConfig.name}</p>
-        <p>{siteConfig.bookingEmail}</p>
+        <p>
+          {siteConfig.bookingEmail} · {siteConfig.infoEmail} · WhatsApp {siteConfig.phoneDisplay}
+        </p>
       </div>
     </div>
   );
