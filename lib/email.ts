@@ -149,6 +149,29 @@ function contactLinesHtml(color: string, linkColor: string): string {
     </p>`;
 }
 
+/**
+ * A button that keeps its colour in every mail app: the colour sits on a
+ * table cell (bgcolor + background-color), which Yahoo, Outlook and Gmail
+ * all keep, instead of a `background:` style on the link alone.
+ */
+function emailButton(
+  href: string,
+  label: string,
+  { bg, fg, radius = "9999px", size = "14px", pad = "12px 28px" }: {
+    bg: string;
+    fg: string;
+    radius?: string;
+    size?: string;
+    pad?: string;
+  }
+): string {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:0 auto"><tr>
+       <td bgcolor="${bg}" style="background-color:${bg};border-radius:${radius}">
+         <a href="${esc(href)}" style="display:inline-block;color:${fg};font-weight:700;font-size:${size};padding:${pad};text-decoration:none;font-family:Arial,Helvetica,sans-serif">${label}</a>
+       </td>
+     </tr></table>`;
+}
+
 function shell(title: string, bodyHtml: string): string {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -165,28 +188,34 @@ function shell(title: string, bodyHtml: string): string {
   }
 </style>
 </head>
-<body style="margin:0;padding:0;background:#f3ede3;font-family:Arial,Helvetica,sans-serif">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3ede3;padding:24px 0">
+<body bgcolor="#f3ede3" style="margin:0;padding:0;background-color:#f3ede3;font-family:Arial,Helvetica,sans-serif">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f3ede3" style="background-color:#f3ede3;padding:24px 0">
     <tr>
       <td align="center">
-        <table role="presentation" class="email-container" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e7e2d8">
+        <table role="presentation" class="email-container" width="600" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="width:600px;max-width:600px;margin:0 auto;background-color:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e7e2d8">
           <tr>
-            <td style="background:#0b1726;padding:20px 24px" align="center">
-              <img src="${esc(siteConfig.url)}/images/logo-email.png" width="210" height="37" alt="${esc(
+            <td bgcolor="#0b1726" align="center" style="background-color:#0b1726;padding:28px 24px;text-align:center">
+              <img src="${esc(siteConfig.url)}/images/logo-email.png" width="230" height="40" alt="${esc(
                 siteConfig.shortName
-              )}" style="display:block;width:210px;height:37px" />
+              )}" style="display:block;width:230px;height:40px;margin:0 auto" />
+              <h1 style="margin:18px 0 0;font-size:22px;color:#ffffff;font-family:Arial,Helvetica,sans-serif">${esc(title)}</h1>
             </td>
           </tr>
           <tr>
             <td class="email-padding" style="padding:24px">
-              <h1 style="margin:0 0 12px;font-size:20px;color:#0b1726">${esc(title)}</h1>
               ${bodyHtml}
             </td>
           </tr>
           <tr>
-            <td style="padding:16px 24px;background:#f3ede3;color:#777;font-size:12px">
-              <p style="margin:0 0 8px;font-weight:700;color:#555">${esc(siteConfig.name)} · Taxi &amp; transfer service across Saudi Arabia</p>
-              ${contactLinesHtml("#777", "#0b1726")}
+            <td bgcolor="#0b1726" align="center" style="background-color:#0b1726;padding:24px;text-align:center">
+              <p style="margin:0 0 2px;font-size:14px;font-weight:700;color:#ffffff">${esc(siteConfig.name)}</p>
+              <p style="margin:0 0 12px;font-size:12px;color:#b6b9be">Private Transfers Across Saudi Arabia</p>
+              ${contactLinesHtml("#d4d7db", "#c8a96b")}
+              <p style="margin:12px 0 0;font-size:12px">
+                <a href="${esc(siteConfig.url)}" style="color:#c8a96b;text-decoration:none">Website</a>
+                <span style="color:#6b727c">&nbsp;&middot;&nbsp;</span>
+                <a href="${esc(siteConfig.url)}/contact" style="color:#c8a96b;text-decoration:none">Contact Us</a>
+              </p>
             </td>
           </tr>
         </table>
@@ -240,17 +269,13 @@ export function invoiceReadyEmail(
   const subject = `Your Invoice ${invoice.invoiceNumber} — ${siteConfig.name}`;
   const html = shell(
     "Your Invoice Is Ready",
-    `<p style="color:#444;margin:0 0 16px">
+    `<p style="color:#444;font-size:14px;line-height:1.6;margin:0 0 16px">
        Please find your invoice <strong>${esc(invoice.invoiceNumber)}</strong> for
        ${esc(invoice.totalAmount.toFixed(2))} ${esc(invoice.currency)} below. Click the
        button to view the full invoice online — no login required.
      </p>
      <div style="text-align:center;margin:24px 0">
-       <a href="${esc(viewUrl)}"
-          style="display:inline-block;background:#c8a96b;color:#0b1726;font-weight:700;
-                 padding:12px 28px;border-radius:9999px;text-decoration:none">
-         View Invoice
-       </a>
+       ${emailButton(viewUrl, "View Invoice", { bg: "#c8a96b", fg: "#0b1726" })}
      </div>
      <p style="color:#777;font-size:12px;margin:16px 0 0">
        Or copy this link: ${esc(viewUrl)}
@@ -296,51 +321,51 @@ export function quotationReadyEmail(
        Thank you for your interest in <strong>${esc(siteConfig.name)}</strong>. We have prepared a customized private transfer quotation for your journey. Please find the summary below:
      </p>
 
-     <div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #c8a96b;border-radius:8px;padding:18px 20px;margin:0 0 24px;font-size:14px">
-       <div style="display:flex;justify-content:space-between;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #e2e8f0">
-         <span style="color:#64748b">Quotation Number:</span>
-         <strong style="color:#0f172a">${esc(quotation.quoteNumber)}</strong>
-       </div>
-       <div style="display:flex;justify-content:space-between;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #e2e8f0">
-         <span style="color:#64748b">Total Amount:</span>
-         <strong style="color:#0f172a;font-size:16px;color:#16a34a">${esc(quotation.totalAmount.toFixed(2))} ${esc(quotation.currency)}</strong>
-       </div>
-       ${
-         routeSummary
-           ? `<div style="margin-bottom:8px">
-                <span style="color:#64748b;display:block;font-size:12px;margin-bottom:2px">Transfer Route:</span>
-                <strong style="color:#0f172a">${routeSummary}</strong>
-              </div>`
-           : ""
-       }
-       ${
-         dateSummary
-           ? `<div style="margin-bottom:8px">
-                <span style="color:#64748b;display:block;font-size:12px;margin-bottom:2px">Scheduled Date &amp; Time:</span>
-                <strong style="color:#0f172a">${dateSummary}</strong>
-              </div>`
-           : ""
-       }
-       ${
-         vehicleSummary
-           ? `<div>
-                <span style="color:#64748b;display:block;font-size:12px;margin-bottom:2px">Vehicle / Service:</span>
-                <strong style="color:#0f172a">${esc(vehicleSummary)}</strong>
-              </div>`
-           : ""
-       }
-     </div>
+     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;font-size:14px">
+       <tr><td bgcolor="#f8fafc" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #c8a96b;border-radius:8px;padding:18px 20px">
+         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px">
+           <tr>
+             <td style="color:#64748b;padding:0 0 10px;border-bottom:1px solid #e2e8f0">Quotation Number:</td>
+             <td align="right" style="padding:0 0 10px;border-bottom:1px solid #e2e8f0"><strong style="color:#0f172a">${esc(quotation.quoteNumber)}</strong></td>
+           </tr>
+           <tr>
+             <td style="color:#64748b;padding:10px 0;border-bottom:1px solid #e2e8f0">Total Amount:</td>
+             <td align="right" style="padding:10px 0;border-bottom:1px solid #e2e8f0"><strong style="font-size:16px;color:#16a34a">${esc(quotation.totalAmount.toFixed(2))} ${esc(quotation.currency)}</strong></td>
+           </tr>
+         </table>
+         ${
+           routeSummary
+             ? `<div style="margin:10px 0 8px">
+                  <span style="color:#64748b;display:block;font-size:12px;margin-bottom:2px">Transfer Route:</span>
+                  <strong style="color:#0f172a">${routeSummary}</strong>
+                </div>`
+             : ""
+         }
+         ${
+           dateSummary
+             ? `<div style="margin-bottom:8px">
+                  <span style="color:#64748b;display:block;font-size:12px;margin-bottom:2px">Scheduled Date &amp; Time:</span>
+                  <strong style="color:#0f172a">${dateSummary}</strong>
+                </div>`
+             : ""
+         }
+         ${
+           vehicleSummary
+             ? `<div>
+                  <span style="color:#64748b;display:block;font-size:12px;margin-bottom:2px">Vehicle / Service:</span>
+                  <strong style="color:#0f172a">${esc(vehicleSummary)}</strong>
+                </div>`
+             : ""
+         }
+       </td></tr>
+     </table>
 
      <p style="color:#444;font-size:14px;line-height:1.6;margin:0 0 16px;text-align:center">
        Click the button below to view your full quotation details, download your official PDF quote, and accept or decline your booking online:
      </p>
 
      <div style="text-align:center;margin:24px 0">
-       <a href="${esc(viewUrl)}"
-          style="display:inline-block;background:#c8a96b;color:#0b1726;font-weight:700;font-size:15px;
-                 padding:14px 34px;border-radius:8px;text-decoration:none;box-shadow:0 2px 4px rgba(0,0,0,0.1)">
-         Review &amp; Accept Quotation &rarr;
-       </a>
+       ${emailButton(viewUrl, "Review &amp; Accept Quotation &rarr;", { bg: "#c8a96b", fg: "#0b1726", radius: "8px", size: "15px", pad: "14px 34px" })}
      </div>
 
      <p style="color:#64748b;font-size:12px;text-align:center;margin:0 0 20px;line-height:1.5">
@@ -351,11 +376,7 @@ export function quotationReadyEmail(
        <p style="color:#444;font-size:13px;margin:0 0 10px">
          Have questions or need modifications to your trip?
        </p>
-       <a href="${esc(waUrl)}"
-          style="display:inline-block;background:#25d366;color:#ffffff;font-weight:600;font-size:13px;
-                 padding:9px 20px;border-radius:6px;text-decoration:none">
-         Chat with us on WhatsApp
-       </a>
+       ${emailButton(waUrl, "Chat with us on WhatsApp", { bg: "#25d366", fg: "#ffffff", radius: "6px", size: "13px", pad: "9px 20px" })}
      </div>
 
      <p style="color:#94a3b8;font-size:11px;margin:16px 0 0;text-align:center;word-break:break-all">
@@ -380,7 +401,7 @@ export function quotationAcceptedClientEmail(
      <p style="color:#444;margin:0 0 16px;line-height:1.6">
        We have received your acceptance! Our team is reviewing your trip details and we will let you know regarding the next steps for your booking shortly.
      </p>
-     <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin:20px 0;font-size:14px">
+     <div style="background-color:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin:20px 0;font-size:14px">
        <p style="margin:0 0 8px;font-weight:700;color:#111">Summary of Accepted Quotation:</p>
        <p style="margin:4px 0;color:#555"><strong>Quote #:</strong> ${esc(quotation.quoteNumber)}</p>
        <p style="margin:4px 0;color:#555"><strong>Total Amount:</strong> ${esc(quotation.totalAmount.toFixed(2))} ${esc(quotation.currency)}</p>
@@ -393,11 +414,7 @@ export function quotationAcceptedClientEmail(
        If you have any urgent questions, feel free to reach out to us directly on WhatsApp:
      </p>
      <div style="text-align:center;margin:20px 0">
-       <a href="${esc(waUrl)}"
-          style="display:inline-block;background:#25d366;color:#ffffff;font-weight:700;
-                 padding:12px 28px;border-radius:9999px;text-decoration:none">
-         Chat on WhatsApp
-       </a>
+       ${emailButton(waUrl, "Chat on WhatsApp", { bg: "#25d366", fg: "#ffffff" })}
      </div>`
   );
   return { subject, html };
@@ -412,7 +429,7 @@ export function quotationAcceptedAdminEmail(
     `<p style="color:#444;margin:0 0 16px">
        Great news! The client has accepted Quotation <strong>${esc(quotation.quoteNumber)}</strong>.
      </p>
-     <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin:20px 0;font-size:14px">
+     <div style="background-color:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin:20px 0;font-size:14px">
        <p style="margin:4px 0;color:#555"><strong>Client Name:</strong> ${esc(quotation.clientName || "—")}</p>
        <p style="margin:4px 0;color:#555"><strong>Client Email:</strong> ${esc(quotation.clientEmail || "—")}</p>
        <p style="margin:4px 0;color:#555"><strong>Client Phone:</strong> ${esc(quotation.clientPhone || "—")}</p>
@@ -439,7 +456,7 @@ export function quotationDeclinedAdminEmail(
     `<p style="color:#444;margin:0 0 16px">
        The client has declined Quotation <strong>${esc(quotation.quoteNumber)}</strong>.
      </p>
-     <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin:20px 0;font-size:14px">
+     <div style="background-color:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin:20px 0;font-size:14px">
        <p style="margin:4px 0;color:#555"><strong>Client Name:</strong> ${esc(quotation.clientName || "—")}</p>
        <p style="margin:4px 0;color:#555"><strong>Client Email:</strong> ${esc(quotation.clientEmail || "—")}</p>
        <p style="margin:4px 0;color:#555"><strong>Quote #:</strong> ${esc(quotation.quoteNumber)}</p>
@@ -513,9 +530,9 @@ export function bookingConfirmationEmail(
        <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin-bottom:16px">
          <tr>
            <td style="width:32px;vertical-align:top">
-             <span style="display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:#0b1726;color:#ffffff;font-weight:700;font-size:12px">${
+             <table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="24" height="24" bgcolor="#0b1726" align="center" valign="middle" style="width:24px;height:24px;background-color:#0b1726;border-radius:50%;color:#ffffff;font-weight:700;font-size:12px;line-height:24px;text-align:center">${
                i + 1
-             }</span>
+             }</td></tr></table>
            </td>
            <td style="vertical-align:top">
              <p style="margin:0;font-size:14px;font-weight:700;color:#17202b">${esc(title)}</p>
@@ -540,23 +557,23 @@ export function bookingConfirmationEmail(
   }
 </style>
 </head>
-<body style="margin:0;padding:0;background:#f3ede3;font-family:Arial,Helvetica,sans-serif">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3ede3;padding:24px 0">
+<body bgcolor="#f3ede3" style="margin:0;padding:0;background-color:#f3ede3;font-family:Arial,Helvetica,sans-serif">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f3ede3" style="background-color:#f3ede3;padding:24px 0">
     <tr>
       <td align="center">
-        <table role="presentation" class="email-container" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e7e2d8">
+        <table role="presentation" class="email-container" width="600" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="width:600px;max-width:600px;margin:0 auto;background-color:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e7e2d8">
 
           <!-- Header -->
           <tr>
-            <td class="email-padding" style="background:#0b1726;padding:32px 24px;text-align:center">
+            <td class="email-padding" bgcolor="#0b1726" align="center" style="background-color:#0b1726;padding:32px 24px;text-align:center">
               <img src="${esc(siteConfig.url)}/images/logo-email.png" width="230" height="40" alt="${esc(
                 siteConfig.shortName
               )}" style="display:block;width:230px;height:40px;margin:0 auto 20px" />
-              <span style="display:inline-block;background:#c8a96b;color:#0b1726;font-weight:700;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;padding:6px 16px;border-radius:9999px">
-                &#10003; Booking Confirmed
-              </span>
-              <h1 style="margin:16px 0 8px;font-size:24px;color:#ffffff">Your Transfer Is Confirmed</h1>
-              <p style="margin:0;font-size:14px;color:rgba(255,255,255,0.7);line-height:1.5">
+              <table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:0 auto"><tr>
+                <td bgcolor="#c8a96b" style="background-color:#c8a96b;color:#0b1726;font-weight:700;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;padding:6px 16px;border-radius:9999px">&#10003; Booking Confirmed</td>
+              </tr></table>
+              <h1 style="margin:16px 0 8px;font-size:24px;color:#ffffff;font-family:Arial,Helvetica,sans-serif">Your Transfer Is Confirmed</h1>
+              <p style="margin:0;font-size:14px;color:#d4d7db;line-height:1.5">
                 Thank you for choosing ${esc(siteConfig.name)}${greeting}. Your transfer has been successfully confirmed.
               </p>
             </td>
@@ -592,7 +609,7 @@ export function bookingConfirmationEmail(
           <!-- Need help -->
           <tr>
             <td class="email-padding" style="padding:0 24px 24px">
-              <div style="background:#f3ede3;border-radius:12px;padding:18px 20px">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td bgcolor="#f3ede3" style="background-color:#f3ede3;border-radius:12px;padding:18px 20px">
                 <p style="margin:0 0 10px;font-size:14px;font-weight:700;color:#17202b">Need Help?</p>
                 <p style="margin:0;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#8a929c">Bookings</p>
                 <p style="margin:2px 0 10px;font-size:14px;font-weight:700;color:#17202b">${esc(siteConfig.bookingEmail)}</p>
@@ -600,25 +617,25 @@ export function bookingConfirmationEmail(
                 <p style="margin:2px 0 10px;font-size:14px;font-weight:700;color:#17202b">${esc(siteConfig.infoEmail)}</p>
                 <p style="margin:0;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#8a929c">WhatsApp 24/7</p>
                 <p style="margin:2px 0 12px;font-size:14px;font-weight:700;color:#17202b">${esc(siteConfig.phoneDisplay)}</p>
-                <a href="${esc(whatsappUrl)}"
-                   style="display:inline-block;background:#25d366;color:#ffffff;font-weight:700;font-size:13px;
-                          padding:10px 22px;border-radius:9999px;text-decoration:none">
-                  Chat on WhatsApp
-                </a>
+                <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+                  <td bgcolor="#25d366" style="background-color:#25d366;border-radius:9999px">
+                    <a href="${esc(whatsappUrl)}" style="display:inline-block;color:#ffffff;font-weight:700;font-size:13px;padding:10px 22px;text-decoration:none">Chat on WhatsApp</a>
+                  </td>
+                </tr></table>
                 <p style="margin:12px 0 0;font-size:12px;color:#8a929c">Available 24/7 for assistance with your journey.</p>
-              </div>
+              </td></tr></table>
             </td>
           </tr>
 
           <!-- Footer -->
           <tr>
-            <td style="background:#0b1726;padding:24px;text-align:center">
+            <td bgcolor="#0b1726" align="center" style="background-color:#0b1726;padding:24px;text-align:center">
               <p style="margin:0 0 2px;font-size:14px;font-weight:700;color:#ffffff">${esc(siteConfig.name)}</p>
-              <p style="margin:0 0 12px;font-size:12px;color:rgba(255,255,255,0.55)">Private Transfers Across Saudi Arabia</p>
-              <div style="margin:0 0 12px">${contactLinesHtml("rgba(255,255,255,0.7)", "#c8a96b")}</div>
+              <p style="margin:0 0 12px;font-size:12px;color:#b6b9be">Private Transfers Across Saudi Arabia</p>
+              <div style="margin:0 0 12px">${contactLinesHtml("#d4d7db", "#c8a96b")}</div>
               <p style="margin:0;font-size:12px">
                 <a href="${esc(siteConfig.url)}" style="color:#c8a96b;text-decoration:none">Website</a>
-                <span style="color:rgba(255,255,255,0.3)">&nbsp;&middot;&nbsp;</span>
+                <span style="color:#6b727c">&nbsp;&middot;&nbsp;</span>
                 <a href="${esc(siteConfig.url)}/contact" style="color:#c8a96b;text-decoration:none">Contact Us</a>
               </p>
             </td>
