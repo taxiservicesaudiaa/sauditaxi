@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
-import { getQuotationByToken, updateQuotationStatusByToken } from "@/lib/quotations";
+import {
+  confirmLeadForAcceptedQuotation,
+  getQuotationByToken,
+  updateQuotationStatusByToken,
+} from "@/lib/quotations";
 import {
   sendEmail,
   quotationAcceptedClientEmail,
@@ -41,6 +45,7 @@ export async function POST(
 
   const newStatus = action === "accept" ? "Accepted" : "Declined";
   const updatedQuotation = await updateQuotationStatusByToken(token, newStatus);
+  await confirmLeadForAcceptedQuotation(updatedQuotation);
 
   // Owner notifications go straight to the owner's inbox (see app/api/leads/route.ts).
   const adminEmail = process.env.ADMIN_EMAIL || siteConfig.bookingEmail;

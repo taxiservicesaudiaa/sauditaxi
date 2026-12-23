@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/session";
-import { createQuotation, type QuotationInput } from "@/lib/quotations";
+import { confirmLeadForAcceptedQuotation, createQuotation, type QuotationInput } from "@/lib/quotations";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,6 +26,7 @@ export async function POST(request: Request) {
 
   try {
     const quotation = await createQuotation(body);
+    await confirmLeadForAcceptedQuotation(quotation);
     return NextResponse.json({ ok: true, quotation });
   } catch (err) {
     console.error("[admin] create quotation failed:", err);

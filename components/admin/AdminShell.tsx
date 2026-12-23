@@ -19,12 +19,14 @@ import {
   X,
   Receipt,
   FileSignature,
+  CalendarCheck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const mainLinks = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { label: "Leads", href: "/admin/leads", icon: Inbox },
+  { label: "Confirmed Transfers", href: "/admin/transfers", icon: CalendarCheck },
   { label: "Quotations", href: "/admin/quotations", icon: FileSignature },
   { label: "Invoices", href: "/admin/invoices", icon: Receipt },
 ];
@@ -33,7 +35,7 @@ const statusLinks = [
   { label: "New Leads", href: "/admin/leads?status=New", icon: Sparkles },
   { label: "Contacted", href: "/admin/leads?status=Contacted", icon: PhoneCall },
   { label: "Quoted", href: "/admin/leads?status=Quoted", icon: FileText },
-  { label: "Confirmed", href: "/admin/leads?status=Confirmed", icon: CircleCheck },
+  { label: "Confirmed Leads", href: "/admin/leads?status=Confirmed", icon: CircleCheck },
   { label: "Cancelled", href: "/admin/leads?status=Cancelled", icon: CircleX },
   { label: "Completed", href: "/admin/leads?status=Completed", icon: Flag },
 ];

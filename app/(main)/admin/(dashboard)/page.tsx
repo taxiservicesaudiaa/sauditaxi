@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { Inbox, Sparkles, CircleCheck, CircleX, CalendarClock } from "lucide-react";
+import { Inbox, Sparkles, CircleCheck, CircleX, CalendarClock, CalendarCheck } from "lucide-react";
+import { TransfersTable } from "@/components/admin/TransfersTable";
+import {
+  listConfirmedTransfers,
+  riyadhToday,
+  upcomingWithin,
+  type ConfirmedTransfer,
+} from "@/lib/transfers";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { AdminNotice } from "@/components/admin/AdminNotice";
 import { isSupabaseConfigured } from "@/lib/supabase";
@@ -26,30 +33,40 @@ export default async function AdminDashboardPage() {
   const configured = isSupabaseConfigured();
   let stats = emptyStats;
   let recent: Lead[] = [];
+  let confirmed: ConfirmedTransfer[] = [];
+  const today = riyadhToday();
   let error: string | null = null;
 
   if (configured) {
     try {
-      [stats, recent] = await Promise.all([getLeadStats(), listLeads()]);
+      [stats, recent, confirmed] = await Promise.all([
+        getLeadStats(),
+        listLeads(),
+        listConfirmedTransfers(),
+      ]);
       recent = recent.slice(0, 8);
     } catch (e) {
       error = e instanceof Error ? e.message : "Failed to load leads.";
     }
   }
 
+  const upcoming = upcomingWithin(confirmed, 7, today);
+  const confirmedAhead = confirmed.filter((t) => !t.isoDate || t.isoDate >= today).length;
+
   const cards = [
     { label: "Total leads", value: stats.total, icon: Inbox },
     { label: "New leads", value: stats.byStatus.New, icon: Sparkles },
-    { label: "Confirmed", value: stats.byStatus.Confirmed, icon: CircleCheck },
+    { label: "Confirmed transfers", value: confirmedAhead, icon: CircleCheck, href: "/admin/transfers" },
+    { label: "Next 7 days", value: upcoming.length, icon: CalendarCheck, href: "/admin/transfers" },
     { label: "Cancelled", value: stats.byStatus.Cancelled, icon: CircleX },
-    { label: "Today", value: stats.today, icon: CalendarClock },
+    { label: "Leads today", value: stats.today, icon: CalendarClock },
   ];
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-ink">Dashboard</h1>
-        <p className="text-sm text-ink-muted">Overview of your taxi leads.</p>
+        <p className="text-sm text-ink-muted">Upcoming transfers and your latest leads.</p>
       </div>
 
       {!configured && (
@@ -60,19 +77,45 @@ export default async function AdminDashboardPage() {
       )}
       {error && <AdminNotice title="Could not load leads">{error}</AdminNotice>}
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
         {cards.map((c) => {
           const Icon = c.icon;
-          return (
-            <div key={c.label} className="rounded-xl border border-hairline bg-white p-5">
+          const body = (
+            <>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-ink-muted">{c.label}</span>
                 <Icon className="size-4 text-brass" />
               </div>
               <p className="mt-2 text-3xl font-bold text-ink">{c.value}</p>
+            </>
+          );
+          return c.href ? (
+            <Link key={c.label} href={c.href} className="rounded-xl border border-hairline bg-white p-5 transition-colors hover:border-brass">
+              {body}
+            </Link>
+          ) : (
+            <div key={c.label} className="rounded-xl border border-hairline bg-white p-5">
+              {body}
             </div>
           );
         })}
+      </div>
+
+      <div className="rounded-xl border border-hairline bg-white">
+        <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
+          <div>
+            <h2 className="font-semibold text-ink">Upcoming transfers</h2>
+            <p className="text-xs text-ink-muted">Confirmed transfers from today through the next 7 days</p>
+          </div>
+          <Link href="/admin/transfers" className="text-sm font-semibold text-ink-soft hover:text-brass">
+            All confirmed →
+          </Link>
+        </div>
+        <TransfersTable
+          transfers={upcoming}
+          empty="No confirmed transfers in the next 7 days."
+          today={today}
+        />
       </div>
 
       <div className="rounded-xl border border-hairline bg-white">

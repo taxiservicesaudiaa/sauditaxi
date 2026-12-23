@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/session";
-import { deleteQuotation, updateQuotation, type QuotationInput } from "@/lib/quotations";
+import {
+  confirmLeadForAcceptedQuotation,
+  deleteQuotation,
+  updateQuotation,
+  type QuotationInput,
+} from "@/lib/quotations";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -28,6 +33,7 @@ export async function PATCH(
 
   try {
     const quotation = await updateQuotation(id, body);
+    await confirmLeadForAcceptedQuotation(quotation);
     return NextResponse.json({ ok: true, quotation });
   } catch (err) {
     console.error("[admin] update quotation failed:", err);

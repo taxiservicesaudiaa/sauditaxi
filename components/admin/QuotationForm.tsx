@@ -52,13 +52,19 @@ export function QuotationForm({
   const [dropoffLocation, setDropoffLocation] = useState(initialValues?.dropoffLocation ?? "");
   const [date, setDate] = useState(initialValues?.date ?? "");
   const [time, setTime] = useState(initialValues?.time ?? "");
+  // A date picker keeps trip dates readable for the upcoming-transfers list;
+  // an older quotation with a free-text date keeps a text box so nothing is lost.
+  const [datePicker] = useState(() => !initialValues?.date || /^\d{4}-\d{2}-\d{2}$/.test(initialValues.date));
   const [flightNumber, setFlightNumber] = useState(initialValues?.flightNumber ?? "");
   const [specialRequests, setSpecialRequests] = useState(initialValues?.specialRequests ?? "");
   const [bookingReference, setBookingReference] = useState(initialValues?.bookingReference ?? "");
   const [quoteDate, setQuoteDate] = useState(initialValues?.quoteDate ?? todayIso());
   const [validUntil, setValidUntil] = useState(initialValues?.validUntil ?? "");
   const [currency, setCurrency] = useState(initialValues?.currency ?? "SAR");
-  const [status, setStatus] = useState<QuoteStatus>(initialValues?.status ?? "Draft");
+  const [status, setStatus] = useState<QuoteStatus>(
+    // A quotation is only created once the client has agreed, so new ones start as Accepted.
+    initialValues?.status ?? (quotationId ? "Draft" : "Accepted")
+  );
   const [paymentTerms, setPaymentTerms] = useState(
     initialValues?.paymentTerms ?? DEFAULT_PAYMENT_TERMS
   );
@@ -194,7 +200,7 @@ export function QuotationForm({
           </div>
           <div>
             <Label htmlFor="date">Trip date</Label>
-            <Input id="date" value={date} onChange={(e) => setDate(e.target.value)} placeholder="2026-08-01" />
+            <Input id="date" type={datePicker ? "date" : "text"} value={date} onChange={(e) => setDate(e.target.value)} placeholder="2026-08-01" />
           </div>
           <div>
             <Label htmlFor="time">Trip time</Label>

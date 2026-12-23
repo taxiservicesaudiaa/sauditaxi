@@ -1,5 +1,5 @@
 import { getSupabaseAdmin } from "@/lib/supabase";
-import type { Lead } from "@/lib/leads";
+import { getLead, updateLeadStatus, type Lead } from "@/lib/leads";
 
 export const QUOTE_STATUSES = ["Draft", "Sent", "Accepted", "Declined", "Expired"] as const;
 export type QuoteStatus = (typeof QUOTE_STATUSES)[number];
@@ -310,4 +310,21 @@ export async function deleteQuotation(id: string): Promise<void> {
   const supabase = getSupabaseAdmin();
   const { error } = await supabase.from(TABLE).delete().eq("id", id);
   if (error) throw new Error(error.message);
+}
+
+/**
+ * An accepted quotation is a confirmed booking, so move its source lead to
+ * "Confirmed". Leads already Confirmed, Completed or Cancelled are left alone.
+ * Never throws: the quotation is saved even if the lead update fails.
+ */
+export async function confirmLeadForAcceptedQuotation(q: Quotation): Promise<void> {
+  if (q.status !== "Accepted" || !q.leadId) return;
+  try {
+    const lead = await getLead(q.leadId);
+    if (lead && ["New", "Contacted", "Quoted"].includes(lead.status)) {
+      await updateLeadStatus(lead.id, "Confirmed");
+    }
+  } catch (err) {
+    console.error("[quotations] could not confirm lead for accepted quotation:", err);
+  }
 }
