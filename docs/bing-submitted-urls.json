@@ -1561,6 +1561,19 @@
         "https://saudiprivatetransfers.com/routes/khobar-to-bahrain",
         "https://saudiprivatetransfers.com/ar/%D8%AA%D8%A7%D9%83%D8%B3%D9%8A-%D9%85%D9%86-%D8%A7%D9%84%D8%AE%D8%A8%D8%B1-%D8%A5%D9%84%D9%89-%D9%85%D9%85%D9%84%D9%83%D8%A9-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A%D9%86"
       ]
+    },
+    {
+      "submittedAt": "2026-12-23T10:13:55Z",
+      "method": "IndexNow (bing.com/indexnow)",
+      "note": "Rebuilt airport transfers hub; Ziyarat prices published on Makkah Ziyarat tour and Ziyarat service pages (EN + AR)",
+      "urls": [
+        "https://saudiprivatetransfers.com/airport-transfers",
+        "https://saudiprivatetransfers.com/ar/%D9%86%D9%82%D9%84-%D9%85%D9%86-%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%B1",
+        "https://saudiprivatetransfers.com/makkah/makkah-ziyarat-tour",
+        "https://saudiprivatetransfers.com/ar/%D8%AC%D9%88%D9%84%D8%A9-%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9-%D9%85%D9%83%D8%A9",
+        "https://saudiprivatetransfers.com/ziyarat-taxi-service",
+        "https://saudiprivatetransfers.com/ar/%D9%86%D9%82%D9%84-%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9"
+      ]
     }
   ]
 }
