@@ -254,6 +254,7 @@ export default async function HotelTransferPage({
                   dateModified: ZIYARAT_REVIEWED,
                 }),
                 "@id": `${pageUrl}#service`,
+                hasOfferCatalog: { "@id": `${pageUrl}#ziyarat-fares` },
               },
               {
                 "@context": "https://schema.org",

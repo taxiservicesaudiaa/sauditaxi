@@ -18,7 +18,8 @@ import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { QuoteForm } from "@/components/QuoteForm";
 import { ZiyaratPlanner } from "@/components/makkah/ZiyaratPlanner";
 import type { Faq } from "@/data/faqs";
-import { ZIYARAT as c, ZIYARAT_REVIEWED } from "@/data/makkah-ziyarat-tour";
+import { ZIYARAT as c, ZIYARAT_PATH, ZIYARAT_REVIEWED } from "@/data/makkah-ziyarat-tour";
+import { ZiyaratPrices } from "@/components/makkah/ZiyaratPrices";
 import { vehicles } from "@/data/vehicles";
 import { whatsappLink } from "@/lib/site";
 
@@ -99,6 +100,9 @@ export function MakkahZiyaratTourView({ faqs, crumbs }: { faqs: Faq[]; crumbs: C
           </dl>
         </div>
       </section>
+
+      {/* ── Prices (owner price list, data/ziyarat-prices.ts) ── */}
+      <ZiyaratPrices path={ZIYARAT_PATH} city="makkah" />
 
       {/* ── Circuit — loop diagram + site cards ── */}
       <section className="bg-sand/40 py-14 sm:py-20">

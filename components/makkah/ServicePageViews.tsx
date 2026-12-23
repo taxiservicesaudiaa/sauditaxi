@@ -5,6 +5,7 @@ import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import type { Faq } from "@/data/faqs";
 import { MP } from "@/data/makkah-photos";
 import { UMRAH, HAJJ, ZIYARAT } from "@/data/makkah-pages/service-pages";
+import { ZiyaratPrices } from "@/components/makkah/ZiyaratPrices";
 import { Chip, FaqList, Head, Pic, QuotePanel, lightHeroBg, LIGHT_HERO_PAD } from "@/components/makkah/kit";
 
 /**
@@ -230,6 +231,8 @@ export function ZiyaratServiceView({ faqs, crumbs }: P) {
           </div>
         </div>
       </section>
+
+      <ZiyaratPrices path={ZIYARAT.path} city="both" />
 
       <section aria-labelledby="how-h" className="bg-offwhite py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

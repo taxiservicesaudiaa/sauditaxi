@@ -76,6 +76,7 @@ import { DMR_PHOTOS } from "@/data/dammam-airport-to-riyadh-route";
 import { RDM_PHOTOS } from "@/data/riyadh-airport-to-dammam-route";
 import { BKH_PHOTOS } from "@/data/bahrain-to-khobar-route";
 import { DMC_PHOTOS } from "@/data/dammam-city-page";
+import { AT_PHOTOS } from "@/data/airport-transfers-hub";
 import { IC_FLEET_PHOTOS, IC_PHOTOS } from "@/data/intercity-hub";
 import { DH_PHOTOS } from "@/data/dammam-hofuf-shared";
 import { QRY_PHOTOS } from "@/data/qassim-to-riyadh-route";
@@ -213,6 +214,7 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   { page: "Riyadh Airport to Dammam Private Transfer", href: "/routes/riyadh-airport-to-dammam", items: items(RDM_PHOTOS) },
   { page: "Bahrain to Khobar Private Transfer", href: "/routes/bahrain-to-khobar", items: items(BKH_PHOTOS) },
   { page: "Taxi in Dammam", href: "/taxi-service/dammam", items: items(DMC_PHOTOS) },
+  { page: "Airport Transfers in Saudi Arabia", href: "/airport-transfers", items: items(AT_PHOTOS) },
   { page: "Intercity Transfers", href: "/intercity-transfers", items: items({ ...IC_PHOTOS, ...IC_FLEET_PHOTOS }) },
   { page: "Dammam to Hofuf and Hofuf to Dammam", href: "/routes/dammam-to-hofuf", items: items(DH_PHOTOS) },
   { page: "Qassim to Riyadh Private Transfer", href: "/routes/qassim-to-riyadh", items: items(QRY_PHOTOS) },

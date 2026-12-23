@@ -114,14 +114,14 @@ export const ZIYARAT = {
   path: "/ziyarat-taxi-service",
   meta: {
     title: "Ziyarat Taxi in Makkah and Madinah | Private Car Between the Sites",
-    description: "A private car for Ziyarat in Makkah and Madinah: Jabal al-Nour, Jabal Thawr, Mina and Arafat, or Quba, Uhud and Masjid al-Qiblatain, with road distances for each. Request a quotation.",
+    description: "Private car and driver for Ziyarat in Makkah and Madinah: Jabal al-Nour, Mina and Arafat, or Quba and Uhud. From SAR 250 for up to 3 hours, SAR 600 for a full day.",
   },
   h1: "Ziyarat by Private Car in Makkah and Madinah",
   kicker: "Ziyarat taxi service",
   intro:
-    "Ziyarat is the part of the trip many families remember most: standing at Uhud, praying in Quba, looking up at Jabal al-Nour. A private car takes you between the places you choose, at your pace, from your hotel and back.",
+    "Ziyarat is the part of the trip many families remember most: standing at Uhud, praying in Quba, looking up at Jabal al-Nour. A private car takes you between the places you choose, at your pace, from your hotel and back: from SAR 250 for up to 3 hours, or SAR 600 for a full day, in Makkah or Madinah.",
   summary:
-    "A private car for Ziyarat in Makkah and Madinah, between the sites you choose and back to your hotel, arranged by quotation.",
+    "A private car for Ziyarat in Makkah and Madinah, between the sites you choose and back to your hotel. Starting prices for the whole car: a sedan from SAR 250 for up to 3 hours or SAR 600 for a full day (6–8 hours); a full-size SUV from SAR 400 or SAR 1,000. Makkah and Madinah cost the same.",
   makkah: {
     heading: "Makkah",
     items: [
@@ -161,5 +161,6 @@ export const ZIYARAT_FAQS: Faq[] = [
   { question: "How long does a Ziyarat take?", answer: "A Madinah Ziyarat usually fits in a morning. In Makkah, a few stops take half a day and the full circuit most of a day." },
   { question: "Does the driver explain the sites?", answer: "Your driver takes you between the places. This is a transport booking, not a guided tour." },
   { question: "Can older parents come?", answer: "Yes. Many places can be seen from close to the car. Tell us about wheelchairs or walking limits and we will plan the stops around them." },
+  { question: "How much does a Ziyarat cost?", answer: "The same in Makkah and Madinah. A sedan (up to 3 passengers) costs from SAR 250 for up to 3 hours and from SAR 600 for a full day of 6–8 hours; a full-size SUV such as a GMC Yukon (up to 7 passengers) from SAR 400 and SAR 1,000. Prices are for the whole car with its driver, not per person." },
   { question: "How do I get a price?", answer: "Send your hotel, the city, the date, start time, number of people and the places you want, and we will reply with a quotation." },
 ];

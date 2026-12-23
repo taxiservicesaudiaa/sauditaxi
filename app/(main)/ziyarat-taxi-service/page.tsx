@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ZiyaratServiceView } from "@/components/makkah/ServicePageViews";
-import { ZIYARAT, ZIYARAT_FAQS, SVC_REVIEWED } from "@/data/makkah-pages/service-pages";
+import { ZIYARAT, ZIYARAT_FAQS } from "@/data/makkah-pages/service-pages";
+import { ZIYARAT_PRICES_REVIEWED } from "@/data/ziyarat-prices";
 import { MP } from "@/data/makkah-photos";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema, serviceSchema, faqSchema } from "@/lib/schema";
@@ -47,7 +48,7 @@ export default function ZiyaratTaxiPage() {
             isPartOf: { "@id": `${siteConfig.url}/#website` },
             about: { "@id": `${pageUrl}#service` },
             mentions: [{ "@type": "Mountain", name: "Jabal al-Nour", sameAs: "https://en.wikipedia.org/wiki/Jabal_al-Nour" }, { "@type": "Mountain", name: "Jabal Thawr", sameAs: "https://en.wikipedia.org/wiki/Jabal_Thawr" }, { "@type": "Mosque", name: "Quba Mosque", sameAs: "https://en.wikipedia.org/wiki/Quba_Mosque" }, { "@type": "Mountain", name: "Mount Uhud", sameAs: "https://en.wikipedia.org/wiki/Mount_Uhud" }, { "@type": "Mosque", name: "Masjid al-Qiblatayn", sameAs: "https://en.wikipedia.org/wiki/Masjid_al-Qiblatayn" }],
-            dateModified: SVC_REVIEWED,
+            dateModified: ZIYARAT_PRICES_REVIEWED,
             primaryImageOfPage: {
               "@type": "ImageObject",
               url: absoluteUrl(img.src),
@@ -63,9 +64,10 @@ export default function ZiyaratTaxiPage() {
               description: ZIYARAT.summary,
               path,
               serviceType: "Ziyarat transfer",
-              dateModified: SVC_REVIEWED,
+              dateModified: ZIYARAT_PRICES_REVIEWED,
             }),
             "@id": `${pageUrl}#service`,
+            hasOfferCatalog: { "@id": `${pageUrl}#ziyarat-fares` },
           },
           faqSchema(ZIYARAT_FAQS),
         ]}

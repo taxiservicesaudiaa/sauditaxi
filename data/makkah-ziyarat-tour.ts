@@ -13,21 +13,23 @@ import type { Faq } from "@/data/faqs";
  *   Arafat → Haram 25.4 km / 29 min. Full loop ≈ 84 km / ≈ 2 h; without
  *   Jabal Thawr ≈ 66 km / ≈ 1.5 h. Haram → Jannat al-Mu'alla 5.3 km / 9 min;
  *   Haram → Masjid Aisha (Tan'im) 11.9 km / 15 min (re-routed 29 Nov 2026 to the mosque car park: 8.5–9.8 km).
+ * PRICES (22 Dec 2026): owner price list via data/ziyarat-prices.ts, shown by components/makkah/ZiyaratPrices.tsx:
+ *   sedan from SAR 250 up to 3 h / SAR 600 full day (6–8 h); full-size SUV SAR 400 / SAR 1,000. Starting prices.
  * Not stated (unverified): fixed or all-inclusive price, guaranteed 4–5 h /
  * 7–8 h durations, climb step counts or times, opening hours, wheelchair
  * access at any site, driver accompanying climbs.
  */
 
 export const ZIYARAT_PATH = "/makkah/makkah-ziyarat-tour";
-export const ZIYARAT_REVIEWED = "2026-11-21";
+export const ZIYARAT_REVIEWED = "2026-12-22";
 
 export const ZIYARAT = {
   hero: {
     kicker: "Private Ziyarat transport in Makkah",
     h1: "Makkah Ziyarat Tour: Private Car and Custom Itinerary",
     intro:
-      "Explore Makkah's historic Ziyarat sites with a private vehicle and driver. Choose a shorter visit, or ask for a longer itinerary covering Jabal al-Noor, Jabal Thawr and the Hajj sites around Mina, Muzdalifah and Arafat. Share your preferred stops and schedule, and you'll receive a quotation before you confirm.",
-    points: ["A private vehicle and driver", "Custom itinerary options", "Half-day and full-day requests", "A quotation before you confirm"],
+      "Explore Makkah's historic Ziyarat sites with a private vehicle and driver. Choose a shorter visit, or ask for a longer itinerary covering Jabal al-Noor, Jabal Thawr and the Hajj sites around Mina, Muzdalifah and Arafat. Prices start at SAR 250 for up to 3 hours with a sedan, or SAR 600 for a full day. Share your preferred stops and schedule, and you'll receive a quotation before you confirm.",
+    points: ["A private vehicle and driver", "Custom itinerary options", "Up to 3 hours from SAR 250", "Full day (6–8 hours) from SAR 600"],
     image: {
       src: "/images/ziyarat/makkah-ziyarat-tour.webp",
       alt: "Pilgrims on Jabal al-Rahmah in the plain of Arafat, with the white pillar on its summit",
@@ -44,7 +46,7 @@ export const ZIYARAT = {
       { icon: "mountain", label: "Possible sites", value: "Jabal al-Noor, Jabal Thawr, Mina, Muzdalifah, Arafat" },
       { icon: "clock", label: "Duration", value: "Half-day or full-day, depending on your stops" },
       { icon: "car", label: "Vehicle", value: "Chosen for your group size" },
-      { icon: "quote", label: "Booking", value: "A quotation based on your itinerary" },
+      { icon: "quote", label: "Price", value: "From SAR 250 for up to 3 hours, SAR 600 for a full day (sedan)" },
       { icon: "access", label: "Accessibility", value: "Tell us about walking and mobility needs first" },
     ],
   },
@@ -272,6 +274,11 @@ export const ZIYARAT = {
 };
 
 export const ZIYARAT_FAQS: Faq[] = [
+  {
+    question: "How much is a Makkah Ziyarat tour?",
+    answer:
+      "With a sedan (up to 3 passengers), from SAR 250 for up to 3 hours and from SAR 600 for a full day of 6–8 hours. With a full-size SUV such as a GMC Yukon (up to 7 passengers), from SAR 400 for up to 3 hours and from SAR 1,000 for a full day. Prices are for the whole car with its driver, not per person. Madinah Ziyarat costs the same.",
+  },
   {
     question: "Which sites are included in a Makkah Ziyarat tour?",
     answer:

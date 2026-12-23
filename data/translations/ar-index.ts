@@ -51,7 +51,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-المطار",
     "enPath": "/airport-transfers",
     "type": "serviceV2",
-    "h1": "نقل خاص من مطارات المملكة"
+    "h1": "النقل من المطار في السعودية: سيارة خاصة من المطار"
   },
   {
     "slug": "تنقلات-المدينة",

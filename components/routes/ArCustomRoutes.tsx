@@ -122,6 +122,8 @@ import { ULM_AR, ULM_FAQS_AR, ULM_PHOTOS, ULM_REVIEWED } from "@/data/alula-airp
 import { IC_AR, IC_PHOTOS, IC_REVIEWED } from "@/data/intercity-hub";
 import { IntercityHubView } from "@/components/services/IntercityHubView";
 import { DammamCityView } from "@/components/city-transfer/DammamCityView";
+import { AirportHubView } from "@/components/services/AirportHubView";
+import { AT_AR, AT_FAQS_AR, AT_PHOTOS, AT_REVIEWED } from "@/data/airport-transfers-hub";
 import { DMC_AR, DMC_FAQS_AR, DMC_PHOTOS, DMC_REVIEWED } from "@/data/dammam-city-page";
 
 /**
@@ -626,6 +628,16 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Cross-border Transfer",
     areaServed: "البحرين والخبر",
     render: (p) => <BahKhobarRouteView locale="ar" {...p} />,
+  },
+  "airport-transfers": {
+    h1: AT_AR.h1,
+    summary: AT_AR.summary,
+    faqs: AT_FAQS_AR,
+    reviewed: AT_REVIEWED,
+    image: AT_PHOTOS.hero.src,
+    serviceType: "Airport Transfer",
+    areaServed: "المملكة العربية السعودية",
+    render: (p) => <AirportHubView locale="ar" {...p} />,
   },
   "taxi-service/dammam": {
     h1: DMC_AR.h1,

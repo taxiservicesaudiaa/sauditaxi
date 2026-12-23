@@ -21,13 +21,13 @@ export const makkahPointTransfersV2: PointTransferV2Page[] = [
     h1: "Makkah Ziyarat Tour: Private Car and Custom Itinerary",
     metaTitle: "Makkah Ziyarat Tour by Private Car | Full-Day & Half-Day",
     metaDescription:
-      "Explore Makkah's historic Ziyarat sites by private car. Request a half-day or full-day itinerary covering Jabal al-Noor, Jabal Thawr and the Hajj sites.",
+      "Makkah's historic Ziyarat sites by private car: Jabal al-Noor, Jabal Thawr and the Hajj sites. From SAR 250 for up to 3 hours, SAR 600 for a full day.",
     duration: "Half-day or full-day, depending on your stops",
     heroAlt: "Historic Islamic Ziyarat sites around Makkah",
     content: {
       category: "attraction",
       eyebrow: "The full Ziyarat circuit, one booking",
-      dek: "One private car and driver, one fixed price — Jabal al-Noor and the Cave of Hira, Jabal Thawr, and the Hajj sites of Mina, Muzdalifah and Arafat, in a single well-planned circuit.",
+      dek: "One private car and driver, from SAR 250 — Jabal al-Noor and the Cave of Hira, Jabal Thawr, and the Hajj sites of Mina, Muzdalifah and Arafat, in a single well-planned circuit.",
       stats: [
         { label: "Half day", value: "4-5 hrs" },
         { label: "Full day", value: "7-8 hrs", emphasis: true },
