@@ -1583,6 +1583,19 @@
         "https://saudiprivatetransfers.com/ziyarat-taxi-service",
         "https://saudiprivatetransfers.com/ar/%D9%86%D9%82%D9%84-%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9"
       ]
+    },
+    {
+      "submittedAt": "2026-12-27T16:02:08Z",
+      "method": "IndexNow (bing.com/indexnow)",
+      "note": "Rebuilt Manama to Dammam, Doha to Al Khobar and Al Khobar to Doha (EN + AR)",
+      "urls": [
+        "https://saudiprivatetransfers.com/routes/manama-to-dammam",
+        "https://saudiprivatetransfers.com/ar/%D8%AA%D8%A7%D9%83%D8%B3%D9%8A-%D9%85%D9%86-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%85%D8%A9-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D9%85",
+        "https://saudiprivatetransfers.com/routes/doha-to-al-khobar",
+        "https://saudiprivatetransfers.com/ar/%D8%AA%D8%A7%D9%83%D8%B3%D9%8A-%D9%85%D9%86-%D8%A7%D9%84%D8%AF%D9%88%D8%AD%D8%A9-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%AE%D8%A8%D8%B1",
+        "https://saudiprivatetransfers.com/routes/al-khobar-to-doha",
+        "https://saudiprivatetransfers.com/ar/%D8%AA%D8%A7%D9%83%D8%B3%D9%8A-%D9%85%D9%86-%D8%A7%D9%84%D8%AE%D8%A8%D8%B1-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%AF%D9%88%D8%AD%D8%A9"
+      ]
     }
   ]
 }
