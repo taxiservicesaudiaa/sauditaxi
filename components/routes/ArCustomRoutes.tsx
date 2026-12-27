@@ -113,6 +113,12 @@ import { UTB_AR, UTB_FAQS_AR, UTB_PHOTOS, UTB_REVIEWED } from "@/data/alula-airp
 import { DMR_AR, DMR_FAQS_AR, DMR_PHOTOS, DMR_REVIEWED } from "@/data/dammam-airport-to-riyadh-route";
 import { RDM_AR, RDM_FAQS_AR, RDM_PHOTOS, RDM_REVIEWED } from "@/data/riyadh-airport-to-dammam-route";
 import { BKH_AR, BKH_FAQS_AR, BKH_PHOTOS, BKH_REVIEWED } from "@/data/bahrain-to-khobar-route";
+import { ManamaDammamRouteView } from "@/components/routes/ManamaDammamRouteView";
+import { M2D_AR, M2D_FAQS_AR, M2D_PHOTOS, M2D_REVIEWED } from "@/data/manama-to-dammam-route";
+import { DohaKhobarRouteView } from "@/components/routes/DohaKhobarRouteView";
+import { Q2K_AR, Q2K_FAQS_AR, Q2K_PHOTOS, Q2K_REVIEWED } from "@/data/doha-to-al-khobar-route";
+import { KhobarDohaRouteView } from "@/components/routes/KhobarDohaRouteView";
+import { K2Q_AR, K2Q_FAQS_AR, K2Q_PHOTOS, K2Q_REVIEWED } from "@/data/al-khobar-to-doha-route";
 import { KB_AR, KB_FAQS_AR, KB_PHOTOS, KB_REVIEWED } from "@/data/khobar-to-bahrain-route";
 import { KHD_AR, KHD_FAQS_AR, KHD_PHOTOS, KHD_REVIEWED } from "@/data/khobar-to-dammam-route";
 import { HFR_AR, HFR_FAQS_AR, HFR_PHOTOS, HFR_REVIEWED } from "@/data/hofuf-to-riyadh-route";
@@ -620,6 +626,36 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Airport Transfer",
     areaServed: "مطار الملك خالد الدولي والدمام",
     render: (p) => <RuhDammamRouteView locale="ar" {...p} />,
+  },
+  "al-khobar-to-doha": {
+    h1: K2Q_AR.h1,
+    summary: K2Q_AR.summary,
+    faqs: K2Q_FAQS_AR,
+    reviewed: K2Q_REVIEWED,
+    image: K2Q_PHOTOS.doha.src,
+    serviceType: "Cross-border Transfer",
+    areaServed: "الخبر والدوحة",
+    render: (p) => <KhobarDohaRouteView locale="ar" {...p} />,
+  },
+  "doha-to-al-khobar": {
+    h1: Q2K_AR.h1,
+    summary: Q2K_AR.summary,
+    faqs: Q2K_FAQS_AR,
+    reviewed: Q2K_REVIEWED,
+    image: Q2K_PHOTOS.lawns.src,
+    serviceType: "Cross-border Transfer",
+    areaServed: "الدوحة والخبر",
+    render: (p) => <DohaKhobarRouteView locale="ar" {...p} />,
+  },
+  "manama-to-dammam": {
+    h1: M2D_AR.h1,
+    summary: M2D_AR.summary,
+    faqs: M2D_FAQS_AR,
+    reviewed: M2D_REVIEWED,
+    image: M2D_PHOTOS.marjan.src,
+    serviceType: "Cross-border Transfer",
+    areaServed: "البحرين والدمام",
+    render: (p) => <ManamaDammamRouteView locale="ar" {...p} />,
   },
   "bahrain-to-khobar": {
     h1: BKH_AR.h1,

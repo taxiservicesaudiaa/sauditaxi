@@ -20,6 +20,9 @@ import { UTB, UTB_FAQS } from "./alula-airport-to-tabuk-route";
 import { DMR, DMR_FAQS } from "./dammam-airport-to-riyadh-route";
 import { RDM, RDM_FAQS } from "./riyadh-airport-to-dammam-route";
 import { BKH, BKH_FAQS } from "./bahrain-to-khobar-route";
+import { M2D, M2D_FAQS } from "./manama-to-dammam-route";
+import { Q2K, Q2K_FAQS } from "./doha-to-al-khobar-route";
+import { K2Q, K2Q_FAQS } from "./al-khobar-to-doha-route";
 import { KB, KB_FAQS } from "./khobar-to-bahrain-route";
 
 export type RouteCategory = "religious" | "intercity" | "border" | "airport";
@@ -1045,72 +1048,30 @@ const baseRoutes: Route[] = [
     faqs: BKH_FAQS,
     keywords: [],
   },
+  // Rebuilt 27 Dec 2026: rendered by components/routes/ManamaDammamRouteView.tsx (data/manama-to-dammam-route.ts).
   {
     slug: "manama-to-dammam",
     from: "Manama",
     to: "Dammam",
     category: "border",
-    distance: "~90 km",
-    duration: "1 hr 30 min + border",
-    intro:
-      "Based in central Manama and heading to Dammam? Our private transfer collects you from your hotel or office in the Bahraini capital and crosses the King Fahd Causeway directly to your Dammam address, door to door.",
-    about:
-      "Central Manama — the Seef District's hotels and offices, the Diplomatic Area, or anywhere else in the capital — is the natural starting point for most Bahrain-based travellers heading into Saudi Arabia's Eastern Province, and a private car makes the whole trip a single booking rather than a taxi to the causeway followed by uncertainty on the other side. We collect you from your exact Manama address and drive the whole way to Dammam city at a fixed price, with King Fahd Airport available as an alternative destination if that's where you're actually headed.",
+    distance: "≈70 km",
+    duration: "About 55 minutes + border",
+    intro: M2D.intro,
+    about: M2D.summary,
     notes: [
-      "Door-to-door pickup from a Manama hotel, office, or residence",
-      "Direct crossing via the King Fahd Causeway into the Eastern Province",
-      "Drop-off in Dammam city — or King Fahd Airport, if you specify",
-      "Valid passport and any required Saudi visa needed at the border",
+      "Pickup anywhere in Bahrain: Manama, Seef, Juffair, Riffa, the airport or Amwaj",
+      "About 70 km from Bab Al Bahrain to central Dammam, 25 km of it on the King Fahd Causeway",
+      "Same driver and car all the way; causeway toll, insurance and permits included in your quotation",
+      "Sedan from SAR 500 and GMC Yukon from SAR 600 for the whole car",
     ],
     relatedCitySlugs: ["dammam", "khobar"],
-    metaTitle: "Manama to Dammam Transfer – Private Cross-Border Taxi",
+    lastUpdated: "2026-12-27",
+    metaTitle: "Manama to Dammam Taxi & Private Car | Book Your Causeway Ride",
     metaDescription:
-      "Private taxi transfer from Manama to Dammam across the King Fahd Causeway. Request a quote — your confirmed quotation sets the price.",
-    sections: [
-      {
-        heading: "Central Manama: the natural starting point",
-        paragraphs: [
-          "Most travellers making this specific trip are already based somewhere in Manama itself — a hotel in the Seef District, an office in the Diplomatic Area near the embassies and the National Theatre, or a residence elsewhere in the capital — rather than arriving fresh off a flight. That's a meaningfully different starting point from the airport transfers we also run: you're not tracking a flight or clearing immigration first, you're simply being collected from wherever you already are in the city.",
-          "Because Manama's business and hotel districts are spread across a few distinct areas, your exact pickup address matters for planning the most direct route to the causeway — tell us whether you're in Seef, the Diplomatic Area, or elsewhere when you book.",
-        ],
-      },
-      {
-        heading: "Crossing the King Fahd Causeway",
-        paragraphs: [
-          "Leaving Bahrain for Saudi Arabia, the route crosses the King Fahd Causeway's 25 kilometres to Al Khobar on the Saudi side, passing through the combined Bahraini-exit-and-Saudi-entry checkpoint on Passport Island partway across — a one-stop process for passport control, vehicle clearance and customs, in place since 2017. Crossing volume varies through the week and tends to be higher at weekends and around public holidays.",
-          "You'll need a valid passport and any Saudi visa or entry permit for your nationality; requirements vary meaningfully by nationality, so check the current rules before you travel. We can't promise an exact time at the border on a given day, but the fixed price you agree covers the crossing regardless of how long it takes.",
-        ],
-      },
-      {
-        heading: "Dammam city or King Fahd Airport — say which",
-        paragraphs: [
-          "Dammam itself, as the Eastern Province's largest city, covers considerably more ground than just the causeway landing point at Khobar, and your specific destination within it — a business district, a hotel, a residential area — changes the final stretch of the drive. King Fahd International Airport is a separate consideration again: it sits outside the city on its own site, and is the relevant drop-off only if you're connecting onward to a flight rather than staying in Dammam itself.",
-          "Confirming which of these applies when you book means your driver routes correctly from the causeway onward, rather than defaulting to the city centre when you actually need the airport, or the reverse.",
-        ],
-      },
-      {
-        heading: "Vehicles for business and leisure travel from Manama",
-        paragraphs: [
-          "We size the car to your trip: a sedan for a solo business traveller or a couple, an SUV for a family or anyone with more luggage, and a van for larger groups moving together. Every vehicle is air-conditioned and kept clean for the causeway drive, and child seats are available on request for families.",
-          "Business travellers appreciate being able to work or make calls during the drive rather than managing a taxi change at the border, while families and groups find it easier to keep everyone and their bags together through a single crossing.",
-        ],
-      },
-      {
-        heading: "Booking your Manama to Dammam transfer",
-        paragraphs: [
-          "Share your Manama pickup address, your Dammam destination — city or King Fahd Airport — and your preferred time, and we confirm the vehicle and a fixed, all-in price before you travel. We operate 24/7, so early starts and late-evening departures are equally easy to arrange, and no deposit is needed simply to see a fare.",
-          "Request a fixed-price quote on WhatsApp or through our <a href='/get-quote'>get a quote</a> form. If you're arriving by air rather than starting from central Manama, our <a href='/routes/bahrain-airport-to-dammam'>Bahrain Airport to Dammam</a> transfer is the better fit, and our <a href='/border-transfers/bahrain-causeway'>Bahrain Causeway</a> guide covers the crossing in more detail.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "Do you collect from any hotel or office in Manama?", answer: "Yes. Whether you're staying in the Seef District, working from the Diplomatic Area, or somewhere else in the capital, we collect you from your exact address rather than a fixed pickup point." },
-      { question: "Is this different from the Bahrain Airport to Dammam service?", answer: "Yes. This route starts from wherever you already are in central Manama, without a flight or airport arrival involved. If you're landing at Bahrain International Airport instead, our Bahrain Airport to Dammam transfer is the one to book." },
-      { question: "Can you take me to King Fahd Airport instead of Dammam city?", answer: "Yes. Tell us which applies — a Dammam city address or King Fahd International Airport for an onward flight — when you book, so the route and fixed price match your actual destination." },
-      { question: "What documents do I need to cross into Saudi Arabia?", answer: "A valid passport and any Saudi visa or entry permit for your nationality. Requirements vary considerably by nationality, so check the current rules for your passport before you travel." },
-      { question: "How is the border crossing handled?", answer: "The King Fahd Causeway has operated as a one-stop crossing at Passport Island since 2017, combining Bahraini exit and Saudi entry formalities, vehicle clearance and customs in a single stop. Crossing time varies with how busy the border is when you travel." },
-    ],
-    keywords: ["manama to dammam taxi", "manama to dammam transfer", "seef to dammam private car", "manama dammam causeway crossing", "manama to eastern province taxi"],
+      "Manama to Dammam by private car over the King Fahd Causeway: about 70 km, 55 min plus border time. Sedan from SAR 500, GMC Yukon from SAR 600, same driver door to door, 24/7.",
+    sections: [],
+    faqs: M2D_FAQS,
+    keywords: [],
   },
   {
     slug: "riyadh-to-bahrain",
@@ -1746,172 +1707,58 @@ const baseRoutes: Route[] = [
     faqs: [],
     keywords: ["doha to riyadh taxi", "doha to riyadh by car", "qatar to riyadh cross border car", "doha to riyadh via salwa", "doha to riyadh private transfer"],
   },
+  // Rebuilt 27 Dec 2026: rendered by components/routes/KhobarDohaRouteView.tsx (data/al-khobar-to-doha-route.ts).
   {
     slug: "al-khobar-to-doha",
     from: "Al Khobar",
     to: "Doha",
     category: "border",
-    distance: "~400-420 km",
-    duration: "~4.5-5.5 hours driving + border",
-    lastUpdated: "2026-08-28",
-    intro:
-      "A private cross-border drive from the Corniche or anywhere in Al Khobar straight to Doha — closer than the Riyadh journey, but still a genuine multi-hour drive across the Eastern Province and the Salwa border.",
-    about:
-      "Al Khobar sits close to the Eastern Province's southern reach toward Qatar, which makes this one of the shorter Doha crossings we run — though still a real half-day journey, not a short hop. We collect you from your Khobar hotel or address and drive the whole distance to Doha on a fixed price.",
+    distance: "≈333 km",
+    duration: "About 4 hours + border",
+    lastUpdated: "2026-12-27",
+    intro: K2Q.intro,
+    about: K2Q.summary,
     notes: [
-      "Door-to-door pickup from Al Khobar and the wider Eastern Province",
-      "Crossing at Salwa, opposite Abu Samra on the Qatari side",
-      "Shorter than the Riyadh-Doha drive, but still several hours",
-      "Valid passport and any required visa needed at the border",
+      "Pickup anywhere in Khobar, Dhahran or Dammam",
+      "Salwa (Saudi Arabia) / Abu Samra (Qatar) border",
+      "Car change at the border from SAR 1,100, or the same car all the way from SAR 2,200",
+      "24/7, stops on request",
     ],
     relatedCitySlugs: ["khobar", "dammam"],
-    metaTitle: "Al Khobar to Doha Taxi – Eastern Province Cross-Border Transfer",
+    metaTitle: "Al Khobar to Doha Taxi & Private Car | Book Your Salwa Crossing",
     metaDescription:
-      "Private taxi from Al Khobar to Doha (~400-420 km, ~4.5-5.5 hours driving via Salwa). Fixed price, comfortable car, WhatsApp booking.",
-    richLayout: {
-      journeyFlow: [
-        { label: "Al Khobar Pickup", detail: "Corniche, hotel, or address" },
-        { label: "Eastern Province Road", detail: "South toward the border" },
-        { label: "Salwa Border Crossing", detail: "Saudi exit / Qatari entry" },
-        { label: "Doha Arrival", detail: "Door-to-door to your destination" },
-      ],
-      journeyFacts: [
-        { label: "Road distance", value: "~400-420 km", emphasis: true },
-        { label: "Pure driving time", value: "~4.5-5.5 hours", emphasis: true },
-        { label: "Starting point", value: "Al Khobar & wider Eastern Province" },
-        { label: "Border crossing", value: "Salwa (Saudi) / Abu Samra (Qatar)" },
-      ],
-      mapOrigin: "Al Khobar, Saudi Arabia",
-      mapDestination: "Doha, Qatar",
-      mapNote: "The map shows a typical driving route. Your exact pickup point within Al Khobar and current road/border conditions will affect the real distance and time.",
-      hideGenericIntro: true,
-      pickupPoints: ["Khobar Corniche hotels", "Al Rashid Mall area", "Half Moon Bay", "Dammam / Dhahran addresses on request"],
-      dropoffPoints: ["Doha hotel or residence", "West Bay business district", "The Pearl-Qatar", "Hamad International Airport area"],
-    },
-    sections: [
-      {
-        heading: "Starting Your Journey from Al Khobar",
-        paragraphs: [
-          "Pickup is door-to-door anywhere in Al Khobar — the Corniche hotels, the business district, or further out toward Dammam and Dhahran on request, since the wider Eastern Province shares the same road south to the border. Your driver confirms the exact pickup point with you when booking, since Al Khobar's waterfront and business areas are spread along a fairly wide stretch of coast.",
-        ],
-      },
-      {
-        heading: "Al Khobar to Doha Road Distance Explained",
-        paragraphs: [
-          "The drive covers roughly 400 to 420 kilometres depending on your exact starting point in Al Khobar, with pure driving time of around four and a half to five and a half hours before the Salwa crossing. That makes this one of the shorter Doha routes we run — meaningfully less driving than the Riyadh-Doha journey, since Al Khobar already sits well down the Eastern Province toward the border.",
-          "Independent distance sources for this specific city pair vary somewhat, generally clustering in the high-300s to low-400s of kilometres, so we present a range rather than a single over-precise figure.",
-        ],
-      },
-      {
-        heading: "The Cross-Border Part of the Journey",
-        paragraphs: [
-          "The route crosses into Qatar at Salwa, opposite Abu Samra on the Qatari side — the sole land border between the two countries, reopened in January 2021. Saudi exit and Qatari entry formalities are handled here, and you will need a valid passport plus any visa or entry permit for your nationality.",
-          "Processing time varies genuinely by day and time — commonly reported as anywhere from under an hour to several hours, busiest at weekends and on holidays — so we do not attach a fixed figure to this stage.",
-        ],
-      },
-      {
-        heading: "Why Total Travel Time Can Vary",
-        paragraphs: [
-          "Because this is a shorter drive than the Riyadh route, the border crossing makes up a proportionally larger share of the total journey time here. A quiet crossing can mean the whole trip runs close to the pure driving estimate; a busy one adds meaningfully more. We build reasonable flexibility into the schedule rather than promising a single total-journey number.",
-        ],
-      },
-      {
-        heading: "Arriving in Doha",
-        paragraphs: [
-          "Once through the border, the final stretch continues into Doha, where your driver takes you directly to your hotel, business address, or residence. For journeys starting at the airport rather than the city, our <a href='/routes/dammam-airport-to-doha'>Dammam Airport to Doha</a> transfer is built specifically around flight arrivals. For the return leg, see <a href='/routes/doha-to-al-khobar'>Doha to Al Khobar</a>.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How far is Al Khobar from Doha?", answer: "Approximately 400 to 420 kilometres depending on your exact starting point in Al Khobar — this is one of the shorter Doha routes we run, since Al Khobar already sits well down the Eastern Province toward the border." },
-      { question: "Is this drive shorter than Riyadh to Doha?", answer: "Yes, meaningfully. Al Khobar is much closer to the Salwa border than Riyadh is, so the pure driving time is roughly an hour or more less." },
-      { question: "Will you collect me from anywhere in Al Khobar?", answer: "Yes, this is a door-to-door service from your hotel or address in Al Khobar, and we can also arrange pickup from Dammam or Dhahran on request since they share the same route south." },
-      { question: "Is the Saudi-Qatar land border open?", answer: "Yes, the Salwa crossing reopened in January 2021 and functions as a normal land border for private vehicles." },
-      { question: "What documents do I need at the border?", answer: "A valid passport and any visa or entry permit for your nationality. Requirements vary and can change, so confirm current rules before travelling." },
-      { question: "Is the fare fixed even if the border is busy?", answer: "Yes. The price is agreed before you travel and does not change if the crossing takes longer than expected." },
-    ],
+      "Al Khobar to Doha by private car via Salwa and Abu Samra: about 333 km, just under 4 hours plus the border. Car change at the border from SAR 1,100 or the same car all the way from SAR 2,200, 24/7.",
+    sections: [],
+    faqs: K2Q_FAQS,
     keywords: ["al khobar to doha taxi", "khobar to doha by car", "khobar to qatar cross border car", "al khobar to doha via salwa", "khobar to doha private transfer"],
   },
+
+  // Rebuilt 27 Dec 2026: rendered by components/routes/DohaKhobarRouteView.tsx (data/doha-to-al-khobar-route.ts).
   {
     slug: "doha-to-al-khobar",
     from: "Doha",
     to: "Al Khobar",
     category: "border",
-    distance: "~400-420 km",
-    duration: "~4.5-5.5 hours driving + border",
-    lastUpdated: "2026-08-28",
-    intro:
-      "Leaving Qatar for the Eastern Province coast — a cross-border drive from Doha to Al Khobar, with your exact final address the one real variable at the end.",
-    about:
-      "This journey starts with pickup anywhere in Doha, crosses into Saudi Arabia at Salwa, and ends with a specific Al Khobar address — a hotel, the Corniche, a business meeting, or onward to Dammam. We collect you in Qatar and drive the whole distance on a single fixed price.",
+    distance: "≈331 km",
+    duration: "About 4 hours + border",
+    lastUpdated: "2026-12-27",
+    intro: Q2K.intro,
+    about: Q2K.summary,
     notes: [
-      "Door-to-door pickup anywhere in Doha",
-      "Crossing at Abu Samra (Qatar) / Salwa (Saudi) into the Eastern Province",
-      "Comfortable vehicle with rest stops on the drive",
-      "Valid passport and any required visa needed at the crossing",
+      "Pickup anywhere in Doha",
+      "Abu Samra (Qatar) / Salwa (Saudi Arabia) border",
+      "Car change at the border from SAR 1,100, or the same car all the way from SAR 2,200",
+      "24/7, stops on request",
     ],
     relatedCitySlugs: ["khobar", "dammam"],
-    metaTitle: "Doha to Al Khobar Taxi – Private Cross-Border Transfer",
+    metaTitle: "Doha to Al Khobar Taxi & Private Car | Book Your Salwa Crossing",
     metaDescription:
-      "Private taxi from Doha to Al Khobar (~400-420 km, ~4.5-5.5 hours driving via Salwa). Door-to-door service, fixed price, WhatsApp booking.",
-    richLayout: {
-      journeyFlow: [
-        { label: "Doha Departure", detail: "Pickup from your Doha address" },
-        { label: "Cross-Border Journey", detail: "Abu Samra (Qatar) / Salwa (Saudi)" },
-        { label: "Eastern Province", detail: "Onto the Saudi coastal highway" },
-        { label: "Al Khobar Arrival", detail: "Hotel, Corniche, or business address" },
-      ],
-      journeyFacts: [
-        { label: "Road distance", value: "~400-420 km", emphasis: true },
-        { label: "Pure driving time", value: "~4.5-5.5 hours", emphasis: true },
-        { label: "Border crossing", value: "Abu Samra (Qatar) / Salwa (Saudi)" },
-        { label: "Journey type", value: "Qatar departure to Eastern Province arrival" },
-      ],
-      mapOrigin: "Doha, Qatar",
-      mapDestination: "Al Khobar, Saudi Arabia",
-      mapNote: "The map shows a typical driving route. Your actual starting point in Doha and current road/border conditions will affect the real distance and time.",
-      hideGenericIntro: true,
-      pickupPoints: ["Doha hotel or residence", "West Bay business district", "The Pearl-Qatar", "Hamad International Airport area"],
-      dropoffPoints: ["Khobar Corniche hotels", "Al Rashid Mall area", "Half Moon Bay", "Onward to Dammam on request"],
-    },
-    sections: [
-      {
-        heading: "Leaving Doha for Saudi Arabia",
-        paragraphs: [
-          "The journey begins with pickup anywhere in Doha and heads north toward the Salwa crossing — the only land border between Qatar and Saudi Arabia. This isn't a short regional hop; it's a genuine multi-hour drive, and the pickup is planned with that in mind, particularly if the drive is timed around an onward flight or meeting on the Saudi side.",
-        ],
-      },
-      {
-        heading: "How the Road Journey to Al Khobar Unfolds",
-        paragraphs: [
-          "Once clear of Doha, the route runs toward the border before continuing north along the Eastern Province coastal highway network toward Al Khobar. The drive covers roughly 400 to 420 kilometres and takes approximately four and a half to five and a half hours of pure driving, not including the border stage.",
-          "Al Khobar's own layout matters here: the city's hotels, the Corniche, and its business district sit along a fairly wide stretch of coastline, so where exactly you're headed within Al Khobar makes a real difference to the last part of the drive.",
-        ],
-      },
-      {
-        heading: "Crossing from Qatar into the Eastern Province",
-        paragraphs: [
-          "Qatari exit and Saudi entry formalities are both handled at the Salwa/Abu Samra crossing, which reopened in January 2021 and now operates as a normal land border for private vehicles. Processing time genuinely varies — commonly reported as anywhere from under an hour during quiet periods to several hours at busy times, especially weekends and holidays — and we don't promise a fixed duration for it.",
-          "A valid passport and any visa or entry permit relevant to your specific nationality are required. Requirements vary by nationality and can change, so it's worth confirming current rules close to your travel date. Our <a href='/border-transfers/qatar-border'>Qatar border transfers</a> page covers the crossing in more detail.",
-        ],
-      },
-      {
-        heading: "Arriving in Al Khobar",
-        paragraphs: [
-          "Your driver takes you directly to your specific Al Khobar destination — a hotel, the Corniche, a business meeting, or an onward connection toward Dammam if that's where your trip continues. Tell us your exact address when booking so the final approach is planned correctly rather than assumed. For the outbound direction, see our <a href='/routes/al-khobar-to-doha'>Al Khobar to Doha</a> transfer, and our <a href='/taxi-service/khobar'>Al Khobar taxi service</a> covers local journeys once you're in the city.",
-        ],
-      },
-    ],
-    faqs: [
-      { question: "How far is Al Khobar from Doha?", answer: "Approximately 400 to 420 kilometres by road, with pure driving time of around four and a half to five and a half hours before the Salwa border crossing is added." },
-      { question: "Where in Al Khobar can you drop me off?", answer: "Anywhere you need — a hotel, the Corniche, a business address, or onward to Dammam. Tell us your specific destination when booking." },
-      { question: "How long does the border crossing take?", answer: "It genuinely varies, commonly reported as anywhere from under an hour in quiet periods to several hours at busy times such as weekends and holidays. We don't promise an exact figure since it depends on conditions on the day." },
-      { question: "What documents do I need to enter Saudi Arabia?", answer: "A valid passport and any Saudi visa or entry permit for your nationality. Requirements vary by nationality and can change, so confirm current rules before you travel." },
-      { question: "Do you make rest stops on this drive?", answer: "Yes. On a journey of this length we build in rest stops for refreshments and a stretch as needed, and the fixed price doesn't change if a stop or the border takes longer." },
-      { question: "Is the price fixed even if the border is busy?", answer: "Yes. The fare is agreed before you travel and doesn't change if the crossing takes longer than expected on the day." },
-    ],
+      "Doha to Al Khobar by private car via Abu Samra and Salwa: about 331 km, just under 4 hours plus the border. Car change at the border from SAR 1,100 or the same car all the way from SAR 2,200, 24/7.",
+    sections: [],
+    faqs: Q2K_FAQS,
     keywords: ["doha to al khobar taxi", "doha to khobar by car", "qatar to khobar cross border car", "doha to al khobar via salwa", "doha to khobar private transfer"],
   },
+
 
   // ── International / cross-border — Saudi ↔ UAE (Al Batha / Al Ghuwaifat) ─────
   {

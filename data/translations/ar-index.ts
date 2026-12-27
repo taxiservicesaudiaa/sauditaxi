@@ -2038,7 +2038,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-الخبر-إلى-الدوحة",
     "enPath": "/routes/al-khobar-to-doha",
     "type": "route",
-    "h1": "توصيل خاص من الخبر إلى الدوحة عبر منفذ سلوى"
+    "h1": "من الخبر إلى الدوحة بسيارة خاصة"
   },
   {
     "slug": "تاكسي-من-الرياض-إلى-دبي",
@@ -2068,7 +2068,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-المنامة-إلى-الدمام",
     "enPath": "/routes/manama-to-dammam",
     "type": "route",
-    "h1": "خدمة تاكسي وتوصيل خاص من المنامة إلى الدمام"
+    "h1": "من المنامة إلى الدمام بسيارة خاصة"
   },
   {
     "slug": "تاكسي-من-البحرين-إلى-الرياض",
@@ -2110,7 +2110,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "تاكسي-من-الدوحة-إلى-الخبر",
     "enPath": "/routes/doha-to-al-khobar",
     "type": "route",
-    "h1": "توصيل خاص من الدوحة إلى الخبر عبر منفذ سلوى"
+    "h1": "من الدوحة إلى الخبر بسيارة خاصة"
   },
   {
     "slug": "تاكسي-من-دبي-إلى-الرياض",

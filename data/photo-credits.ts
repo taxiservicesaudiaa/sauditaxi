@@ -75,6 +75,9 @@ import { UTB_PHOTOS } from "@/data/alula-airport-to-tabuk-route";
 import { DMR_PHOTOS } from "@/data/dammam-airport-to-riyadh-route";
 import { RDM_PHOTOS } from "@/data/riyadh-airport-to-dammam-route";
 import { BKH_PHOTOS } from "@/data/bahrain-to-khobar-route";
+import { M2D_PHOTOS } from "@/data/manama-to-dammam-route";
+import { Q2K_PHOTOS } from "@/data/doha-to-al-khobar-route";
+import { K2Q_PHOTOS } from "@/data/al-khobar-to-doha-route";
 import { DMC_PHOTOS } from "@/data/dammam-city-page";
 import { AT_PHOTOS } from "@/data/airport-transfers-hub";
 import { ZS_PHOTOS } from "@/data/ziyarat-service-page";
@@ -214,6 +217,9 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   { page: "Dammam Airport to Riyadh Private Transfer", href: "/routes/dammam-airport-to-riyadh", items: items(DMR_PHOTOS) },
   { page: "Riyadh Airport to Dammam Private Transfer", href: "/routes/riyadh-airport-to-dammam", items: items(RDM_PHOTOS) },
   { page: "Bahrain to Khobar Private Transfer", href: "/routes/bahrain-to-khobar", items: items(BKH_PHOTOS) },
+  { page: "Manama to Dammam Private Transfer", href: "/routes/manama-to-dammam", items: items(M2D_PHOTOS) },
+  { page: "Doha to Al Khobar Private Transfer", href: "/routes/doha-to-al-khobar", items: items(Q2K_PHOTOS) },
+  { page: "Al Khobar to Doha Private Transfer", href: "/routes/al-khobar-to-doha", items: items(K2Q_PHOTOS) },
   { page: "Taxi in Dammam", href: "/taxi-service/dammam", items: items(DMC_PHOTOS) },
   { page: "Airport Transfers in Saudi Arabia", href: "/airport-transfers", items: items(AT_PHOTOS) },
   { page: "Ziyarat Taxi in Makkah and Madinah", href: "/ziyarat-taxi-service", items: items({ ...ZS_PHOTOS, camry: VEHICLE_PHOTOS.camry, yukon: VEHICLE_PHOTOS.yukon }) },

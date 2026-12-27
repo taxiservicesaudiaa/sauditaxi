@@ -47,6 +47,9 @@ import { UTB, UTB_FAQS, UTB_MENTIONS, UTB_PATH, UTB_PHOTOS, UTB_REVIEWED } from 
 import { DMR, DMR_FAQS, DMR_MENTIONS, DMR_PATH, DMR_PHOTOS, DMR_REVIEWED } from "@/data/dammam-airport-to-riyadh-route";
 import { RDM, RDM_FAQS, RDM_MENTIONS, RDM_PATH, RDM_PHOTOS, RDM_REVIEWED } from "@/data/riyadh-airport-to-dammam-route";
 import { BKH, BKH_FAQS, BKH_MENTIONS, BKH_PATH, BKH_PHOTOS, BKH_REVIEWED } from "@/data/bahrain-to-khobar-route";
+import { M2D, M2D_FAQS, M2D_MENTIONS, M2D_PATH, M2D_PHOTOS, M2D_REVIEWED } from "@/data/manama-to-dammam-route";
+import { Q2K, Q2K_FAQS, Q2K_MENTIONS, Q2K_PATH, Q2K_PHOTOS, Q2K_REVIEWED } from "@/data/doha-to-al-khobar-route";
+import { K2Q, K2Q_FAQS, K2Q_MENTIONS, K2Q_PATH, K2Q_PHOTOS, K2Q_REVIEWED } from "@/data/al-khobar-to-doha-route";
 import { HFR, HFR_FAQS, HFR_PATH, HFR_PHOTOS, HFR_REVIEWED } from "@/data/hofuf-to-riyadh-route";
 import { MAL, MAL_FAQS, MAL_PATH, MAL_PHOTOS, MAL_REVIEWED } from "@/data/madinah-to-alula-route";
 import { ALM, ALM_FAQS, ALM_PATH, ALM_PHOTOS, ALM_REVIEWED } from "@/data/alula-to-madinah-route";
@@ -121,7 +124,7 @@ export interface LongRoutePage {
   faqs: Faq[];
   serviceName: string;
   areaServed: string[];
-  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed" | "jed-madinah" | "kuwait-dammam" | "kwi-dammam" | "riyadh-hofuf" | "hofuf-riyadh" | "madinah-alula" | "alula-madinah" | "ulh-madinah" | "dammam-khobar" | "khobar-dammam" | "taif-jeddah" | "dammam-hofuf" | "hofuf-dammam" | "qassim-riyadh" | "riyadh-jubail" | "dmm-khobar" | "khobar-dmm" | "riyadh-alula" | "alula-riyadh" | "dammam-jubail" | "dammam-qatar-border" | "dmm-jubail" | "ulh-tabuk" | "dmm-riyadh" | "ruh-dammam" | "bahrain-khobar";
+  view: "default" | "riyadh-hail" | "khafji" | "qassim" | "jubail" | "dmm-abqaiq" | "neom" | "abha" | "taif" | "yanbu" | "jubail-dammam" | "tabuk-alula" | "dammam-batha" | "jeddah-makkah" | "makkah-jeddah" | "makkah-jed" | "makkah-madinah" | "madinah-makkah" | "makkah-taif" | "taif-makkah" | "tif-makkah" | "riyadh-makkah" | "ruh-makkah" | "makkah-riyadh" | "makkah-abha" | "makkah-alula" | "makkah-kaec" | "makkah-yanbu" | "port-makkah" | "makkah-port" | "makkah-dammam" | "ruh-jeddah" | "riyadh-madinah" | "jeddah-madinah" | "bah-dammam" | "riyadh-bahrain" | "khobar-bahrain" | "riyadh-tabuk" | "ruh-riyadh" | "riyadh-ruh" | "bahrain-riyadh" | "riyadh-dammam" | "dammam-riyadh" | "riyadh-dubai" | "dubai-riyadh" | "riyadh-kuwait" | "kuwait-riyadh" | "dammam-bahrain" | "dmm-bahrain" | "riyadh-doha" | "doha-riyadh" | "riyadh-khobar" | "khobar-riyadh" | "riyadh-taif" | "taif-riyadh" | "dammam-dubai" | "dubai-dammam" | "riyadh-abudhabi" | "abudhabi-riyadh" | "dammam-kwi" | "dammam-kuwait" | "jeddah-dubai" | "dubai-jeddah" | "riyadh-jeddah" | "jeddah-riyadh" | "madinah-jeddah" | "madinah-jed" | "jed-madinah" | "kuwait-dammam" | "kwi-dammam" | "riyadh-hofuf" | "hofuf-riyadh" | "madinah-alula" | "alula-madinah" | "ulh-madinah" | "dammam-khobar" | "khobar-dammam" | "taif-jeddah" | "dammam-hofuf" | "hofuf-dammam" | "qassim-riyadh" | "riyadh-jubail" | "dmm-khobar" | "khobar-dmm" | "riyadh-alula" | "alula-riyadh" | "dammam-jubail" | "dammam-qatar-border" | "dmm-jubail" | "ulh-tabuk" | "dmm-riyadh" | "ruh-dammam" | "bahrain-khobar" | "manama-dammam" | "doha-khobar" | "khobar-doha";
   /** Service.serviceType override (default "Intercity Transfer"). */
   serviceType?: string;
   /** Named places the page is about, emitted as WebPage.mentions (entities). */
@@ -1742,6 +1745,60 @@ export const longRoutePages: Record<string, LongRoutePage> = {
     ogImage: ALM_PHOTOS.plaza.src,
   },
   // Rebuilt 22 Dec 2026: components/routes/BahKhobarRouteView.tsx (data/bahrain-to-khobar-route.ts).
+  // Rebuilt 27 Dec 2026: components/routes/KhobarDohaRouteView.tsx (data/al-khobar-to-doha-route.ts).
+  "al-khobar-to-doha": {
+    path: K2Q_PATH,
+    reviewed: K2Q_REVIEWED,
+    h1: K2Q.h1,
+    summary: K2Q.summary,
+    faqs: K2Q_FAQS,
+    serviceName: "Al Khobar to Doha Private Transfer",
+    serviceType: "Cross-border Transfer",
+    areaServed: ["Al Khobar", "Doha"],
+    view: "khobar-doha",
+    offers: fareOffers("al-khobar-to-doha"),
+    image: { src: K2Q_PHOTOS.doha.src, alt: K2Q_PHOTOS.doha.alt, credit: K2Q_PHOTOS.doha.credit },
+    places: [{ name: "Al Khobar", lat: 26.2794, lon: 50.2083, region: "Eastern Province" }, { name: "Salwa", lat: 24.7408, lon: 50.7583, region: "Saudi Arabia–Qatar border" }, { name: "Doha", lat: 25.287, lon: 51.533, region: "Ad Dawhah, Qatar" }],
+    geo: { region: "SA-04", placename: "Al Khobar, Saudi Arabia", lat: 26.2794, lon: 50.2083 },
+    mentions: K2Q_MENTIONS,
+    ogImage: K2Q_PHOTOS.doha.src,
+  },
+  // Rebuilt 27 Dec 2026: components/routes/DohaKhobarRouteView.tsx (data/doha-to-al-khobar-route.ts).
+  "doha-to-al-khobar": {
+    path: Q2K_PATH,
+    reviewed: Q2K_REVIEWED,
+    h1: Q2K.h1,
+    summary: Q2K.summary,
+    faqs: Q2K_FAQS,
+    serviceName: "Doha to Al Khobar Private Transfer",
+    serviceType: "Cross-border Transfer",
+    areaServed: ["Doha", "Al Khobar"],
+    view: "doha-khobar",
+    offers: fareOffers("doha-to-al-khobar"),
+    image: { src: Q2K_PHOTOS.lawns.src, alt: Q2K_PHOTOS.lawns.alt, credit: Q2K_PHOTOS.lawns.credit },
+    places: [{ name: "Doha", lat: 25.287, lon: 51.533, region: "Ad Dawhah, Qatar" }, { name: "Abu Samra", lat: 24.7417, lon: 50.8833, region: "Qatar–Saudi Arabia border" }, { name: "Al Khobar", lat: 26.2794, lon: 50.2083, region: "Eastern Province" }],
+    geo: { region: "SA-04", placename: "Al Khobar, Saudi Arabia", lat: 26.2794, lon: 50.2083 },
+    mentions: Q2K_MENTIONS,
+    ogImage: Q2K_PHOTOS.lawns.src,
+  },
+  // Rebuilt 27 Dec 2026: components/routes/ManamaDammamRouteView.tsx (data/manama-to-dammam-route.ts).
+  "manama-to-dammam": {
+    path: M2D_PATH,
+    reviewed: M2D_REVIEWED,
+    h1: M2D.h1,
+    summary: M2D.summary,
+    faqs: M2D_FAQS,
+    serviceName: "Manama to Dammam Private Transfer",
+    serviceType: "Cross-border Transfer",
+    areaServed: ["Bahrain", "Dammam"],
+    view: "manama-dammam",
+    offers: fareOffers("manama-to-dammam"),
+    image: { src: M2D_PHOTOS.marjan.src, alt: M2D_PHOTOS.marjan.alt, credit: M2D_PHOTOS.marjan.credit },
+    places: [{ name: "Manama", lat: 26.2361, lon: 50.5765, region: "Capital Governorate, Bahrain" }, { name: "Passport Island, King Fahd Causeway", lat: 26.1827, lon: 50.3332, region: "King Fahd Causeway" }, { name: "Dammam", lat: 26.4344, lon: 50.1033, region: "Eastern Province" }],
+    geo: { region: "SA-04", placename: "Dammam, Saudi Arabia", lat: 26.4344, lon: 50.1033 },
+    mentions: M2D_MENTIONS,
+    ogImage: M2D_PHOTOS.marjan.src,
+  },
   "bahrain-to-khobar": {
     path: BKH_PATH,
     reviewed: BKH_REVIEWED,

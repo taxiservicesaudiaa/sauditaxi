@@ -143,7 +143,8 @@ export const ROUTE_FARES: Record<string, RouteFareSet> = {
   "abqaiq-to-dammam": { from: "Abqaiq", to: "Dammam", fares: [f("camry", 350), f("fortuner", 600)] },
   "abqaiq-to-dammam-airport": { from: "Abqaiq", to: "Dammam Airport", fares: [f("camry", 350), f("fortuner", 600)] },
   "abu-dhabi-to-riyadh": { from: "Abu Dhabi", to: "Riyadh", fares: [opt(f("tahoe", 3700), "Same car to Riyadh", "السيارة نفسها حتى الرياض")] },
-  "al-khobar-to-doha": { from: "Al Khobar", to: "Doha", fares: [f("fortuner", 1100), f("yukon", 2200)] },
+  // Owner, 27 Dec 2026: same two options as Doha → Al Khobar: change cars at the border (from 1,100) or the same car all the way (from 2,200).
+  "al-khobar-to-doha": { from: "Al Khobar", to: "Doha", fares: [opt(f("fortuner", 1100), ...SWITCH), opt(f("yukon", 2200), "Same car to Doha", "السيارة نفسها حتى الدوحة")] },
   "alula-airport-to-jeddah": { from: "AlUla Airport", to: "Jeddah", fares: [f("camry", 1000)] },
   "alula-airport-to-madinah": { from: "AlUla Airport", to: "Madinah", fares: [f("camry", 800)] },
   "alula-airport-to-neom": { from: "AlUla Airport", to: "NEOM", fares: [f("camry", 500)] },
@@ -179,7 +180,8 @@ export const ROUTE_FARES: Record<string, RouteFareSet> = {
   "dammam-to-kuwait-airport": { from: "Dammam", to: "Kuwait Airport", fares: [opt(f("camry", 500), "Same car to KWI", "السيارة نفسها حتى المطار"), opt(f("yukon", 1200), "Same car to KWI", "السيارة نفسها حتى المطار")] },
   "dammam-to-kuwait-city": { from: "Dammam", to: "Kuwait City", fares: [opt(f("camry", 500), "Same car to Kuwait", "السيارة نفسها حتى الكويت"), opt(f("yukon", 1200), "Same car to Kuwait", "السيارة نفسها حتى الكويت")] },
   "dammam-to-qatar-border": { from: "Dammam", to: "Qatar Border", fares: [f("camry", 500), f("fortuner", 1000), f("yukon", 2000)] },
-  "doha-to-al-khobar": { from: "Doha", to: "Al Khobar", fares: [f("fortuner", 1100), f("yukon", 2200)] },
+  // Owner, 27 Dec 2026: same two options as Doha–Riyadh: change cars at the Salwa border (from 1,100) or the same car all the way (from 2,200).
+  "doha-to-al-khobar": { from: "Doha", to: "Al Khobar", fares: [opt(f("fortuner", 1100), ...SWITCH), opt(f("yukon", 2200), "Same car to Al Khobar", "السيارة نفسها حتى الخبر")] },
   "doha-to-dammam-airport": { from: "Doha", to: "Dammam Airport", fares: [f("fortuner", 1000), f("yukon", 2000)] },
   // Owner, 10 Dec 2026: two options both ways: change cars at the Salwa border (from 1,500) or the same car all the way (from 2,500).
   "doha-to-riyadh": { from: "Doha", to: "Riyadh", fares: [opt(f("fortuner", 1500), ...SWITCH), opt(f("yukon", 2500), "Same car to Riyadh", "السيارة نفسها حتى الرياض")] },
