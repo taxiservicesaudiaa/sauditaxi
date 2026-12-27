@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { ZiyaratServiceView } from "@/components/makkah/ServicePageViews";
-import { ZIYARAT, ZIYARAT_FAQS } from "@/data/makkah-pages/service-pages";
-import { ZIYARAT_PRICES_REVIEWED } from "@/data/ziyarat-prices";
-import { MP } from "@/data/makkah-photos";
+import { ZiyaratServiceHub } from "@/components/services/ZiyaratServiceHub";
+import { ZS, ZS_FAQS, ZS_MENTIONS, ZS_PATH, ZS_PHOTOS, ZS_REVIEWED } from "@/data/ziyarat-service-page";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema, serviceSchema, faqSchema } from "@/lib/schema";
 import { absoluteUrl, siteConfig } from "@/lib/site";
@@ -10,10 +8,13 @@ import { SchemaScript } from "@/components/seo/SchemaScript";
 // Lightweight path-only lookup, not the full ~26,700-line content dataset
 import { getArPathForEnPathLight } from "@/data/translations/ar-index";
 
-// Rebuilt in report 86: content in data/makkah-pages/service-pages.ts,
-// layout in components/makkah/ServicePageViews.tsx.
-const path = ZIYARAT.path;
+// Rebuilt 26 Dec 2026: content in data/ziyarat-service-page.ts, layout in components/services/ZiyaratServiceHub.tsx.
+// The previous view (ZiyaratServiceView in components/makkah/ServicePageViews.tsx) is kept but no longer routed.
+const path = ZS_PATH;
 const arPath = getArPathForEnPathLight(path);
+const TITLE = "Ziyarat Taxi in Makkah and Madinah | Private Car and Driver | Get Your Price";
+const DESCRIPTION =
+  "Private car and driver for Ziyarat in Makkah and Madinah: Jabal al-Nour, Mina and Arafat, or Quba, Qiblatain and Uhud. From SAR 250 for up to 3 hours, SAR 600 for a full day.";
 const crumbs = [
   { name: "Home", path: "/" },
   { name: "Services", path: "/services" },
@@ -21,17 +22,16 @@ const crumbs = [
 ];
 
 export const metadata: Metadata = buildMetadata({
-  title: ZIYARAT.meta.title,
-  description: ZIYARAT.meta.description,
+  title: TITLE,
+  description: DESCRIPTION,
   path,
-  image: MP.nour2024.src,
+  image: ZS_PHOTOS.nour.src,
   ...(arPath ? { alternateLanguages: { en: path, ar: arPath } } : {}),
 });
 
 export default function ZiyaratTaxiPage() {
   const pageUrl = absoluteUrl(path);
-  const img = MP.nour2024;
-  const credit = img.credit as { author: string; licenceUrl?: string; source: string };
+  const img = ZS_PHOTOS.nour;
   return (
     <>
       <SchemaScript
@@ -42,37 +42,41 @@ export default function ZiyaratTaxiPage() {
             "@type": "WebPage",
             "@id": `${pageUrl}#webpage`,
             url: pageUrl,
-            name: ZIYARAT.meta.title,
-            description: ZIYARAT.meta.description,
+            name: TITLE,
+            description: DESCRIPTION,
             inLanguage: "en",
             isPartOf: { "@id": `${siteConfig.url}/#website` },
             about: { "@id": `${pageUrl}#service` },
-            mentions: [{ "@type": "Mountain", name: "Jabal al-Nour", sameAs: "https://en.wikipedia.org/wiki/Jabal_al-Nour" }, { "@type": "Mountain", name: "Jabal Thawr", sameAs: "https://en.wikipedia.org/wiki/Jabal_Thawr" }, { "@type": "Mosque", name: "Quba Mosque", sameAs: "https://en.wikipedia.org/wiki/Quba_Mosque" }, { "@type": "Mountain", name: "Mount Uhud", sameAs: "https://en.wikipedia.org/wiki/Mount_Uhud" }, { "@type": "Mosque", name: "Masjid al-Qiblatayn", sameAs: "https://en.wikipedia.org/wiki/Masjid_al-Qiblatayn" }],
-            dateModified: ZIYARAT_PRICES_REVIEWED,
+            mentions: ZS_MENTIONS,
+            dateModified: ZS_REVIEWED,
             primaryImageOfPage: {
               "@type": "ImageObject",
               url: absoluteUrl(img.src),
               caption: img.alt,
-              creditText: credit.author,
-              ...(credit.licenceUrl ? { license: credit.licenceUrl } : {}),
-              acquireLicensePage: credit.source,
+              creditText: img.credit.author,
+              ...(img.credit.licenceUrl ? { license: img.credit.licenceUrl } : {}),
+              acquireLicensePage: img.credit.source,
             },
           },
           {
             ...serviceSchema({
-              name: "Ziyarat by Private Car",
-              description: ZIYARAT.summary,
+              name: "Ziyarat Taxi in Makkah and Madinah",
+              description: ZS.intro,
               path,
               serviceType: "Ziyarat transfer",
-              dateModified: ZIYARAT_PRICES_REVIEWED,
+              dateModified: ZS_REVIEWED,
             }),
             "@id": `${pageUrl}#service`,
-            hasOfferCatalog: { "@id": `${pageUrl}#ziyarat-fares` },
+            areaServed: [
+              { "@type": "City", name: "Makkah" },
+              { "@type": "City", name: "Madinah" },
+            ],
+            hasOfferCatalog: { "@id": `${pageUrl}#fares` },
           },
-          faqSchema(ZIYARAT_FAQS),
+          faqSchema(ZS_FAQS),
         ]}
       />
-      <ZiyaratServiceView faqs={ZIYARAT_FAQS} crumbs={crumbs} />
+      <ZiyaratServiceHub faqs={ZS_FAQS} crumbs={crumbs} />
     </>
   );
 }

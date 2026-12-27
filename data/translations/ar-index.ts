@@ -93,7 +93,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-الزيارة",
     "enPath": "/ziyarat-taxi-service",
     "type": "serviceV2",
-    "h1": "نقل خاص لجولات الزيارة"
+    "h1": "تاكسي الزيارة في مكة المكرمة والمدينة المنورة"
   },
   {
     "slug": "نقل-مطار-جدة",

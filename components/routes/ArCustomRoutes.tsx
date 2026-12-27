@@ -124,6 +124,8 @@ import { IntercityHubView } from "@/components/services/IntercityHubView";
 import { DammamCityView } from "@/components/city-transfer/DammamCityView";
 import { AirportHubView } from "@/components/services/AirportHubView";
 import { AT_AR, AT_FAQS_AR, AT_PHOTOS, AT_REVIEWED } from "@/data/airport-transfers-hub";
+import { ZiyaratServiceHub } from "@/components/services/ZiyaratServiceHub";
+import { ZS_AR, ZS_FAQS_AR, ZS_PHOTOS, ZS_REVIEWED } from "@/data/ziyarat-service-page";
 import { DMC_AR, DMC_FAQS_AR, DMC_PHOTOS, DMC_REVIEWED } from "@/data/dammam-city-page";
 
 /**
@@ -638,6 +640,16 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
     serviceType: "Airport Transfer",
     areaServed: "المملكة العربية السعودية",
     render: (p) => <AirportHubView locale="ar" {...p} />,
+  },
+  "ziyarat-taxi-service": {
+    h1: ZS_AR.h1,
+    summary: ZS_AR.intro,
+    faqs: ZS_FAQS_AR,
+    reviewed: ZS_REVIEWED,
+    image: ZS_PHOTOS.nour.src,
+    serviceType: "Ziyarat transfer",
+    areaServed: "مكة المكرمة والمدينة المنورة",
+    render: (p) => <ZiyaratServiceHub locale="ar" {...p} />,
   },
   "taxi-service/dammam": {
     h1: DMC_AR.h1,
