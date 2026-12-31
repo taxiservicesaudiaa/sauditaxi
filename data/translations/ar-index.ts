@@ -219,7 +219,7 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "slug": "نقل-من-مكة-الى-عرفات",
     "enPath": "/makkah/makkah-to-arafat",
     "type": "pointTransferV2",
-    "h1": "عرفات وجبل الرحمة: رحلة خاصة من مكة"
+    "h1": "من مكة إلى عرفات بسيارة خاصة"
   },
   {
     "slug": "نقل-من-المدينة-الى-مسجد-قباء",

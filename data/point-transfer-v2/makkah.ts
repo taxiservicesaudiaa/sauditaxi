@@ -207,17 +207,17 @@ export const makkahPointTransfersV2: PointTransferV2Page[] = [
     },
   },
   {
-    // Rendered by components/makkah/MakkahSiteViews.tsx (data/makkah-pages/makkah-sites.ts, report 83).
+    // Rebuilt 31 Dec 2026: rendered by components/makkah/ArafatVisitView.tsx (data/makkah-to-arafat-page.ts).
     slug: "makkah-to-arafat",
     citySlug: "makkah",
     from: "Makkah",
     to: "Arafat",
-    h1: "Visit Arafat and Jabal al-Rahmah by Private Car",
-    metaTitle: "Arafat & Jabal al-Rahmah by Private Car | From Your Makkah Hotel",
+    h1: "Makkah to Arafat by Private Car",
+    metaTitle: "Makkah to Arafat Taxi & Private Car | Book Your Jabal al-Rahmah Visit",
     metaDescription:
-      "Visit Arafat, Jabal al-Rahmah and Masjid Namirah outside the Hajj days: about 30 km from the Haram by a private car that waits for you. Request a quotation.",
-    distance: "≈30 km",
-    duration: "2–3 hours",
+      "Makkah to Arafat by private car: about 24 km from the Haram, 25–30 min each way. Jabal al-Rahmah and Masjid Namirah outside the Hajj days. Car and driver from SAR 250 for up to 3 hours.",
+    distance: "≈24 km",
+    duration: "2½–3 hours",
     content: {
       category: "attraction",
       eyebrow: "Arafat",

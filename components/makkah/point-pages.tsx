@@ -12,8 +12,11 @@ import { JedMakkahUmrahRouteView } from "@/components/routes/JedMakkahUmrahRoute
 import { HotelToHaramView } from "@/components/makkah/HotelToHaramView";
 import { STN, STN_FAQS, STN_PATH, STN_REVIEWED } from "@/data/makkah-pages/station-to-haram";
 import { StationToHaramView } from "@/components/makkah/StationToHaramView";
-import { HIRA, THAWR, MINA, MUZDALIFAH, ARAFAT, HERITAGE, SITE_PATHS, SITES_REVIEWED } from "@/data/makkah-pages/makkah-sites";
-import { HiraView, ThawrView, MinaView, MuzdalifahView, ArafatView, HeritageView } from "@/components/makkah/MakkahSiteViews";
+import { HIRA, THAWR, MINA, MUZDALIFAH, HERITAGE, SITE_PATHS, SITES_REVIEWED } from "@/data/makkah-pages/makkah-sites";
+import { HiraView, ThawrView, MinaView, MuzdalifahView, HeritageView } from "@/components/makkah/MakkahSiteViews";
+import { ArafatVisitView } from "@/components/makkah/ArafatVisitView";
+import { ARF, ARF_FAQS, ARF_REVIEWED } from "@/data/makkah-to-arafat-page";
+import { ZIYARAT_PRICE_TIERS } from "@/data/ziyarat-prices";
 
 /**
  * Dedicated /makkah/* point pages (reports 81+). One registry so app/(main)/[city]/[route]
@@ -124,15 +127,20 @@ export const MAKKAH_POINT_PAGES: Record<string, Entry> = {
     mentions: [{ "@type": "Place", name: "Muzdalifah", sameAs: "https://en.wikipedia.org/wiki/Muzdalifah" }, { "@type": "Mosque", name: "Masjid al-Mash'ar al-Haram" }, MAKKAH],
     render: (faqs, crumbs) => <MuzdalifahView faqs={faqs} crumbs={crumbs} />,
   },
+  // Rebuilt 31 Dec 2026: components/makkah/ArafatVisitView.tsx (data/makkah-to-arafat-page.ts). Prices: Ziyarat time blocks.
   [SITE_PATHS.arafat]: {
-    reviewed: SITES_REVIEWED,
-    faqs: ARAFAT.faqs,
-    serviceName: "Private Car to Arafat and Jabal al-Rahmah",
-    serviceType: "Sightseeing transfer",
-    description: ARAFAT.summary,
+    reviewed: ARF_REVIEWED,
+    faqs: ARF_FAQS,
+    serviceName: "Makkah to Arafat by Private Car",
+    serviceType: "Ziyarat",
+    description: ARF.summary,
     image: "arafat",
+    offers: ZIYARAT_PRICE_TIERS.flatMap((t) => [
+      { price: String(t.sedan), priceCurrency: "SAR", description: `Sedan, ${t.en.toLowerCase()}` },
+      { price: String(t.suv), priceCurrency: "SAR", description: `GMC Yukon, ${t.en.toLowerCase()}` },
+    ]),
     mentions: [{ "@type": "Mountain", name: "Jabal al-Rahmah (Mount Arafat)", sameAs: "https://en.wikipedia.org/wiki/Mount_Arafat" }, { "@type": "Mosque", name: "Masjid al-Namirah", sameAs: "https://en.wikipedia.org/wiki/Masjid_al-Namirah" }, MAKKAH],
-    render: (faqs, crumbs) => <ArafatView faqs={faqs} crumbs={crumbs} />,
+    render: (faqs, crumbs) => <ArafatVisitView faqs={faqs} crumbs={crumbs} />,
   },
   [SITE_PATHS.heritage]: {
     reviewed: SITES_REVIEWED,

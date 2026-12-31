@@ -2230,19 +2230,20 @@ function buildArPages(): ArPage[] {
     slug: "نقل-من-مكة-الى-عرفات",
     type: "pointTransferV2",
     enPath: "/makkah/makkah-to-arafat",
-    metaTitle: "نقل خاص إلى عرفات وجبل الرحمة | تاكسي مكة",
-    metaDescription: "سيارة خاصة وسائق ينتظرك من فندقك في مكة إلى صعيد عرفات وجبل الرحمة — المسافات وأفضل وقت للزيارة وسعر واضح.",
-    h1: "عرفات وجبل الرحمة: رحلة خاصة من مكة",
-    intro: "صعيد عرفات وجبل الرحمة موقع خطبة الوداع وركن الوقوف الأساسي في الحج يوم عرفة — أبعد محطات زيارة مكة.",
+    metaTitle: "تاكسي من مكة إلى عرفات بسيارة خاصة | احجز زيارتك لجبل الرحمة",
+    metaDescription: "من مكة إلى عرفات بسيارة خاصة: نحو 24 كم من الحرم و25–30 دقيقة في كل اتجاه. جبل الرحمة ومسجد نمرة في غير أيام الحج. سيارة مع سائق من 250 ريالًا لمدة حتى 3 ساعات.",
+    h1: "من مكة إلى عرفات بسيارة خاصة",
+    intro: "سيارة مع سائق من فندقك في مكة إلى عرفات وجبل الرحمة ومسجد نمرة والعودة: نحو 24 كم من الحرم، من 250 ريالًا لمدة حتى 3 ساعات.",
+    // Rebuilt 31 Dec 2026: rendered by components/routes/ArCustomRoutes.tsx with the English layout (components/makkah/ArafatVisitView.tsx).
     sections: [],
     faqs: [],
     breadcrumbs: [
       { name: "الرئيسية", path: "/ar" },
       { name: "نقل الزيارة", path: "/ar/نقل-الزيارة" },
-      { name: "عرفات وجبل الرحمة", path: "/ar/نقل-من-مكة-الى-عرفات" },
+      { name: "من مكة إلى عرفات", path: "/ar/نقل-من-مكة-الى-عرفات" },
     ],
-    distance: "حوالي 20 كم جنوب شرق الحرم",
-    duration: "ساعتان إلى ثلاث ساعات مع الانتظار",
+    distance: "نحو 24 كم من الحرم",
+    duration: "2.5–3 ساعات مع الزيارة",
     pointTransferV2From: "مكة",
     pointTransferV2To: "عرفات وجبل الرحمة",
     pointTransferV2CitySlug: "makkah",
@@ -2251,8 +2252,8 @@ function buildArPages(): ArPage[] {
       eyebrow: "موقع خطبة الوداع",
       dek: "أبعد مواقع الحج الثلاثة عن وسط مكة — الوقوف هنا يوم عرفة يُعد ركن الحج الأساسي.",
       stats: [
-        { label: "من الحرم", value: "~20 كم", emphasis: true },
-        { label: "وقت القيادة", value: "30-40 دقيقة" },
+        { label: "من الحرم", value: "نحو 24 كم", emphasis: true },
+        { label: "وقت القيادة", value: "25–30 دقيقة" },
       ],
       blocks: [
         {

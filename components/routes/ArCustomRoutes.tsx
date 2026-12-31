@@ -117,6 +117,8 @@ import { ManamaDammamRouteView } from "@/components/routes/ManamaDammamRouteView
 import { M2D_AR, M2D_FAQS_AR, M2D_PHOTOS, M2D_REVIEWED } from "@/data/manama-to-dammam-route";
 import { DohaKhobarRouteView } from "@/components/routes/DohaKhobarRouteView";
 import { Q2K_AR, Q2K_FAQS_AR, Q2K_PHOTOS, Q2K_REVIEWED } from "@/data/doha-to-al-khobar-route";
+import { ArafatVisitView } from "@/components/makkah/ArafatVisitView";
+import { ARF_AR, ARF_FAQS_AR, ARF_PHOTOS, ARF_REVIEWED } from "@/data/makkah-to-arafat-page";
 import { KhobarDohaRouteView } from "@/components/routes/KhobarDohaRouteView";
 import { K2Q_AR, K2Q_FAQS_AR, K2Q_PHOTOS, K2Q_REVIEWED } from "@/data/al-khobar-to-doha-route";
 import { KB_AR, KB_FAQS_AR, KB_PHOTOS, KB_REVIEWED } from "@/data/khobar-to-bahrain-route";
@@ -445,6 +447,16 @@ export const AR_CUSTOM_ROUTES: Record<string, ArCustomRoute> = {
   },
   // A /makkah point page, keyed by its English path without the leading slash (see the pointTransferV2 branch in
   // app/ar/[...slug]/page.tsx).
+  "makkah/makkah-to-arafat": {
+    h1: ARF_AR.h1,
+    summary: ARF_AR.summary,
+    faqs: ARF_FAQS_AR,
+    reviewed: ARF_REVIEWED,
+    image: ARF_PHOTOS.arafat.src,
+    serviceType: "Ziyarat",
+    areaServed: "مكة المكرمة",
+    render: (p) => <ArafatVisitView locale="ar" {...p} />,
+  },
   "makkah/jeddah-airport-to-makkah-umrah": {
     h1: JAU_AR.h1,
     summary: JAU_AR.summary,
