@@ -37,6 +37,10 @@ import type { QuotePageViewContent } from "@/components/quote/QuotePageView";
 import type { ServicesHubContent } from "@/components/services-hub/ServicesHubView";
 
 export type ArPageType =
+  /** /help-centre (new, 31 Dec 2026): rendered by components/help/HelpCentrePage from data/help-centre.ts. */
+  | "help"
+  /** /fleet and /fleet/{category} (new, 31 Dec 2026): `fleetCategory` is "hub" or a FleetCategoryId. */
+  | "fleet"
   | "about"
   | "contact"
   | "service"
@@ -223,6 +227,8 @@ export interface ArPage {
    * content (Arabic strings throughout), rendered via the shared
    * LegalPageView component. */
   legal?: LegalPageViewContent;
+  /** type: "fleet" only — "hub" or a FleetCategoryId from data/fleet.ts. */
+  fleetCategory?: string;
   /** type: "contactV2" only — the full Contact page content (Arabic strings
    * throughout), rendered via the shared ContactPageView component. */
   contactV2?: ContactPageViewContent;
@@ -17544,6 +17550,124 @@ function buildArPages(): ArPage[] {
         { label: "Highway 95, Saudi Arabia (Wikipedia)", url: "https://en.wikipedia.org/wiki/Highway_95_(Saudi_Arabia)" },
       ],
     },
+  },
+  // ── Fleet pages (new, 31 Dec 2026): content in data/fleet.ts, rendered by components/fleet/FleetViews ──
+  {
+    slug: "أسطول-السيارات",
+    type: "fleet",
+    enPath: "/fleet",
+    fleetCategory: "hub",
+    metaTitle: "أسطول سياراتنا في السعودية | سيدان ودفع رباعي وفانات وحافلات | اطلب عرض سعر",
+    metaDescription: "كل السيارات التي نقدّمها مع سائق في السعودية: سيدان من الاقتصادية إلى الفاخرة، ودفع رباعي من المتوسط إلى الفاخر، وفانات عائلية وفانات ركاب، وحافلات صغيرة وكبيرة حتى 50 راكبًا. يُؤكد السعر في عرض السعر.",
+    h1: "أسطول سياراتنا في السعودية",
+    intro: "من سيارة سيدان لمسافر واحد إلى حافلة لـ50 راكبًا، كل سياراتنا مع سائق. اختر حسب عدد الركاب والأمتعة، ثم أرسل لنا رحلتك. نؤكد لك السيارة والسعر في عرض السعر.",
+    sections: [],
+    faqs: [],
+    breadcrumbs: [
+      { name: "الرئيسية", path: "/ar" },
+      { name: "أسطول السيارات", path: "/ar/أسطول-السيارات" },
+    ],
+  },
+  {
+    slug: "سيارات-سيدان-في-السعودية",
+    type: "fleet",
+    enPath: "/fleet/sedans",
+    fleetCategory: "sedans",
+    metaTitle: "سيارة سيدان مع سائق في السعودية | من الاقتصادية إلى الفاخرة | اطلب عرض سعر",
+    metaDescription: "سيارات سيدان خاصة مع سائق في أنحاء السعودية: الفئة الاقتصادية والعادية ورجال الأعمال والفاخرة، من هيونداي أكسنت وتويوتا كامري إلى مرسيدس الفئة E والفئة S. حتى 3 ركاب. يُؤكد السعر في عرض السعر.",
+    h1: "سيارات السيدان في السعودية",
+    intro: "أربع فئات من سيارات السيدان، كلها مع سائق، حتى 3 ركاب. اختر سيارة بسيطة لمشوار قصير أو مرسيدس لضيف أعمال. نؤكد لك السيارة والسعر في عرض السعر.",
+    sections: [],
+    faqs: [],
+    breadcrumbs: [
+      { name: "الرئيسية", path: "/ar" },
+      { name: "أسطول السيارات", path: "/ar/أسطول-السيارات" },
+      { name: "سيارات السيدان", path: "/ar/سيارات-سيدان-في-السعودية" },
+    ],
+  },
+  {
+    slug: "سيارات-دفع-رباعي-في-السعودية",
+    type: "fleet",
+    enPath: "/fleet/suvs",
+    fleetCategory: "suvs",
+    metaTitle: "سيارة دفع رباعي مع سائق في السعودية | فورتشنر ويوكن وإسكاليد | اطلب عرض سعر",
+    metaDescription: "سيارات دفع رباعي خاصة مع سائق في أنحاء السعودية: متوسطة وكبيرة وممتدة وفاخرة، من تويوتا فورتشنر وجي إم سي يوكن إلى يوكن XL وكاديلاك إسكاليد. حتى 7 ركاب. يُؤكد السعر في عرض السعر.",
+    h1: "سيارات الدفع الرباعي في السعودية",
+    intro: "أربعة أحجام من سيارات الدفع الرباعي، كلها مع سائق، للعائلات والمجموعات حتى 7 ركاب. مساحة للأمتعة أكبر من السيدان، ورحلة مريحة في الطرق الطويلة والعبور بين الدول. نؤكد لك السيارة والسعر في عرض السعر.",
+    sections: [],
+    faqs: [],
+    breadcrumbs: [
+      { name: "الرئيسية", path: "/ar" },
+      { name: "أسطول السيارات", path: "/ar/أسطول-السيارات" },
+      { name: "سيارات الدفع الرباعي", path: "/ar/سيارات-دفع-رباعي-في-السعودية" },
+    ],
+  },
+  {
+    slug: "فانات-عائلية-في-السعودية",
+    type: "fleet",
+    enPath: "/fleet/family-vans",
+    fleetCategory: "family-vans",
+    metaTitle: "فان عائلي مع سائق في السعودية | هيونداي ستاريا ومرسيدس V | اطلب عرض سعر",
+    metaDescription: "فانات عائلية مع سائق في أنحاء السعودية: هيونداي ستاريا وكيا كرنفال وتويوتا جرانفيا ومرسيدس الفئة V، بأبواب منزلقة ومساحة حتى 7 ركاب مع أمتعتهم. يُؤكد السعر في عرض السعر.",
+    h1: "الفانات العائلية في السعودية",
+    intro: "فانات لنقل الركاب بأبواب منزلقة وسقف مرتفع ومساحة حتى 7 ركاب مع أمتعتهم. سهلة الصعود والنزول، وهذا يريح الأطفال وكبار السن. نؤكد لك الفان والسعر في عرض السعر.",
+    sections: [],
+    faqs: [],
+    breadcrumbs: [
+      { name: "الرئيسية", path: "/ar" },
+      { name: "أسطول السيارات", path: "/ar/أسطول-السيارات" },
+      { name: "الفانات العائلية", path: "/ar/فانات-عائلية-في-السعودية" },
+    ],
+  },
+  {
+    slug: "فانات-ركاب-في-السعودية",
+    type: "fleet",
+    enPath: "/fleet/passenger-vans",
+    fleetCategory: "passenger-vans",
+    metaTitle: "فان ركاب مع سائق في السعودية | تويوتا هايس ومرسيدس سبرينتر | اطلب عرض سعر",
+    metaDescription: "فانات ركاب مع سائق في أنحاء السعودية للمجموعات من 8 إلى 16 راكبًا: تويوتا هايس ومرسيدس سبرينتر وفورد ترانزيت وشيفروليه إكسبريس. تنقل المجموعات من المطار وللعمرة وبين المدن. يُؤكد السعر في عرض السعر.",
+    h1: "فانات الركاب في السعودية",
+    intro: "فانات بسقف مرتفع للمجموعات من 8 إلى 16 راكبًا، مع مساحة خلفية لأمتعة المجموعة. سيارة واحدة وسائق واحد للمجموعة كلها، من المطار إلى الفندق أو عبر المملكة. نؤكد لك الفان والسعر في عرض السعر.",
+    sections: [],
+    faqs: [],
+    breadcrumbs: [
+      { name: "الرئيسية", path: "/ar" },
+      { name: "أسطول السيارات", path: "/ar/أسطول-السيارات" },
+      { name: "فانات الركاب", path: "/ar/فانات-ركاب-في-السعودية" },
+    ],
+  },
+  {
+    slug: "حافلات-صغيرة-وكبيرة-في-السعودية",
+    type: "fleet",
+    enPath: "/fleet/minibuses-and-coaches",
+    fleetCategory: "minibuses-and-coaches",
+    metaTitle: "استئجار حافلة صغيرة أو كبيرة مع سائق في السعودية | من تويوتا كوستر حتى 50 مقعدًا | اطلب عرض سعر",
+    metaDescription: "حافلات صغيرة وكبيرة مع سائق في أنحاء السعودية: تويوتا كوستر وميتسوبيشي روزا لـ22 إلى 30 راكبًا، وحافلات كبيرة لـ45 إلى 50 راكبًا. لمجموعات العمرة والفعاليات ورحلات الشركات. يُؤكد السعر في عرض السعر.",
+    h1: "الحافلات الصغيرة والكبيرة في السعودية",
+    intro: "للمجموعات الكبيرة: حافلات صغيرة من 22 إلى 30 راكبًا وحافلات كبيرة من 45 إلى 50 راكبًا، كلها مع سائق. لمجموعات العمرة وحفلات الزواج والفعاليات ورحلات الشركات. نؤكد لك الحافلة والسعر في عرض السعر.",
+    sections: [],
+    faqs: [],
+    breadcrumbs: [
+      { name: "الرئيسية", path: "/ar" },
+      { name: "أسطول السيارات", path: "/ar/أسطول-السيارات" },
+      { name: "الحافلات الصغيرة والكبيرة", path: "/ar/حافلات-صغيرة-وكبيرة-في-السعودية" },
+    ],
+  },
+  // ── Help Centre (new, 31 Dec 2026): content in data/help-centre.ts, rendered by components/help/HelpCentrePage ──
+  {
+    slug: "مركز-المساعدة",
+    type: "help",
+    enPath: "/help-centre",
+    metaTitle: "مركز المساعدة | الحجز والأسعار والمطارات والرحلات الدولية | احصل على إجابتك",
+    metaDescription: "إجابات عن حجز سيارة خاصة في السعودية: عروض الأسعار، والأسعار المبدئية، والاستقبال من المطار، ورحلات العمرة والزيارة، والعبور إلى البحرين وقطر، ومقاعد الأطفال، وتعديل الحجز. تحدث معنا عبر واتساب على مدار الساعة.",
+    h1: "كيف نساعدك؟",
+    intro: "إجابات عن الحجز والأسعار والمطارات ورحلات العمرة والعبور بين الدول. إن لم تجد سؤالك هنا فراسلنا عبر واتساب، نحن متاحون على مدار الساعة.",
+    sections: [],
+    faqs: [],
+    breadcrumbs: [
+      { name: "الرئيسية", path: "/ar" },
+      { name: "مركز المساعدة", path: "/ar/مركز-المساعدة" },
+    ],
   },
   // ── Legal pages (Privacy Policy / Terms & Conditions — new, see LegalPageView) ──
   {

@@ -55,6 +55,9 @@ import { JourneyGuideV2View } from "@/components/journey-v2/JourneyGuideV2View";
 import { PointTransferV2View } from "@/components/point-transfer-v2/PointTransferV2View";
 import { ServiceV2View } from "@/components/services/ServiceV2View";
 import { LegalPageView } from "@/components/legal/LegalPageView";
+import { HelpCentrePage } from "@/components/help/HelpCentrePage";
+import { FleetCategoryView, FleetHubView } from "@/components/fleet/FleetViews";
+import { getFleetCategory } from "@/data/fleet";
 import { ContactPageView } from "@/components/contact/ContactPageView";
 import { QuotePageView } from "@/components/quote/QuotePageView";
 import { ServicesHubView } from "@/components/services-hub/ServicesHubView";
@@ -481,6 +484,8 @@ const serviceTypeFor = (type: ArPage["type"]): string =>
     journeyV2: "Distance Information",
     serviceV2: "Taxi Service",
     legal: "Taxi Service",
+    help: "Taxi Service",
+    fleet: "Taxi Service",
     contactV2: "Taxi Service",
     quoteV2: "Taxi Service",
     servicesV2: "Taxi Service",
@@ -599,6 +604,17 @@ export default async function ArabicPage({
         labels={arPointTransferV2Labels}
       />
     );
+  }
+
+  if (page.type === "fleet") {
+    const path = `/ar/${page.slug}`;
+    if (page.fleetCategory === "hub") return <FleetHubView crumbs={page.breadcrumbs} locale="ar" path={path} />;
+    const cat = getFleetCategory(page.fleetCategory ?? "");
+    if (cat) return <FleetCategoryView cat={cat} crumbs={page.breadcrumbs} locale="ar" path={path} />;
+  }
+
+  if (page.type === "help") {
+    return <HelpCentrePage crumbs={page.breadcrumbs} locale="ar" path={`/ar/${page.slug}`} />;
   }
 
   if (page.type === "legal" && page.legal) {

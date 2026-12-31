@@ -222,6 +222,8 @@ export function Footer() {
               <li><Link href={isAr ? "/ar/اتصل-بنا" : "/contact"} className="hover:text-brass">{dict.footer.contact}</Link></li>
               <li><Link href={isAr ? "/ar/اطلب-عرض-سعر" : "/get-quote"} className="hover:text-brass">{dict.footer.getAQuote}</Link></li>
               <li><Link href={isAr ? "/ar/خدماتنا" : "/services"} className="hover:text-brass">{dict.footer.allServices}</Link></li>
+              <li><Link href={isAr ? "/ar/أسطول-السيارات" : "/fleet"} className="hover:text-brass">{isAr ? "أسطول السيارات" : "Our Fleet"}</Link></li>
+              <li><Link href={isAr ? "/ar/مركز-المساعدة" : "/help-centre"} className="hover:text-brass">{isAr ? "مركز المساعدة" : "Help Centre"}</Link></li>
               {!isAr && <li><Link href="/sitemap" className="hover:text-brass">Sitemap</Link></li>}
               {!isAr && <li><Link href="/image-credits" className="hover:text-brass">Image credits</Link></li>}
               <li><Link href={isAr ? "/ar/الشروط-والأحكام" : "/terms-and-conditions"} className="hover:text-brass">{dict.footer.termsAndConditions}</Link></li>

@@ -100,6 +100,7 @@ import { RAR_PHOTOS } from "@/data/riyadh-airport-to-riyadh-route";
 import { R2A_PHOTOS } from "@/data/riyadh-to-riyadh-airport-route";
 import { RMC_NEW_PHOTOS, RMC_PHOTOS } from "@/data/riyadh-makkah/shared";
 import { VEHICLE_PHOTOS } from "@/data/route-vehicle-fares";
+import { FLEET_PHOTOS } from "@/data/fleet";
 import { IMAGE_CREDITS } from "./image-credits";
 
 /**
@@ -251,4 +252,5 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   { page: "Private Transfers in Jazan", href: "/taxi-service/jazan", items: items(JAZAN_PHOTOS) },
   { page: "Jazan Airport Transfers", href: "/airport-transfer/jazan-airport", items: hubItem("/images/jazan/jazan-mangroves.webp") },
   { page: "Vehicle photos (route fares)", href: "/routes/jeddah-to-makkah#fares", items: items(VEHICLE_PHOTOS) },
+  { page: "Our Fleet", href: "/fleet", items: items(FLEET_PHOTOS) },
 ].filter((g) => g.items.length > 0);

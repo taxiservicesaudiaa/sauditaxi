@@ -1681,6 +1681,48 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "h1": "دليل الطريق من المنطقة الشرقية إلى المعبر الحدودي"
   },
   {
+    "slug": "أسطول-السيارات",
+    "enPath": "/fleet",
+    "type": "fleet",
+    "h1": "أسطول سياراتنا في السعودية"
+  },
+  {
+    "slug": "سيارات-سيدان-في-السعودية",
+    "enPath": "/fleet/sedans",
+    "type": "fleet",
+    "h1": "سيارات السيدان في السعودية"
+  },
+  {
+    "slug": "سيارات-دفع-رباعي-في-السعودية",
+    "enPath": "/fleet/suvs",
+    "type": "fleet",
+    "h1": "سيارات الدفع الرباعي في السعودية"
+  },
+  {
+    "slug": "فانات-عائلية-في-السعودية",
+    "enPath": "/fleet/family-vans",
+    "type": "fleet",
+    "h1": "الفانات العائلية في السعودية"
+  },
+  {
+    "slug": "فانات-ركاب-في-السعودية",
+    "enPath": "/fleet/passenger-vans",
+    "type": "fleet",
+    "h1": "فانات الركاب في السعودية"
+  },
+  {
+    "slug": "حافلات-صغيرة-وكبيرة-في-السعودية",
+    "enPath": "/fleet/minibuses-and-coaches",
+    "type": "fleet",
+    "h1": "الحافلات الصغيرة والكبيرة في السعودية"
+  },
+  {
+    "slug": "مركز-المساعدة",
+    "enPath": "/help-centre",
+    "type": "help",
+    "h1": "كيف نساعدك؟"
+  },
+  {
     "slug": "سياسة-الخصوصية",
     "enPath": "/privacy-policy",
     "type": "legal",
