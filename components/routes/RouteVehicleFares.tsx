@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { Users } from "lucide-react";
+import { Briefcase, Users } from "lucide-react";
+import { FareGrid } from "@/components/routes/FareGrid";
 import { WhatsAppIcon } from "@/components/icons/SocialIcons";
 import { SchemaScript } from "@/components/seo/SchemaScript";
-import { FARE_VEHICLES, currencyAr, getRouteFares, placeAr, seatsText, seatsTextAr } from "@/data/route-vehicle-fares";
+import { FARE_VEHICLES, bagsText, currencyAr, getRouteFares, maxSeats, placeAr, seatsText, seatsTextAr } from "@/data/route-vehicle-fares";
 import { absoluteUrl, siteConfig, whatsappLink } from "@/lib/site";
 
 /**
@@ -93,7 +94,7 @@ export function RouteVehicleFares({
           <p className="mt-3 text-[17px] leading-relaxed text-ink-soft">{t.intro}</p>
         </header>
 
-        <ul className={`mt-8 grid gap-5 sm:grid-cols-2 ${set.fares.length >= 3 ? "lg:grid-cols-3" : ""} ${set.fares.length === 4 ? "xl:grid-cols-4" : ""}`}>
+        <FareGrid seats={set.fares.map(maxSeats)} locale={locale} className={`mt-8 grid gap-5 sm:grid-cols-2 ${set.fares.length >= 3 ? "lg:grid-cols-3" : ""} ${set.fares.length === 4 ? "xl:grid-cols-4" : ""}`}>
           {set.fares.map((x) => {
             const v = FARE_VEHICLES[x.vehicle];
             const cur = ar ? currencyAr(x.currency) : x.currency;
@@ -120,6 +121,9 @@ export function RouteVehicleFares({
                   <p className="mt-2 flex items-center gap-2 text-sm text-ink-soft">
                     <Users className="size-4 text-brass" aria-hidden="true" /> {ar ? seatsTextAr(x) : seatsText(x)}
                   </p>
+                  <p className="mt-1.5 flex items-center gap-2 text-sm text-ink-soft">
+                    <Briefcase className="size-4 text-brass" aria-hidden="true" /> {bagsText(x.vehicle, ar)}
+                  </p>
                   <p className="mt-4 text-ink">
                     <span className="text-sm font-semibold text-ink-soft">{ar ? `${t.from} ` : t.from}</span>
                     <span className="text-2xl font-bold tracking-tight">{num(x.from)}</span>
@@ -137,7 +141,7 @@ export function RouteVehicleFares({
               </li>
             );
           })}
-        </ul>
+        </FareGrid>
         {set.note ? <p className="mt-6 text-[15px] font-semibold text-ink">{ar ? set.note.ar : set.note.en}</p> : null}
         <p className={`${set.note ? "mt-2" : "mt-5"} text-sm text-ink-muted`}>{t.note}</p>
       </div>

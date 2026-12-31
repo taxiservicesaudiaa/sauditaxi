@@ -37,6 +37,8 @@ export type FareVehicle = {
   /** Arabic alt text for the photo. */
   altAr: string;
   seats: number;
+  /** Typical suitcases for the car (owner-approved fleet figures, 31 Dec 2026); null = "room for group luggage". */
+  bags: number | null;
   photo: VehiclePhoto;
 };
 
@@ -100,15 +102,15 @@ export const VEHICLE_PHOTOS: Record<PhotoId, VehiclePhoto> = {
 };
 
 export const FARE_VEHICLES: Record<VehicleId, FareVehicle> = {
-  camry: { name: "Toyota Camry or similar", kind: "Sedan", nameAr: "Toyota Camry أو ما يماثلها", kindAr: "سيدان", altAr: "سيارة تويوتا كامري سيدان فضية متوقفة في موقف سيارات", seats: 3, photo: VEHICLE_PHOTOS.camry },
-  fortuner: { name: "Toyota Fortuner", kind: "Mid-size SUV", nameAr: "Toyota Fortuner", kindAr: "دفع رباعي متوسط", altAr: "سيارة تويوتا فورتشنر بيضاء من نوع الدفع الرباعي متوقفة في شارع", seats: 5, photo: VEHICLE_PHOTOS.fortuner },
-  yukon: { name: "GMC Yukon", kind: "Full-size SUV", nameAr: "GMC Yukon", kindAr: "دفع رباعي كبير", altAr: "سيارة جي إم سي يوكن دينالي رمادية داكنة متوقفة في موقف سيارات", seats: 7, photo: VEHICLE_PHOTOS.yukon },
-  "yukon-xl": { name: "GMC Yukon XL", kind: "Long full-size SUV", nameAr: "GMC Yukon XL", kindAr: "دفع رباعي كبير بقاعدة طويلة", altAr: "سيارة جي إم سي يوكن إكس إل رمادية بقاعدة عجلات طويلة متوقفة أمام منزل", seats: 7, photo: VEHICLE_PHOTOS["yukon-xl"] },
-  tahoe: { name: "GMC Yukon / Chevrolet Tahoe", kind: "Full-size SUV", nameAr: "GMC Yukon / Chevrolet Tahoe", kindAr: "دفع رباعي كبير", altAr: "سيارة شيفروليه تاهو بيضاء من نوع الدفع الرباعي متوقفة في موقف سيارات", seats: 7, photo: VEHICLE_PHOTOS.tahoe },
-  staria: { name: "Hyundai Staria VIP", kind: "People carrier", nameAr: "Hyundai Staria VIP", kindAr: "فان عائلي", altAr: "سيارة هيونداي ستاريا فضية لنقل الركاب متوقفة في المدينة", seats: 7, photo: VEHICLE_PHOTOS.staria },
-  van: { name: "Hyundai Staria or H1", kind: "Van", nameAr: "Hyundai Staria أو H1", kindAr: "فان", altAr: "سيارة هيونداي ستاريا فضية لنقل الركاب متوقفة في المدينة", seats: 7, photo: VEHICLE_PHOTOS.staria },
-  hiace: { name: "Toyota HiAce", kind: "Passenger van", nameAr: "Toyota HiAce", kindAr: "فان ركاب", altAr: "حافلة تويوتا هايس فضية لنقل الركاب متوقفة في شارع", seats: 11, photo: VEHICLE_PHOTOS.hiace },
-  "s-class": { name: "Mercedes-Benz S-Class", kind: "Luxury sedan", nameAr: "Mercedes-Benz S-Class", kindAr: "سيدان فاخرة", altAr: "سيارة مرسيدس بنز الفئة S الفاخرة من الأمام", seats: 3, photo: VEHICLE_PHOTOS["s-class"] },
+  camry: { name: "Toyota Camry or similar", kind: "Sedan", nameAr: "Toyota Camry أو ما يماثلها", kindAr: "سيدان", altAr: "سيارة تويوتا كامري سيدان فضية متوقفة في موقف سيارات", seats: 3, bags: 3, photo: VEHICLE_PHOTOS.camry },
+  fortuner: { name: "Toyota Fortuner", kind: "Mid-size SUV", nameAr: "Toyota Fortuner", kindAr: "دفع رباعي متوسط", altAr: "سيارة تويوتا فورتشنر بيضاء من نوع الدفع الرباعي متوقفة في شارع", seats: 5, bags: 4, photo: VEHICLE_PHOTOS.fortuner },
+  yukon: { name: "GMC Yukon", kind: "Full-size SUV", nameAr: "GMC Yukon", kindAr: "دفع رباعي كبير", altAr: "سيارة جي إم سي يوكن دينالي رمادية داكنة متوقفة في موقف سيارات", seats: 7, bags: 5, photo: VEHICLE_PHOTOS.yukon },
+  "yukon-xl": { name: "GMC Yukon XL", kind: "Long full-size SUV", nameAr: "GMC Yukon XL", kindAr: "دفع رباعي كبير بقاعدة طويلة", altAr: "سيارة جي إم سي يوكن إكس إل رمادية بقاعدة عجلات طويلة متوقفة أمام منزل", seats: 7, bags: 7, photo: VEHICLE_PHOTOS["yukon-xl"] },
+  tahoe: { name: "GMC Yukon / Chevrolet Tahoe", kind: "Full-size SUV", nameAr: "GMC Yukon / Chevrolet Tahoe", kindAr: "دفع رباعي كبير", altAr: "سيارة شيفروليه تاهو بيضاء من نوع الدفع الرباعي متوقفة في موقف سيارات", seats: 7, bags: 5, photo: VEHICLE_PHOTOS.tahoe },
+  staria: { name: "Hyundai Staria VIP", kind: "People carrier", nameAr: "Hyundai Staria VIP", kindAr: "فان عائلي", altAr: "سيارة هيونداي ستاريا فضية لنقل الركاب متوقفة في المدينة", seats: 7, bags: 5, photo: VEHICLE_PHOTOS.staria },
+  van: { name: "Hyundai Staria or H1", kind: "Van", nameAr: "Hyundai Staria أو H1", kindAr: "فان", altAr: "سيارة هيونداي ستاريا فضية لنقل الركاب متوقفة في المدينة", seats: 7, bags: 6, photo: VEHICLE_PHOTOS.staria },
+  hiace: { name: "Toyota HiAce", kind: "Passenger van", nameAr: "Toyota HiAce", kindAr: "فان ركاب", altAr: "حافلة تويوتا هايس فضية لنقل الركاب متوقفة في شارع", seats: 11, bags: null, photo: VEHICLE_PHOTOS.hiace },
+  "s-class": { name: "Mercedes-Benz S-Class", kind: "Luxury sedan", nameAr: "Mercedes-Benz S-Class", kindAr: "سيدان فاخرة", altAr: "سيارة مرسيدس بنز الفئة S الفاخرة من الأمام", seats: 3, bags: 3, photo: VEHICLE_PHOTOS["s-class"] },
 };
 
 export type RouteFare = {
@@ -127,6 +129,19 @@ const f = (vehicle: VehicleId, from: number, seats?: string): RouteFare => ({ ve
 const opt = (x: RouteFare, en: string, ar: string): RouteFare => ({ ...x, option: { en, ar } });
 const SWITCH = ["Car change at the border", "تبديل السيارة عند الحدود"] as const;
 const kwd = (vehicle: VehicleId, from: number): RouteFare => ({ vehicle, from, currency: "KWD" });
+
+/** Luggage line for a fare card: "About 3 suitcases" / "نحو 3 حقائب". */
+export function bagsText(vehicle: VehicleId, ar = false): string {
+  const n = FARE_VEHICLES[vehicle].bags;
+  if (n === null) return ar ? "مساحة لأمتعة المجموعة" : "Room for group luggage";
+  return ar ? `نحو ${n} ${n <= 10 ? "حقائب" : "حقيبة"}` : `About ${n} suitcases`;
+}
+
+/** Highest passenger count a fare card allows (for the passenger filter). */
+export function maxSeats(x: RouteFare): number {
+  const nums = (x.seats ?? String(FARE_VEHICLES[x.vehicle].seats)).match(/\d+/g) ?? [];
+  return Number(nums[nums.length - 1] ?? FARE_VEHICLES[x.vehicle].seats);
+}
 
 export function seatsText(x: RouteFare): string {
   return x.seats ?? `Up to ${FARE_VEHICLES[x.vehicle].seats} passengers`;

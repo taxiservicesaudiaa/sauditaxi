@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { vehicles } from "@/data/vehicles";
 import { rememberFirstTouch, submitLead, type LeadFields } from "@/lib/lead-submit";
 import { cn } from "@/lib/utils";
+import { InstantPrice } from "@/components/quote/InstantPrice";
 import { getDictionary, localeFromPathname } from "@/lib/i18n";
 
 export interface QuoteFormProps {
@@ -78,13 +79,18 @@ export function QuoteForm({
     () => AIRPORT_PATTERN.test(defaultPickup) || AIRPORT_PATTERN.test(defaultDropoff)
   );
   const showFlight = flightField === "always" || airportTrip;
+  // Pickup / drop-off as typed, for the instant price under the two fields.
+  const [typed, setTyped] = useState({ pickup: defaultPickup, dropoff: defaultDropoff });
+  function readRoute(form: HTMLFormElement) {
+    const pickup = (form.elements.namedItem("pickup") as HTMLInputElement | null)?.value ?? "";
+    const dropoff = (form.elements.namedItem("dropoff") as HTMLInputElement | null)?.value ?? "";
+    setTyped({ pickup, dropoff });
+    if (flightField === "airport") setAirportTrip(AIRPORT_PATTERN.test(pickup) || AIRPORT_PATTERN.test(dropoff));
+  }
   function handleRouteInput(e: React.FormEvent<HTMLFormElement>) {
     const target = e.target as HTMLInputElement;
     if (target.name !== "pickup" && target.name !== "dropoff") return;
-    const form = e.currentTarget;
-    const pickup = (form.elements.namedItem("pickup") as HTMLInputElement | null)?.value ?? "";
-    const dropoff = (form.elements.namedItem("dropoff") as HTMLInputElement | null)?.value ?? "";
-    setAirportTrip(AIRPORT_PATTERN.test(pickup) || AIRPORT_PATTERN.test(dropoff));
+    readRoute(e.currentTarget);
   }
   const pathname = usePathname();
   const formRef = useRef<HTMLFormElement>(null);
@@ -99,6 +105,8 @@ export function QuoteForm({
         field.value = value;
       }
     }
+    readRoute(formRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [prefillFromQuery]);
   const dict = getDictionary(localeFromPathname(pathname));
   const t = dict.quoteForm;
@@ -162,7 +170,7 @@ export function QuoteForm({
     <form
       ref={formRef}
       onSubmit={handleSubmit}
-      onInput={flightField === "airport" ? handleRouteInput : undefined}
+      onInput={handleRouteInput}
       className={cn("space-y-4", className)}
       aria-label={t.ariaLabel}
     >
@@ -209,6 +217,8 @@ export function QuoteForm({
           <Input id="qf-dropoff" name="dropoff" defaultValue={defaultDropoff} placeholder={dropoffPlaceholder ?? t.dropoffPlaceholder} required />
         </div>
       </div>
+
+      <InstantPrice pickup={typed.pickup} dropoff={typed.dropoff} locale={localeFromPathname(pathname) === "ar" ? "ar" : "en"} />
 
       <div className={cn(twoColumn && "grid gap-4 sm:grid-cols-2")}>
         <div>

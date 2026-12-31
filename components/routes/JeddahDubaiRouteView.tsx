@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { Baby, Car, Check, Clock, ExternalLink, MessageCircle, Plane, Users, X } from "lucide-react";
+import { Baby, Briefcase, Car, Check, Clock, ExternalLink, MessageCircle, Plane, Users, X } from "lucide-react";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import type { Faq } from "@/data/faqs";
 import { JDX, JDX_AR, JDX_PHOTOS, JDX_PHOTOS_AR, JDX_UI, JDX_UI_AR } from "@/data/jeddah-to-dubai-route";
-import { FARE_VEHICLES } from "@/data/route-vehicle-fares";
+import { FARE_VEHICLES, bagsText } from "@/data/route-vehicle-fares";
 import { FaqList, Head, QuotePanel } from "@/components/makkah/kit";
 import { InlineLinks } from "@/components/routes/InlineLinks";
 import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
@@ -157,6 +157,9 @@ export function JeddahDubaiRouteView({ faqs, crumbs, locale = "en", path = "/rou
                     <h3 className="mt-1 font-bold text-ink">{name}</h3>
                     <p className="mt-1 flex items-center gap-1.5 text-sm text-ink-soft">
                       <Users className="size-4 text-brass" aria-hidden="true" /> {ar ? `حتى ${v.seats} ركاب` : `Up to ${v.seats} passengers`}
+                    </p>
+                    <p className="mt-1 flex items-center gap-1.5 text-sm text-ink-soft">
+                      <Briefcase className="size-4 text-brass" aria-hidden="true" /> {bagsText(id, ar)}
                     </p>
                     <a href={whatsappLink(`${u.waAsk} ${v.name}`)} className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-95">
                       <MessageCircle className="size-4" aria-hidden="true" /> {c.others.ask}

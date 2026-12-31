@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { getDictionary, localeFromPathname } from "@/lib/i18n";
 import { WhatsAppQuickQuote } from "@/components/WhatsAppQuickQuote";
+import { InstantPrice } from "@/components/quote/InstantPrice";
 
 const passengerOptions = ["1", "2", "3", "4", "5", "6", "7+"];
 
@@ -24,6 +25,16 @@ export function HeroQuickForm() {
   const t = dict.heroQuickForm;
 
   const [trip, setTrip] = useState<QuickTrip | null>(null);
+  // Pickup / drop-off as typed, for the instant price under the two fields.
+  const [route, setRoute] = useState({ pickup: "", dropoff: "" });
+
+  function handleInput(e: React.FormEvent<HTMLFormElement>) {
+    const name = (e.target as HTMLInputElement).name;
+    if (name !== "pickup" && name !== "dropoff") return;
+    const form = e.currentTarget;
+    const get = (n: string) => (form.elements.namedItem(n) as HTMLInputElement | null)?.value ?? "";
+    setRoute({ pickup: get("pickup"), dropoff: get("dropoff") });
+  }
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -36,7 +47,7 @@ export function HeroQuickForm() {
       <h2 className="text-xl font-bold text-navy">{t.heading}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{t.subheading}</p>
 
-      <form onSubmit={handleSubmit} className="mt-4 space-y-3.5" aria-label="Quick quote form">
+      <form onSubmit={handleSubmit} onInput={handleInput} className="mt-4 space-y-3.5" aria-label="Quick quote form">
         <div>
           <Label htmlFor="hq-pickup">{t.pickup}</Label>
           <Input id="hq-pickup" name="pickup" placeholder={t.pickupPlaceholder} required />
@@ -45,6 +56,7 @@ export function HeroQuickForm() {
           <Label htmlFor="hq-dropoff">{t.dropoff}</Label>
           <Input id="hq-dropoff" name="dropoff" placeholder={t.dropoffPlaceholder} required />
         </div>
+        <InstantPrice pickup={route.pickup} dropoff={route.dropoff} locale={locale === "ar" ? "ar" : "en"} />
         <div className="grid grid-cols-2 gap-3">
           <div>
             <Label htmlFor="hq-date">{t.date}</Label>

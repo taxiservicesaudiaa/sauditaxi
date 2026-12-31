@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { WhatsAppQuickQuote } from "@/components/WhatsAppQuickQuote";
+import { InstantPrice } from "@/components/quote/InstantPrice";
 
 const passengerOptions = ["1", "2", "3", "4", "5", "6", "7+"];
 
@@ -34,6 +35,16 @@ export function HomeBookingPanel({
   dropoffPlaceholder?: string;
 } = {}) {
   const [trip, setTrip] = useState<QuickTrip | null>(null);
+  // Pickup / destination as typed, for the instant price under the two fields.
+  const [typed, setTyped] = useState({ pickup: defaultPickup, dropoff: defaultDropoff });
+
+  function handleInput(e: React.FormEvent<HTMLFormElement>) {
+    const name = (e.target as HTMLInputElement).name;
+    if (name !== "pickup" && name !== "dropoff") return;
+    const form = e.currentTarget;
+    const get = (n: string) => (form.elements.namedItem(n) as HTMLInputElement | null)?.value ?? "";
+    setTyped({ pickup: get("pickup"), dropoff: get("dropoff") });
+  }
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -46,7 +57,7 @@ export function HomeBookingPanel({
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brass">{eyebrow}</p>
       <p className="mt-1.5 text-xl font-bold text-ink">{title}</p>
 
-      <form onSubmit={handleSubmit} className="mt-5 space-y-4" aria-label="Quick quote form">
+      <form onSubmit={handleSubmit} onInput={handleInput} className="mt-5 space-y-4" aria-label="Quick quote form">
         <div>
           <Label htmlFor="hb-pickup" className="text-ink-soft">Pickup location</Label>
           <Input id="hb-pickup" name="pickup" placeholder="Airport, hotel, or address" required defaultValue={defaultPickup || undefined} className={`mt-1.5 ${fieldClass}`} />
@@ -55,6 +66,7 @@ export function HomeBookingPanel({
           <Label htmlFor="hb-dropoff" className="text-ink-soft">Destination</Label>
           <Input id="hb-dropoff" name="dropoff" placeholder={dropoffPlaceholder} required defaultValue={defaultDropoff || undefined} className={`mt-1.5 ${fieldClass}`} />
         </div>
+        <InstantPrice pickup={typed.pickup} dropoff={typed.dropoff} />
         <div className="grid grid-cols-2 gap-3">
           <div>
             <Label htmlFor="hb-date" className="text-ink-soft">Date</Label>

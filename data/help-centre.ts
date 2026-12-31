@@ -65,6 +65,7 @@ export const HELP_TOPICS_EN: HelpTopic[] = [
       { q: "Do I have to pay to get a quote?", a: "No. A quotation is free, and there's no payment needed to get one." },
       { q: "When are you available?", a: "24 hours a day, 7 days a week. You can send a request at any time, and our pickups run around the clock." },
       { q: "Can I call you?", a: "We don't take phone calls. Chat with us on WhatsApp 24/7, and email us about anything." },
+      { q: "What happens after I book?", a: "You get your confirmation straight away. Before the trip we send you the driver's details: their name, phone number and the car that's coming for you." },
       { q: "How will you contact me?", a: "Mostly on WhatsApp, on the number you give us. If you add your email address, we send the confirmation there too." },
       { q: "Can I book for someone else?", a: "Yes. Put the traveller's name and WhatsApp number in the request so we can reach them directly." },
     ],
@@ -76,12 +77,13 @@ export const HELP_TOPICS_EN: HelpTopic[] = [
   {
     id: "prices",
     title: "Prices and payment",
-    blurb: "Starting prices, quotations and invoices.",
+    blurb: "Starting prices, what's included and how to pay.",
     qas: [
       { q: "Is the price on your pages what I pay?", a: "The prices on our pages are starting prices. Your quotation gives the price for your trip, which depends on the car, the exact pickup and drop-off, the time and any stops you add." },
       { q: "Is the price per person?", a: "No. The price is for the whole car and driver, however many passengers ride, up to the seats in the car." },
       { q: "Does an airport pickup cost more than a city pickup?", a: "No. A pickup at the airport costs the same as a pickup in that city: Jeddah Airport is priced like Jeddah, King Fahd Airport like Dammam, King Khalid Airport like Riyadh, and so on." },
-      { q: "How do I pay?", a: "The payment details come with your quotation. If you'd like to check them before you book, ask us on WhatsApp." },
+      { q: "What's included in the price?", a: "Everything for the trip: the car and driver, fuel, road tolls and airport parking. There are no hidden fees. The one addition we show up front is for Umrah travellers collected at Jeddah Airport, who add 90 SAR for airport parking." },
+      { q: "How do I pay?", a: "By cash or bank transfer. Card payment is possible on some bookings, so if you'd like to pay by card, ask when you book and we'll confirm it." },
       { q: "Can I get a quotation and invoice in writing?", a: "Yes. We can send your quotation and invoice as a link, and by email if you give us your address." },
     ],
     links: [
@@ -97,6 +99,7 @@ export const HELP_TOPICS_EN: HelpTopic[] = [
       { q: "Which airports do you cover?", a: "All the main Saudi airports, including King Abdulaziz in Jeddah, Prince Mohammad bin Abdulaziz in Madinah, King Khalid in Riyadh, King Fahd in Dammam, Taif and AlUla. Each airport has its own page with routes and prices." },
       { q: "What should I send for an airport pickup?", a: "Your flight number, the landing date and time, and the terminal if you know it, plus where you're going and how many bags you have." },
       { q: "Where do I meet the driver?", a: "Send us your flight details and we'll confirm the pickup arrangements with you before you travel." },
+      { q: "How long will the driver wait at the airport?", a: "You get 60 minutes of free waiting time at the airport, so there's time for passport control and collecting your bags." },
       { q: "What if my flight is delayed or changed?", a: "Message us on WhatsApp with the new flight or time as soon as you know, and we'll rearrange the pickup with you." },
       { q: "Can you take me to the airport too?", a: "Yes. Drop-offs at the airport are booked the same way. Tell us your flight time and where to collect you." },
     ],
@@ -228,6 +231,7 @@ export const HELP_TOPICS_AR: HelpTopic[] = [
       { q: "هل أدفع شيئًا للحصول على عرض سعر؟", a: "لا. عرض السعر مجاني، ولا يلزم أي دفع للحصول عليه." },
       { q: "متى تكونون متاحين؟", a: "على مدار 24 ساعة طوال أيام الأسبوع. يمكنك إرسال طلبك في أي وقت، ورحلاتنا تعمل ليلًا ونهارًا." },
       { q: "هل يمكنني الاتصال بكم هاتفيًا؟", a: "لا نستقبل المكالمات الهاتفية. تحدث معنا عبر واتساب على مدار الساعة، وراسلنا بالبريد في أي أمر." },
+      { q: "ماذا يحدث بعد الحجز؟", a: "يصلك تأكيد الحجز فورًا. وقبل الرحلة نرسل لك بيانات السائق: اسمه ورقم هاتفه والسيارة التي ستأتي لاستقبالك." },
       { q: "كيف ستتواصلون معي؟", a: "غالبًا عبر واتساب على الرقم الذي تعطينا إياه. وإن أضفت بريدك الإلكتروني نرسل إليه تأكيد الحجز أيضًا." },
       { q: "هل يمكنني الحجز لشخص آخر؟", a: "نعم. اكتب اسم المسافر ورقم واتساب الخاص به في الطلب حتى نتواصل معه مباشرة." },
     ],
@@ -239,12 +243,13 @@ export const HELP_TOPICS_AR: HelpTopic[] = [
   {
     id: "prices",
     title: "الأسعار والدفع",
-    blurb: "الأسعار المبدئية وعروض الأسعار والفواتير.",
+    blurb: "الأسعار المبدئية وما يشمله السعر وطرق الدفع.",
     qas: [
       { q: "هل السعر المعروض في صفحاتكم هو ما أدفعه؟", a: "الأسعار المعروضة في صفحاتنا أسعار مبدئية. يحدد عرض السعر سعر رحلتك، ويعتمد على السيارة ومكان الانطلاق والوصول بالتحديد والوقت وأي توقفات تضيفها." },
       { q: "هل السعر للشخص الواحد؟", a: "لا. السعر للسيارة كاملة مع السائق، مهما كان عدد الركاب، في حدود مقاعد السيارة." },
       { q: "هل الاستقبال من المطار أغلى من الاستقبال داخل المدينة؟", a: "لا. الاستقبال من المطار بسعر الاستقبال من المدينة نفسها: مطار جدة بسعر جدة، ومطار الملك فهد بسعر الدمام، ومطار الملك خالد بسعر الرياض، وهكذا." },
-      { q: "كيف أدفع؟", a: "تصلك تفاصيل الدفع مع عرض السعر. وإن أردت معرفتها قبل الحجز فاسألنا عبر واتساب." },
+      { q: "ماذا يشمل السعر؟", a: "كل ما تحتاجه الرحلة: السيارة والسائق والوقود ورسوم الطرق ومواقف المطار، بلا أي رسوم مخفية. الإضافة الوحيدة التي نوضحها مسبقًا هي لمسافري العمرة الذين نستقبلهم في مطار جدة، إذ يُضاف 90 ريالًا رسوم موقف المطار." },
+      { q: "كيف أدفع؟", a: "نقدًا أو بتحويل بنكي. ويمكن الدفع بالبطاقة في بعض الحجوزات، فإن أردت الدفع بالبطاقة فاطلب ذلك عند الحجز ونؤكده لك." },
       { q: "هل يمكنني الحصول على عرض سعر وفاتورة مكتوبين؟", a: "نعم. نرسل لك عرض السعر والفاتورة برابط، وبالبريد الإلكتروني إن أعطيتنا عنوانك." },
     ],
     links: [
@@ -260,6 +265,7 @@ export const HELP_TOPICS_AR: HelpTopic[] = [
       { q: "ما المطارات التي تخدمونها؟", a: "كل المطارات الرئيسية في السعودية، ومنها مطار الملك عبدالعزيز في جدة، ومطار الأمير محمد بن عبدالعزيز في المدينة المنورة، ومطار الملك خالد في الرياض، ومطار الملك فهد في الدمام، ومطارا الطائف والعلا. لكل مطار صفحة خاصة بالمسارات والأسعار." },
       { q: "ماذا أرسل لكم من أجل الاستقبال من المطار؟", a: "رقم رحلتك وتاريخ الوصول ووقته والصالة إن كنت تعرفها، مع وجهتك وعدد حقائبك." },
       { q: "أين ألتقي بالسائق؟", a: "أرسل لنا تفاصيل رحلتك ونؤكد معك ترتيبات الاستقبال قبل سفرك." },
+      { q: "كم ينتظر السائق في المطار؟", a: "لديك 60 دقيقة انتظار مجانية في المطار، فيتسع الوقت لإجراءات الجوازات واستلام الحقائب." },
       { q: "ماذا لو تأخرت رحلتي أو تغيّرت؟", a: "راسلنا عبر واتساب بالرحلة أو الوقت الجديد فور معرفتك، ونعيد ترتيب الاستقبال معك." },
       { q: "هل توصلونني إلى المطار أيضًا؟", a: "نعم. التوصيل إلى المطار يُحجز بالطريقة نفسها. أخبرنا بموعد رحلتك ومن أين نستلمك." },
     ],
