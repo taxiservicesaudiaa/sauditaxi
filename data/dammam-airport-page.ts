@@ -6,9 +6,11 @@ import type { Faq } from "@/data/faqs";
  *
  * Owner rules for DMM (21 Nov 2026, report 47; lib/airport-ops.ts): flight
  * tracking YES; meeting point confirmed individually (no arrivals-hall, name
- * board or pickup-zone promise); no free-waiting allowance; no luggage-help,
+ * board or pickup-zone promise); no luggage-help,
  * 24/7, child-seat or vehicle-availability promises; quotation-based pricing;
  * restricted facilities need the customer's own permission.
+ * Updated 3 Jan 2027: owner confirmed 60 minutes' free waiting at the airport (31 Dec 2026), replacing "no
+ * free-waiting allowance".
  *
  * Distances: OSRM (OpenStreetMap routing), King Fahd International Airport
  * terminal area → each place, measured 24 Nov 2026, rounded to a range:
@@ -117,7 +119,7 @@ export const DMM_PAGE = {
       },
     ],
     aside:
-      "Waiting arrangements aren't advertised as free or fixed. If your flight changes, message us; anything about waiting is set out in your confirmed quotation.",
+      "You get 60 minutes of free waiting time at the airport. If your flight changes, message us on WhatsApp and we'll rearrange the pickup.",
   },
 
   region: {
@@ -346,7 +348,7 @@ export const DMM_PAGE_FAQS: Faq[] = [
   {
     question: "What happens if my flight is delayed?",
     answer:
-      "Because your flight is tracked, the pickup is coordinated around the actual arrival. Waiting isn't advertised as free; any waiting arrangements are set out in your confirmed quotation.",
+      "Because your flight is tracked, the pickup is coordinated around the actual arrival, and you get 60 minutes of free waiting time at the airport.",
   },
   {
     question: "Can I travel from Dammam Airport to Al Khobar or Dhahran?",

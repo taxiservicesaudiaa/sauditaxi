@@ -824,9 +824,9 @@ export const airportGuides: Record<string, AirportGuide> = {
     lastUpdated: "2026-09-17",
     keywords: ["hail airport taxi", "hail regional airport transfer", "private transfer from hail airport", "hail airport pickup", "hail to alula transfer"],
     coreServiceParagraph:
-      "Hail Regional Airport serves the historic northern desert city, and we provide private transfers from arrivals to Hail hotels and onward toward AlUla and Madinah. Your driver tracks your flight, meets you in the arrivals hall, and drives directly to your destination at a fixed price agreed before you travel, with rest stops planned for the region's longer routes.",
+      "Hail Regional Airport serves the historic northern desert city, and we provide private transfers from arrivals to Hail hotels and onward toward AlUla and Madinah. Send us your flight details and we confirm the meeting point with you, share your driver's details before the trip, and drive you directly to your destination, stopping on the way whenever you need on the region's longer routes.",
     arrivingParagraphs: [
-      "Hail's single terminal has a simple arrivals flow, and your driver meets you in the hall with a name board and helps with luggage. Hail is a practical gateway toward AlUla and the northern region.",
+      "Hail's single terminal has a simple arrivals flow. We confirm the meeting point with you before you land, and you get 60 minutes of free waiting time at the airport. Hail is a practical gateway toward AlUla and the northern region.",
       "Hail's desert climate brings hot summers and cold winters that occasionally bring frost, so pack accordingly if you're arriving outside the warmer months.",
     ],
     destinationClusters: [
@@ -863,17 +863,17 @@ export const airportGuides: Record<string, AirportGuide> = {
       {
         question: "Where will I meet my driver at Hail Airport?",
         answer:
-          "In the arrivals hall, holding a name board, ready as soon as you clear immigration and collect your luggage from the belt.",
+          "At the meeting point we confirm with you before you travel. We also send you the driver's name, phone number and car before the trip, so you can reach them when you land.",
       },
       {
         question: "What happens if my flight to Hail is delayed?",
         answer:
-          "We track your flight and your driver waits with free wait time, so a delay doesn't change your fixed price or your booking.",
+          "Message us on WhatsApp with the new time as soon as you know, and we'll rearrange the pickup. You also get 60 minutes of free waiting time at the airport.",
       },
       {
         question: "Can I book a Hail Airport to hotel transfer?",
         answer:
-          "Yes. Share your hotel name, flight details, and pickup time, and we'll confirm a fixed price and a driver for direct pickup to your hotel.",
+          "Yes. Share your hotel name, flight details, and pickup time, and we'll send a quotation for direct pickup to your hotel. Fuel, tolls and airport parking are included, with no hidden fees.",
       },
       {
         question: "Can families or groups book private transfers from Hail Airport?",

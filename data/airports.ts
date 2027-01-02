@@ -407,7 +407,7 @@ const baseAirports: Airport[] = [
     ],
     metaTitle: "Private Hail Airport Transfer (HAS) | Saudi Private Transfers",
     metaDescription:
-      "Private transfer from Hail Airport (HAS) to Hail city hotels, or onward to AlUla and Madinah. Fixed price, meet-and-greet pickup.",
+      "Private transfer from Hail Airport (HAS) to Hail city hotels, or onward to AlUla and Madinah. All-inclusive quotes with no hidden fees, and 60 minutes' free airport waiting.",
   },
   {
     slug: "red-sea-airport",
