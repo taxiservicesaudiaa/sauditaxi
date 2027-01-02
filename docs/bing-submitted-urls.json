@@ -1635,6 +1635,30 @@
         "https://saudiprivatetransfers.com/help-centre",
         "https://saudiprivatetransfers.com/ar/%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9"
       ]
+    },
+    {
+      "submittedAt": "2027-01-02T08:10:32Z",
+      "method": "IndexNow (bing.com/indexnow)",
+      "note": "New flight-cancelled transfers page (EN + AR); flight-cancelled band on 13 airport pages; homepage notice (EN + AR)",
+      "urls": [
+        "https://saudiprivatetransfers.com/flight-cancelled-transfers",
+        "https://saudiprivatetransfers.com/ar/%D8%B1%D8%AD%D9%84%D8%A9-%D9%85%D9%84%D8%BA%D8%A7%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D9%84-%D8%A5%D9%84%D9%89-%D9%85%D8%B7%D8%A7%D8%B1-%D8%A2%D8%AE%D8%B1",
+        "https://saudiprivatetransfers.com/",
+        "https://saudiprivatetransfers.com/ar",
+        "https://saudiprivatetransfers.com/airport-transfer/riyadh-airport",
+        "https://saudiprivatetransfers.com/airport-transfer/dammam-airport",
+        "https://saudiprivatetransfers.com/airport-transfer/jeddah-airport",
+        "https://saudiprivatetransfers.com/airport-transfer/madinah-airport",
+        "https://saudiprivatetransfers.com/airport-transfer/taif-airport",
+        "https://saudiprivatetransfers.com/airport-transfer/tabuk-airport",
+        "https://saudiprivatetransfers.com/airport-transfer/abha-airport",
+        "https://saudiprivatetransfers.com/airport-transfer/yanbu-airport",
+        "https://saudiprivatetransfers.com/airport-transfer/alula-airport",
+        "https://saudiprivatetransfers.com/airport-transfer/hail-airport",
+        "https://saudiprivatetransfers.com/airport-transfer/neom-bay-airport",
+        "https://saudiprivatetransfers.com/airport-transfer/jazan-airport",
+        "https://saudiprivatetransfers.com/airport-transfer/red-sea-airport"
+      ]
     }
   ]
 }
