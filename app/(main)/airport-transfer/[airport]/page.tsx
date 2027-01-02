@@ -101,15 +101,15 @@ function meetGreetSteps(airport: Airport): AirportTransferStep[] {
     {
       title: "Before Your Flight",
       detail:
-        "Share your flight number, arrival date, and destination when you book. We track your flight from that point, so an early or delayed landing is already accounted for before you travel.",
+        "Share your flight number, arrival date, and destination when you book. If your flight changes, message us on WhatsApp and we'll rearrange the pickup with you.",
     },
     {
       title: "After Landing",
-      detail: `Clear immigration and collect your luggage as normal at ${airport.name}. There's no separate desk or rental counter to find — just head straight for the arrivals hall with your bags.`,
+      detail: `Clear immigration and collect your luggage as normal at ${airport.name}. There's no separate desk or rental counter to find — just head to the meeting point we confirmed with you before you travel.`,
     },
     {
       title: "Meeting Your Driver",
-      detail: `Your driver waits in the arrivals hall at ${airport.code} with a name board, ready as soon as you clear customs, and helps carry your luggage to the vehicle for the drive to your destination.`,
+      detail: `We send you the driver's name, phone number and car before the trip, so you can reach them as soon as you land at ${airport.code}. You get 60 minutes of free waiting time at the airport.`,
     },
   ];
 }
@@ -146,13 +146,13 @@ function bookingSteps(airport: Airport): AirportTransferStep[] {
   return [
     { title: "1. Send Your Journey Details", detail: "Your flight number, arrival date, and destination — hotel, city, or onward route — sent by WhatsApp or our quote form." },
     { title: "2. Receive Your Quote", detail: "A quotation and a vehicle recommendation, which you review and confirm before you travel." },
-    { title: "3. Confirm Your Transfer", detail: "Approve the quote and a driver is scheduled for your flight, no prepayment required to hold the booking." },
-    { title: "4. Meet Your Driver", detail: `Your driver waits in the arrivals hall at ${airport.name} with a name board when you land, ready to help with luggage.` },
+    { title: "3. Confirm Your Transfer", detail: "Approve the quote and you get confirmation straight away, with the driver's details sent before your trip." },
+    { title: "4. Meet Your Driver", detail: `Meet your driver at the meeting point confirmed with you at ${airport.name}. You get 60 minutes of free waiting time at the airport.` },
   ];
 }
 
 function familyParagraph(airport: Airport): string {
-  return `Travelling with children, an elderly relative, or a larger group? Tell us your passenger and luggage numbers when you book so an SUV, van, or minibus is ready rather than assumed on the day. Child seats can be requested for your ${airport.city} Airport transfer, and drivers assist with luggage from the arrivals hall all the way to the vehicle, so nobody is left managing bags alone.`;
+  return `Travelling with children, an elderly relative, or a larger group? Tell us your passenger and luggage numbers when you book so an SUV, van, or minibus is ready rather than assumed on the day. Child seats can be requested for your ${airport.city} Airport transfer. Tell us how many you need and the children's ages so availability can be confirmed.`;
 }
 
 export default async function AirportPage({ params }: { params: Promise<Params> }) {
@@ -558,7 +558,7 @@ export default async function AirportPage({ params }: { params: Promise<Params> 
     coreServiceHeading: `Private Transfers from ${airport.city} Airport`,
     coreServiceParagraph:
       airport.coreServiceParagraph ??
-      `We provide private, pre-booked transportation from ${airport.name} to your hotel or destination. Your driver tracks your flight, meets you in arrivals, and drives you directly to your destination, as set out in the quotation you confirm before you travel.`,
+      `We provide private, pre-booked transportation from ${airport.name} to your hotel or destination. We confirm the meeting point with you, send your driver's details before the trip, and drive you directly to your destination, as set out in the quotation you confirm before you travel.`,
 
     popularHeading: o?.popularHeading ?? `Popular Transfers from ${airport.city} Airport`,
     popularIntro:
@@ -570,7 +570,7 @@ export default async function AirportPage({ params }: { params: Promise<Params> 
 
     arrivingHeading: o?.arrivingHeading ?? `Arriving at ${airport.name}`,
     arrivingParagraphs: airport.arrivingParagraphs ?? [
-      `After landing at ${airport.name}, clear immigration and collect your luggage, then head to the arrivals hall where your driver is waiting with a name board.`,
+      `After landing at ${airport.name}, clear immigration and collect your luggage, then head to the meeting point we confirmed with you. Your driver's name, phone number and car reach you before the trip.`,
     ],
 
     meetGreetHeading: o?.meetGreetHeading ?? "Airport Pickup and Driver Meet & Greet",
@@ -601,7 +601,7 @@ export default async function AirportPage({ params }: { params: Promise<Params> 
 
     finalCtaHeading: o?.finalCtaHeading ?? `Book Your Private ${airport.city} Airport Transfer`,
     finalCtaText:
-      o?.finalCtaText ?? `Add your flight number and destination — we reply with a quotation and meet you in arrivals at ${airport.code}.`,
+      o?.finalCtaText ?? `Add your flight number and destination — we reply with a quotation and confirm your pickup at ${airport.code}.`,
   };
 
   return (

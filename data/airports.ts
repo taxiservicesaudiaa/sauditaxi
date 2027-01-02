@@ -301,7 +301,7 @@ const baseAirports: Airport[] = [
     ],
     metaTitle: "Private Abha Airport Transfer (AHB) | Saudi Private Transfers",
     metaDescription:
-      "Private transfer from Abha Airport (AHB) to Abha and Khamis Mushait hotels or the Al Soudah highland resorts. Fixed price, meet-and-greet pickup.",
+      "Private transfer from Abha Airport (AHB) to Abha and Khamis Mushait hotels or the Al Soudah highland resorts. All-inclusive quotes with no hidden fees, and 60 minutes' free airport waiting.",
   },
   {
     slug: "tabuk-airport",
@@ -345,7 +345,7 @@ const baseAirports: Airport[] = [
     ],
     metaTitle: "Private Yanbu Airport Transfer (YNB) | Saudi Private Transfers",
     metaDescription:
-      "Private transfer from Yanbu Airport (YNB) to Red Sea resorts, the Royal Commission waterfront, or onward to Madinah and Jeddah. Fixed price.",
+      "Private transfer from Yanbu Airport (YNB) to Red Sea resorts, the Royal Commission waterfront, or onward to Madinah and Jeddah. All-inclusive quotes with no hidden fees.",
   },
   {
     slug: "alula-airport",
@@ -369,7 +369,7 @@ const baseAirports: Airport[] = [
     ],
     metaTitle: "Private AlUla Airport Transfer (ULH) | Saudi Private Transfers",
     metaDescription:
-      "Private transfer from AlUla Airport (ULH) to your resort or the Old Town, plus onward rides to Tabuk, NEOM, Riyadh, and Jeddah. Fixed price.",
+      "Private transfer from AlUla Airport (ULH) to your resort or the Old Town, plus onward rides to Tabuk, NEOM, Riyadh, and Jeddah. All-inclusive quotes with no hidden fees.",
   },
   {
     slug: "jazan-airport",
@@ -386,7 +386,7 @@ const baseAirports: Airport[] = [
     popularDestinations: ["Jazan", "Farasan ferry", "Abha", "Najran"],
     metaTitle: "Private Jazan Airport Transfer (GIZ) | Saudi Private Transfers",
     metaDescription:
-      "Private transfer from Jazan Airport (GIZ) to the Farasan Islands ferry terminal, Jazan hotels, or onward to Abha and Najran. Fixed price.",
+      "Private transfer from Jazan Airport (GIZ) to the Farasan Islands ferry terminal, Jazan hotels, or onward to Abha and Najran. All-inclusive quotes with no hidden fees.",
   },
   {
     slug: "hail-airport",
@@ -446,7 +446,7 @@ const baseAirports: Airport[] = [
     ],
     metaTitle: "Private NEOM Airport Transfer (NUM) | Saudi Private Transfers",
     metaDescription:
-      "Private transfer from NEOM Bay Airport (NUM) to NEOM community sectors, Sindalah boat connections, or onward to Tabuk. Fixed price.",
+      "Private transfer from NEOM Bay Airport (NUM) to NEOM community sectors, Sindalah boat connections, or onward to Tabuk. All-inclusive quotes with no hidden fees.",
   },
 ];
 

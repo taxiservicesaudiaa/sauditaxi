@@ -570,9 +570,9 @@ export const airportGuides: Record<string, AirportGuide> = {
     lastUpdated: "2026-09-17",
     keywords: ["yanbu airport taxi", "yanbu airport transfer", "yanbu to madinah taxi", "private transfer from yanbu airport", "yanbu resort transfer"],
     coreServiceParagraph:
-      "Yanbu Airport serves the Red Sea industrial and resort city, and we provide private transfers from arrivals to Yanbu resorts, the industrial city, and onward to Madinah and Jeddah. Your driver tracks your flight, meets you in the arrivals hall, and drives directly to your destination at a fixed price agreed before you travel, with space for dive gear or extra luggage on request.",
+      "Yanbu Airport serves the Red Sea industrial and resort city, and we provide private transfers from arrivals to Yanbu resorts, the industrial city, and onward to Madinah and Jeddah. We confirm the meeting point with you, send your driver's details before the trip, and drive you directly to your destination, with space for dive gear or extra luggage on request.",
     arrivingParagraphs: [
-      "Yanbu's single terminal has a simple arrivals flow, and your driver meets you in the hall with a name board and helps with luggage. Tell us your flight and destination and your driver will be ready on arrival.",
+      "Yanbu's single terminal has a simple arrivals flow, and we confirm the meeting point with you before you land, and you get 60 minutes of free waiting time at the airport. Tell us your flight and destination and your driver will be ready on arrival.",
       "The coast is hot and humid for much of the year, so vehicles are air-conditioned throughout and drivers carry water on longer trips such as the inland drive to Madinah.",
     ],
     destinationClusters: [
@@ -609,17 +609,17 @@ export const airportGuides: Record<string, AirportGuide> = {
       {
         question: "Where will I meet my driver at Yanbu Airport?",
         answer:
-          "In the arrivals hall, holding a name board, ready as soon as you clear immigration and collect your luggage from the belt.",
+          "At the meeting point we confirm with you before you travel. We also send you the driver's name, phone number and car before the trip, so you can reach them when you land.",
       },
       {
         question: "What happens if my flight to Yanbu is delayed?",
         answer:
-          "We track your flight and your driver waits with free wait time, so a delay doesn't change your fixed price or your booking.",
+          "Message us on WhatsApp with the new time as soon as you know, and we'll rearrange the pickup. You also get 60 minutes of free waiting time at the airport.",
       },
       {
         question: "Can I book a Yanbu Airport to hotel transfer?",
         answer:
-          "Yes. Share your hotel name, flight details, and pickup time, and we'll confirm a fixed price and a driver for direct pickup to your hotel.",
+          "Yes. Share your hotel name, flight details, and pickup time, and we'll send a quotation for direct pickup to your hotel. Fuel, tolls and airport parking are included, with no hidden fees.",
       },
       {
         question: "Can families or dive groups book private transfers from Yanbu Airport?",
@@ -644,9 +644,9 @@ export const airportGuides: Record<string, AirportGuide> = {
     lastUpdated: "2026-09-17",
     keywords: ["alula airport taxi", "alula international airport transfer", "alula airport to hegra", "private transfer from alula airport", "alula resort transfer"],
     coreServiceParagraph:
-      "AlUla International Airport is the gateway to one of the Kingdom's flagship heritage destinations, and we provide private transfers from arrivals to AlUla's resorts and onward for sightseeing across your stay. Your driver tracks your flight, meets you in the arrivals hall, and drives directly to your destination at a fixed price agreed before you travel, with a driver available for touring beyond the initial pickup.",
+      "AlUla International Airport is the gateway to one of the Kingdom's flagship heritage destinations, and we provide private transfers from arrivals to AlUla's resorts and onward for sightseeing across your stay. We confirm the meeting point with you, send your driver's details before the trip, and drive you directly to your destination, with a driver available for touring beyond the initial pickup.",
     arrivingParagraphs: [
-      "AlUla's single terminal has a simple arrivals flow, and your driver meets you in the hall with a name board and helps with luggage. Tell us your resort or hotel and arrival time and we'll plan a direct transfer.",
+      "AlUla's single terminal has a simple arrivals flow, and we confirm the meeting point with you before you land, and you get 60 minutes of free waiting time at the airport. Tell us your resort or hotel and arrival time and we'll plan a direct transfer.",
       "AlUla is a managed destination with a busy cooler-season events calendar, so days can be warm with cooler evenings — worth knowing if you're arriving during the peak visitor months.",
     ],
     destinationClusters: [
@@ -678,7 +678,7 @@ export const airportGuides: Record<string, AirportGuide> = {
       {
         question: "Can you provide a driver for touring AlUla?",
         answer:
-          "Yes. We can arrange a private driver and vehicle for hotel transfers and sightseeing across your stay, moving between sites at your own pace rather than a fixed tour schedule.",
+          "Yes. We can arrange a private driver and vehicle for hotel transfers and sightseeing across your stay, moving between sites at your own pace rather than a set tour schedule.",
       },
       {
         question: "Can you take me from AlUla Airport to Tabuk?",
@@ -688,17 +688,17 @@ export const airportGuides: Record<string, AirportGuide> = {
       {
         question: "Where will I meet my driver at AlUla Airport?",
         answer:
-          "In the arrivals hall, holding a name board, ready as soon as you clear immigration and collect your luggage from the belt.",
+          "At the meeting point we confirm with you before you travel. We also send you the driver's name, phone number and car before the trip, so you can reach them when you land.",
       },
       {
         question: "What happens if my flight to AlUla is delayed?",
         answer:
-          "We track your flight and your driver waits with free wait time, so a delay doesn't change your fixed price or your booking.",
+          "Message us on WhatsApp with the new time as soon as you know, and we'll rearrange the pickup. You also get 60 minutes of free waiting time at the airport.",
       },
       {
         question: "Can I book an AlUla Airport to hotel transfer?",
         answer:
-          "Yes. Share your hotel or resort name, flight details, and pickup time, and we'll confirm a fixed price and a driver for direct pickup.",
+          "Yes. Share your hotel or resort name, flight details, and pickup time, and we'll send a quotation for direct pickup. Fuel, tolls and airport parking are included, with no hidden fees.",
       },
       {
         question: "Can families or groups book private transfers from AlUla Airport?",
@@ -898,9 +898,9 @@ export const airportGuides: Record<string, AirportGuide> = {
     lastUpdated: "2026-09-17",
     keywords: ["red sea airport transfer", "red sea international airport taxi", "RSI airport chauffeur", "red sea resort private transfer", "private transfer from red sea airport"],
     coreServiceParagraph:
-      "Red Sea International Airport is the dedicated gateway to the Red Sea destination's island resorts and mainland properties. Because car rentals and street taxis aren't available at this destination, we provide pre-arranged private transfers from arrivals to the marine jetties, coastal resorts, and onward connections to Umluj and Yanbu, with luggage and dive-gear space and a fixed price agreed before you travel. Booking ahead means a vehicle and driver are already assigned before your flight lands.",
+      "Red Sea International Airport is the dedicated gateway to the Red Sea destination's island resorts and mainland properties. Because car rentals and street taxis aren't available at this destination, we provide pre-arranged private transfers from arrivals to the marine jetties, coastal resorts, and onward connections to Umluj and Yanbu, with room for luggage and dive gear, quoted before you travel. Booking ahead means a vehicle and driver are already assigned before your flight lands.",
     arrivingParagraphs: [
-      "RSI handles both commercial and private charter flights from Riyadh, Jeddah, and international hubs. Your driver tracks your flight, meets you in the arrivals concourse with a name board, and assists with luggage and dive equipment on the way to the vehicle.",
+      "RSI handles both commercial and private charter flights from Riyadh, Jeddah, and international hubs. We confirm the meeting point with you before you land, send the driver's details before the trip, and you get 60 minutes of free waiting time at the airport.",
       "Because the destination is access-managed with no rental counters on site, arranging your onward transport before you fly is the only practical way to reach your resort or the marine jetty on arrival.",
     ],
     destinationClusters: [
@@ -934,17 +934,17 @@ export const airportGuides: Record<string, AirportGuide> = {
       {
         question: "Where will my driver meet me at Red Sea International Airport?",
         answer:
-          "Your driver waits inside the arrivals concourse with a name board, assists with your luggage, and guides you directly to your private vehicle.",
+          "At the meeting point we confirm with you before you travel. We also send you the driver's name, phone number and car before the trip, so you can reach them when you land.",
       },
       {
         question: "Can I book a transfer from RSI Airport to Umluj or Yanbu?",
         answer:
-          "Yes. We provide fixed-price transfers from RSI Airport south to Umluj and onward to Yanbu, agreed before you travel with no hidden charges.",
+          "Yes. We provide private transfers from RSI Airport south to Umluj and onward to Yanbu, quoted before you travel. Fuel, tolls and airport parking are included, with no hidden fees.",
       },
       {
         question: "What happens if my inbound flight to RSI is delayed?",
         answer:
-          "We track all flights landing at RSI in real time. Your pickup time adjusts automatically with free wait time included, so a delay never costs you the ride.",
+          "Message us on WhatsApp with the new time as soon as you know, and we'll rearrange the pickup. You also get 60 minutes of free waiting time at the airport.",
       },
       {
         question: "What vehicle is used for a Red Sea Airport transfer?",
@@ -974,9 +974,9 @@ export const airportGuides: Record<string, AirportGuide> = {
     lastUpdated: "2026-09-17",
     keywords: ["neom bay airport transfer", "neom bay airport taxi", "NUM airport chauffeur", "sindalah island transfer neom", "private transfer from neom bay airport"],
     coreServiceParagraph:
-      "NEOM Bay Airport is the primary aviation hub serving the NEOM region on the Gulf of Aqaba coast. Because the development's geography spans long distances with no public transit, we provide pre-booked private transfers from arrivals to NEOM communities, coastal marinas, and onward to Tabuk, with a fixed price agreed before you travel. Vehicles and drivers are assigned to your flight in advance, so there's nothing to arrange on arrival.",
+      "NEOM Bay Airport is the primary aviation hub serving the NEOM region on the Gulf of Aqaba coast. Because the development's geography spans long distances with no public transit, we provide pre-booked private transfers from arrivals to NEOM communities, coastal marinas, and onward to Tabuk, quoted before you travel. Vehicles and drivers are assigned to your flight in advance, so there's nothing to arrange on arrival.",
     arrivingParagraphs: [
-      "NUM handles commercial and private charter flights connecting Riyadh, Jeddah, and regional hubs. Your driver tracks your flight, meets you in the arrivals hall with a name board, and helps with luggage on the way to the vehicle.",
+      "NUM handles commercial and private charter flights connecting Riyadh, Jeddah, and regional hubs. We confirm the meeting point with you before you land, send the driver's details before the trip, and you get 60 minutes of free waiting time at the airport.",
       "With no public transit across NEOM's development sectors, a pre-booked private transfer is the practical way to move between the airport, accommodation, and coastal sites during your visit.",
     ],
     destinationClusters: [
@@ -1008,17 +1008,17 @@ export const airportGuides: Record<string, AirportGuide> = {
       {
         question: "Where will my driver meet me at NEOM Bay Airport?",
         answer:
-          "Your driver waits inside the arrivals hall with a name board, helps with your luggage, and escorts you directly to your vehicle.",
+          "At the meeting point we confirm with you before you travel. We also send you the driver's name, phone number and car before the trip, so you can reach them when you land.",
       },
       {
         question: "Can you provide transfers between NEOM Bay Airport and Tabuk?",
         answer:
-          "Yes. We operate private transfers between NEOM Bay Airport and Tabuk, roughly 180 km, with fixed pricing agreed in advance of your trip.",
+          "Yes. We operate private transfers between NEOM Bay Airport and Tabuk, roughly 180 km, quoted before your trip. Fuel, tolls and airport parking are included, with no hidden fees.",
       },
       {
         question: "What happens if my inbound flight to NUM is delayed?",
         answer:
-          "We track your flight in real time and your pickup time adjusts automatically, with free wait time included, so a delay never changes your price.",
+          "Message us on WhatsApp with the new time as soon as you know, and we'll rearrange the pickup. You also get 60 minutes of free waiting time at the airport.",
       },
       {
         question: "Are child seats available for family travel in NEOM?",
@@ -1033,7 +1033,7 @@ export const airportGuides: Record<string, AirportGuide> = {
       {
         question: "Can I book a NEOM Bay Airport to hotel or accommodation transfer?",
         answer:
-          "Yes. Share your accommodation location within NEOM and your flight details, and we'll confirm a fixed price and a driver for direct pickup.",
+          "Yes. Share your accommodation location within NEOM and your flight details, and we'll send a quotation for direct pickup. Fuel, tolls and airport parking are included, with no hidden fees.",
       },
       {
         question: "How far in advance should I book a NEOM Bay Airport transfer?",
