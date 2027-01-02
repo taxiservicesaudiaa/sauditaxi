@@ -1717,6 +1717,12 @@ export const arPageIndex: ArPageIndexEntry[] = [
     "h1": "الحافلات الصغيرة والكبيرة في السعودية"
   },
   {
+    "slug": "رحلة-ملغاة-النقل-إلى-مطار-آخر",
+    "enPath": "/flight-cancelled-transfers",
+    "type": "flight-cancelled",
+    "h1": "أُلغيت رحلتك؟ نوصلك إلى مطار آخر"
+  },
+  {
     "slug": "مركز-المساعدة",
     "enPath": "/help-centre",
     "type": "help",

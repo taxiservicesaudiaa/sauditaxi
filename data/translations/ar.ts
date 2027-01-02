@@ -37,6 +37,8 @@ import type { QuotePageViewContent } from "@/components/quote/QuotePageView";
 import type { ServicesHubContent } from "@/components/services-hub/ServicesHubView";
 
 export type ArPageType =
+  /** /flight-cancelled-transfers (new, 2 Jan 2027): rendered by components/flight/FlightCancelledView from data/flight-cancelled.ts. */
+  | "flight-cancelled"
   /** /help-centre (new, 31 Dec 2026): rendered by components/help/HelpCentrePage from data/help-centre.ts. */
   | "help"
   /** /fleet and /fleet/{category} (new, 31 Dec 2026): `fleetCategory` is "hub" or a FleetCategoryId. */
@@ -17651,6 +17653,22 @@ function buildArPages(): ArPage[] {
       { name: "الرئيسية", path: "/ar" },
       { name: "أسطول السيارات", path: "/ar/أسطول-السيارات" },
       { name: "الحافلات الصغيرة والكبيرة", path: "/ar/حافلات-صغيرة-وكبيرة-في-السعودية" },
+    ],
+  },
+  // ── Flight cancelled (new, 2 Jan 2027): content in data/flight-cancelled.ts, rendered by components/flight/FlightCancelledView ──
+  {
+    slug: "رحلة-ملغاة-النقل-إلى-مطار-آخر",
+    type: "flight-cancelled",
+    enPath: "/flight-cancelled-transfers",
+    metaTitle: "أُلغيت رحلتك في الخليج؟ نوصلك إلى مطار آخر | راسلنا على مدار الساعة",
+    metaDescription: "أُلغيت رحلتك في السعودية أو البحرين أو قطر أو الإمارات؟ نوصلك بالسيارة إلى مطار آخر ما زال يعمل، على مدار الساعة: الرياض والدمام وجدة والمدينة المنورة والبحرين والدوحة ودبي. تأكيد فوري عبر واتساب.",
+    h1: "أُلغيت رحلتك؟ نوصلك إلى مطار آخر",
+    intro: "عند إلغاء الرحلات يكون أسرع حل غالبًا هو السفر من مطار آخر. أخبرنا أين أنت وإلى أي مطار نقلتك شركة الطيران، ونرسل لك سيارة ليلًا أو نهارًا.",
+    sections: [],
+    faqs: [],
+    breadcrumbs: [
+      { name: "الرئيسية", path: "/ar" },
+      { name: "رحلة ملغاة", path: "/ar/رحلة-ملغاة-النقل-إلى-مطار-آخر" },
     ],
   },
   // ── Help Centre (new, 31 Dec 2026): content in data/help-centre.ts, rendered by components/help/HelpCentrePage ──

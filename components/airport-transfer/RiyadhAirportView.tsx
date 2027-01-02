@@ -25,6 +25,7 @@ import type { Faq } from "@/data/faqs";
 import { RUH_PAGE as c, RUH_PAGE_REVIEWED } from "@/data/riyadh-airport-page";
 import { vehicles } from "@/data/vehicles";
 import { whatsappLink } from "@/lib/site";
+import { FlightCancelledBox } from "@/components/airport-transfer/FlightCancelledBox";
 
 /**
  * /airport-transfer/riyadh-airport — its own airport-focused layout (the other
@@ -134,6 +135,8 @@ export function RiyadhAirportView({ faqs, crumbs, routeLabels }: { faqs: Faq[]; 
           </div>
         </div>
       </section>
+
+      <FlightCancelledBox airport="riyadh-airport" />
 
       {/* ── Airport ID card + north sketch ── */}
       <section aria-labelledby="essentials" className="bg-offwhite py-14 sm:py-20">

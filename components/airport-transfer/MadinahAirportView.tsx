@@ -9,6 +9,7 @@ import { MED_PHOTOS } from "@/data/madinah-city-hub";
 import { MED as c, MED_AIRPORT_PHOTOS as P } from "@/data/madinah-airport-page";
 import { Chip, FaqList, Head, Pic, QuotePanel, LIGHT_HERO_PAD, lightHeroBg } from "@/components/makkah/kit";
 import { whatsappLink } from "@/lib/site";
+import { FlightCancelledBox } from "@/components/airport-transfer/FlightCancelledBox";
 
 /**
  * /airport-transfer/madinah-airport (report 98). "Distance ladder" layout in the brand palette:
@@ -100,6 +101,8 @@ export function MadinahAirportView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crum
           </dl>
         </div>
       </section>
+
+      <FlightCancelledBox airport="madinah-airport" />
 
       <section aria-labelledby="conf-h" className="py-16 text-white" style={{ background: MID }}>
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

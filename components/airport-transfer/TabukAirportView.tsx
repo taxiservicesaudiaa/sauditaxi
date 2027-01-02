@@ -7,6 +7,7 @@ import type { Faq } from "@/data/faqs";
 import { vehicles } from "@/data/vehicles";
 import { TUU_PAGE as c, TUU_PHOTOS as P, type TabukPhoto } from "@/data/tabuk-airport-page";
 import { whatsappLink } from "@/lib/site";
+import { FlightCancelledBox } from "@/components/airport-transfer/FlightCancelledBox";
 
 /**
  * /airport-transfer/tabuk-airport — "north-west gateway" layout: a Tabuk
@@ -89,6 +90,8 @@ export function TabukAirportView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb[
           <p className="mt-3 text-xs text-white/60">{P.castle.caption}</p>
         </div>
       </section>
+
+      <FlightCancelledBox airport="tabuk-airport" />
 
       {/* ── Arriving ── */}
       <section aria-labelledby="arrive-h" className="bg-offwhite py-16">

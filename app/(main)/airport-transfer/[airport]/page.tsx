@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AirportTransferHub, type AirportTransferHubContent, type AirportTransferStep } from "@/components/airport-transfer/AirportTransferHub";
 import { SchemaScript } from "@/components/seo/SchemaScript";
+import { FlightCancelledBox } from "@/components/airport-transfer/FlightCancelledBox";
 import { airports, getAirport, type Airport } from "@/data/airports";
 import { getRoute, type Route } from "@/data/routes";
 import type { HomeSectionCard } from "@/components/home/HomeSectionCards";
@@ -625,7 +626,7 @@ export default async function AirportPage({ params }: { params: Promise<Params> 
           faqSchema(faqs),
         ]}
       />
-      <AirportTransferHub content={content} crumbs={crumbs} />
+      <AirportTransferHub content={content} crumbs={crumbs} flightBox={<FlightCancelledBox airport={airport.slug} />} />
     </>
   );
 }

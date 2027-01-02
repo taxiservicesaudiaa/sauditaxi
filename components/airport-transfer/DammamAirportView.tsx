@@ -22,6 +22,7 @@ import type { Faq } from "@/data/faqs";
 import { DMM_PAGE as c } from "@/data/dammam-airport-page";
 import { vehicles } from "@/data/vehicles";
 import { whatsappLink } from "@/lib/site";
+import { FlightCancelledBox } from "@/components/airport-transfer/FlightCancelledBox";
 
 /**
  * /airport-transfer/dammam-airport — "arrivals guide" layout: a departures-
@@ -170,6 +171,8 @@ export function DammamAirportView({ faqs, crumbs, liveRoutes }: { faqs: Faq[]; c
           <DammamQuickBar airport={c.airport} title={c.hero.quick.title} text={c.hero.quick.text} destinations={c.hero.quick.destinations} />
         </div>
       </section>
+
+      <FlightCancelledBox airport="dammam-airport" />
 
       {/* ── On this page ── */}
       <nav aria-label="On this page" className="border-b border-hairline bg-offwhite">

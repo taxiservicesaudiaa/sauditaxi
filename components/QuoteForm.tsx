@@ -12,6 +12,7 @@ import { vehicles } from "@/data/vehicles";
 import { rememberFirstTouch, submitLead, type LeadFields } from "@/lib/lead-submit";
 import { cn } from "@/lib/utils";
 import { InstantPrice } from "@/components/quote/InstantPrice";
+import { NightStopFields, withNightStop } from "@/components/quote/NightStopFields";
 import { getDictionary, localeFromPathname } from "@/lib/i18n";
 
 export interface QuoteFormProps {
@@ -123,6 +124,7 @@ export function QuoteForm({
     const get = (k: string) => (data.get(k) as string | null) ?? "";
     const fields: LeadFields = {};
     for (const k of ["name", "email", "phone", "pickup", "dropoff", "date", "time", "passengers", "luggage", "vehicle", "flight", "message"] as const) fields[k] = get(k);
+    fields.message = withNightStop(get("message"), get);
 
     setStatus("submitting");
     setErrorMsg("");
@@ -219,6 +221,8 @@ export function QuoteForm({
       </div>
 
       <InstantPrice pickup={typed.pickup} dropoff={typed.dropoff} locale={localeFromPathname(pathname) === "ar" ? "ar" : "en"} />
+
+      <NightStopFields locale={localeFromPathname(pathname) === "ar" ? "ar" : "en"} idPrefix="qf" inputClass="mt-1.5 flex h-11 w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-navy shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
 
       <div className={cn(twoColumn && "grid gap-4 sm:grid-cols-2")}>
         <div>

@@ -11,6 +11,7 @@ import { Chip, FaqList, Head, Pic, QuotePanel } from "@/components/makkah/kit";
 import { HomeBookingPanel } from "@/components/home/HomeBookingPanel";
 import { RouteVehicleFares } from "@/components/routes/RouteVehicleFares";
 import { whatsappLink } from "@/lib/site";
+import { FlightCancelledBox } from "@/components/airport-transfer/FlightCancelledBox";
 
 /**
  * /airport-transfer/jeddah-airport (report 83). "Gateway" layout in the brand palette:
@@ -71,6 +72,8 @@ export function JeddahAirportView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb
           <p className="mt-3 text-xs text-white/55">{P.aerial.caption}</p>
         </div>
       </section>
+
+      <FlightCancelledBox airport="jeddah-airport" />
 
       <section aria-labelledby="arr-h" className="bg-white py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

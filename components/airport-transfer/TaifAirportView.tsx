@@ -7,6 +7,7 @@ import { vehicles } from "@/data/vehicles";
 import { MP } from "@/data/makkah-photos";
 import { TIF as c, TIF_PHOTOS as P } from "@/data/taif-airport-page";
 import { Chip, FaqList, Head, Pic, QuotePanel } from "@/components/makkah/kit";
+import { FlightCancelledBox } from "@/components/airport-transfer/FlightCancelledBox";
 
 /**
  * /airport-transfer/taif-airport (report 86). "Highland gateway" layout in the brand palette:
@@ -50,6 +51,8 @@ export function TaifAirportView({ faqs, crumbs }: { faqs: Faq[]; crumbs: Crumb[]
           <p className="mt-3 text-xs text-white/55">{P.city.caption}</p>
         </div>
       </section>
+
+      <FlightCancelledBox airport="taif-airport" />
 
       <section aria-labelledby="svc-h" className="bg-white py-16">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:px-8">

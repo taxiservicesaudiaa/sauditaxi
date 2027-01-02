@@ -1,5 +1,6 @@
 "use client";
 
+import { NightStopFields, withNightStop } from "@/components/quote/NightStopFields";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { CheckCircle2, Pencil, Send } from "lucide-react";
@@ -96,7 +97,7 @@ export function QuoteStepTwo({
     setErrorMsg("");
     const filled = { dropoff: trip.dropoff || get("dropoff"), date: trip.date || get("date"), time: trip.time || get("time") };
     const result = await submitLead(
-      { ...trip, ...filled, name: get("name"), phone: get("phone"), email: get("email"), luggage: get("luggage"), message: get("message") },
+      { ...trip, ...filled, name: get("name"), phone: get("phone"), email: get("email"), luggage: get("luggage"), message: withNightStop(get("message"), get) },
       { serviceType: serviceType ?? (locale === "ar" ? "نموذج الحجز السريع" : "Hero quick quote"), route, pathname }
     );
     if (result.ok) setStatus("success");
@@ -185,6 +186,9 @@ export function QuoteStepTwo({
               <option key={o} value={o} className="text-ink">{o}</option>
             ))}
           </select>
+        </div>
+        <div className={bar ? "sm:col-span-2 lg:col-span-4" : "sm:col-span-2"}>
+          <NightStopFields locale={locale === "ar" ? "ar" : "en"} idPrefix="s2" inputClass={c.field} labelClass={c.label} dark={tone === "dark"} />
         </div>
         <div className={bar ? "sm:col-span-2 lg:col-span-4" : ""}>
           <label htmlFor="s2-message" className={c.label}>

@@ -57,6 +57,7 @@ import { ServiceV2View } from "@/components/services/ServiceV2View";
 import { LegalPageView } from "@/components/legal/LegalPageView";
 import { HelpCentrePage } from "@/components/help/HelpCentrePage";
 import { FleetCategoryView, FleetHubView } from "@/components/fleet/FleetViews";
+import { FlightCancelledView } from "@/components/flight/FlightCancelledView";
 import { getFleetCategory } from "@/data/fleet";
 import { ContactPageView } from "@/components/contact/ContactPageView";
 import { QuotePageView } from "@/components/quote/QuotePageView";
@@ -485,6 +486,7 @@ const serviceTypeFor = (type: ArPage["type"]): string =>
     serviceV2: "Taxi Service",
     legal: "Taxi Service",
     help: "Taxi Service",
+    "flight-cancelled": "Taxi Service",
     fleet: "Taxi Service",
     contactV2: "Taxi Service",
     quoteV2: "Taxi Service",
@@ -611,6 +613,10 @@ export default async function ArabicPage({
     if (page.fleetCategory === "hub") return <FleetHubView crumbs={page.breadcrumbs} locale="ar" path={path} />;
     const cat = getFleetCategory(page.fleetCategory ?? "");
     if (cat) return <FleetCategoryView cat={cat} crumbs={page.breadcrumbs} locale="ar" path={path} />;
+  }
+
+  if (page.type === "flight-cancelled") {
+    return <FlightCancelledView crumbs={page.breadcrumbs} locale="ar" path={`/ar/${page.slug}`} />;
   }
 
   if (page.type === "help") {

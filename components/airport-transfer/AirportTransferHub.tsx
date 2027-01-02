@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -81,7 +82,7 @@ export interface AirportTransferHubContent {
  * meet & greet, vehicles, booking) from data/airports.ts +
  * data/airport-guides.ts.
  */
-export function AirportTransferHub({ content, crumbs }: { content: AirportTransferHubContent; crumbs: Crumb[] }) {
+export function AirportTransferHub({ content, crumbs, flightBox }: { content: AirportTransferHubContent; crumbs: Crumb[]; /** "Flight cancelled?" band shown after the hero (components/airport-transfer/FlightCancelledBox). */ flightBox?: ReactNode }) {
   const {
     eyebrow,
     h1,
@@ -193,6 +194,8 @@ export function AirportTransferHub({ content, crumbs }: { content: AirportTransf
           </div>
         </section>
       )}
+
+      {flightBox}
 
       {/* H2 #1 — Private Transfers from [Airport] (no H3s) */}
       <section className="bg-white py-14 sm:py-20">

@@ -77,6 +77,7 @@ export async function sitemapSections(): Promise<Record<SitemapSectionId, Sitema
     // entry with href: "/intercity-transfers"); listing it here too produced
     // a duplicate <url> entry in sitemap.xml.
     { path: "/help-centre", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/flight-cancelled-transfers", priority: 0.8, changeFrequency: "weekly" },
     { path: "/fleet", priority: 0.7, changeFrequency: "monthly" },
     { path: "/fleet/sedans", priority: 0.6, changeFrequency: "monthly" },
     { path: "/fleet/suvs", priority: 0.6, changeFrequency: "monthly" },

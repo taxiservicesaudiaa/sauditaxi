@@ -9,6 +9,7 @@ import { vehicles } from "@/data/vehicles";
 import { HomeFAQSection } from "@/components/home/HomeFAQSection";
 import { TrustpilotWidget } from "@/components/TrustpilotWidget";
 import { whatsappLink } from "@/lib/site";
+import { FC_NOTICE, FC_PATH } from "@/data/flight-cancelled";
 
 /**
  * Homepage (task 71) — one layout for English and Arabic. Copy comes from
@@ -92,6 +93,22 @@ export function HomeView({ c, faqs, locale, form, href = (p) => p, quoteHref, ph
           <div id="quote" className="min-w-0 scroll-mt-28">
             {form}
           </div>
+        </div>
+      </section>
+
+      {/* Flight disruption notice (2 Jan 2027): links to /flight-cancelled-transfers */}
+      <section aria-labelledby="fc-notice-h" className="border-b border-brass/30 bg-brass/10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <p className="flex items-start gap-3 text-ink">
+            <Plane className="mt-0.5 size-5 shrink-0 text-brass" aria-hidden="true" />
+            <span>
+              <span id="fc-notice-h" className="font-bold">{FC_NOTICE[ar ? "ar" : "en"].title}</span>{" "}
+              <span className="text-ink-soft">{FC_NOTICE[ar ? "ar" : "en"].text}</span>
+            </span>
+          </p>
+          <Link href={href(FC_PATH)} className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-midnight px-5 py-2.5 text-sm font-bold text-white transition hover:bg-midnight/90 sm:self-auto">
+            {FC_NOTICE[ar ? "ar" : "en"].link} <ArrowRight className={arrow} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
